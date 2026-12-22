@@ -67,3 +67,9 @@ Run them on one PC or two on the same LAN. The client wanders off, holds telepor
 | `tests`, `tools` | Unit tests, LAN simulator, IDA scripts |
 
 No game files are in this repo. You need your own copy of the game.
+
+## Licence
+
+Copyright (C) 2026 Awperati.
+
+This project is licensed under the GNU General Public License v3.0 (see LICENSE). Versions before 22 Dec 2026 had no licence (all rights reserved). Forks and redistributions must stay open source under the GPL-3.0 and keep this notice.
