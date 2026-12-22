@@ -5,9 +5,10 @@ How to play, on a LAN or over the internet: [docs/PLAYING.md](docs/PLAYING.md).
 Player 2 takes the chapter's companion: Dina, Lev, Jesse, and so on.
 Fall too far behind and you **hold T** (or Back on a controller) to teleport to your partner, Dying Light style.
 
-> **Status: early.** The network layer, teleport rules, roster, overlay and loader work and are tested.
-> The game link is not mapped yet, so in game the mod connects and shows prompts but cannot move characters.
-> See [docs/ROADMAP.md](docs/ROADMAP.md).
+> **Status: early, not released.** The network layer, teleport rules, roster, overlay and loader work and are tested.
+> The game link works in tests on the Steam build `67ED75F7`: player position and teleport, the companion puppet and
+> spawning a companion are verified in game; world sync, checkpoint sync and the relay are partly built.
+> See [docs/ROADMAP.md](docs/ROADMAP.md). Offsets were compared with NdGameSdk: [docs/ndgamesdk-check.md](docs/ndgamesdk-check.md).
 
 ## Install
 
