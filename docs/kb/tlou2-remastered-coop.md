@@ -10,8 +10,6 @@ route: native-hook
 tools: [IDA Pro 9.0 (Hex-Rays), MSVC 2022 BuildTools + CMake/Ninja, ffmpeg gdigrab, OpenSSH]
 anti_cheat: none (single-player game; mod is offline/LAN only)
 status: in-progress
-agents:
-- Claude (claude-opus-5-5)
 humans: [Awperati]
 date: '2026-10-19'
 links: []

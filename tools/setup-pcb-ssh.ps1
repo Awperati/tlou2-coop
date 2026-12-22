@@ -1,6 +1,6 @@
 # Run once on PC B, in an ADMIN PowerShell, with the game running (so its folder can be found):
 #   powershell -ExecutionPolicy Bypass -File setup-pcb-ssh.ps1
-# Lets PC A (Claude) log in to this PC over the LAN with a key (no password) to restart the game,
+# Lets PC A log in to this PC over the LAN with a key (no password) to restart the game,
 # swap mod files and read logs. Undo: Stop-Service sshd; Set-Service sshd -StartupType Disabled;
 # Unregister-ScheduledTask TLOU2-Game,TLOU2-Launcher -Confirm:$false
 param([string]$HostPc = "192.168.0.237")
@@ -42,7 +42,7 @@ foreach ($t in @(@{n="TLOU2-Game"; exe=$game; arg="-nolauncher"}, @{n="TLOU2-Lau
     Register-ScheduledTask -TaskName $t.n -Action $a -Principal $p -Force | Out-Null
 }
 
-Write-Host "5/5 Done. Tell Claude these:"
+Write-Host "5/5 Done. Note these down for PC A:"
 $ip = (Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -like "192.168.*" } | Select-Object -First 1).IPAddress
 Write-Host "  user: $env:USERNAME"
 Write-Host "  address: $ip"
