@@ -1,0 +1,27 @@
+{
+  "version": "1.0.10402.1014",
+  "pe_timestamp": "67ED75F7",
+  "game_dir": "C:\\Games\\The Last of Us Part II Remastered",
+  "exe": "tlou-ii.exe",
+  "exe_args": ["-nolauncher"],
+  "simulator": "C:\\src\\tlou2-coop\\build\\coop_lan_sim.exe",
+  "work_dir": "C:\\onepc",
+  "restore": [
+    "D:\\Documents\\The Last of Us Part II\\0\\savedata",
+    "D:\\Documents\\The Last of Us Part II\\0\\gamedata",
+    "C:\\Games\\The Last of Us Part II Remastered\\tlou2-coop\\coop.ini"
+  ],
+  "limits": {"start": 120, "attach": 60, "load": 150, "ready": 75, "focus": 60},
+  "menu_after": 45,
+  "input_after": 8,
+  "settle": 6,
+  "menu": [
+    {"do": ["press a"], "wait": 5},
+    {"do": ["press down", "wait 200", "press down", "wait 200", "press down", "wait 200", "press down", "wait 500", "press a"], "wait": 6},
+    {"do": ["press down", "wait 200", "press down", "wait 200", "press down", "wait 200", "press down", "wait 500", "press a"], "wait": 4},
+    {"do": ["press down", "wait 600"], "wait": 2},
+    {"do": ["press a"], "wait": 4},
+    {"do": ["press up", "wait 250", "press up", "wait 400", "press a"], "wait": 4},
+    {"do": ["press a"], "wait": 1}
+  ]
+}

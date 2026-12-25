@@ -88,25 +88,25 @@ public:
             const char* refused = Do(now, actions_[next_]);
             log.push_back(actions_[next_].text + (refused ? std::string(": refused, ") + refused : std::string()));
         }
-        if (throwAt_ && now >= throwAt_) { throwAt_ = 0; ++throws_; }
+        if (throwAt_ && now >= throwAt_) { throwAt_ = 0; ++throws_; aimAfterThrowUntil_ = now + 400; }   // nobody lets go of aim in the same instant
 
         Motion(now, s);
-        const bool aimThrow = throwAt_ != 0, firing = now < firingUntil_;
+        const bool aimThrow = throwAt_ != 0, firing = now < firingUntil_, aim = aiming_ || aimThrow || now < aimAfterThrowUntil_;
         s.tick = ++tick_;
         s.stance = stance_; s.health = health_; s.gesture = gesture_;
-        s.state = now < jumpUntil_ ? kStateJump : now < meleeUntil_ ? kStateMelee : (aiming_ || aimThrow) ? kStateGunMove : kStateMove;
+        s.state = now < jumpUntil_ ? kStateJump : now < meleeUntil_ ? kStateMelee : aim ? kStateGunMove : kStateMove;
         s.aimYaw = looked_ ? lookYaw_ : s.yaw; s.pitch = s.aimPitch = lookPitch_;
-        s.flags = static_cast<uint8_t>((aiming_ || aimThrow ? 1 : 0) | (firing ? 2 : 0) | (combat_ ? 4 : 0) | (health_ == 0 ? 8 : 0) |
+        s.flags = static_cast<uint8_t>((aim ? 1 : 0) | (firing ? 2 : 0) | (combat_ ? 4 : 0) | (health_ == 0 ? 8 : 0) |
                                        (moving_ ? kMoving : 0) | (jump_.Update(now, s.state) ? kJumped : 0));
         s.weapon = aimThrow ? throwable_ : weapon_; s.throws = throws_;
         shots_.Update(firing, now); s.shots = shots_.shots;
-        s.padHeld = kPadAlways | pad_ | (aiming_ || aimThrow ? kPadLT : 0) | (now < triggerUntil_ ? kPadRT : 0) |
+        s.padHeld = kPadAlways | pad_ | (aim ? kPadLT : 0) | (now < triggerUntil_ ? kPadRT : 0) |
                     (now < buttonXUntil_ ? kPadX : 0) | (now < buttonAUntil_ ? 0x20ull : 0) | (now < buttonBUntil_ ? 0x80ull : 0);
 
         CombatReading r;
         r.weapon = s.weapon; r.grenade = aimThrow ? throwable_ : 0;
         r.clip = weapon_ && !aimThrow ? clip_ : -1; r.total = r.clip;
-        r.aiming = aiming_ || aimThrow; r.aimingThrowable = aimThrow; r.reloading = reloading_; r.firing = firing;
+        r.aiming = aim; r.aimingThrowable = aimThrow; r.reloading = reloading_; r.firing = firing;
         r.switching = now < switchUntil_; r.state = s.state;
         combatSender_.useThrowCount = true; combatSender_.throwCount = throws_;
         s.combat = combatSender_.Update(now, r);
@@ -145,7 +145,7 @@ private:
             weapon_ = a.id; clip_ = clipSize_; reloading_ = false; break;
         case K::Clip: clip_ = static_cast<int>(a.a); clipSize_ = (std::max)(clip_, clipSize_); break;
         case K::Jump: jumpUntil_ = now + 500; buttonAUntil_ = now + 150; break;
-        case K::Health: health_ = static_cast<uint8_t>(a.a); if (!health_) { aiming_ = reloading_ = false; throwAt_ = 0; } break;
+        case K::Health: health_ = static_cast<uint8_t>(a.a); if (!health_) { aiming_ = reloading_ = false; throwAt_ = aimAfterThrowUntil_ = 0; } break;
         case K::Combat: combat_ = a.a != 0; break;
         case K::Look: looked_ = true; lookYaw_ = a.a; lookPitch_ = a.b; break;
         case K::Gesture: gesture_ = a.id; break;
@@ -179,7 +179,7 @@ private:
     float lookYaw_ = 0, lookPitch_ = 0;
     uint64_t weapon_ = 0, throwable_ = 0, gesture_ = 0, pad_ = 0;
     int clip_ = 0, clipSize_ = 6;
-    unsigned long long refAt_ = 0, reloadUntil_ = 0, throwAt_ = 0, firingUntil_ = 0, triggerUntil_ = 0, meleeUntil_ = 0, jumpUntil_ = 0,
+    unsigned long long refAt_ = 0, reloadUntil_ = 0, throwAt_ = 0, aimAfterThrowUntil_ = 0, firingUntil_ = 0, triggerUntil_ = 0, meleeUntil_ = 0, jumpUntil_ = 0,
                        switchUntil_ = 0, buttonXUntil_ = 0, buttonAUntil_ = 0, buttonBUntil_ = 0;
 };
 

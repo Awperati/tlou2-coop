@@ -1012,7 +1012,7 @@ static void TestSimPlayer() {
         at("5", "reload"); at("5.5", "fire"); at("8", "aim-off"); at("8.5", "melee"); at("10", "throw=molotov"); at("12", "jump");
         at("13", "prone"); at("14", "stand"); at("15", "health=0"); at("15.5", "fire");
         CombatReplay replay; CombatReading clone; clone.weapon = 0x226cdcf298320a8cull; clone.clip = 6;
-        int fired = 0, reloads = 0, refused = 0, missing = 0, wrong = 0; bool aimed = false, crouched = false, proned = false, jumped = false, molotov = false, stick = false, stopped = false;
+        int fired = 0, reloads = 0, refused = 0, missing = 0, wrong = 0; bool aimed = false, crouched = false, proned = false, jumped = false, molotov = false, stillAiming = false, stick = false, stopped = false;
         for (unsigned long long now = 0; now <= 16000; now += 50) {
             const float d = now < 4000 ? now * 0.0015f : 6.f;   // 1.5 m/s along x, then still
             me.pos = {d, 2, 3}; me.yaw = 1.57f;
@@ -1029,11 +1029,12 @@ static void TestSimPlayer() {
             if (now == 1500) { crouched = got.stance == 1; stick = (got.flags & kMoving) && std::fabs(got.moveX - 0.5f) < 0.01f && got.moveZ == 0; }
             if (now == 4500) stopped = !(got.flags & kMoving) && got.moveX == 0 && got.combat.clip == 5;
             if (now == 10300) molotov = got.combat.grenade == CombatFnv("molotov") && (got.combat.flags & kCombatAimThrow) && got.throws == 0;
+            if (now == 10800) stillAiming = got.throws == 1 && got.combat.throwSeq == 1 && (got.combat.flags & kCombatAim);
             if (now == 12100) jumped = (got.flags & kJumped) && got.state == kStateJump;
             if (now == 13500) proned = got.stance == 2;
         }
         CHECK(missing == 0); CHECK(wrong == 0);
-        CHECK(aimed); CHECK(crouched); CHECK(stick); CHECK(stopped); CHECK(molotov); CHECK(jumped); CHECK(proned);
+        CHECK(aimed); CHECK(crouched); CHECK(stick); CHECK(stopped); CHECK(molotov); CHECK(stillAiming); CHECK(jumped); CHECK(proned);
         CHECK(fired == 1); CHECK(reloads == 1);
         CHECK(refused == 3);   // unarmed, while reloading, dead
         CHECK(got.combat.fireSeq == 1 && got.combat.reloadSeq == 1 && got.combat.meleeSeq == 1 && got.combat.throwSeq == 1 && got.throws == 1 && got.shots == 1);
