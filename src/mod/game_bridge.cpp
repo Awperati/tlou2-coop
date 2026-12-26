@@ -3713,8 +3713,9 @@ void GameBridge::QueueAutoBody(const std::string& look) {
 
 // ---- M6 enemy sync (2026-10-15) -------------------------------------------------
 // Natives (rva): get-object-health 0x40F7A0 and set-object-health 0x4230A0 (float as raw
-// bits), npc-alive? 0x62D110, npc-kill 0x63D260. Verified live on a spawned militia NPC:
-// 100 -> set 40 -> read 40; npc-kill made it dead (its spawner handle then goes empty).
+// bits), npc-alive? 0x62D110, npc-killed? 0x63D300. Verified live on a spawned militia NPC:
+// 100 -> set 40 -> read 40; 0 kills it, with a body. npc-kill (0x63D260) only removes the object: no body, and
+// npc-killed? says no.
 namespace {
 float NativeFloat(uint32_t rva, uint64_t sid) {
     uint64_t argv[8] = {sid};
@@ -3746,10 +3747,12 @@ void NativeMakeAware(uint64_t sid, uint64_t target) {
     uint64_t ret[4] = {};
     SafeNative(BuildRva(0x63DDD0), 3, argv, ret);
 }
-void NativeKill(uint64_t sid) {
+// Died, not just missing: the game keeps this on the spawner after the body is gone, and a load clears it. An enemy
+// without an object is also one that never spawned, was removed by a script, or is not back yet during a load.
+bool NativeKilled(uint64_t sid) {
     uint64_t argv[8] = {sid};
     uint64_t ret[4] = {};
-    SafeNative(BuildRva(0x63D260), 1, argv, ret);
+    return SafeNative(BuildRva(0x63D300), 1, argv, ret) && (ret[0] & 0xFF);
 }
 } // namespace
 
@@ -3849,7 +3852,7 @@ void GameBridge::QueueEnemySnapshot(bool partner) {
                 bool alive = spawned && NativeAlive(sid);
                 if (alive) enemyAlive_[sid] = true;
                 else if (known == enemyAlive_.end()) continue;          // spawned dead/corpse, never seen alive
-                else known->second = false;
+                else { known->second = false; if (!NativeKilled(sid)) continue; }   // gone, not dead: say nothing
                 uint8_t flags = alive ? (NativeInCombat(sid) ? kEnemyCombat : 0) : kEnemyDead;
                 out.push_back({sid, alive ? NativeFloat(0x40F7A0, sid) : 0.f, flags});
             }
@@ -3888,15 +3891,28 @@ void GameBridge::ApplyEnemyStates(const std::vector<EnemyState>& v) {
         for (const auto& e : v) {
             enemyHostKnown_.insert(e.sid);
             bool alive = NativeAlive(e.sid);
+            // Died here while the host still has it: our hit was deadly. Tell the host once. Without a health from the
+            // host it did not live here since they last called it dead (they restarted, we are about to).
+            if (!alive && !(e.flags & kEnemyDead) && NativeKilled(e.sid)) {
+                auto last = enemyHostHp_.find(e.sid);
+                if (last == enemyHostHp_.end()) continue;
+                enemyHostHp_.erase(last);
+                float guard;
+                if (FireGuardHp(e.sid, &guard)) continue;   // the host body's mirrored shot, not ours
+                std::lock_guard lk(enemyMu_);
+                damageOut_.push_back({e.sid, e.health});
+                Log("enemies: %016llx died here, reported to the host", static_cast<unsigned long long>(e.sid));
+                continue;
+            }
             // Alive on the host but never spawned here: spawn it, so both PCs have it.
-            if (!alive && !(e.flags & kEnemyDead) && !enemyKilledHere_.count(e.sid) && GetTickCount64() - enemySpawnTried_[e.sid] > 10000) {
+            if (!alive && !(e.flags & kEnemyDead) && GetTickCount64() - enemySpawnTried_[e.sid] > 10000) {
                 enemySpawnTried_[e.sid] = GetTickCount64();
                 NativeSpawnNpc(e.sid);
                 Log("enemies: %016llx is alive on the host but not here, spawned it", static_cast<unsigned long long>(e.sid));
                 continue;
             }
             if (e.flags & kEnemyDead) {
-                if (alive && !enemyKilledHere_.count(e.sid)) { NativeKill(e.sid); enemyKilledHere_.insert(e.sid); ++killed; }
+                if (alive) { NativeSetHealth(e.sid, 0.f); ++killed; }
                 enemyHostHp_.erase(e.sid);
                 continue;
             }
@@ -3979,7 +3995,7 @@ void GameBridge::ApplyEnemyDamage(const EnemyDamage& d) {
         if (guarded) h = guardHp;   // ignore what the buddy's mirrored shot did here
         float n = h - d.amount;
         if (guarded) SetFireGuardHp(d.sid, n);
-        if (n <= 0.f) NativeKill(d.sid); else NativeSetHealth(d.sid, n);
+        NativeSetHealth(d.sid, (std::max)(n, 0.f));
         Log("enemies: partner hit %016llx for %.1f (%.1f -> %.1f%s)", static_cast<unsigned long long>(d.sid), d.amount, h, n, n <= 0.f ? ", killed" : "");
     });
 }

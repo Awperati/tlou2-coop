@@ -207,7 +207,6 @@ public:
     std::vector<EnemyDamage> damageOut_;
     std::map<uint64_t, bool> enemyAlive_;      // host: ids seen alive (dead ones keep being sent)
     std::map<uint64_t, float> enemyHostHp_;    // partner: last health the host sent
-    std::set<uint64_t> enemyKilledHere_;       // partner: already npc-kill'ed
     std::map<uint64_t, unsigned long long> enemyHitAt_;   // partner: when a local hit was reported
     AlertLatch alertLatch_;                              // either side: one action per real alert
     std::atomic<bool> enemySnapBusy_{false};

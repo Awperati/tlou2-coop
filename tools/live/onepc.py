@@ -641,11 +641,11 @@ def own_kill(s):
     s.sleep(3)
     if not s.yes('alive', a):
         raise Blocked('the enemy is not alive')
-    s.native('kill', 'sid:' + a)
+    s.native('set_health', 'sid:' + a, 0)       # a death, unlike npc-kill, which only takes the enemy away
     s.sleep(5)
-    alive, told = s.yes('alive', a), bool(re.search(rf'hit {network_id(a)} for [1-9]', out.read_text()))
-    if alive or not told:
-        raise Fail(f"after the kill the enemy is {'alive again' if alive else 'dead'}, the host was {'told' if told else 'not told'}")
+    alive, told = s.yes('alive', a), len(re.findall(rf'hit {network_id(a)} for [1-9]', out.read_text()))
+    if alive or told != 1:
+        raise Fail(f"after the kill the enemy is {'alive again' if alive else 'dead'}, the host was told {told} times")
 
 
 def kill_after_restart(s):

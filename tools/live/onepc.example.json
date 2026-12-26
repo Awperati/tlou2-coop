@@ -16,7 +16,7 @@
   "line_drop": 0.5,
   "enemies": ["npc-fob-train-1", "npc-fob-train-2", "npc-fob-train-10", "npc-fob-train-6"],
   "weapon": "0x70ba08b56a9b22dd",
-  "natives": {"health": "40F7A0", "set_health": "4230A0", "alive": "62D110", "in_combat": "63AC80", "kill": "63D260", "restart": "427500"},
+  "natives": {"health": "40F7A0", "set_health": "4230A0", "alive": "62D110", "in_combat": "63AC80", "restart": "427500"},
   "menu_after": 45,
   "input_after": 8,
   "settle": 6,
