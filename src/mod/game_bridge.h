@@ -207,7 +207,6 @@ public:
     std::vector<EnemyDamage> damageOut_;
     std::map<uint64_t, bool> enemyAlive_;      // host: ids seen alive (dead ones keep being sent)
     std::map<uint64_t, float> enemyHostHp_;    // partner: last health the host sent
-    std::set<uint64_t> enemyKilledHere_;       // partner: already npc-kill'ed
     std::map<uint64_t, unsigned long long> enemyHitAt_;   // partner: when a local hit was reported
     AlertLatch alertLatch_;                              // either side: one action per real alert
     std::atomic<bool> enemySnapBusy_{false};
@@ -239,9 +238,10 @@ public:
     int lookStable_ = 0;
     bool LookPackagesLoaded();
     void QueueLookState();
-    // Second player research (2026-10-17): SpawnPlayer (rva 0xDC1440) with a player index > 0,
-    // the way spawn-player does it for index 0 but without killing the current player.
-    void QueueSpawnPlayer(unsigned index, const std::string& art);
+    // Second player research (2026-10-17): the game's spawn with a look (rva 0xDBEF60) and a player index > 0.
+    // The look's packages must be in.
+    void QueueSpawnPlayer(unsigned index, const std::string& look);
+    std::atomic<int> cloneSpawned_{0};   // the last spawn: 0 not run yet, 1 made, -1 no player
     void QueuePlayerTable();
     // Engine joypad slots: component 1 + 0x520, 0x2570 bytes each (sub_141D95E60). Slot 2 =
     // player 0's pad, slot 3 = player 1's. padmirror copies 2 into 3 each tick (input test).
@@ -442,6 +442,7 @@ public:
     void QueueJumpToSection(uint64_t a, uint64_t b);   // task-play-debug!(a, b, 0): the task from its start
     std::atomic<uint64_t> sectionFindA_{0}, sectionFindB_{0};
     std::atomic<unsigned long long> taskChangeAt_{0};    // tick of the last 'task:' change (story section)
+    std::set<uint64_t> wantedActors_;   // packages the mod asked for (QueueLoadActor)
     std::atomic<unsigned long long> levelChangeAt_{0};   // tick of the last level package add/remove
     std::atomic<bool> cloneApart_{false};   // the partner is in another section: don't drive or snap her there
     std::mutex sectionMu_;
@@ -477,6 +478,9 @@ private:
     uint32_t offPos_ = 0, offYaw_ = 0, offRot_ = 0, offHealth_ = 0, offVel_ = 0;
     uintptr_t fnEventSend_ = 0, fnBindingDefault_ = 0, fnBoundFrameCtor_ = 0, fnGetAnyBuddy_ = 0;
     uintptr_t findBuddyOnFiber();
+public:
+    std::atomic<uint64_t> companionId_{0};   // process name id of the partner's character, 0 = not known yet
+private:
     uint64_t teleportEvent_ = 0, npcTeleportEvent_ = 0;
     uint32_t npcTeleportSlot_ = 0;
     float puppetMaxDistance_ = 40.f;

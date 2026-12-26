@@ -216,12 +216,6 @@ struct ShotCounter {
         return shot;
     }
 };
-// Receiver side: new shots since the last count seen, capped so a long gap (lost packets,
-// a reload) never fires a burst.
-inline int NewShots(uint8_t seen, uint8_t now, int cap = 3) {
-    int d = static_cast<uint8_t>(now - seen);
-    return d > cap ? cap : d;
-}
 
 struct InputFrame {
     uint32_t tick = 0;
