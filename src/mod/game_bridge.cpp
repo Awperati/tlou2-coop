@@ -4135,7 +4135,7 @@ void GameBridge::QueueShowCompanion(bool visible, float radius, bool quiet) {
                 for (uint32_t off : {512u, 528u}) {
                     auto r = Read<uintptr_t>(*mgr + off);
                     if (!r || !*r) continue;
-                    SafeWalk(walk, *mgr, *r, reinterpret_cast<WalkState*>(nullptr), &OwnerHideVisitor, reinterpret_cast<uintptr_t>(&oh));
+                    SafeWalk(walk, *mgr, *r, static_cast<WalkState*>(nullptr), &OwnerHideVisitor, reinterpret_cast<uintptr_t>(&oh));
                 }
             }
             n = oh.hid;
