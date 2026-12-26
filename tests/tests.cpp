@@ -681,6 +681,11 @@ static void TestCombatSync() {
         CHECK(reloads == 1 && throws == 1 && holsters == 1);
         CHECK(draws == 2);                         // the pistol, then the rifle
     }
+    {   // a position on a moving object: the object's place and turn (a quarter turn to the left), then our own
+        Vec3 w = ToWorld({10, 0, 5}, {0, 0.70710678f, 0, 0.70710678f}, {1, 2, 0});
+        CHECK(std::fabs(w.x - 10) < 1e-4f && std::fabs(w.y - 2) < 1e-4f && std::fabs(w.z - 4) < 1e-4f);
+        w = ToWorld({10, 0, 5}, {0, 0, 0, 0}, {1, 2, 3}); CHECK(w.x == 1 && w.y == 2 && w.z == 3);   // no object
+    }
     {   // Stale news: nothing held; what happened meanwhile does not replay when news comes back.
         CombatReplay rep; CombatWire p; CombatReading her; her.weapon = pistol; her.clip = 5;
         p.weapon = pistol; p.clip = 5; p.flags = kCombatAim;

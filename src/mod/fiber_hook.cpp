@@ -2,6 +2,7 @@
 #include "mod/fiber_hook.h"
 #include "mod/log.h"
 #include "mod/code_patch.h"
+#include "core/clonedrive.h"
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <atomic>
@@ -745,8 +746,13 @@ void WriteCloneFacing(uintptr_t pl) {
     uint32_t off = g_faceRotOff.load();
     if (!off) return;
     float y = g_faceYaw.load();
-    float q[4] = {0.f, std::sin(y * 0.5f), 0.f, std::cos(y * 0.5f)};
-    __try { std::memcpy(reinterpret_cast<void*>(pl + off), q, sizeof(q)); } __except (EXCEPTION_EXECUTE_HANDLER) {}
+    Quat q = {0.f, std::sin(y * 0.5f), 0.f, std::cos(y * 0.5f)};
+    __try {
+        // Her rotation is relative to the object she stands on (WorldRot in game_bridge.cpp).
+        Quat base = *reinterpret_cast<Quat*>(pl + off - 32);
+        if (IsRotation(base)) q = Mul({-base.x, -base.y, -base.z, base.w}, q);
+        std::memcpy(reinterpret_cast<void*>(pl + off), &q, sizeof(q));
+    } __except (EXCEPTION_EXECUTE_HANDLER) {}
 }
 uint64_t HookedActiveUpdate(uint64_t self) {
     uintptr_t pl = 0;

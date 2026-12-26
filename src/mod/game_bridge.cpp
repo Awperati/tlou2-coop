@@ -15,8 +15,21 @@
 namespace coop {
 
 namespace {
-struct Quat { float x, y, z, w; };
 float YawFromQuat(const Quat& q) { return std::atan2(2.f * (q.w * q.y + q.x * q.z), 1.f - 2.f * (q.x * q.x + q.y * q.y)); }
+
+// A character's position and rotation are relative to what it stands on or is attached to (a store shelf, a car); the
+// game keeps that object's position and rotation 32 and 16 bytes before the position and builds the world position from
+// both. Attached to nothing they are 0 and no rotation. `at` is the address of the position (or of the rotation).
+std::optional<Vec3> WorldPos(uintptr_t at) {
+    auto own = Read<Vec3>(at), base = Read<Vec3>(at - 32);
+    auto turn = Read<Quat>(at - 16);
+    if (!own || !base || !turn) return own;
+    return ToWorld(*base, *turn, *own);
+}
+std::optional<Quat> WorldRot(uintptr_t at) {
+    auto own = Read<Quat>(at), turn = Read<Quat>(at - 32);
+    return own && turn && IsRotation(*turn) ? std::optional<Quat>(Mul(*turn, *own)) : own;
+}
 
 struct EventArg { uint64_t value; uint32_t pad; uint32_t type; };
 struct ProcessHandle { uint64_t ptr; uint32_t id; uint32_t pad; };
@@ -233,12 +246,12 @@ std::optional<PlayerState> GameBridge::ReadLocalPlayer(uint32_t tick) {
     if (!p) return std::nullopt;
     PlayerState s;
     s.tick = tick;
-    auto pos = Read<Vec3>(p + offPos_);
+    auto pos = WorldPos(p + offPos_);
     if (!pos) return std::nullopt;
     s.pos = *pos;
     if (offVel_) if (auto v = Read<Vec3>(p + offVel_)) s.vel = *v;
     if (offYaw_) if (auto y = Read<float>(p + offYaw_)) s.yaw = *y;
-    if (offRot_) if (auto q = Read<Quat>(p + offRot_)) s.yaw = YawFromQuat(*q);
+    if (offRot_) if (auto q = WorldRot(p + offRot_)) s.yaw = YawFromQuat(*q);
     if (offHealth_) if (auto h = Read<float>(p + offHealth_)) s.health = static_cast<uint8_t>(*h < 0 ? 0 : (*h > 100 ? 100 : *h));
     s.stance = static_cast<uint8_t>(stance_.load());
     if (aiming_) s.flags |= 1;
@@ -330,9 +343,9 @@ bool GameBridge::DrivePuppet(uint8_t slot, const PlayerState& s, bool selfMode) 
         if (InCinematic()) return;   // never move actors while a cinematic owns them
         uintptr_t b = puppetSpawner_.empty() ? findBuddyOnFiber() : spawnedProcessOnFiber(puppetSpawner_);
         if (!b) return;
-        auto cur = Read<Vec3>(b + offPos_);
+        auto cur = WorldPos(b + offPos_);
         uintptr_t pl = follow(player_);
-        auto me = pl ? Read<Vec3>(pl + offPos_) : std::nullopt;
+        auto me = pl ? WorldPos(pl + offPos_) : std::nullopt;
         if (!cur || !me) return;
         if (Distance(*me, pos) > puppetMaxDistance_) {
             ULONGLONG t = GetTickCount64();
@@ -539,7 +552,8 @@ bool GameBridge::DrivePuppet(uint8_t slot, const PlayerState& s, bool selfMode) 
                 float ex = pos.x - cur->x, ez = pos.z - cur->z;
                 float e = std::sqrt(ex * ex + ez * ez);
                 if (e > 0.2f && e < 4.f) {
-                    float nx = cur->x + ex * selfNudge_, nz = cur->z + ez * selfNudge_;
+                    auto own = Read<Vec3>(b + offPos_).value_or(*cur);   // written back as stored, relative to her base
+                    float nx = own.x + ex * selfNudge_, nz = own.z + ez * selfNudge_;
                     SafeWrite(b + offPos_, &nx, sizeof(float));
                     SafeWrite(b + offPos_ + 8, &nz, sizeof(float));
                     ++nudges_;
@@ -560,7 +574,7 @@ bool GameBridge::DrivePuppet(uint8_t slot, const PlayerState& s, bool selfMode) 
             if (g < 0.35f) {
                 // Idle: keep her facing the player's way (move-to leaves her facing her last
                 // walk direction, so she seemed to turn around at random).
-                auto q = Read<Quat>(b + offRot_);
+                auto q = WorldRot(b + offRot_);
                 float d = q ? std::fabs(std::remainder(YawFromQuat(*q) - yaw, 6.2831853f)) : 0.f;
                 if (d > 0.5f && tt - lastFaceAt_ > 1000) {
                     lastFaceAt_ = tt;
@@ -678,7 +692,7 @@ bool GameBridge::DrivePuppet(uint8_t slot, const PlayerState& s, bool selfMode) 
                 // on every reversal (line sim 07:37, her speed 0.2-0.4). Snap her heading with one
                 // teleport on her own spot first (as the self puppet's idle turn does).
                 if (!dirActive_ && remoteSnap_) {
-                    auto q = Read<Quat>(b + offRot_);
+                    auto q = WorldRot(b + offRot_);
                     float want = std::atan2(nd.x, nd.z);
                     float diff = q ? std::fabs(std::remainder(YawFromQuat(*q) - want, 6.2831853f)) : 0.f;
                     if (diff > 1.0f) {
@@ -998,13 +1012,13 @@ void GameBridge::QueueBuddyReport() {
         uintptr_t b = findBuddyOnFiber();
         uintptr_t pl = follow(player_);
         if (!b) { Log("buddy: none (no companion in this scene?)"); return; }
-        auto pos = Read<Vec3>(b + offPos_);
-        auto q = Read<Quat>(b + offRot_);
+        auto pos = WorldPos(b + offPos_);
+        auto q = WorldRot(b + offRot_);
         auto id = Read<uint32_t>(b + 0x94);
         auto vt = Read<uintptr_t>(b);
         static const ModuleRange mod = MainModule();
         float dist = -1;
-        if (pl && pos) if (auto pp = Read<Vec3>(pl + offPos_)) dist = Distance(*pp, *pos);
+        if (pl && pos) if (auto pp = WorldPos(pl + offPos_)) dist = Distance(*pp, *pos);
         Log("buddy: Npc %p vtable +0x%llx id %u pos %.2f %.2f %.2f yaw %.2f, %.1f m from player",
             reinterpret_cast<void*>(b), vt ? static_cast<unsigned long long>(*vt - mod.base) : 0ull, id ? *id : 0,
             pos ? pos->x : 0, pos ? pos->y : 0, pos ? pos->z : 0, q ? YawFromQuat(*q) : 0.f, dist);
@@ -1177,7 +1191,7 @@ void GameBridge::PollTasks() {
     }
     if (name.empty() || name == taskName_) return;
     chapterChanged_ = !chapterWorld_.empty() && !world.empty() && world != chapterWorld_;
-    if (uintptr_t pl = follow(player_)) if (auto p = Read<Vec3>(pl + offPos_)) taskStartPos_ = *p;
+    if (uintptr_t pl = follow(player_)) if (auto p = WorldPos(pl + offPos_)) taskStartPos_ = *p;
     taskChangeAt_ = GetTickCount64();
     Log("task: %s (%s, %s)%s", name.c_str(), world.c_str(), day.c_str(), chapterChanged_ ? " CHAPTER CHANGE" : "");
     taskName_ = name;
@@ -1394,19 +1408,19 @@ void GameBridge::QueueProcess(uintptr_t procIn, bool here, float metres) {
             if (inner && *inner) { proc = *inner; vt = Read<uintptr_t>(proc); }
         }
         auto id = Read<uint32_t>(proc + 0x94);
-        auto pos = Read<Vec3>(proc + offPos_);
+        auto pos = WorldPos(proc + offPos_);
         uintptr_t pl = follow(player_);
-        auto me = pl ? Read<Vec3>(pl + offPos_) : std::nullopt;
+        auto me = pl ? WorldPos(pl + offPos_) : std::nullopt;
         Log("proc %p '%s': vtable +0x%llx id %u pos %.2f %.2f %.2f, %.1f m from player", reinterpret_cast<void*>(proc), ProcessName(proc).c_str(),
             vt ? static_cast<unsigned long long>(*vt - mod.base) : 0ull, id ? *id : 0, pos ? pos->x : 0, pos ? pos->y : 0,
             pos ? pos->z : 0, (pos && me) ? Distance(*pos, *me) : -1.f);
         if (!here || !me || !vt) return;
-        auto q = Read<Quat>(pl + offRot_);
+        auto q = WorldRot(pl + offRot_);
         float yaw = q ? YawFromQuat(*q) : 0.f;
         Vec3 t = {me->x + std::cos(yaw) * metres, me->y + 0.2f, me->z - std::sin(yaw) * metres};
         alignas(16) float locator[8] = {t.x, t.y, t.z, 1.f, 0.f, std::sin(yaw * 0.5f), 0.f, std::cos(yaw * 0.5f)};
         bool ok = CallNpcTeleport(proc, npcTeleportSlot_, fnBindingDefault_, fnBoundFrameCtor_, locator);
-        auto after = Read<Vec3>(proc + offPos_);
+        auto after = WorldPos(proc + offPos_);
         Log("proc %p: teleport %.0f m beside player to %.2f %.2f %.2f %s; now at %.2f %.2f %.2f", reinterpret_cast<void*>(proc), metres,
             t.x, t.y, t.z, ok ? "sent" : "FAILED", after ? after->x : 0, after ? after->y : 0, after ? after->z : 0);
     });
@@ -1447,8 +1461,8 @@ void GameBridge::QueueMoveTo(const std::string& npcName, float metres, int motio
     std::function<void()> task = [this, npcName, metres, motion, goal] {
         uintptr_t fn = BuildRva(0x63F0E0);
         uintptr_t pl = follow(player_);
-        auto me = pl ? Read<Vec3>(pl + offPos_) : std::nullopt;
-        auto q = pl ? Read<Quat>(pl + offRot_) : std::nullopt;
+        auto me = pl ? WorldPos(pl + offPos_) : std::nullopt;
+        auto q = pl ? WorldRot(pl + offRot_) : std::nullopt;
         if (!fn || !me) { Log("moveto: not available"); return; }
         float yaw = q ? YawFromQuat(*q) : 0.f;
         Vec3 t = {me->x + std::cos(yaw) * metres, me->y, me->z - std::sin(yaw) * metres};
@@ -1563,7 +1577,7 @@ char VisibilityVisitor(uintptr_t proc, uintptr_t ctx) {
     ++st->seen;
     if (!proc || proc == st->root) return 1;
     if (st->radius > 0) {   // attachables list: only objects sitting on the player
-        auto p = Read<Vec3>(proc + 0x130);
+        auto p = WorldPos(proc + 0x130);
         if (!p || Distance(*p, st->nearPos) > st->radius) return 1;
         // ...and one of the player's: ids captured while the companion stood apart
         // (owner handles are not stored in these objects; checked in game).
@@ -1602,7 +1616,7 @@ char OwnerHideVisitor(uintptr_t proc, uintptr_t ctx) {
     auto* st = reinterpret_cast<OwnerHide*>(ctx);
     if (!proc) return 1;
     ++st->seen;
-    auto p = Read<Vec3>(proc + 0x130);
+    auto p = WorldPos(proc + 0x130);
     auto id = Read<uint32_t>(proc + 148);
     if (!p || !id) return 1;
     float d[3];
@@ -1651,7 +1665,7 @@ char OwnerVisitor(uintptr_t proc, uintptr_t ctx) {
         }
     }
     auto id = Read<uint32_t>(proc + 148);
-    auto p = Read<Vec3>(proc + 0x130);
+    auto p = WorldPos(proc + 0x130);
     Log("attachowners: %s id %u pos %.1f %.1f %.1f:%s", ProcessName(proc).c_str(), id ? *id : 0, p ? p->x : 0.f, p ? p->y : 0.f,
         p ? p->z : 0.f, hits.c_str());
     return 1;
@@ -1666,7 +1680,7 @@ bool GameBridge::PartnerFar() {
     Vec3 tgt; bool have;
     { std::lock_guard lk(cloneMu_); tgt = cloneTarget_; have = cloneHasTarget_; }
     uintptr_t p0 = PlayerProcess(0);
-    auto me = p0 ? Read<Vec3>(p0 + offPos_) : std::nullopt;
+    auto me = p0 ? WorldPos(p0 + offPos_) : std::nullopt;
     if (!have || !me || !SpotSane(tgt) || !SpotSane(*me)) return partnerFar_;
     float d = Distance(tgt, *me);
     bool isFar = partnerFar_ ? d > cloneFarMetres_ * 0.67f : d > cloneFarMetres_;
@@ -1682,8 +1696,8 @@ void GameBridge::StartCollisionTest() { collMin_ = 1e9f; collTestUntil_ = GetTic
 void GameBridge::QueueFacePartner() {
     RunOnGameFiber([this] {
         uintptr_t p0 = PlayerProcess(0), p1 = PlayerProcess(1);
-        auto me = p0 ? Read<Vec3>(p0 + offPos_) : std::nullopt;
-        auto cl = p1 ? Read<Vec3>(p1 + offPos_) : std::nullopt;
+        auto me = p0 ? WorldPos(p0 + offPos_) : std::nullopt;
+        auto cl = p1 ? WorldPos(p1 + offPos_) : std::nullopt;
         if (!me || !cl) { Log("facepartner: no player 0 or no clone"); return; }
         float dx = cl->x - me->x, dz = cl->z - me->z, dist = std::sqrt(dx * dx + dz * dz);
         float cam = aimYaw_.load(), rel = std::atan2(dx, dz) - cam;
@@ -1703,7 +1717,7 @@ void GameBridge::QueueAttachOwners() {
         if (!walk || !mgr || !*mgr || !b) return;
         OwnerScan sc{{b, follow(player_), PlayerProcess(1)}, {"dina", "player", "clone"}, {}, 0};
         for (int i = 0; i < 3; ++i) {
-            auto p = sc.who[i] ? Read<Vec3>(sc.who[i] + offPos_) : std::nullopt;
+            auto p = sc.who[i] ? WorldPos(sc.who[i] + offPos_) : std::nullopt;
             Log("attachowners: %s %llx pos %.1f %.1f %.1f", sc.tag[i], static_cast<unsigned long long>(sc.who[i]), p ? p->x : 0.f, p ? p->y : 0.f, p ? p->z : 0.f);
         }
         for (uint32_t off : {512u, 528u}) {
@@ -1723,14 +1737,14 @@ int GameBridge::WalkSubtreeSetVisible(uintptr_t root, bool visible, bool quiet) 
     WalkState st{visible, 0, root, {}, 0.f, 0, nullptr, false, nullptr, nullptr};
     if (!SafeWalk(walk, *mgr, root, &st)) return -2;
     // Attachables (flashlight, holstered guns) hang off ProcessMgr+512/+528, not the player.
-    auto me = Read<Vec3>(root + offPos_);
+    auto me = WorldPos(root + offPos_);
     std::string names;
     for (uint32_t off : {512u, 528u}) {
         auto r = Read<uintptr_t>(*mgr + off);
         if (!r || !*r || !me) continue;
         // Capture the player's attachments only while the companion is not on her spot.
         uintptr_t b = findBuddyOnFiber();
-        auto bp = b ? Read<Vec3>(b + offPos_) : std::nullopt;
+        auto bp = b ? WorldPos(b + offPos_) : std::nullopt;
         bool companionClose = bp && Distance(*bp, *me) < 3.f;
         bool capture = !companionClose;
         if (capture && off == 512u) playerAttachIds_.clear();
@@ -2020,8 +2034,8 @@ uintptr_t GameBridge::PlayerProcess(unsigned index) {
 void GameBridge::QueuePlayerBeside(unsigned index, float metres) {
     RunOnGameFiber([this, index, metres] {
         uintptr_t p0 = PlayerProcess(0), p = PlayerProcess(index);
-        auto me = p0 ? Read<Vec3>(p0 + offPos_) : std::nullopt;
-        auto q = p0 ? Read<Quat>(p0 + offRot_) : std::nullopt;
+        auto me = p0 ? WorldPos(p0 + offPos_) : std::nullopt;
+        auto q = p0 ? WorldRot(p0 + offRot_) : std::nullopt;
         if (!p || !me) { Log("playertp: no player %u or no player 0", index); return; }
         float yaw = q ? YawFromQuat(*q) : 0.f;
         Vec3 at = {me->x + std::cos(yaw) * metres, me->y + 0.2f, me->z - std::sin(yaw) * metres};
@@ -2165,8 +2179,8 @@ void GameBridge::QueuePlotState(const std::string& npc) {
 void GameBridge::QueuePlayerToBuddy(unsigned index) {
     RunOnGameFiber([this, index] {
         uintptr_t p = PlayerProcess(index), b = findBuddyOnFiber();
-        auto bp = b ? Read<Vec3>(b + offPos_) : std::nullopt;
-        auto q = b ? Read<Quat>(b + offRot_) : std::nullopt;
+        auto bp = b ? WorldPos(b + offPos_) : std::nullopt;
+        auto q = b ? WorldRot(b + offRot_) : std::nullopt;
         if (!p || !bp) return;
         bool ok = engineTeleport(p, *bp, q ? YawFromQuat(*q) : 0.f);
         // The other PC's own player has to come here too, or the drift snap pulls the clone back
@@ -2898,7 +2912,7 @@ void GameBridge::TickCloneDrive() {
         if (p && cloneTraversal_ && cloneKickJumpProbes_) { if (!KickCloneJumpProbes(p) && !kickProbeFailLogged_) { kickProbeFailLogged_ = true; Log("clonejump: kicking her jump probes faulted; leaving them"); cloneKickJumpProbes_ = false; } }
         // Player 1's camera (CameraAnswer, off by default): a camera behind her along the partner's camera yaw.
         if (p && cloneCameraAnswer_) {
-            if (auto cpos = Read<Vec3>(p + offPos_); cpos && CamLocatorHookInstall(BuildRva(0x1B1A020))) {
+            if (auto cpos = WorldPos(p + offPos_); cpos && CamLocatorHookInstall(BuildRva(0x1B1A020))) {
                 float loc[8]; CameraLocatorFor(*cpos, cloneAimYaw_.load(), loc); SetCloneCameraLocator(true, loc);
                 if (GetTickCount64() - lastCamAnswerLog_ > 5000) { lastCamAnswerLog_ = GetTickCount64(); Log("camanswer: player 1 camera yaw %.2f, answers so far %u", cloneAimYaw_.load(), CloneCameraAnswers()); }
             }
@@ -2912,7 +2926,7 @@ void GameBridge::TickCloneDrive() {
             AnimLayersOf(PlayerProcess(i), lay, sizeof(lay));
             if (lastAnimLayers_[i] != lay) { lastAnimLayers_[i] = lay; Log("animlayers: player %d%s", i, lay); }
         }
-        if (cloneAnimLog_) if (auto p0 = PlayerProcess(0)) if (auto pos = Read<Vec3>(p0 + offPos_)) {
+        if (cloneAnimLog_) if (auto p0 = PlayerProcess(0)) if (auto pos = WorldPos(p0 + offPos_)) {
             unsigned long long tm = GetTickCount64();
             if (lastYAt_ && tm > lastYAt_) {
                 float vy = (pos->y - lastY_) * 1000.f / static_cast<float>(tm - lastYAt_);
@@ -2931,7 +2945,7 @@ void GameBridge::TickCloneDrive() {
         // steady command, compare where she went with where we asked her to go.
         // Not while a story scene runs nearby (12:21: the measurement that walked theta off came during one).
         if (cloneThetaFromMotion_ && !plotScripted_ && plotAp_ == 0) {   // core ThetaCalibrator (tuned in TestThetaCalibratorReplay)
-            if (auto cpos = Read<Vec3>(p + offPos_)) {
+            if (auto cpos = WorldPos(p + offPos_)) {
                 thetaCal_.theta = cloneTheta_;
                 unsigned long long tm = GetTickCount64();
                 if (thetaCal_.Update(tm, lastStickX_, lastStickY_, lastCmdX_, lastCmdZ_, cpos->x, cpos->z, cloneFixAt_ <= tm ? cloneFixAt_ : tm)) {
@@ -2972,12 +2986,12 @@ void GameBridge::TickCloneDrive() {
         if (cloneCatchUp_ && mx == 0 && mz == 0 && GetTickCount64() - cloneMoveAt_ < 500) {   // they stopped: arrive
             Vec3 tgt; bool have;
             { std::lock_guard lk(cloneMu_); tgt = cloneTarget_; have = cloneHasTarget_; }
-            if (have) if (auto cp = Read<Vec3>(p + offPos_)) ArriveStick(tgt.x - cp->x, tgt.z - cp->z, mx, mz);
+            if (have) if (auto cp = WorldPos(p + offPos_)) ArriveStick(tgt.x - cp->x, tgt.z - cp->z, mx, mz);
         }
         if (cloneCatchUp_ && (mx != 0 || mz != 0)) {
             Vec3 tgt; bool have, tmov;
             { std::lock_guard lk(cloneMu_); tgt = cloneTarget_; have = cloneHasTarget_; tmov = cloneTargetMoving_; }
-            if (have && tmov) if (auto cp = Read<Vec3>(p + offPos_)) catchSprint = CloneCatchUp(mx, mz, tgt.x - cp->x, tgt.z - cp->z, 0.5f, 0.3f, mx, mz);
+            if (have && tmov) if (auto cp = WorldPos(p + offPos_)) catchSprint = CloneCatchUp(mx, mz, tgt.x - cp->x, tgt.z - cp->z, 0.5f, 0.3f, mx, mz);
         }
         if (cloneWorldStick_) { ActiveUpdateHookInstall(BuildRva(0xAD61E0)); SetCloneWorldStick(true, mx, mz); }
         float sx = 0, sy = 0;
@@ -3073,7 +3087,7 @@ void GameBridge::TickCloneDrive() {
             // stay the game's own otherwise.
             float ay = cloneAimYaw_.load(), ap = cloneAimPitch_.load();
             float dx = std::cos(ap) * std::sin(ay), dy = std::sin(ap), dz = std::cos(ap) * std::cos(ay);
-            if (auto cp = Read<Vec3>(p + offPos_); (aimNow || cloneLookAnswer_) && cp) SetCloneAim(true, dx, dy, dz, cp->x, cp->y + 1.55f, cp->z);
+            if (auto cp = WorldPos(p + offPos_); (aimNow || cloneLookAnswer_) && cp) SetCloneAim(true, dx, dy, dz, cp->x, cp->y + 1.55f, cp->z);
             else SetCloneAim(false, 0, 0, 1, 0, 0, 0);
         }
         if (cloneAimOverride_ && aimNow) {
@@ -3112,7 +3126,7 @@ void GameBridge::TickCloneDrive() {
         if (aimNow && cloneHasTarget_ && offRot_ && (!cloneAimOverride_ || cloneAimStick_)) {
             float want; { std::lock_guard lk(cloneMu_); want = cloneTargetYaw_; }
             if (cloneAimOverride_) want = cloneAimYaw_.load();
-            if (auto q = Read<Quat>(p + offRot_)) {
+            if (auto q = WorldRot(p + offRot_)) {
                 float err = std::remainder(want - YawFromQuat(*q), 6.2831853f);
                 if (std::fabs(err) > 0.05f) rx = std::clamp(aimStickSign_ * err * (cloneAimOverride_ ? 2.5f : 1.5f), -1.f, 1.f);
                 unsigned long long tl = GetTickCount64();
@@ -3139,11 +3153,11 @@ void GameBridge::TickCloneDrive() {
             { std::lock_guard lk(cloneMu_); tgt = cloneTarget_; tyaw = cloneTargetYaw_; tmov = cloneTargetMoving_; have = cloneHasTarget_; }
             ULONGLONG tn = GetTickCount64();
             if (tmov) cloneStillSince_ = 0; else if (!cloneStillSince_) cloneStillSince_ = tn;
-            auto cp = Read<Vec3>(p + offPos_);
+            auto cp = WorldPos(p + offPos_);
             // Measurement (2026-10-19): the clone's distance from the other player's reported spot, every
             // 0.5 s while they move, to size the walking error before any prediction work.
             // Collision measurement (11-02): own player and her clone, 2 Hz while within 5 m; `collisiontest` keeps the minimum for 10 s.
-            if (cp) if (uintptr_t p0c = PlayerProcess(0)) if (auto me = Read<Vec3>(p0c + offPos_)) {
+            if (cp) if (uintptr_t p0c = PlayerProcess(0)) if (auto me = WorldPos(p0c + offPos_)) {
                 float dd = Distance(*me, *cp);
                 if (dd < 5.f && tn - lastClosePosLog_ > 500) {
                     lastClosePosLog_ = tn;
@@ -3163,7 +3177,7 @@ void GameBridge::TickCloneDrive() {
             // their camera yaw (owner after 11:58: "She does now face the right direction", a teleport, no turn
             // animation) through the game's teleport (same spot), not a raw rotation write. [clone] StandTurnTo =
             // body turns her to their body yaw instead (in the real game only moving turns the body).
-            if (have && cp && offRot_) if (auto q = Read<Quat>(p + offRot_)) {
+            if (have && cp && offRot_) if (auto q = WorldRot(p + offRot_)) {
                 // Camera target: led by its turn rate (YawLead, clonedrive.h) so her game-driven turn does not trail a
                 // mouse-looking partner (owner 05:2x: "late"); [clone] FaceLead s, 0 = no lead.
                 // Her own walk (owner 07:2x, "rotation delayed 2-3 s"): her engine world stick is the walk the game is
@@ -3506,8 +3520,8 @@ void GameBridge::QueueSpawnWithLook(const std::string& spawner, const std::strin
     RunInScriptContext([this, spawner, look, nearPlayer] {
         if (nearPlayer) {   // 2 m to the player's right, on the player's height
             uintptr_t pl = follow(player_);
-            auto me = pl ? Read<Vec3>(pl + offPos_) : std::nullopt;
-            auto q = pl ? Read<Quat>(pl + offRot_) : std::nullopt;
+            auto me = pl ? WorldPos(pl + offPos_) : std::nullopt;
+            auto q = pl ? WorldRot(pl + offRot_) : std::nullopt;
             float yaw = q ? YawFromQuat(*q) : 0.f;
             if (me) MoveSpawnerTo(spawner, {me->x + std::cos(yaw) * 2.f, me->y, me->z - std::sin(yaw) * 2.f});
         }
@@ -3569,7 +3583,7 @@ std::string GameBridge::PickBodySpawner() {
                                       "owen", "manny", "-mel-", "camera", "dummy", "vox-", "horse", "clicker",
                                       "runner", "stalker", "shambler-den", "bloater", "dog"};
     uintptr_t pl = follow(player_);
-    auto me = pl ? Read<Vec3>(pl + offPos_) : std::nullopt;
+    auto me = pl ? WorldPos(pl + offPos_) : std::nullopt;
     std::string best;
     float bestD = 1e9f;
     for (auto& [sid, level] : readLevels()) {
@@ -4008,7 +4022,7 @@ void GameBridge::QueueNpcState(const std::string& name, int faction) {
             SafeNative(BuildRva(rvas[i]), 1, a, r[i]);
         }
         uintptr_t p = spawnedProcessOnFiber(name);
-        auto pos = p ? Read<Vec3>(p + offPos_) : std::nullopt;
+        auto pos = p ? WorldPos(p + offPos_) : std::nullopt;
         Log("npcstate: %s faction %lld, script mode %lld, behavior %llx, demeanor %lld, alive %lld, process %p pos %.2f %.2f %.2f%s",
             name.c_str(), static_cast<long long>(r[0][0]), static_cast<long long>(r[1][0]),
             static_cast<unsigned long long>(r[2][0]), static_cast<long long>(r[3][0]), static_cast<long long>(r[4][0] & 0xFF), reinterpret_cast<void*>(p),
@@ -4109,7 +4123,7 @@ void GameBridge::QueueShowCompanion(bool visible, float radius, bool quiet) {
         uintptr_t walk = BuildRva(0x1448C10);
         auto mgr = componentTable_ ? Read<uintptr_t>(componentTable_ + 19 * 8) : std::nullopt;
         if (!b || !walk || !mgr || !*mgr) return;
-        auto bp = Read<Vec3>(b + offPos_);
+        auto bp = WorldPos(b + offPos_);
         if (!bp) return;
         // Showing keeps the old radius walk. Hiding goes by owner (OwnerHide below), so the player's and the
         // clone's own cloth and gear are never caught, however close Dina stands.
@@ -4133,8 +4147,8 @@ void GameBridge::QueueShowCompanion(bool visible, float radius, bool quiet) {
             oh.cache = &attachOwner_;
             oh.has[0] = true; oh.pos[0] = *bp;
             uintptr_t pl = follow(player_), p1 = PlayerProcess(1);
-            auto pp = pl ? Read<Vec3>(pl + offPos_) : std::nullopt;
-            auto cp = p1 ? Read<Vec3>(p1 + offPos_) : std::nullopt;
+            auto pp = pl ? WorldPos(pl + offPos_) : std::nullopt;
+            auto cp = p1 ? WorldPos(p1 + offPos_) : std::nullopt;
             if (pp) { oh.has[1] = true; oh.pos[1] = *pp; }
             if (cp) { oh.has[2] = true; oh.pos[2] = *cp; }
             if (attachOwner_.size() > 4096) attachOwner_.clear();

@@ -99,6 +99,19 @@ inline void CameraLocatorFor(const Vec3& herPos, float yaw, float out[8], float 
     out[4] = 0.f; out[5] = std::sin(yaw * 0.5f); out[6] = 0.f; out[7] = std::cos(yaw * 0.5f);
 }
 
+// Position and rotation relative to another object, put into the world (x y z w quaternions).
+struct Quat { float x, y, z, w; };
+inline Quat Mul(const Quat& a, const Quat& b) {
+    return {a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y, a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
+            a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w, a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z};
+}
+inline bool IsRotation(const Quat& q) { return std::fabs(q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w - 1.f) < 0.01f; }
+inline Vec3 ToWorld(const Vec3& base, const Quat& turn, const Vec3& own) {
+    if (!IsRotation(turn)) return own;   // no base stored
+    Quat v = Mul(Mul(turn, {own.x, own.y, own.z, 0.f}), {-turn.x, -turn.y, -turn.z, turn.w});
+    return {base.x + v.x, base.y + v.y, base.z + v.z};
+}
+
 // Broken clone positions (10-20 07:20): a spot within 1 m of the world origin is an unset transform, and a clone
 // more than 50 m from her partner is falling or stuck, not walking behind.
 inline bool NearOrigin(const Vec3& p) { return std::fabs(p.x) < 1.f && std::fabs(p.y) < 1.f && std::fabs(p.z) < 1.f; }
