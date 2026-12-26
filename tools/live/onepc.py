@@ -624,7 +624,7 @@ def pause(s):
     if re.search(r'slot \d paused', out.read_text()):
         raise Fail("the partner's own pause was sent back")
     if re.search(r'slot \d resumed', out.read_text()):
-        s.note("the partner's own resume came back to them, without effect")
+        raise Fail("the partner's own resume was sent back")
     before = out.read_text()
     s.do('press start')
     s.said(out, r'slot \d paused', 10)

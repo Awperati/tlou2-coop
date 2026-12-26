@@ -478,6 +478,9 @@ private:
     uint32_t offPos_ = 0, offYaw_ = 0, offRot_ = 0, offHealth_ = 0, offVel_ = 0;
     uintptr_t fnEventSend_ = 0, fnBindingDefault_ = 0, fnBoundFrameCtor_ = 0, fnGetAnyBuddy_ = 0;
     uintptr_t findBuddyOnFiber();
+public:
+    std::atomic<uint64_t> companionId_{0};   // process name id of the partner's character, 0 = not known yet
+private:
     uint64_t teleportEvent_ = 0, npcTeleportEvent_ = 0;
     uint32_t npcTeleportSlot_ = 0;
     float puppetMaxDistance_ = 40.f;

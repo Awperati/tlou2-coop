@@ -245,6 +245,7 @@ void CoopMain() {
     uint32_t restartsToIgnore = 0;      // restarts we caused ourselves: don't report them back
     ULONGLONG ownRestartAt = 0;         // partner: when it last restarted (death or ours)
     bool remotePauseApplied = false;    // our clock is paused because the other side paused
+    bool remotePauseEnding = false;     // they resumed, our menu is still closing
     int pausedSeen = -1;
     ULONGLONG pauseCheckAt = 0;
     bridge.bodyFile_ = dir + L"tlou2-coop\\body.txt";
@@ -478,7 +479,8 @@ void CoopMain() {
             Log("m7: opened the pause menu for the partner");
         } else {
             remotePauseApplied = false;
-            if (localPaused && *localPaused) { InputScriptAdd("press b"); Log("m7: closed the pause menu (B)"); }   // Start does not close it (clip 16:10)
+            remotePauseEnding = localPaused && *localPaused;
+            if (remotePauseEnding) { InputScriptAdd("press b"); Log("m7: closed the pause menu (B)"); }   // Start does not close it (clip 16:10)
         }
     };
     session.setCallbacks(cb);
@@ -622,7 +624,9 @@ void CoopMain() {
                 pausedSeen = *p ? 1 : 0;
                 if (!first) Log("m7: local game %s", *p ? "paused" : "resumed");
                 // A pause we applied for the other side is not ours to report (it would bounce).
-                if (!first && session.connected() && !remotePauseApplied) session.SendPaused({static_cast<uint8_t>(pausedSeen)});
+                // The end of it comes a moment after they resumed.
+                if (!first && session.connected() && !remotePauseApplied && !(remotePauseEnding && !*p)) session.SendPaused({static_cast<uint8_t>(pausedSeen)});
+                remotePauseEnding = false;
             }
         }
 
@@ -1194,6 +1198,10 @@ void CoopMain() {
         // this PC, wearing their look and driven by their stick and allowlisted buttons. The
         // story companion is hidden on the host except in cinematics (where the plot shows her);
         // the clone is hidden in cinematics instead. Respawned after a level load removes her.
+        {   // the companion this game must hide is the character the partner plays (on their PC: the one they play)
+            CharacterId c = isHost ? partnerChar : myCharacter;
+            bridge.companionId_ = c == CharacterId::None ? 0 : CombatFnv(CharacterName(c));
+        }
         if (cloneEnabled && now - lastCloneCheck >= 2000) {
             lastCloneCheck = now;
             bool linked = isHost ? session.peerCount() > 0 : session.connected();

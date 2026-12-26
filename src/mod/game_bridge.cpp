@@ -993,6 +993,11 @@ bool CallNpcTeleport(uintptr_t npc, uint32_t slot, uintptr_t fnBind, uintptr_t f
     }
 }
 
+// NpcManager::FindNpcByUserId (rva 0x4A5A30), with the flags npc-alive? passes.
+uintptr_t SafeFindNpc(uintptr_t fn, uintptr_t mgr, uint64_t id) {
+    __try { return fn ? reinterpret_cast<uintptr_t (*)(uintptr_t, uint64_t, unsigned)>(fn)(mgr, id, 7) : 0; }
+    __except (EXCEPTION_EXECUTE_HANDLER) { return 0; }
+}
 using GetAnyBuddyFn = uintptr_t (*)();
 uintptr_t CallGetAnyBuddy(uintptr_t fn) {
     __try { return reinterpret_cast<GetAnyBuddyFn>(fn)(); }
@@ -1000,7 +1005,13 @@ uintptr_t CallGetAnyBuddy(uintptr_t fn) {
 }
 } // namespace
 
+// The companion with the partner's name. GetAnyBuddy gives the first of several (Manny, Mel and Alice in the
+// trainyard: Mel was hidden and there were two Mannys). None by that name here: no companion to hide or to move.
 uintptr_t GameBridge::findBuddyOnFiber() {
+    if (uint64_t id = companionId_.load()) {
+        auto mgr = componentTable_ ? Read<uintptr_t>(componentTable_ + 16 * 8) : std::nullopt;
+        return mgr && *mgr ? SafeFindNpc(BuildRva(0x4A5A30), *mgr, id) : 0;
+    }
     if (!fnGetAnyBuddy_) return 0;
     uintptr_t b = CallGetAnyBuddy(fnGetAnyBuddy_);
     if (b == ~uintptr_t(0)) { Log("buddy: GetAnyBuddy faulted"); return 0; }
@@ -3460,9 +3471,14 @@ void GameBridge::PollLookSwap() {
 //   player-ignore-object-collision <npc>   rva 0xC9CC10
 // On: meshes visible, collider on (rva 0x632E20), player ignore cleared.
 void GameBridge::QueueCompanionHidden(bool hidden, bool keepAi) {
+    if (hidden && !companionId_) return;   // whom, is known once the partner has a character; asked again every 2 s
     RunOnGameFiber([this, hidden, keepAi] {
         uintptr_t b = findBuddyOnFiber();
-        if (!b) { Log("companion: no buddy"); return; }
+        if (!b) {
+            static uint64_t told = 1;
+            if (told != companionId_) { told = companionId_; Log("companion: none with the partner's name here"); }
+            return;
+        }
         std::string name = ProcessName(b);
         if (name.empty() || name == "?") return;
         RunInScriptContext([name, hidden] {
