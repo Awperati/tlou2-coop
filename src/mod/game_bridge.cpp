@@ -1075,17 +1075,18 @@ void GameBridge::PollLevels() {
     std::vector<uint64_t> ids;
     std::string added, removed;
     int nAdd = 0, nRem = 0;
+    bool ours = true;   // only packages the mod asked for (her look): not a level load
     for (auto& [sid, lv] : now) {
         ids.push_back(sid);
         std::string name = levelName(sid, lv);   // cache names while the Level is alive
         if (!levels_.empty() && std::find(levels_.begin(), levels_.end(), sid) == levels_.end()) {
-            ++nAdd; if (added.size() < 600) added += " " + name;
+            ++nAdd; if (!wantedActors_.count(sid)) ours = false; if (added.size() < 600) added += " " + name;
         }
     }
     for (uint64_t old : levels_)
         if (std::find(ids.begin(), ids.end(), old) == ids.end()) { ++nRem; if (removed.size() < 600) removed += " " + levelName(old, 0); }
     if (levels_.empty()) Log("level: %zu packages loaded at start", ids.size());
-    else if (nAdd || nRem) { levelChangeAt_ = GetTickCount64(); Log("level: +%d [%s ] -%d [%s ] now %zu", nAdd, added.c_str(), nRem, removed.c_str(), ids.size()); }
+    else if (nAdd || nRem) { if (nRem || !ours) levelChangeAt_ = GetTickCount64(); Log("level: +%d [%s ] -%d [%s ] now %zu", nAdd, added.c_str(), nRem, removed.c_str(), ids.size()); }
     levels_ = std::move(ids);
 }
 
@@ -1882,6 +1883,7 @@ static bool IsActorPackage(const std::string& name) {
 
 void GameBridge::QueueLoadActor(const std::string& name) {
     if (!IsActorPackage(name)) { Log("loadactor: '%s' is not in actor97.txt, refused (would crash)", name.c_str()); return; }
+    wantedActors_.insert(Fnv1a(name));
     RunOnGameFiber([name] {
         using CacheFn = const char* (*)(uintptr_t, const char*);
         using InfoFn = void* (*)(void*, int16_t, const char*, uint64_t);
@@ -1893,6 +1895,9 @@ void GameBridge::QueueLoadActor(const std::string& name) {
         const char* cached = reinterpret_cast<CacheFn>(BuildRva(0x28F2010))(*cachePtr, name.c_str());
         alignas(16) uint8_t info[64] = {};
         reinterpret_cast<InfoFn>(BuildRva(0x1AAEE20))(info, 2, cached, Fnv1a(name));
+        // Bit 2, as load-level sets it: keep the want when the game rebuilds the story's list. Without it the packages were
+        // unloaded in the middle of play, and player 1 vanished with them.
+        info[34] |= 2;
         reinterpret_cast<AddFn>(BuildRva(0x1AEDF40))(*regPtr, info, 1);
         Log("loadactor: wanted '%s' (type 2, flags %02x, def %llx)", name.c_str(), info[34],
             static_cast<unsigned long long>(*reinterpret_cast<uint64_t*>(info + 16)));
@@ -1967,30 +1972,16 @@ void GameBridge::StartLookSwap(const std::string& look, const std::vector<std::s
 //          the controller at rva 0xB71D70)
 // The engine keeps players in a table of {Process*, id} at rva 0x411A510 (GetPlayer =
 // entry 0, sub_140DA5C30(i) = entry i). The Factions code spawns one per NetPlayerTracker
-// (sub_140DB4340 stores entry [index]); story mode only fills 0. spawn-player (0xCAA920)
-// builds the spawn info from the checkpoint's player data (global rva 0x35F71A0, 0x2080 per
-// character, index from sub_141B6E4C0/sub_14105E5E0) and calls SpawnPlayer(out, 0, art, 0, 0, info).
+// (sub_140DB4340 stores entry [index]); story mode only fills 0.
 namespace {
-int SafeSpawnPlayer(uintptr_t fn, uint8_t* out, unsigned index, const char* art, uint8_t* info) {
-    using Fn = uint64_t (*)(uint8_t*, unsigned, const char*, uint64_t, uint64_t, uint8_t*);
-    __try { reinterpret_cast<Fn>(fn)(out, index, art, 0, 0, info); return 1; }
+// sub_140DBEF60(out, index, look, player data): a player with its final look; data 0 = the game's default items, as
+// most of the game's own calls. A look change afterwards keeps the bone count of the first look for the melee feet: her first
+// swing then wrote past the end of the list and stopped the game (MeshRayCaster::CastRayJob, "IsFinite(start)").
+// It also ended her movement controller, so she could not aim or crouch until the next teleport.
+int SafeSpawnPlayer(uintptr_t fn, uint8_t* out, unsigned index, uint64_t look) {
+    using Fn = uint64_t (*)(uint8_t*, unsigned, uint64_t, uint8_t*);
+    __try { reinterpret_cast<Fn>(fn)(out, index, look, nullptr); return 1; }
     __except (EXCEPTION_EXECUTE_HANDLER) { g_faultCode = GetExceptionCode(); return 0; }
-}
-int SafeBuildSpawnInfo(uint8_t* dst) {
-    using GetFn = uint64_t (*)(uint64_t, uint64_t, uint64_t);
-    using IdxFn = int (*)(uint64_t, uint64_t);
-    using InitFn = void (*)(uint8_t*);
-    __try {
-        uint64_t mgr = reinterpret_cast<GetFn>(BuildRva(0x1B6E4C0))(BuildRva(0x9334570), 0, 0);
-        int ci = reinterpret_cast<IdxFn>(BuildRva(0x105E5E0))(mgr, 0);
-        uint8_t* table = *reinterpret_cast<uint8_t**>(BuildRva(0x35F71A0));
-        if (!table) return -1;
-        std::memcpy(dst, table + 0x2080ull * ci, 0x2080);
-        alignas(16) uint8_t inv[0x6D0] = {};
-        reinterpret_cast<InitFn>(BuildRva(0xAB04F0))(inv);
-        std::memcpy(dst + 64, inv, 0x6C8);
-        return ci;
-    } __except (EXCEPTION_EXECUTE_HANDLER) { g_faultCode = GetExceptionCode(); return -2; }
 }
 } // namespace
 
@@ -3334,21 +3325,21 @@ void GameBridge::QueuePlayerTable() {
     }, true);
 }
 
-void GameBridge::QueueSpawnPlayer(unsigned index, const std::string& art) {
-    RunInScriptContext([this, index, art] {
-        static uint8_t info[0x2080 + 64];
-        int ci = SafeBuildSpawnInfo(info);
-        if (ci < 0) { Log("spawnplayer: spawn info failed (%d, fault 0x%08lX)", ci, g_faultCode); return; }
+void GameBridge::QueueSpawnPlayer(unsigned index, const std::string& look) {
+    cloneSpawned_ = 0;
+    RunInScriptContext([this, index, look] {
         alignas(16) uint8_t out[32] = {};
+        cloneSpawned_ = -1;
         if (!UserIdHookInstall(BuildRva(0x133EC60))) { Log("spawnplayer: no SetUserId hook, not spawning (it would assert)"); return; }
         CamPickHookInstall(BuildRva(0xC5A3B0));
         LevelListenerHooksInstall(BuildRva(0x1A4D870), BuildRva(0x1A4E210));
         if (!CamAssistHookInstall(BuildRva(0x8215E0))) { Log("spawnplayer: no camera-assist hook, not spawning (input would crash it)"); return; }
         SetUserIdFix(Fnv1a("player-" + std::to_string(index + 1)));
-        int ok = SafeSpawnPlayer(BuildRva(0xDC1440), out, index, art.c_str(), info);
+        int ok = SafeSpawnPlayer(BuildRva(0xDBEF60), out, index, Fnv1a(look));
         SetUserIdFix(0);
         uint64_t h0, h1; std::memcpy(&h0, out, 8); std::memcpy(&h1, out + 8, 8);
-        Log("spawnplayer: index %u art '%s' (char %d) -> %s, out %016llx %016llx", index, art.c_str(), ci, ok ? "returned" : "FAULT", static_cast<unsigned long long>(h0), static_cast<unsigned long long>(h1));
+        if (ok && h0) cloneSpawned_ = 1;
+        Log("spawnplayer: index %u look '%s' -> %s, out %016llx %016llx", index, look.c_str(), !ok ? "FAULT" : h0 ? "made" : "NO PLAYER", static_cast<unsigned long long>(h0), static_cast<unsigned long long>(h1));
         QueuePlayerTable();
     });
 }

@@ -524,7 +524,7 @@ void CoopMain() {
     }
     ULONGLONG lastJoinWait = GetTickCount64();
     bool selfMovingLogged = false;
-    std::string cloneLook; int cloneStage = 0; ULONGLONG cloneAt = 0, cloneWaitStart = 0, cloneLookCheckAt = 0; bool cloneLookPending = false;
+    std::string cloneLook; int cloneStage = 0; ULONGLONG cloneAt = 0, cloneWaitStart = 0;
     const bool cloneEnabled = cfg.getBool("clone", "Enabled", true);   // on unless a coop.ini says otherwise (user, 2026-10-18)
     ULONGLONG lastCloneCheck = 0, player0Since = 0; uint64_t lastApLogged = 0; bool lastScriptedLogged = false;
     // Action-pack types that should not take the companion's place from the clone (cover-like).
@@ -1015,9 +1015,9 @@ void CoopMain() {
                     else if (line.rfind("clonebody", 0) == 0) bridge.QueueCloneBody(line.size() > 10 ? static_cast<unsigned>(std::atoi(line.c_str() + 10)) : 1u);
                     else if (line.rfind("playershow ", 0) == 0) bridge.QueuePlayerShow(static_cast<unsigned>(std::atoi(line.c_str() + 11)));
                     else if (line.rfind("playertp ", 0) == 0) bridge.QueuePlayerBeside(static_cast<unsigned>(std::atoi(line.c_str() + 9)), 2.f);
-                    else if (line.rfind("spawnplayer ", 0) == 0) {   // spawnplayer <index> <art>
+                    else if (line.rfind("spawnplayer ", 0) == 0) {   // spawnplayer <index> <look>
                         std::istringstream sp(line.substr(12)); unsigned idx = 1; std::string art; sp >> idx >> art;
-                        if (idx >= 1 && idx < 4 && !art.empty()) bridge.QueueSpawnPlayer(idx, art); else Log("spawnplayer: needs an index 1-3 and an art group");
+                        if (idx >= 1 && idx < 4 && !art.empty()) bridge.QueueSpawnPlayer(idx, art); else Log("spawnplayer: needs an index 1-3 and a look");
                     }
                     else if (line.rfind("speakermap", 0) == 0) {   // speakermap <from> <to> | speakermap clear
                         std::istringstream ss(line.substr(10)); std::string a, b; ss >> a >> b;
@@ -1277,16 +1277,8 @@ void CoopMain() {
             }
             if (!linked && bridge.cloneDrive_) { bridge.cloneDrive_ = false; SetCloneWorldStick(false, 0, 0); SetCloneRawStick(false, 0, 0); }
         }
-        // clone <look>: want the look's packages, spawn player 1 as Ellie (always loaded), teleport
-        // her beside us, apply Ellie's look (builds the body), then the wanted look once its
-        // packages are in (the request waits on them by itself), then show her meshes.
-        // The look's packages load slowly or not at all while the game is in the background:
-        // keep checking and dress her once they are in.
-        if (cloneLookPending && cloneStage == 0 && now - cloneLookCheckAt > 10000) {
-            cloneLookCheckAt = now;
-            bridge.QueueCloneLookCheck();
-            if (bridge.clonePkgsLoaded_) { cloneLookPending = false; bridge.QueuePlayerLook(1, cloneLook); cloneStage = 6; cloneAt = now + 2000; Log("clone: packages for '%s' are in now, dressing her", cloneLook.c_str()); }
-        }
+        // clone <look>: want the look's packages, spawn player 1 with it once they are in, teleport her beside us, then
+        // show her meshes. The packages load slowly or not at all while the game is in the background.
         if (redressAt && now >= redressAt) { redressAt = 0; bridge.QueuePlayerShow(1); if (!cloneLook.empty()) bridge.QueuePlayerLook(1, cloneLook); scheduleShows(now); }
         if (bodyPollUntil && now >= bodyPollAt) {
             bodyPollAt = now + 500;
@@ -1307,10 +1299,10 @@ void CoopMain() {
             static bool spawnDeferred = false;
             ULONGLONG sinceLevel = bridge.levelChangeAt_ ? now - bridge.levelChangeAt_ : ~0ull;
             ULONGLONG sinceTask = bridge.taskChangeAt_ ? now - bridge.taskChangeAt_ : ~0ull;
-            const bool busy = cloneStage == 1 && (sinceLevel < cloneSpawnQuietMs || (cloneSpawnWaitTask && sinceTask < cloneSpawnQuietMs) || bridge.cloneApart_.load());
+            const bool busy = (cloneStage == 1 || cloneStage == 2) && (sinceLevel < cloneSpawnQuietMs || (cloneSpawnWaitTask && sinceTask < cloneSpawnQuietMs) || bridge.cloneApart_.load());
             if (busy) {
                 if (!spawnDeferred) { spawnDeferred = true; Log("clone: spawn deferred (%s)", bridge.cloneApart_.load() ? "the partner is in another section" : "a level load or task change is less than the quiet time ago"); }
-                cloneAt = now + 500;
+                cloneStage = 1; cloneAt = now + 500;   // a load drops what was wanted
             } else if (cloneStage == 1 && spawnDeferred) { spawnDeferred = false; Log("clone: level quiet for %llu ms and same section, spawning", sinceLevel == ~0ull ? 0ull : static_cast<unsigned long long>(sinceLevel)); }
             bool held = !busy && cloneStage == 1 && bridge.PlayerSlotHeld(1);
             if (!held) heldSince = 0; else if (!heldSince) heldSince = now;
@@ -1319,22 +1311,18 @@ void CoopMain() {
                 Log("clone: player 1's slot still holds a removed clone; spawning in %llu s", (5000 - (now - heldSince)) / 1000 + 1);
                 cloneAt = now + 1000;
             }
-            else if (cloneStage == 1) {
-                bridge.WantCloneLook(lookPackages(cloneLook));
-                bridge.QueueSpawnPlayer(1, "ellie-seattle"); cloneStage = 2; cloneAt = now + 150;   // teleport at once: at the world origin she can fall out of the map
-            }
-            else if (cloneStage == 2) { bridge.QueuePlayerBeside(1, 2.f); cloneStage = 3; cloneAt = now + 1500; }
-            else if (cloneStage == 3) { bridge.QueuePlayerLook(1, "ellie-seattle"); cloneStage = 4; cloneAt = now + 2000; cloneWaitStart = now; }
-            else if (cloneStage == 4) {
-                bridge.QueuePlayerShow(1);
-                if (cloneLook == "ellie-seattle") { cloneStage = 0; Log("clone: player 1 ready as 'ellie-seattle'"); }
-                else { bridge.QueuePlayerLook(1, cloneLook); cloneStage = 5; cloneAt = now + 1000; }
-            }
-            else if (cloneStage == 5) {
+            else if (cloneStage == 1) { bridge.WantCloneLook(lookPackages(cloneLook)); cloneStage = 2; cloneAt = now + 500; cloneWaitStart = now; }
+            else if (cloneStage == 2) {   // while packages load the game makes no player
                 bridge.QueueCloneLookCheck();
-                if (bridge.clonePkgsLoaded_) { bridge.QueuePlayerLook(1, cloneLook); cloneStage = 6; cloneAt = now + 2000; }
-                else if (now - cloneWaitStart > 90000) { cloneStage = 0; cloneLookPending = true; Log("clone: packages for '%s' still not loaded after 90 s; she stays Ellie for now, checking again every 10 s", cloneLook.c_str()); }
-                else cloneAt = now + 1000;
+                if (bridge.clonePkgsLoaded_) { bridge.QueueSpawnPlayer(1, cloneLook); cloneStage = 3; cloneAt = now + 150; }   // teleport at once: at the world origin she can fall out of the map
+                else if (now - cloneWaitStart > 30000) { cloneStage = 0; Log("clone: packages for '%s' still not loaded after 30 s; asking again", cloneLook.c_str()); }
+                else cloneAt = now + 500;
+            }
+            else if (cloneStage == 3) {
+                int made = bridge.cloneSpawned_;
+                if (made > 0) { bridge.QueuePlayerBeside(1, 2.f); cloneStage = 4; cloneAt = now + 2000; }
+                else if (made < 0) { cloneStage = 0; Log("clone: the game made no player 1; trying again"); }
+                else cloneAt = now + 150;
             }
             else { bridge.QueuePlayerShow(1, !bridge.cloneApart_.load()); scheduleShows(now); cloneStage = 0; Log("clone: player 1 ready as '%s'%s", cloneLook.c_str(), bridge.cloneApart_.load() ? " (hidden: partner in another section)" : ""); }
         }

@@ -238,9 +238,10 @@ public:
     int lookStable_ = 0;
     bool LookPackagesLoaded();
     void QueueLookState();
-    // Second player research (2026-10-17): SpawnPlayer (rva 0xDC1440) with a player index > 0,
-    // the way spawn-player does it for index 0 but without killing the current player.
-    void QueueSpawnPlayer(unsigned index, const std::string& art);
+    // Second player research (2026-10-17): the game's spawn with a look (rva 0xDBEF60) and a player index > 0.
+    // The look's packages must be in.
+    void QueueSpawnPlayer(unsigned index, const std::string& look);
+    std::atomic<int> cloneSpawned_{0};   // the last spawn: 0 not run yet, 1 made, -1 no player
     void QueuePlayerTable();
     // Engine joypad slots: component 1 + 0x520, 0x2570 bytes each (sub_141D95E60). Slot 2 =
     // player 0's pad, slot 3 = player 1's. padmirror copies 2 into 3 each tick (input test).
@@ -441,6 +442,7 @@ public:
     void QueueJumpToSection(uint64_t a, uint64_t b);   // task-play-debug!(a, b, 0): the task from its start
     std::atomic<uint64_t> sectionFindA_{0}, sectionFindB_{0};
     std::atomic<unsigned long long> taskChangeAt_{0};    // tick of the last 'task:' change (story section)
+    std::set<uint64_t> wantedActors_;   // packages the mod asked for (QueueLoadActor)
     std::atomic<unsigned long long> levelChangeAt_{0};   // tick of the last level package add/remove
     std::atomic<bool> cloneApart_{false};   // the partner is in another section: don't drive or snap her there
     std::mutex sectionMu_;
