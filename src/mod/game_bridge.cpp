@@ -1874,7 +1874,7 @@ void GameBridge::QueueLoadPackage(const std::string& name, bool load, bool log) 
 // True if <game>\build\pc\main\actor97.txt lists this actor package. Wanting a name that is
 // not a package hits a debug-break in WantLoadInfo::AsyncLoadConstructor ("Asset %s not
 // found"): "military-pistol-pelvis" (a mesh part name) crashed the game on 2026-10-14.
-static bool IsActorPackage(const std::string& name) {
+static const std::vector<std::string>& ActorPackages() {
     static std::vector<std::string> names;
     static bool loaded = false;
     if (!loaded) {
@@ -1892,8 +1892,9 @@ static bool IsActorPackage(const std::string& name) {
         std::sort(names.begin(), names.end());
         Log("loadactor: %zu actor packages listed in actor97.txt", names.size());
     }
-    return std::binary_search(names.begin(), names.end(), name);
+    return names;
 }
+static bool IsActorPackage(const std::string& name) { return std::binary_search(ActorPackages().begin(), ActorPackages().end(), name); }
 
 void GameBridge::QueueLoadActor(const std::string& name) {
     if (!IsActorPackage(name)) { Log("loadactor: '%s' is not in actor97.txt, refused (would crash)", name.c_str()); return; }
@@ -2357,6 +2358,21 @@ void GameBridge::QueueJumpToSection(uint64_t a, uint64_t b) {
     });
 }
 
+// A weapon's package carries its name and is loaded in one group with its magazine. Reloading a weapon this chapter
+// has not loaded crashed the game: it creates the magazine as an object and uses it although that failed. Fists and
+// bottles have no package of their name. (is-level-loaded?)
+static bool WeaponLoaded(uint64_t id) {
+    uint64_t argv[8] = {id}, ret[4] = {};
+    if (SafeNative(BuildRva(0xD48660), 1, argv, ret) && ret[0]) return true;
+    static uint64_t told = 0;
+    if (told == id) return false;
+    const auto& all = ActorPackages();
+    if (std::none_of(all.begin(), all.end(), [id](const std::string& n) { return Fnv1a(n) == id; })) return true;
+    told = id;
+    Log("weapon %016llx is not loaded in this chapter, not given", static_cast<unsigned long long>(id));
+    return false;
+}
+
 void GameBridge::QueueGiveWeapon(unsigned index, const std::string& name, int ammo) {
     RunInScriptContext([this, index, name, ammo] {
         uintptr_t p = PlayerProcess(index);
@@ -2365,6 +2381,7 @@ void GameBridge::QueueGiveWeapon(unsigned index, const std::string& name, int am
         uint64_t sid = name.empty() ? 0 : Fnv1a(name);
         if (!sid && SafeNative(BuildRva(0xC8ED20), 0, argv, ret)) sid = ret[0];
         if (!sid) { Log("giveweapon: no weapon id (player 0 has no slotted pistol?)"); return; }
+        if (!WeaponLoaded(sid)) return;
         SetPlayerOverride(p);
         uint64_t give[8] = {sid, static_cast<uint64_t>(ammo), 0};
         ret[0] = 0;
@@ -2612,6 +2629,7 @@ void GameBridge::QueueCloneEquip() {
             uint64_t has[8] = {want}, hr[4] = {};
             bool hasIt = SafeNative(BuildRva(0xC9C980), 1, has, hr) && hr[0];
             bool gave = false;
+            if (!hasIt && !WeaponLoaded(want)) { SetPlayerOverride(0); equipBusy_ = false; return; }
             if (!hasIt) { uint64_t give[8] = {want, 30, 0}, gr[4] = {}; gave = SafeNative(BuildRva(0xC8F870), 3, give, gr) != 0; }
             float blend = 0.f; uint32_t bits; std::memcpy(&bits, &blend, 4);
             uint64_t draw[8] = {want, bits, 0}, dr[4] = {};
@@ -2854,17 +2872,21 @@ void GameBridge::TickCombat() {
             SetPlayerOverride(p1);
             if (a.draw) {
                 bool has = (CombatNative(0xC9C980, 1, a.draw) & 0xFF) != 0;                   // player-has-weapon?
-                if (!has) CombatNative(0xC8F870, 3, a.draw, 60, 0);                            // give-player-weapon (lands on her next update)
-                bool ok = false; CombatNative(0xC96EF0, 1, a.draw, 0, 0, &ok);                 // player-draw-weapon-by-name
-                combatDrawAsked_ = a.draw; combatDrawAskedAt_ = now;
-                Log("combatsync: drawing %016llx on the clone (she held %016llx)%s: %s", static_cast<unsigned long long>(a.draw), static_cast<unsigned long long>(her.weapon), has ? "" : ", gave it first", ok ? "asked" : "FAULT");
+                if (has || WeaponLoaded(a.draw)) {                                             // else she keeps hers
+                    if (!has) CombatNative(0xC8F870, 3, a.draw, 60, 0);                            // give-player-weapon (lands on her next update)
+                    bool ok = false; CombatNative(0xC96EF0, 1, a.draw, 0, 0, &ok);                 // player-draw-weapon-by-name
+                    combatDrawAsked_ = a.draw; combatDrawAskedAt_ = now;
+                    Log("combatsync: drawing %016llx on the clone (she held %016llx)%s: %s", static_cast<unsigned long long>(a.draw), static_cast<unsigned long long>(her.weapon), has ? "" : ", gave it first", ok ? "asked" : "FAULT");
+                }
             }
             if (a.holster) { bool ok = false; CombatNative(0xC900F0, 1, 0, 0, 0, &ok); Log("combatsync: holstering the clone's %016llx: %s", static_cast<unsigned long long>(her.weapon), ok ? "asked" : "FAULT"); }   // holster-player-weapon
             if (a.selectGrenade) {
                 bool has = (CombatNative(0xC9C980, 1, a.selectGrenade) & 0xFF) != 0;
-                if (!has) CombatNative(0xC8F870, 3, a.selectGrenade, 3, 0);
-                bool ok = false; CombatNative(0xCA1BB0, 1, a.selectGrenade, 0, 0, &ok);        // player-select-grenade
-                Log("combatsync: clone selects throwable %016llx%s: %s", static_cast<unsigned long long>(a.selectGrenade), has ? "" : " (gave 3)", ok ? "asked" : "FAULT");
+                if (has || WeaponLoaded(a.selectGrenade)) {
+                    if (!has) CombatNative(0xC8F870, 3, a.selectGrenade, 3, 0);
+                    bool ok = false; CombatNative(0xCA1BB0, 1, a.selectGrenade, 0, 0, &ok);        // player-select-grenade
+                    Log("combatsync: clone selects throwable %016llx%s: %s", static_cast<unsigned long long>(a.selectGrenade), has ? "" : " (gave 3)", ok ? "asked" : "FAULT");
+                }
             }
             if (a.setClip >= 0) {
                 CombatNative(0xCA8A40, 2, static_cast<uint64_t>(a.setClip), 0);                // set-player-weapon-clip-ammo (count, 0 = in hand)

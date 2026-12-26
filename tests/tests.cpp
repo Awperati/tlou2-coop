@@ -88,7 +88,9 @@ static void TestShots() {
     CHECK(NewShots(3, 3) == 0);
     CHECK(NewShots(254, 1) == 3);        // wraps, capped at 3
     CHECK(NewShots(255, 0) == 1);
-    CHECK(NewShots(0, 200) == 3);
+    CHECK(NewShots(0, 8) == 3);          // a gap
+    CHECK(NewShots(0, 200) == 0);        // too far for a gap
+    CHECK(NewShots(2, 0) == 0);          // the partner joined again and counts from 0
 }
 
 static void TestProtocolRoundTrip() {
@@ -715,6 +717,20 @@ static void TestCombatSync() {
         // Throwable selection follows the partner's aimed grenade once per change.
         CombatReplay g; CombatWire gw; gw.grenade = molotov; a = g.Update(1000, gw, her, true); CHECK(a.selectGrenade == molotov);
         a = g.Update(1033, gw, her, true); CHECK(a.selectGrenade == 0);
+        // The partner left and joined again: their counts start at 0, and nothing happened.
+        CombatReplay again; CombatWire old; old.weapon = pistol; old.clip = 5; old.fireSeq = 4; old.throwSeq = old.reloadSeq = 1; old.meleeSeq = 2;
+        CombatReading ah; ah.weapon = pistol; ah.clip = 5; again.Update(1000, old, ah, true);
+        CombatWire joined; joined.weapon = pistol; joined.clip = 5;
+        a = again.Update(5000, joined, ah, true); CHECK(!a.triggerUntil && !a.meleeUntil && !a.reload && again.PendingShots() == 0);
+        joined.reloadSeq = 1; a = again.Update(5033, joined, ah, true); CHECK(a.reload);   // their first real one counts
+        // Enemies are alert: her game draws again what she put away for the partner. Asked once per change of theirs.
+        CombatReplay tug; CombatWire none; CombatReading th; th.weapon = pistol; th.clip = 5;
+        a = tug.Update(1000, none, th, true); CHECK(a.holster);
+        a = tug.Update(2300, none, th, true); CHECK(a.holster);                // refused: asked again
+        th.weapon = 0; th.clip = -1; a = tug.Update(2900, none, th, true); CHECK(!a.holster);
+        th.weapon = pistol; th.clip = 5; for (unsigned long long t = 3300; t < 9000; t += 33) { a = tug.Update(t, none, th, true); CHECK(!a.holster); }
+        none.weapon = pistol; none.clip = 5; tug.Update(9000, none, th, true); none = CombatWire{};
+        a = tug.Update(10300, none, th, true); CHECK(a.holster);               // the partner put theirs away again
     }
 }
 

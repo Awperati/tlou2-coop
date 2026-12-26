@@ -1280,8 +1280,8 @@ void AttackCounts(uint32_t out[4]) { for (int i = 0; i < 4; ++i) out[i] = g_atkC
 // Own throws (core/weaponsync.h): FastGrenadeController::Release (sub_140B8D9A0; ctl+280 = the player; it sends
 // grenade-player-aim/arc/blindfire-thrown) and the throw-object launch (sub_140D1E150, called from
 // PlayerThrowObjectController::ThrowAction; it emits the thrown ProjectileProcess). Each counts a throw for the
-// player whose update runs it (t_updatingPlayer), or else the grenade controller's player. One throw that passes
-// through both within 300 ms counts once.
+// player whose update runs it (t_updatingPlayer), or else the controller's player: objects are launched after that update
+// (PostCharacterBucket). One throw that passes through both within 300 ms counts once.
 namespace {
 using ReleaseFn = uint64_t (*)(uint64_t ctl, float a2);   // its second argument comes in xmm1
 using LaunchFn = uint64_t (*)(uint64_t self, uint64_t a2);
@@ -1299,14 +1299,19 @@ void CountThrow(int idx, int hook) {
     g_lastThrowAt[idx] = now;
     ++g_throws[idx];
 }
+int PlayerIndexAt(uint64_t at) {
+    uintptr_t pl = 0;
+    __try { pl = *reinterpret_cast<uintptr_t*>(at); } __except (EXCEPTION_EXECUTE_HANDLER) {}
+    return PlayerIndexOfProc(pl, nullptr);
+}
 uint64_t HookedRelease(uint64_t ctl, float a2) {
     int idx = t_updatingPlayer;
-    if (idx < 0) { uintptr_t pl = 0; __try { pl = *reinterpret_cast<uintptr_t*>(ctl + 280); } __except (EXCEPTION_EXECUTE_HANDLER) {} idx = PlayerIndexOfProc(pl, nullptr); }
+    if (idx < 0) idx = PlayerIndexAt(ctl + 280);
     CountThrow(idx, 0);
     return reinterpret_cast<ReleaseFn>(g_relTramp)(ctl, a2);
 }
 uint64_t HookedLaunch(uint64_t self, uint64_t a2) {
-    CountThrow(t_updatingPlayer, 1);
+    CountThrow(t_updatingPlayer >= 0 ? t_updatingPlayer : PlayerIndexAt(a2 + 8), 1);   // a2 = the controller, +8 its player
     return reinterpret_cast<LaunchFn>(g_lchTramp)(self, a2);
 }
 } // namespace
