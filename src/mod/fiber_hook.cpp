@@ -864,6 +864,68 @@ bool CamAssistHookInstall(uintptr_t target) {
 uint32_t CamAssistSkips() { return g_camSkips.load(); }
 uint32_t CamAssistFaults() { return g_camFaults.load(); }
 
+// Melee with a second player. Three places in the game know only one:
+// - The melee camera asks where its player is in the move (sub_140ED9BF0) for the active player, not for the one who is
+//   in the move. An enemy who grabbed player 1 crashed the game there on a null read (0xED9C9F).
+// - The job that kicks the players' melee probes (sub_140EC4E50; controller Player+0x3108, vfuncs +0x168 and +0x178)
+//   and lists them for its later wait goes up to the player count, which is 1 in the story. Player 1's entry stayed
+//   empty and the first enemy looking for a melee move near her read through it (0xE4EBE0).
+// - "Which buttons are taken away from this command" (sub_141589350) asks the one command manager, which follows
+//   player 0: while player 0 aimed, player 1 could not punch.
+namespace {
+using MovePoseFn = float* (*)(uintptr_t move, float* out, uintptr_t player, float t);
+using MeleeKickFn = void (*)(uintptr_t controller);
+using TakenFn = uint64_t (*)(uintptr_t slot, uint64_t* out, uint64_t command, const uint8_t* binding);
+uint8_t *g_poseTramp = nullptr, *g_kickTramp = nullptr, *g_takenTramp = nullptr;
+uint8_t g_poseSaved[19], g_kickSaved[15], g_takenSaved[14];
+MeleeAddresses g_melee{};
+int PlayerIndexOfProc(uintptr_t p, uint64_t* typeOut);   // below
+float* HookedMovePose(uintptr_t move, float* out, uintptr_t player, float t) {
+    if (!reinterpret_cast<uintptr_t (*)(uintptr_t, uintptr_t)>(g_melee.findInMove)(move, player)) {
+        player = reinterpret_cast<uintptr_t (*)(uintptr_t)>(g_melee.playerInMove)(move);
+        if (!player) { static const float none[8] = {0, 0, 0, 0, 0, 0, 0, 1}; std::memcpy(out, none, sizeof(none)); return out; }   // the game's own "not found"
+    }
+    return reinterpret_cast<MovePoseFn>(g_poseTramp)(move, out, player, t);
+}
+void HookedMeleeKick(uintptr_t controller) {
+    reinterpret_cast<MeleeKickFn>(g_kickTramp)(controller);
+    if (PlayerIndexOfProc(*reinterpret_cast<uintptr_t*>(controller + 0x118), nullptr) != 0) return;
+    uintptr_t p1 = reinterpret_cast<uintptr_t (*)(int)>(g_melee.playerAt)(1);
+    uintptr_t her = p1 ? *reinterpret_cast<uintptr_t*>(p1 + 0x3108) : 0;
+    if (!her || !*reinterpret_cast<uintptr_t*>(her + 0x150)) return;
+    reinterpret_cast<MeleeKickFn>(*reinterpret_cast<uintptr_t*>(*reinterpret_cast<uintptr_t*>(her) + 0x168))(her);
+    reinterpret_cast<MeleeKickFn>(g_kickTramp)(her);
+    // The loop reads the count again after this call and appends player 0 behind her.
+    int n = (*reinterpret_cast<int*>(g_melee.kickedCount))++;
+    *reinterpret_cast<uint64_t*>(g_melee.kicked + n * 16) = *reinterpret_cast<uint64_t*>(p1 + 0x80);
+    *reinterpret_cast<uint32_t*>(g_melee.kicked + n * 16 + 8) = *reinterpret_cast<uint32_t*>(p1 + 0x94);
+}
+// For player 1's pad the binding goes in without its input list (+0x30): the manager then takes nothing away, and the
+// masks of her own slot still count.
+uint64_t HookedTaken(uintptr_t slot, uint64_t* out, uint64_t command, const uint8_t* binding) {
+    if (!binding || slot != reinterpret_cast<uintptr_t (*)(int, int)>(g_melee.component)(1, 0) + 0x520 + 3 * 0x2570)
+        return reinterpret_cast<TakenFn>(g_takenTramp)(slot, out, command, binding);
+    alignas(16) uint8_t copy[0x90];
+    std::memcpy(copy, binding, sizeof(copy)); std::memset(copy + 0x30, 0, 8);
+    return reinterpret_cast<TakenFn>(g_takenTramp)(slot, out, command, copy);
+}
+} // namespace
+
+bool MeleeHooksInstall(const MeleeAddresses& a) {
+    // push rbx/rsi/rdi/r14; sub rsp,98h; vmovaps [rsp+70h],xmm7
+    static const uint8_t exP[19] = {0x40, 0x53, 0x56, 0x57, 0x41, 0x56, 0x48, 0x81, 0xEC, 0x98, 0x00, 0x00, 0x00, 0xC5, 0xF8, 0x29, 0x7C, 0x24, 0x70};
+    // mov rcx,[rcx+150h]; mov rax,[rcx]; jmp [rax+10h]; int3
+    static const uint8_t exK[15] = {0x48, 0x8B, 0x89, 0x50, 0x01, 0x00, 0x00, 0x48, 0x8B, 0x01, 0x48, 0xFF, 0x60, 0x10, 0xCC};
+    // push rbx/rsi/rdi/r14/r15; sub rsp,40h; xor esi,esi
+    static const uint8_t exT[14] = {0x40, 0x53, 0x56, 0x57, 0x41, 0x56, 0x41, 0x57, 0x48, 0x83, 0xEC, 0x40, 0x33, 0xF6};
+    g_melee = a;
+    bool pose = g_poseTramp || InstallTrampoline(a.movePose, exP, sizeof(exP), reinterpret_cast<void*>(&HookedMovePose), g_poseSaved, g_poseTramp);
+    bool kick = g_kickTramp || InstallTrampoline(a.meleeKick, exK, sizeof(exK), reinterpret_cast<void*>(&HookedMeleeKick), g_kickSaved, g_kickTramp);
+    bool taken = g_takenTramp || InstallTrampoline(a.takenAway, exT, sizeof(exT), reinterpret_cast<void*>(&HookedTaken), g_takenSaved, g_takenTramp);
+    Log("melee hooks: grab camera %s, probes %s, buttons %s", pose ? "hooked" : "NOT hooked", kick ? "hooked" : "NOT hooked", taken ? "hooked" : "NOT hooked");
+    return pose && kick && taken;
+}
+
 // Player state camera pick (sub_140C5A3B0, vtable method; this = state, out = camera id hash). It
 // reads a camera controller at this+224 that player 1 does not have: the clone going prone
 // crashed on a null read there (12:06, crawl on PC A). A zero id is a normal answer of this
@@ -1736,6 +1798,9 @@ void FiberHookRemove() {
     if (g_uidTarget) { RemoveTrampoline(g_uidTarget, g_uidSaved, sizeof(g_uidSaved)); g_uidTarget = 0; }
     if (g_actTarget) { RemoveTrampoline(g_actTarget, g_actSaved, sizeof(g_actSaved)); g_actTarget = 0; }
     if (g_faceTarget) { RemoveTrampoline(g_faceTarget, g_faceSaved, sizeof(g_faceSaved)); g_faceTarget = 0; }
+    if (g_poseTramp) { RemoveTrampoline(g_melee.movePose, g_poseSaved, sizeof(g_poseSaved)); g_poseTramp = nullptr; }
+    if (g_kickTramp) { RemoveTrampoline(g_melee.meleeKick, g_kickSaved, sizeof(g_kickSaved)); g_kickTramp = nullptr; }
+    if (g_takenTramp) { RemoveTrampoline(g_melee.takenAway, g_takenSaved, sizeof(g_takenSaved)); g_takenTramp = nullptr; }
     if (g_camTarget) { RemoveTrampoline(g_camTarget, g_camSaved, sizeof(g_camSaved)); g_camTarget = 0; }
     g_cam1On = false;
     if (g_cam1Target) { RemoveTrampoline(g_cam1Target, g_cam1Saved, sizeof(g_cam1Saved)); g_cam1Target = 0; }
