@@ -1,0 +1,27 @@
+{
+ "process handle+8": {
+  "check": "19fa6dfd4d67d3b9",
+  "objects": 21
+ },
+ "ProcessVt+40": {
+  "check": "ade87521f30f2980",
+  "objects": 5,
+  "functions": [
+   22472720
+  ]
+ },
+ "Player table+5232": {
+  "check": "2acaefa8bf26429c",
+  "objects": 1,
+  "functions": [
+   14278336
+  ]
+ },
+ "KickCloneJumpProbes:vt+656": {
+  "check": "d346f4fc610eba39",
+  "objects": 1,
+  "functions": [
+   14808032
+  ]
+ }
+}

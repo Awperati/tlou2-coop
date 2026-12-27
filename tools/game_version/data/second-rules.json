@@ -1,0 +1,127 @@
+{
+ "0xb3c330": [
+  [
+   "T",
+   "S",
+   "void __cdecl NetCharacterCollisionOwnerPlayer::FindResistWalkEdges(class ListArray<struct EdgeInfo> &,bool,const class SMath::Vector &) const",
+   -9
+  ]
+ ],
+ "0xb92990": [
+  [
+   "D",
+   "f11f102e3cffa7ca"
+  ]
+ ],
+ "0xc31230": [
+  [
+   "U",
+   "CF E8 ?? ?? ?? ?? 84 C0 0F 85 A4 00",
+   2
+  ],
+  [
+   "U",
+   "49 8B CE E8 ?? ?? ?? ?? 84 C0 75 56",
+   4
+  ]
+ ],
+ "0xc34c80": [
+  [
+   "U",
+   "8D 55 90 48 8B CF E8 ?? ?? ?? ?? 41",
+   7
+  ],
+  [
+   "U",
+   "D7 48 8B CF E8 ?? ?? ?? ?? C5 F8 28",
+   5
+  ],
+  [
+   "U",
+   "8B CF C4 62 19 B8 DA E8 ?? ?? ?? ??",
+   8
+  ],
+  [
+   "U",
+   "48 8B CF 44 0F B6 E0 E8 ?? ?? ?? ??",
+   8
+  ]
+ ],
+ "0xc5a3b0": [
+  [
+   "M",
+   "A",
+   "0xc5c060",
+   "20 5B E9",
+   "48 8D 05",
+   67
+  ]
+ ],
+ "0x1a4e210": [
+  [
+   "U",
+   "38 48 8B C8 E8 ?? ?? ?? ?? 48 8B 4B",
+   5
+  ],
+  [
+   "U",
+   "4A 06 E8 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 48 8B C8 48 83 C4 28 E9 ?? ?? ?? ??",
+   22
+  ],
+  [
+   "U",
+   "21 06 00 48 8B C8 E8 ?? ?? ?? ?? 48",
+   7
+  ]
+ ],
+ "0x36a8658": [
+  [
+   "V",
+   "S",
+   "Mounted archives the dearchiver\\n",
+   "48 8B 1D"
+  ]
+ ],
+ "0x40fc880": [
+  [
+   "U",
+   "45 80 74 0D C5 F8 10 05 ?? ?? ?? ??",
+   8
+  ]
+ ],
+ "0x412bc10": [
+  [
+   "U",
+   "00 48 89 74 24 30 48 8D 35 ?? ?? ?? ?? 0F",
+   9
+  ],
+  [
+   "U",
+   "89 74 24 48 48 8D 35 ?? ?? ?? ?? 8B",
+   7
+  ]
+ ],
+ "0xec4780": [
+  [
+   "T",
+   "S",
+   "struct PlayerStealthTargetResults __cdecl PlayerMeleeController::ComputeStealthTargetResults(class Npc *,class TTimeDelta<__int64,1288490188800>,bool) const",
+   -17
+  ]
+ ],
+ "0xec4790": [
+  [
+   "T",
+   "S",
+   "bool __cdecl PlayerMeleeController::TryAttack(const class SMath::Vector &,const class SMath::Vector &,const class SMath::Scalar &,struct MeleeCommandRequest *,class StringId64,class ProcessMeleeAction *,bool &,bool,const struct DC::MeleeAttackList *,bool,struct MeleeMoveUniqueId)",
+   16
+  ]
+ ],
+ "0xed9bf0": [
+  [
+   "U",
+   "C5 F8 28 DE 48 8B CB E8 ?? ?? ?? ??",
+   8
+  ]
+ ]
+}

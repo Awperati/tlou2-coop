@@ -1,0 +1,5 @@
+out/
+__pycache__/
+data/fields-*.json
+data/field-uses-*.json
+data/dependencies.tsv

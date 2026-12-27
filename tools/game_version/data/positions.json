@@ -1,0 +1,2049 @@
+{
+ "128": [
+  [
+   "game_bridge.cpp",
+   74,
+   "player",
+   "to.ptr = *reinterpret_cast<uint64_t*>(player + 0x80);"
+  ],
+  [
+   "game_bridge.cpp",
+   2303,
+   "proc",
+   "alignas(16) uint64_t from[2] = {0, 0}, to[2] = {*reinterpret_cast<uint64_t*>(proc + 128), *reinterpret_cast<uint32_t*>(proc + 148)};"
+  ],
+  [
+   "game_bridge.cpp",
+   3647,
+   "sp",
+   "if (auto f = Read<uint8_t>(*sp + 128); !f || (*f & 8)) continue;"
+  ],
+  [
+   "fiber_hook.cpp",
+   855,
+   "p1",
+   "*reinterpret_cast<uint64_t*>(g_melee.kicked + n * 16) = *reinterpret_cast<uint64_t*>(p1 + 0x80);"
+  ]
+ ],
+ "148": [
+  [
+   "game_bridge.cpp",
+   75,
+   "player",
+   "to.id = *reinterpret_cast<uint32_t*>(player + 0x94);"
+  ],
+  [
+   "game_bridge.cpp",
+   422,
+   "b",
+   "if (selfMode) if (auto pid = Read<uint32_t>(b + 0x94)) SetNoBumpProcessId(*pid);"
+  ],
+  [
+   "game_bridge.cpp",
+   1029,
+   "b",
+   "auto id = Read<uint32_t>(b + 0x94);"
+  ],
+  [
+   "game_bridge.cpp",
+   1238,
+   "proc",
+   "auto id = Read<uint32_t>(*proc + 148);"
+  ],
+  [
+   "game_bridge.cpp",
+   1263,
+   "proc",
+   "if (proc) { if (auto v = Read<uint32_t>(proc + 148)) pid = *v; if (auto v = Read<uint8_t>(proc + 1432)) fa = *v; if (auto v = Read<uint8_t>(proc + 138"
+  ],
+  [
+   "game_bridge.cpp",
+   1418,
+   "proc",
+   "auto id = Read<uint32_t>(proc + 0x94);"
+  ],
+  [
+   "game_bridge.cpp",
+   1449,
+   "p",
+   "auto id = Read<uint32_t>(*p + 148);"
+  ],
+  [
+   "game_bridge.cpp",
+   1510,
+   "npc",
+   "auto id = npc ? Read<uint32_t>(npc + 0x94) : std::nullopt;"
+  ],
+  [
+   "game_bridge.cpp",
+   1540,
+   "q",
+   "return vt && *vt >= mod.rdata && *vt < mod.rdata + mod.rdataSize && Read<uint32_t>(q + 0x94);"
+  ],
+  [
+   "game_bridge.cpp",
+   1592,
+   "proc",
+   "auto id = Read<uint32_t>(proc + 148);"
+  ],
+  [
+   "game_bridge.cpp",
+   1628,
+   "proc",
+   "auto id = Read<uint32_t>(proc + 148);"
+  ],
+  [
+   "game_bridge.cpp",
+   1675,
+   "proc",
+   "auto id = Read<uint32_t>(proc + 148);"
+  ],
+  [
+   "game_bridge.cpp",
+   2039,
+   "proc",
+   "auto pid = Read<uint32_t>(*proc + 148);"
+  ],
+  [
+   "game_bridge.cpp",
+   2303,
+   "proc",
+   "alignas(16) uint64_t from[2] = {0, 0}, to[2] = {*reinterpret_cast<uint64_t*>(proc + 128), *reinterpret_cast<uint32_t*>(proc + 148)};"
+  ],
+  [
+   "game_bridge.cpp",
+   4097,
+   "p",
+   "auto pid = Read<uint32_t>(p + 0x94);"
+  ],
+  [
+   "fiber_hook.cpp",
+   116,
+   "p",
+   "if (p && *reinterpret_cast<uint32_t*>(p + 0x94) == id) {"
+  ],
+  [
+   "fiber_hook.cpp",
+   298,
+   "npc",
+   "if (id && npc && *reinterpret_cast<const uint32_t*>(npc + 0x94) == id) { ++g_bumpsSkipped; return 1; }"
+  ],
+  [
+   "fiber_hook.cpp",
+   523,
+   "proc",
+   "if (!proc || *reinterpret_cast<uint32_t*>(proc + 148) != id) return false;"
+  ],
+  [
+   "fiber_hook.cpp",
+   1119,
+   "p",
+   "if (p && *reinterpret_cast<uint32_t*>(p + 148) == id) return p;"
+  ],
+  [
+   "vm_main.cpp",
+   82,
+   "proc",
+   "if (!ReadMem(proc + 148, pid) || pid != id) return 0;"
+  ],
+  [
+   "fiber_hook.cpp",
+   856,
+   "p1",
+   "*reinterpret_cast<uint32_t*>(g_melee.kicked + n * 16 + 8) = *reinterpret_cast<uint32_t*>(p1 + 0x94);"
+  ]
+ ],
+ "19632": [
+  [
+   "game_bridge.cpp",
+   260,
+   "p",
+   "if (auto mx = Read<float>(p + 19632 + 0xD0)) s.moveX = *mx;"
+  ],
+  [
+   "game_bridge.cpp",
+   261,
+   "p",
+   "if (auto mz = Read<float>(p + 19632 + 0xD8)) s.moveZ = *mz;"
+  ],
+  [
+   "game_bridge.cpp",
+   2852,
+   "p1",
+   "auto aimByte = Read<uint8_t>(p1 + 19632 + 0x294);"
+  ],
+  [
+   "game_bridge.cpp",
+   2968,
+   "p",
+   "auto wx = Read<float>(p + 19632 + 0xD0), wz = Read<float>(p + 19632 + 0xD8);"
+  ],
+  [
+   "game_bridge.cpp",
+   3236,
+   "p0",
+   "if (uintptr_t p0 = PlayerProcess(0)) if (auto lx = Read<float>(p0 + 19632 + 0xD0), lz = Read<float>(p0 + 19632 + 0xD8); lx && lz) localMoving = *lx * "
+  ],
+  [
+   "fiber_hook.cpp",
+   724,
+   "pl",
+   "float* w = reinterpret_cast<float*>(pl + 19632 + 0xD0);"
+  ],
+  [
+   "fiber_hook.cpp",
+   736,
+   "pl",
+   "uint8_t* j = reinterpret_cast<uint8_t*>(pl + 19632);"
+  ]
+ ],
+ "1320": [
+  [
+   "game_bridge.cpp",
+   266,
+   "BuildRva(0x824C860)",
+   "if (auto held = Read<uint64_t>(BuildRva(0x824C860) + 0x528)) {"
+  ],
+  [
+   "fiber_hook.cpp",
+   1341,
+   "buf",
+   "uint64_t base = 0; std::memcpy(&base, buf + 0x528, 8);"
+  ],
+  [
+   "fiber_hook.cpp",
+   1345,
+   "buf",
+   "std::memcpy(buf + 0x518, &pressed, 8); std::memcpy(buf + 0x520, &released, 8); std::memcpy(buf + 0x528, &held, 8);"
+  ]
+ ],
+ "2492": [
+  [
+   "game_bridge.cpp",
+   426,
+   "b",
+   "auto was = Read<uint8_t>(b + 0x9BC);"
+  ],
+  [
+   "game_bridge.cpp",
+   428,
+   "b",
+   "if (was && *was != v) SafeWrite(b + 0x9BC, &v, 1);"
+  ],
+  [
+   "game_bridge.cpp",
+   783,
+   "b",
+   "if (b) SafeWrite(b + 0x9BC, &v, 1);"
+  ]
+ ],
+ "20672": [
+  [
+   "game_bridge.cpp",
+   542,
+   "pl",
+   "auto ign = pl ? Read<uintptr_t>(pl + 20672) : std::nullopt;"
+  ]
+ ],
+ "224": [
+  [
+   "game_bridge.cpp",
+   543,
+   "ign",
+   "auto ignH = ign && *ign ? Read<uint64_t>(*ign + 0xE0) : std::nullopt;"
+  ],
+  [
+   "fiber_hook.cpp",
+   890,
+   "self",
+   "__try { ctl = self ? *reinterpret_cast<uint64_t*>(self + 224) : 0; } __except (EXCEPTION_EXECUTE_HANDLER) { ctl = 0; }"
+  ],
+  [
+   "vm_main.cpp",
+   628,
+   "data",
+   "uint32_t n = *reinterpret_cast<uint32_t*>(data + 224);"
+  ]
+ ],
+ "7096": [
+  [
+   "game_bridge.cpp",
+   544,
+   "b",
+   "auto navs = Read<uintptr_t>(b + 7096);"
+  ],
+  [
+   "game_bridge.cpp",
+   785,
+   "b",
+   "if (auto navs = b ? Read<uintptr_t>(b + 7096) : std::nullopt; navs && *navs) {"
+  ]
+ ],
+ "248": [
+  [
+   "game_bridge.cpp",
+   545,
+   "navs",
+   "auto navH = navs && *navs ? Read<uint64_t>(*navs + 0xF8) : std::nullopt;"
+  ],
+  [
+   "game_bridge.cpp",
+   787,
+   "navs",
+   "SafeWrite(*navs + 0xF8, zero, sizeof(zero));"
+  ],
+  [
+   "game_bridge.cpp",
+   882,
+   "clock",
+   "auto scale = clock && *clock ? Read<float>(*clock + 0xF8) : std::nullopt;"
+  ]
+ ],
+ "8": [
+  [
+   "game_bridge.cpp",
+   559,
+   "offPos_",
+   "SafeWrite(b + offPos_ + 8, &nz, sizeof(float));"
+  ],
+  [
+   "game_bridge.cpp",
+   1236,
+   "hp",
+   "auto proc = Read<uintptr_t>(*hp + 8);"
+  ],
+  [
+   "game_bridge.cpp",
+   1262,
+   "hp",
+   "if (hp && *hp) if (auto p = Read<uintptr_t>(*hp + 8)) proc = *p;"
+  ],
+  [
+   "game_bridge.cpp",
+   1300,
+   "list",
+   "auto entries = Read<uintptr_t>(list + 8);"
+  ],
+  [
+   "game_bridge.cpp",
+   1309,
+   "nl",
+   "auto arr = Read<uintptr_t>(*nl + 8);"
+  ],
+  [
+   "game_bridge.cpp",
+   1317,
+   "ll",
+   "auto arr = Read<uintptr_t>(*ll + 8);"
+  ],
+  [
+   "game_bridge.cpp",
+   1334,
+   "tab",
+   "auto arr = Read<uintptr_t>(*tab + 8);"
+  ],
+  [
+   "game_bridge.cpp",
+   1415,
+   "proc",
+   "auto inner = Read<uintptr_t>(proc + 8);"
+  ],
+  [
+   "game_bridge.cpp",
+   1447,
+   "node",
+   "auto p = Read<uintptr_t>(*node + 8);"
+  ],
+  [
+   "game_bridge.cpp",
+   1525,
+   "ctx",
+   "auto grp = (i >= 0 && i < 16) ? Read<uintptr_t>(ctx + 8 + 56ull * i) : std::nullopt;"
+  ],
+  [
+   "game_bridge.cpp",
+   2035,
+   "index",
+   "auto id = Read<uint32_t>(tab + 16ull * index + 8);"
+  ],
+  [
+   "game_bridge.cpp",
+   2037,
+   "node",
+   "auto proc = Read<uintptr_t>(*node + 8);"
+  ],
+  [
+   "game_bridge.cpp",
+   2084,
+   "dc",
+   "uintptr_t arr = *reinterpret_cast<uintptr_t*>(dc + 8);"
+  ],
+  [
+   "game_bridge.cpp",
+   2099,
+   "dc",
+   "uintptr_t arr = *reinterpret_cast<uintptr_t*>(dc + 8);"
+  ],
+  [
+   "game_bridge.cpp",
+   2741,
+   "e",
+   "uintptr_t layer = *reinterpret_cast<uintptr_t*>(e + 8);"
+  ],
+  [
+   "game_bridge.cpp",
+   2744,
+   "layer",
+   "uint32_t type = *reinterpret_cast<uint32_t*>(layer + 8);"
+  ],
+  [
+   "game_bridge.cpp",
+   3361,
+   "i",
+   "auto id = Read<uint32_t>(tab + 16ull * i + 8);"
+  ],
+  [
+   "game_bridge.cpp",
+   3363,
+   "proc",
+   "auto pr = proc ? Read<uintptr_t>(proc + 8) : std::nullopt;"
+  ],
+  [
+   "game_bridge.cpp",
+   3384,
+   "out",
+   "uint64_t h0, h1; std::memcpy(&h0, out, 8); std::memcpy(&h1, out + 8, 8);"
+  ],
+  [
+   "game_bridge.cpp",
+   3627,
+   "tab",
+   "auto arr = Read<uintptr_t>(*tab + 8);"
+  ],
+  [
+   "game_bridge.cpp",
+   3661,
+   "tab",
+   "auto arr = Read<uintptr_t>(*tab + 8);"
+  ],
+  [
+   "game_bridge.cpp",
+   3878,
+   "tab",
+   "auto arr = Read<uintptr_t>(*tab + 8);"
+  ],
+  [
+   "fiber_hook.cpp",
+   113,
+   "g_handle",
+   "uint32_t id = *reinterpret_cast<uint32_t*>(g_handle + 8);"
+  ],
+  [
+   "fiber_hook.cpp",
+   115,
+   "h",
+   "uintptr_t p = *reinterpret_cast<uintptr_t*>(h + 8);"
+  ],
+  [
+   "fiber_hook.cpp",
+   451,
+   "e",
+   "uint64_t& v = *reinterpret_cast<uint64_t*>(e + 8);"
+  ],
+  [
+   "fiber_hook.cpp",
+   522,
+   "node",
+   "uint64_t proc = *reinterpret_cast<uint64_t*>(node + 8);"
+  ],
+  [
+   "fiber_hook.cpp",
+   718,
+   "self",
+   "__try { pl = *reinterpret_cast<uintptr_t*>(self + 8); } __except (EXCEPTION_EXECUTE_HANDLER) {}"
+  ],
+  [
+   "fiber_hook.cpp",
+   923,
+   "sent",
+   "uint64_t sent = mgr + 0x481568, n = *reinterpret_cast<uint64_t*>(sent + 8);"
+  ],
+  [
+   "fiber_hook.cpp",
+   924,
+   "n",
+   "for (int i = 0; n && n != sent && i < 100000; ++i, n = *reinterpret_cast<uint64_t*>(n + 8))"
+  ],
+  [
+   "fiber_hook.cpp",
+   932,
+   "node",
+   "__try { next = *reinterpret_cast<uint64_t*>(node + 8); prev = *reinterpret_cast<uint64_t*>(node + 16); } __except (EXCEPTION_EXECUTE_HANDLER) {}"
+  ],
+  [
+   "fiber_hook.cpp",
+   968,
+   "list",
+   "uint64_t items = *reinterpret_cast<volatile uint64_t*>(list + 8);"
+  ],
+  [
+   "fiber_hook.cpp",
+   1072,
+   "state",
+   "__try { return *reinterpret_cast<uintptr_t*>(state + 8); } __except (EXCEPTION_EXECUTE_HANDLER) { return 0; }"
+  ],
+  [
+   "fiber_hook.cpp",
+   1115,
+   "info",
+   "uintptr_t node = *reinterpret_cast<uintptr_t*>(info + 8);"
+  ],
+  [
+   "fiber_hook.cpp",
+   1118,
+   "node",
+   "uintptr_t p = *reinterpret_cast<uintptr_t*>(node + 8);"
+  ],
+  [
+   "dllmain.cpp",
+   898,
+   "obj",
+   "if (obj) ReadProcessMemory(GetCurrentProcess(), reinterpret_cast<void*>(obj + 8), path, 199, &got);"
+  ],
+  [
+   "dllmain.cpp",
+   915,
+   "lst",
+   "ReadProcessMemory(GetCurrentProcess(), reinterpret_cast<void*>(lst + 8), &arr, 8, &got);"
+  ],
+  [
+   "dllmain.cpp",
+   920,
+   "w",
+   "if (*reinterpret_cast<uint64_t*>(w + 8) != sid) continue;"
+  ],
+  [
+   "vm_main.cpp",
+   80,
+   "slot",
+   "if (!ReadMem(slot, node) || !node || !ReadMem(slot + 8, id) || !id) return 0;"
+  ],
+  [
+   "vm_main.cpp",
+   81,
+   "node",
+   "if (!ReadMem(node + 8, proc) || !proc) return 0;"
+  ],
+  [
+   "vm_main.cpp",
+   838,
+   "i",
+   "if (ReadMem(arr + 32ull * i, sid) && sid == 0x9A7CE19BAA54C278ull && ReadMem(arr + 32ull * i + 20, on) && on) ReadMem(arr + 32ull * i + 8, layer);"
+  ],
+  [
+   "vm_main.cpp",
+   840,
+   "layer",
+   "if (!layer || !ReadMem(layer + 8, type) || type != 2 || !ReadMem(layer + 1600, has) || !has) return 0;"
+  ],
+  [
+   "fiber_hook.cpp",
+   1231,
+   "a2",
+   "CountThrow(t_updatingPlayer >= 0 ? t_updatingPlayer : PlayerIndexAt(a2 + 8), 1);   // a2 = the controller, +8 its player"
+  ],
+  [
+   "vm_main.cpp",
+   992,
+   "dc",
+   "if (!proc || !ReadMem(proc + 0x1B0, dc) || !dc || !ReadMem(dc + 8, arr) || !arr || !ReadMem(dc + 20, count) || count > 64) { Log(\"meshes %s: none\", wh"
+  ]
+ ],
+ "99": [
+  [
+   "game_bridge.cpp",
+   884,
+   "g",
+   "auto flag = g && *g ? Read<uint8_t>(*g + 99) : std::nullopt;"
+  ]
+ ],
+ "424": [
+  [
+   "game_bridge.cpp",
+   1069,
+   "m",
+   "auto n = Read<uint32_t>(m + 424);"
+  ]
+ ],
+ "432": [
+  [
+   "game_bridge.cpp",
+   1070,
+   "m",
+   "auto arr = Read<uintptr_t>(m + 432);"
+  ],
+  [
+   "vm_main.cpp",
+   724,
+   "proc",
+   "uintptr_t dc = *reinterpret_cast<uintptr_t*>(proc + 0x1B0);"
+  ],
+  [
+   "vm_main.cpp",
+   992,
+   "proc",
+   "if (!proc || !ReadMem(proc + 0x1B0, dc) || !dc || !ReadMem(dc + 8, arr) || !arr || !ReadMem(dc + 20, count) || count > 64) { Log(\"meshes %s: none\", wh"
+  ]
+ ],
+ "80": [
+  [
+   "game_bridge.cpp",
+   1075,
+   "lv",
+   "auto sid = Read<uint64_t>(*lv + 80);"
+  ],
+  [
+   "fiber_hook.cpp",
+   519,
+   "ctrl",
+   "uint64_t node = *reinterpret_cast<uint64_t*>(ctrl + 80);"
+  ],
+  [
+   "vm_main.cpp",
+   234,
+   "ctx",
+   "auto* r = *reinterpret_cast<float**>(ctx + 0x50);"
+  ],
+  [
+   "vm_main.cpp",
+   265,
+   "skel",
+   "uintptr_t hier = *reinterpret_cast<uintptr_t*>(skel + 0x50);"
+  ],
+  [
+   "vm_main.cpp",
+   432,
+   "ctx",
+   "if (auto* r = *reinterpret_cast<float**>(ctx + 0x50)) std::memcpy(g_dump.loc, r, sizeof(g_dump.loc));"
+  ],
+  [
+   "vm_main.cpp",
+   546,
+   ")",
+   "uintptr_t hier = *reinterpret_cast<uintptr_t*>(*reinterpret_cast<uintptr_t*>(ctx + 0x10) + 0x50);"
+  ],
+  [
+   "vm_main.cpp",
+   563,
+   "ctx",
+   "auto* r = *reinterpret_cast<float**>(ctx + 0x50);"
+  ],
+  [
+   "vm_main.cpp",
+   584,
+   "ctx",
+   "auto* r = *reinterpret_cast<float**>(ctx + 0x50);"
+  ],
+  [
+   "vm_main.cpp",
+   863,
+   "skel",
+   "if (!ReadMem(skel + 0x44, n) || !ReadMem(skel + 0x50, hier) || !hier || !ReadMem(skel + 0x68, names) || !names) return si;"
+  ]
+ ],
+ "72": [
+  [
+   "game_bridge.cpp",
+   1086,
+   "level",
+   "auto q = Read<uintptr_t>(level + 0x48);"
+  ],
+  [
+   "game_bridge.cpp",
+   4123,
+   "lv",
+   "auto np = Read<uintptr_t>(lv + 0x48);"
+  ],
+  [
+   "fiber_hook.cpp",
+   1127,
+   "p",
+   "uint64_t type = *reinterpret_cast<uint64_t*>(p + 72);"
+  ],
+  [
+   "vm_main.cpp",
+   441,
+   "rc)",
+   "if (rc) reloading = reinterpret_cast<uint8_t (*)(uintptr_t)>(*reinterpret_cast<uintptr_t*>(*reinterpret_cast<uintptr_t*>(rc) + 72))(rc) != 0;"
+  ]
+ ],
+ "16": [
+  [
+   "game_bridge.cpp",
+   1170,
+   "node",
+   "auto graph = Read<uintptr_t>(*node + 16);"
+  ],
+  [
+   "game_bridge.cpp",
+   1176,
+   "sn",
+   "auto sid = Read<uint64_t>(sn + 16);"
+  ],
+  [
+   "game_bridge.cpp",
+   1194,
+   "node",
+   "auto task = Read<uintptr_t>(*node + 16);"
+  ],
+  [
+   "game_bridge.cpp",
+   1201,
+   "chap",
+   "if (auto w = Read<uintptr_t>(*chap + 0x10)) world = TextAt(*w);"
+  ],
+  [
+   "game_bridge.cpp",
+   1335,
+   "tab",
+   "auto cnt = Read<int32_t>(*tab + 16);"
+  ],
+  [
+   "game_bridge.cpp",
+   1526,
+   "ctx",
+   "auto thr = (i >= 0 && i < 16) ? Read<uintptr_t>(ctx + 16 + 56ull * i) : std::nullopt;"
+  ],
+  [
+   "game_bridge.cpp",
+   1926,
+   "info",
+   "static_cast<unsigned long long>(*reinterpret_cast<uint64_t*>(info + 16)));"
+  ],
+  [
+   "game_bridge.cpp",
+   3628,
+   "tab",
+   "auto cnt = Read<int32_t>(*tab + 16);"
+  ],
+  [
+   "game_bridge.cpp",
+   3662,
+   "tab",
+   "auto cnt = Read<int32_t>(*tab + 16);"
+  ],
+  [
+   "game_bridge.cpp",
+   3879,
+   "tab",
+   "auto cnt = Read<int32_t>(*tab + 16);"
+  ],
+  [
+   "fiber_hook.cpp",
+   445,
+   "facts",
+   "uint64_t cnt = *reinterpret_cast<uint64_t*>(facts + 16);"
+  ],
+  [
+   "fiber_hook.cpp",
+   932,
+   "node",
+   "__try { next = *reinterpret_cast<uint64_t*>(node + 8); prev = *reinterpret_cast<uint64_t*>(node + 16); } __except (EXCEPTION_EXECUTE_HANDLER) {}"
+  ],
+  [
+   "fiber_hook.cpp",
+   1116,
+   "info",
+   "uint32_t id = *reinterpret_cast<uint32_t*>(info + 16);"
+  ],
+  [
+   "fiber_hook.cpp",
+   1281,
+   "out",
+   "float* org = reinterpret_cast<float*>(out + 0x10);"
+  ],
+  [
+   "dllmain.cpp",
+   924,
+   "w",
+   "static_cast<unsigned long long>(*reinterpret_cast<uint64_t*>(w + 16)));"
+  ],
+  [
+   "vm_main.cpp",
+   243,
+   "ctx",
+   "if (!si || *reinterpret_cast<uintptr_t*>(ctx + 0x10) != si->skel) return;"
+  ],
+  [
+   "vm_main.cpp",
+   269,
+   "seg",
+   "count = *reinterpret_cast<uint16_t*>(hier + off + 32ull * seg + 0x10);"
+  ],
+  [
+   "vm_main.cpp",
+   277,
+   "ctx",
+   "uintptr_t skel = *reinterpret_cast<uintptr_t*>(ctx + 0x10);"
+  ],
+  [
+   "vm_main.cpp",
+   420,
+   "ctx",
+   "uintptr_t skel = ctx ? *reinterpret_cast<uintptr_t*>(ctx + 0x10) : 0;"
+  ],
+  [
+   "vm_main.cpp",
+   535,
+   "ctx",
+   "uint32_t n = *reinterpret_cast<uint32_t*>(*reinterpret_cast<uintptr_t*>(ctx + 0x10) + 0x44);"
+  ],
+  [
+   "vm_main.cpp",
+   546,
+   "ctx",
+   "uintptr_t hier = *reinterpret_cast<uintptr_t*>(*reinterpret_cast<uintptr_t*>(ctx + 0x10) + 0x50);"
+  ],
+  [
+   "vm_main.cpp",
+   589,
+   "ctx",
+   "uint32_t n = *reinterpret_cast<uint32_t*>(*reinterpret_cast<uintptr_t*>(ctx + 0x10) + 0x44);"
+  ],
+  [
+   "vm_main.cpp",
+   750,
+   "in",
+   "float* q = reinterpret_cast<float*>(in + 0x10);"
+  ],
+  [
+   "vm_main.cpp",
+   778,
+   "out",
+   "std::memcpy(oq, reinterpret_cast<void*>(out + 0x10), sizeof(oq));"
+  ],
+  [
+   "vm_main.cpp",
+   781,
+   "in",
+   "std::memcpy(reinterpret_cast<void*>(in + 0x10), saved, sizeof(saved));"
+  ],
+  [
+   "vm_main.cpp",
+   825,
+   "b",
+   "if (!ReadMem(p + 152, a) || !a || !ReadMem(a, b) || !b || !ReadMem(b + 16, c) || !c || !ReadMem(c + 24, id)) return 0;"
+  ],
+  [
+   "vm_main.cpp",
+   864,
+   "hier",
+   "if (!ReadMem(hier + 0x10, nJ) || !ReadMem(hier + 0x16, nSeg) || !ReadMem(hier + 0x2C, oSeg) || !ReadMem(hier + 0x3C, oX)) return si;"
+  ],
+  [
+   "vm_main.cpp",
+   871,
+   "s",
+   "ReadMem(hier + oSeg + 32ull * s + 0x10, cnt);"
+  ]
+ ],
+ "288": [
+  [
+   "game_bridge.cpp",
+   1172,
+   "g",
+   "auto sub = g ? Read<uintptr_t>(g + 288) : std::nullopt;"
+  ],
+  [
+   "game_bridge.cpp",
+   1198,
+   "task",
+   "auto chap = Read<uintptr_t>(*task + 288);"
+  ],
+  [
+   "game_bridge.cpp",
+   26,
+   "at",
+   "auto turn = Read<Quat>(at - 16);"
+  ],
+  [
+   "game_bridge.cpp",
+   31,
+   "at",
+   "auto own = Read<Quat>(at), turn = Read<Quat>(at - 32);"
+  ],
+  [
+   "fiber_hook.cpp",
+   711,
+   "pl",
+   "Quat base = *reinterpret_cast<Quat*>(pl + off - 32);"
+  ]
+ ],
+ "64": [
+  [
+   "game_bridge.cpp",
+   1202,
+   "chap",
+   "if (auto d = Read<uintptr_t>(*chap + 0x40)) day = TextAt(*d);"
+  ],
+  [
+   "dllmain.cpp",
+   886,
+   "m",
+   "Log(\"mount %d: at '%s' order %u fh %u\", n, point, *reinterpret_cast<uint16_t*>(m + 256), *reinterpret_cast<uint32_t*>(m + 64));"
+  ]
+ ],
+ "56": [
+  [
+   "game_bridge.cpp",
+   1221,
+   "vt",
+   "return reinterpret_cast<IgcQueryFn>(*reinterpret_cast<uintptr_t*>(vt + 0x38))(obj, arg) ? 1 : 0;"
+  ],
+  [
+   "fiber_hook.cpp",
+   971,
+   "64",
+   "volatile uint64_t last = *reinterpret_cast<volatile uint64_t*>(items + (static_cast<uint64_t>(n) - 1) * 64 + 56);"
+  ]
+ ],
+ "168": [
+  [
+   "game_bridge.cpp",
+   1233,
+   "mgr",
+   "auto hp = Read<uintptr_t>(*mgr + 0xA8);"
+  ],
+  [
+   "game_bridge.cpp",
+   1259,
+   "mgr",
+   "auto hp = Read<uintptr_t>(*mgr + 0xA8);"
+  ],
+  [
+   "game_bridge.cpp",
+   4128,
+   "p",
+   "auto oldLevel = Read<uintptr_t>(p + 168);"
+  ],
+  [
+   "game_bridge.cpp",
+   4134,
+   "p",
+   "auto newLevel = Read<uintptr_t>(p + 168);"
+  ]
+ ],
+ "176": [
+  [
+   "game_bridge.cpp",
+   1234,
+   "mgr",
+   "auto hid = Read<uint32_t>(*mgr + 0xB0);"
+  ],
+  [
+   "game_bridge.cpp",
+   1260,
+   "mgr",
+   "auto hid = Read<uint32_t>(*mgr + 0xB0);"
+  ],
+  [
+   "vm_main.cpp",
+   631,
+   "data",
+   "const float* origin = reinterpret_cast<const float*>(data + 0xB0);"
+  ]
+ ],
+ "1432": [
+  [
+   "game_bridge.cpp",
+   1263,
+   "proc",
+   "if (proc) { if (auto v = Read<uint32_t>(proc + 148)) pid = *v; if (auto v = Read<uint8_t>(proc + 1432)) fa = *v; if (auto v = Read<uint8_t>(proc + 138"
+  ]
+ ],
+ "1384": [
+  [
+   "game_bridge.cpp",
+   1263,
+   "proc",
+   "if (proc) { if (auto v = Read<uint32_t>(proc + 148)) pid = *v; if (auto v = Read<uint8_t>(proc + 1432)) fa = *v; if (auto v = Read<uint8_t>(proc + 138"
+  ]
+ ],
+ "32": [
+  [
+   "game_bridge.cpp",
+   1307,
+   "e",
+   "if (auto nl = Read<uintptr_t>(e + 32); nl && *nl) {"
+  ],
+  [
+   "game_bridge.cpp",
+   2735,
+   "ctl",
+   "uint32_t cnt = *reinterpret_cast<uint32_t*>(ctl + 32);"
+  ],
+  [
+   "fiber_hook.cpp",
+   486,
+   "facts",
+   "reinterpret_cast<LockFn>(g_factsLock)(reinterpret_cast<void*>(facts + 32));"
+  ],
+  [
+   "fiber_hook.cpp",
+   488,
+   "facts",
+   "reinterpret_cast<LockFn>(g_factsUnlock)(reinterpret_cast<void*>(facts + 32));"
+  ],
+  [
+   "fiber_hook.cpp",
+   1282,
+   "out",
+   "float* dir = reinterpret_cast<float*>(out + 0x20);"
+  ],
+  [
+   "dllmain.cpp",
+   923,
+   "w",
+   "static_cast<unsigned long long>(e), *reinterpret_cast<uint16_t*>(w + 32), w[34],"
+  ],
+  [
+   "vm_main.cpp",
+   835,
+   "ctl",
+   "if (!ReadMem(p + 440, ctl) || !ctl || !ReadMem(ctl + 32, n) || !ReadMem(ctl + 40, arr) || !arr || n > 64) return 0;"
+  ]
+ ],
+ "24": [
+  [
+   "game_bridge.cpp",
+   1315,
+   "e",
+   "if (auto ll = Read<uintptr_t>(e + 24); ll && *ll) {"
+  ],
+  [
+   "game_bridge.cpp",
+   2105,
+   "i",
+   "uint64_t id = *reinterpret_cast<uint64_t*>(arr + 912ull * i + 0x18);"
+  ],
+  [
+   "game_bridge.cpp",
+   2483,
+   "i",
+   "auto id = Read<uint64_t>(arr0 + 912ull * i + 0x18);"
+  ],
+  [
+   "game_bridge.cpp",
+   2526,
+   "i",
+   "auto id = Read<uint64_t>(arr + 912ull * i + 0x18);"
+  ],
+  [
+   "fiber_hook.cpp",
+   1135,
+   "info",
+   "__try { return *reinterpret_cast<uint32_t*>(info + 24); } __except (EXCEPTION_EXECUTE_HANDLER) { return 0xFFFFFFFF; }"
+  ],
+  [
+   "vm_main.cpp",
+   492,
+   "ctx",
+   "*reinterpret_cast<uintptr_t*>(ctx + 0x18) == wfg && *reinterpret_cast<volatile uintptr_t*>(ctx + 0x78)) {"
+  ],
+  [
+   "vm_main.cpp",
+   503,
+   "ctx",
+   "if ((flags & 8) && fg && ctx && g_mode.load(std::memory_order_relaxed) != kOff && *reinterpret_cast<uintptr_t*>(ctx + 0x18) == fg &&"
+  ],
+  [
+   "vm_main.cpp",
+   600,
+   "ctx",
+   "SurveyNear(ctx, *reinterpret_cast<uintptr_t*>(ctx + 0x18));"
+  ],
+  [
+   "vm_main.cpp",
+   602,
+   "ctx",
+   "uintptr_t fg = *reinterpret_cast<uintptr_t*>(ctx + 0x18);"
+  ],
+  [
+   "vm_main.cpp",
+   825,
+   "c",
+   "if (!ReadMem(p + 152, a) || !a || !ReadMem(a, b) || !b || !ReadMem(b + 16, c) || !c || !ReadMem(c + 24, id)) return 0;"
+  ]
+ ],
+ "256": [
+  [
+   "game_bridge.cpp",
+   1332,
+   "level",
+   "auto tab = Read<uintptr_t>(level + 256);"
+  ],
+  [
+   "game_bridge.cpp",
+   3625,
+   "level",
+   "auto tab = Read<uintptr_t>(level + 256);"
+  ],
+  [
+   "game_bridge.cpp",
+   3659,
+   "level",
+   "auto tab = Read<uintptr_t>(level + 256);"
+  ],
+  [
+   "game_bridge.cpp",
+   3876,
+   "level",
+   "auto tab = Read<uintptr_t>(level + 256);"
+  ],
+  [
+   "dllmain.cpp",
+   886,
+   "m",
+   "Log(\"mount %d: at '%s' order %u fh %u\", n, point, *reinterpret_cast<uint16_t*>(m + 256), *reinterpret_cast<uint32_t*>(m + 64));"
+  ]
+ ],
+ "88": [
+  [
+   "game_bridge.cpp",
+   1341,
+   "sp",
+   "auto nameId = Read<uint64_t>(*sp + 88);"
+  ],
+  [
+   "fiber_hook.cpp",
+   520,
+   "ctrl",
+   "uint32_t id = *reinterpret_cast<uint32_t*>(ctrl + 88);"
+  ]
+ ],
+ "40": [
+  [
+   "game_bridge.cpp",
+   1399,
+   "vt",
+   "return reinterpret_cast<NameFn>(*reinterpret_cast<uintptr_t*>(vt + 40))(proc);"
+  ],
+  [
+   "game_bridge.cpp",
+   2736,
+   "ctl",
+   "uintptr_t ents = *reinterpret_cast<uintptr_t*>(ctl + 40);"
+  ],
+  [
+   "vm_main.cpp",
+   835,
+   "ctl",
+   "if (!ReadMem(p + 440, ctl) || !ctl || !ReadMem(ctl + 32, n) || !ReadMem(ctl + 40, arr) || !arr || n > 64) return 0;"
+  ],
+  [
+   "vm_main.cpp",
+   896,
+   "hier",
+   "if (ReadMem(hier + 0x28, oInv) && oInv) {"
+  ],
+  [
+   "vm_main.cpp",
+   1163,
+   "fg",
+   "if (fg) ReadMem(fg + 0x28, skel);"
+  ],
+  [
+   "vm_main.cpp",
+   1239,
+   "wfg",
+   "if (wfg && ReadMem(wfg + 0x28, wskel) && wskel) ReadMem(wskel + 0x44, nm);"
+  ]
+ ],
+ "896": [
+  [
+   "game_bridge.cpp",
+   1523,
+   "ctx",
+   "auto idx = Read<int32_t>(ctx + 896);"
+  ],
+  [
+   "fiber_hook.cpp",
+   153,
+   "ctx",
+   "return ctx && *reinterpret_cast<int32_t*>(ctx + 896) >= 0;"
+  ]
+ ],
+ "304": [
+  [
+   "game_bridge.cpp",
+   2146,
+   "ctrl",
+   "auto sub = ctrl && *ctrl ? Read<uintptr_t>(*ctrl + 304) : std::nullopt;"
+  ],
+  [
+   "vm_main.cpp",
+   333,
+   "proc",
+   "std::memcpy(pos, reinterpret_cast<void*>(proc + 0x130), sizeof(pos));"
+  ],
+  [
+   "vm_main.cpp",
+   340,
+   "cam",
+   "std::memcpy(camPos, reinterpret_cast<void*>(cam + 0x130), sizeof(camPos));"
+  ],
+  [
+   "vm_main.cpp",
+   431,
+   "proc",
+   "std::memcpy(g_dump.pos, reinterpret_cast<void*>(proc + 0x130), sizeof(g_dump.pos));"
+  ],
+  [
+   "vm_main.cpp",
+   1173,
+   "mgr",
+   "if (ReadMem(mgr + 0x130, cp)) {"
+  ],
+  [
+   "vm_main.cpp",
+   1180,
+   "proc",
+   "} else if (ReadMem(proc + 0x130, pp)) {"
+  ],
+  [
+   "game_bridge.cpp",
+   1588,
+   "proc",
+   "auto p = WorldPos(proc + 0x130);"
+  ],
+  [
+   "game_bridge.cpp",
+   1627,
+   "proc",
+   "auto p = WorldPos(proc + 0x130);"
+  ],
+  [
+   "game_bridge.cpp",
+   1676,
+   "proc",
+   "auto p = WorldPos(proc + 0x130);"
+  ]
+ ],
+ "7776": [
+  [
+   "game_bridge.cpp",
+   1789,
+   "b",
+   "auto n = Read<uint32_t>(b + 7776);"
+  ]
+ ],
+ "7784": [
+  [
+   "game_bridge.cpp",
+   1792,
+   "b",
+   "auto def = Read<uintptr_t>(b + 7784 + 8ull * i);"
+  ]
+ ],
+ "900": [
+  [
+   "game_bridge.cpp",
+   2086,
+   "i",
+   "for (int i = 0; i < total && i < 32; ++i) if ((((mask >> i) & 1) != 0) != (*reinterpret_cast<uint8_t*>(arr + 912ull * i + 900) != 0)) ++changed;"
+  ],
+  [
+   "game_bridge.cpp",
+   2102,
+   "i",
+   "uint8_t f = *reinterpret_cast<uint8_t*>(arr + 912ull * i + 900), g = *reinterpret_cast<uint8_t*>(arr + 912ull * i + 902);"
+  ],
+  [
+   "game_bridge.cpp",
+   2508,
+   "i",
+   "for (int i = 0; i < total; ++i) if (auto f = Read<uint8_t>(arr + 912ull * i + 900); f && *f) m |= 1u << i;"
+  ],
+  [
+   "vm_main.cpp",
+   995,
+   "e",
+   "uint8_t m900 = 0, m902 = 0; ReadMem(e + 900, m900); ReadMem(e + 902, m902);"
+  ]
+ ],
+ "20": [
+  [
+   "game_bridge.cpp",
+   2098,
+   "dc",
+   "uint32_t n = *reinterpret_cast<uint32_t*>(dc + 20);"
+  ],
+  [
+   "game_bridge.cpp",
+   2742,
+   "e",
+   "bool active = *reinterpret_cast<uint8_t*>(e + 20) != 0;"
+  ],
+  [
+   "vm_main.cpp",
+   726,
+   "dc",
+   "uint32_t count = *reinterpret_cast<uint32_t*>(dc + 20);"
+  ],
+  [
+   "vm_main.cpp",
+   838,
+   "i",
+   "if (ReadMem(arr + 32ull * i, sid) && sid == 0x9A7CE19BAA54C278ull && ReadMem(arr + 32ull * i + 20, on) && on) ReadMem(arr + 32ull * i + 8, layer);"
+  ],
+  [
+   "vm_main.cpp",
+   992,
+   "dc",
+   "if (!proc || !ReadMem(proc + 0x1B0, dc) || !dc || !ReadMem(dc + 8, arr) || !arr || !ReadMem(dc + 20, count) || count > 64) { Log(\"meshes %s: none\", wh"
+  ],
+  [
+   "vm_main.cpp",
+   874,
+   "oX",
+   "if (!oX || !ReadMem(hier + oX + 0x14, oRec) || !oRec) { Log(\"skeleton: no parent table; arm set empty\"); return si; }"
+  ]
+ ],
+ "902": [
+  [
+   "game_bridge.cpp",
+   2102,
+   "i",
+   "uint8_t f = *reinterpret_cast<uint8_t*>(arr + 912ull * i + 900), g = *reinterpret_cast<uint8_t*>(arr + 912ull * i + 902);"
+  ],
+  [
+   "vm_main.cpp",
+   995,
+   "e",
+   "uint8_t m900 = 0, m902 = 0; ReadMem(e + 900, m900); ReadMem(e + 902, m902);"
+  ]
+ ],
+ "21796": [
+  [
+   "game_bridge.cpp",
+   2141,
+   "p",
+   "auto was = Read<int32_t>(p + 21796);"
+  ],
+  [
+   "game_bridge.cpp",
+   2142,
+   "p",
+   "bool ok = SafeWrite(p + 21796, &joypad, 4);"
+  ]
+ ],
+ "12264": [
+  [
+   "game_bridge.cpp",
+   2145,
+   "p",
+   "auto ctrl = Read<uintptr_t>(p + 12264);"
+  ]
+ ],
+ "428": [
+  [
+   "game_bridge.cpp",
+   2147,
+   "sub",
+   "auto subWas = sub && *sub ? Read<int32_t>(*sub + 428) : std::nullopt;"
+  ],
+  [
+   "game_bridge.cpp",
+   2148,
+   "sub",
+   "bool ok2 = sub && *sub && SafeWrite(*sub + 428, &joypad, 4);"
+  ]
+ ],
+ "21752": [
+  [
+   "game_bridge.cpp",
+   2226,
+   "proc",
+   "uintptr_t gc = *reinterpret_cast<uintptr_t*>(proc + 0x54F8);"
+  ]
+ ],
+ "11264": [
+  [
+   "game_bridge.cpp",
+   2490,
+   "p",
+   "auto inv = Read<uintptr_t>(p + 11264);"
+  ],
+  [
+   "game_bridge.cpp",
+   2551,
+   "p",
+   "auto inv = Read<uintptr_t>(p + 11264);"
+  ],
+  [
+   "game_bridge.cpp",
+   2570,
+   "p",
+   "auto inv = Read<uintptr_t>(p + 11264);"
+  ],
+  [
+   "game_bridge.cpp",
+   4206,
+   "b",
+   "auto inv = Read<uintptr_t>(b + 11264);"
+  ],
+  [
+   "game_bridge.cpp",
+   4224,
+   "pl",
+   "auto inv = Read<uintptr_t>(pl + 11264);"
+  ]
+ ],
+ "2928": [
+  [
+   "game_bridge.cpp",
+   2701,
+   "vt",
+   "if (static_cast<uint8_t>(reinterpret_cast<Fn>(*reinterpret_cast<uintptr_t*>(vt + 2928))(p))) return 2;"
+  ]
+ ],
+ "5232": [
+  [
+   "game_bridge.cpp",
+   2702,
+   "vt",
+   "if (static_cast<uint8_t>(reinterpret_cast<Fn>(*reinterpret_cast<uintptr_t*>(vt + 5232))(p))) return 1;"
+  ]
+ ],
+ "48": [
+  [
+   "game_bridge.cpp",
+   2738,
+   "p",
+   "for (uint32_t i = 0; i < cnt && i < 32 && p + 48 < n; ++i) {"
+  ],
+  [
+   "game_bridge.cpp",
+   3633,
+   "sp",
+   "auto np = Read<uintptr_t>(*sp + 0x30);"
+  ],
+  [
+   "game_bridge.cpp",
+   3667,
+   "sp",
+   "auto np = Read<uintptr_t>(*sp + 0x30);"
+  ],
+  [
+   "game_bridge.cpp",
+   3884,
+   "sp",
+   "auto np = Read<uintptr_t>(*sp + 0x30);"
+  ],
+  [
+   "fiber_hook.cpp",
+   864,
+   "copy",
+   "std::memcpy(copy, binding, sizeof(copy)); std::memset(copy + 0x30, 0, 8);"
+  ]
+ ],
+ "12224": [
+  [
+   "game_bridge.cpp",
+   2759,
+   "p",
+   "auto jc = *reinterpret_cast<uintptr_t*>(p + 12224);"
+  ]
+ ],
+ "656": [
+  [
+   "game_bridge.cpp",
+   2764,
+   "vt",
+   "reinterpret_cast<void (*)(uintptr_t)>(*reinterpret_cast<uintptr_t*>(vt + 656))(jc);"
+  ]
+ ],
+ "300": [
+  [
+   "game_bridge.cpp",
+   3050,
+   "tq",
+   "if (IsStrafing(ty, mx, mz)) strafeWriteUntil_ = tq + 300;"
+  ]
+ ],
+ "332": [
+  [
+   "game_bridge.cpp",
+   3174,
+   "slot",
+   "auto src = Read<uint8_t>(slot + 0x14C);"
+  ],
+  [
+   "game_bridge.cpp",
+   3176,
+   "slot",
+   "if (src && *src != 0) SafeWrite(slot + 0x14C, &zero, 1);"
+  ]
+ ],
+ "21040": [
+  [
+   "game_bridge.cpp",
+   3448,
+   "pl",
+   "auto pending = pl ? Read<uint64_t>(pl + 21040) : std::nullopt;"
+  ]
+ ],
+ "120": [
+  [
+   "game_bridge.cpp",
+   3639,
+   "sp",
+   "auto ap = Read<uintptr_t>(*sp + 0x78);"
+  ],
+  [
+   "game_bridge.cpp",
+   3670,
+   "sp",
+   "auto ap = Read<uintptr_t>(*sp + 0x78);"
+  ],
+  [
+   "vm_main.cpp",
+   492,
+   "ctx",
+   "*reinterpret_cast<uintptr_t*>(ctx + 0x18) == wfg && *reinterpret_cast<volatile uintptr_t*>(ctx + 0x78)) {"
+  ],
+  [
+   "vm_main.cpp",
+   495,
+   "ctx",
+   "auto* snap = *reinterpret_cast<float**>(ctx + 0x78);"
+  ],
+  [
+   "vm_main.cpp",
+   504,
+   "ctx",
+   "*reinterpret_cast<volatile uintptr_t*>(ctx + 0x78)) {"
+  ],
+  [
+   "vm_main.cpp",
+   507,
+   "ctx",
+   "auto* snap = *reinterpret_cast<float**>(ctx + 0x78);"
+  ],
+  [
+   "vm_main.cpp",
+   534,
+   "ctx",
+   "if (!*reinterpret_cast<volatile uintptr_t*>(ctx + 0x78)) {"
+  ],
+  [
+   "vm_main.cpp",
+   551,
+   "ctx",
+   "*reinterpret_cast<float* volatile*>(ctx + 0x78) = buf;"
+  ],
+  [
+   "vm_main.cpp",
+   599,
+   "ctx",
+   "if (ctx && g_reloading.load(std::memory_order_relaxed) && !*reinterpret_cast<volatile uintptr_t*>(ctx + 0x78))"
+  ],
+  [
+   "vm_main.cpp",
+   601,
+   "ctx",
+   "if (ctx && !*reinterpret_cast<volatile uintptr_t*>(ctx + 0x78) && g_mode.load(std::memory_order_relaxed) != kOff) {"
+  ]
+ ],
+ "104": [
+  [
+   "game_bridge.cpp",
+   3648,
+   "sp",
+   "if (auto hid = Read<uint32_t>(*sp + 104); hid && *hid) continue;"
+  ],
+  [
+   "game_bridge.cpp",
+   3676,
+   "sp",
+   "if (auto hid = Read<uint32_t>(*sp + 104); hid && *hid) continue;"
+  ],
+  [
+   "game_bridge.cpp",
+   3888,
+   "sp",
+   "auto hid = Read<uint32_t>(*sp + 104);"
+  ],
+  [
+   "vm_main.cpp",
+   844,
+   "node",
+   "if (!ReadMem(c, node) || !node || !ReadMem(node + 104, id)) return 0;"
+  ],
+  [
+   "vm_main.cpp",
+   863,
+   "skel",
+   "if (!ReadMem(skel + 0x44, n) || !ReadMem(skel + 0x50, hier) || !hier || !ReadMem(skel + 0x68, names) || !names) return si;"
+  ]
+ ],
+ "280": [
+  [
+   "game_bridge.cpp",
+   4130,
+   "vt",
+   "auto fn = vt ? Read<uintptr_t>(*vt + 280) : std::nullopt;"
+  ],
+  [
+   "fiber_hook.cpp",
+   1535,
+   "ctl",
+   "__try { pl = ctl ? *reinterpret_cast<uintptr_t*>(ctl + 280) : 0; } __except (EXCEPTION_EXECUTE_HANDLER) {}"
+  ],
+  [
+   "fiber_hook.cpp",
+   1226,
+   "ctl",
+   "if (idx < 0) idx = PlayerIndexAt(ctl + 280);"
+  ],
+  [
+   "fiber_hook.cpp",
+   847,
+   "controller",
+   "if (PlayerIndexOfProc(*reinterpret_cast<uintptr_t*>(controller + 0x118), nullptr) != 0) return;"
+  ]
+ ],
+ "2128": [
+  [
+   "game_bridge.cpp",
+   4143,
+   "p",
+   "auto s = p ? Read<uintptr_t>(p + 2128) : std::nullopt;"
+  ]
+ ],
+ "5240": [
+  [
+   "fiber_hook.cpp",
+   58,
+   "NtCurrentTeb())",
+   "auto bottom = *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(NtCurrentTeb()) + 0x1478);"
+  ]
+ ],
+ "50": [
+  [
+   "fiber_hook.cpp",
+   117,
+   "p",
+   "*reinterpret_cast<uint8_t*>(p + 0x32) = 1;"
+  ]
+ ],
+ "21800": [
+  [
+   "fiber_hook.cpp",
+   735,
+   "pl",
+   "if (*reinterpret_cast<int*>(pl + 21800) == 1) {"
+  ],
+  [
+   "fiber_hook.cpp",
+   723,
+   "pl",
+   "if (*reinterpret_cast<int*>(pl + 21800) == 1) {"
+  ],
+  [
+   "fiber_hook.cpp",
+   747,
+   "pl",
+   "if (pl) { __try { idx = *reinterpret_cast<int*>(pl + 21800); } __except (EXCEPTION_EXECUTE_HANDLER) {} }"
+  ],
+  [
+   "fiber_hook.cpp",
+   795,
+   "a1",
+   "__try { idx = a1 ? *reinterpret_cast<int*>(a1 + 21800) : 0; } __except (EXCEPTION_EXECUTE_HANDLER) {}"
+  ],
+  [
+   "fiber_hook.cpp",
+   1130,
+   "p",
+   "int i = *reinterpret_cast<int*>(p + 21800);"
+  ],
+  [
+   "fiber_hook.cpp",
+   1266,
+   "pl",
+   "__try { uintptr_t pl = *reinterpret_cast<uintptr_t*>(comp); return pl ? *reinterpret_cast<int*>(pl + 21800) : -1; }"
+  ]
+ ],
+ "240": [
+  [
+   "fiber_hook.cpp",
+   981,
+   "mgr",
+   "__try { list = *reinterpret_cast<volatile uint64_t*>(mgr + 0xF0); } __except (EXCEPTION_EXECUTE_HANDLER) {}"
+  ],
+  [
+   "fiber_hook.cpp",
+   983,
+   "mgr",
+   "*reinterpret_cast<uint64_t*>(mgr + 0xF0) = 0;"
+  ],
+  [
+   "vm_main.cpp",
+   629,
+   "data",
+   "auto* mats = *reinterpret_cast<float**>(data + 240);"
+  ]
+ ],
+ "136": [],
+ "1304": [
+  [
+   "fiber_hook.cpp",
+   1345,
+   "buf",
+   "std::memcpy(buf + 0x518, &pressed, 8); std::memcpy(buf + 0x520, &released, 8); std::memcpy(buf + 0x528, &held, 8);"
+  ]
+ ],
+ "1312": [
+  [
+   "fiber_hook.cpp",
+   1345,
+   "buf",
+   "std::memcpy(buf + 0x518, &pressed, 8); std::memcpy(buf + 0x520, &released, 8); std::memcpy(buf + 0x528, &held, 8);"
+  ]
+ ],
+ "1264": [
+  [
+   "fiber_hook.cpp",
+   1350,
+   "buf",
+   "std::memcpy(buf + 0x4F0, &lt, 4); std::memcpy(buf + 0x4F4, &rt, 4);"
+  ]
+ ],
+ "1268": [
+  [
+   "fiber_hook.cpp",
+   1350,
+   "buf",
+   "std::memcpy(buf + 0x4F0, &lt, 4); std::memcpy(buf + 0x4F4, &rt, 4);"
+  ]
+ ],
+ "19": [
+  [
+   "fiber_hook.cpp",
+   1466,
+   "getPlayer",
+   "g_isDebug = reinterpret_cast<IsDebugFn>(CallTarget(getPlayer + 0x13));"
+  ]
+ ],
+ "33": [
+  [
+   "fiber_hook.cpp",
+   1467,
+   "getPlayer",
+   "g_slotHas = reinterpret_cast<SlotHasFn>(CallTarget(getPlayer + 0x21));"
+  ]
+ ],
+ "52": [
+  [
+   "fiber_hook.cpp",
+   1468,
+   "getPlayer",
+   "g_slotGet = reinterpret_cast<SlotGetFn>(CallTarget(getPlayer + 0x34));"
+  ]
+ ],
+ "184": [
+  [
+   "dllmain.cpp",
+   883,
+   "m",
+   "uintptr_t mp = *reinterpret_cast<uintptr_t*>(m + 184);"
+  ]
+ ],
+ "22": [
+  [
+   "vm_main.cpp",
+   266,
+   "hier",
+   "if (!hier || seg >= *reinterpret_cast<uint8_t*>(hier + 0x16)) return false;"
+  ],
+  [
+   "vm_main.cpp",
+   547,
+   "hier",
+   "g_wSegCount = hier ? *reinterpret_cast<uint8_t*>(hier + 0x16) : 0;"
+  ],
+  [
+   "vm_main.cpp",
+   864,
+   "hier",
+   "if (!ReadMem(hier + 0x10, nJ) || !ReadMem(hier + 0x16, nSeg) || !ReadMem(hier + 0x2C, oSeg) || !ReadMem(hier + 0x3C, oX)) return si;"
+  ]
+ ],
+ "44": [
+  [
+   "vm_main.cpp",
+   267,
+   "hier",
+   "uint32_t off = *reinterpret_cast<uint32_t*>(hier + 0x2C);"
+  ],
+  [
+   "vm_main.cpp",
+   864,
+   "hier",
+   "if (!ReadMem(hier + 0x10, nJ) || !ReadMem(hier + 0x16, nSeg) || !ReadMem(hier + 0x2C, oSeg) || !ReadMem(hier + 0x3C, oX)) return si;"
+  ]
+ ],
+ "68": [
+  [
+   "vm_main.cpp",
+   278,
+   "skel",
+   "uint32_t n = *reinterpret_cast<uint32_t*>(skel + 0x44);"
+  ],
+  [
+   "vm_main.cpp",
+   421,
+   "skel",
+   "uint32_t n = skel ? *reinterpret_cast<uint32_t*>(skel + 0x44) : 0;"
+  ],
+  [
+   "vm_main.cpp",
+   535,
+   ")",
+   "uint32_t n = *reinterpret_cast<uint32_t*>(*reinterpret_cast<uintptr_t*>(ctx + 0x10) + 0x44);"
+  ],
+  [
+   "vm_main.cpp",
+   589,
+   ")",
+   "uint32_t n = *reinterpret_cast<uint32_t*>(*reinterpret_cast<uintptr_t*>(ctx + 0x10) + 0x44);"
+  ],
+  [
+   "vm_main.cpp",
+   863,
+   "skel",
+   "if (!ReadMem(skel + 0x44, n) || !ReadMem(skel + 0x50, hier) || !hier || !ReadMem(skel + 0x68, names) || !names) return si;"
+  ],
+  [
+   "vm_main.cpp",
+   1239,
+   "wskel",
+   "if (wfg && ReadMem(wfg + 0x28, wskel) && wskel) ReadMem(wskel + 0x44, nm);"
+  ]
+ ],
+ "320": [
+  [
+   "vm_main.cpp",
+   341,
+   "cam",
+   "std::memcpy(cq, reinterpret_cast<void*>(cam + 0x140), sizeof(cq));"
+  ],
+  [
+   "vm_main.cpp",
+   752,
+   "proc",
+   "std::memcpy(pq, reinterpret_cast<void*>(proc + 0x140), sizeof(pq));"
+  ]
+ ],
+ "352": [
+  [
+   "vm_main.cpp",
+   342,
+   "cam",
+   "std::memcpy(&fov, reinterpret_cast<void*>(cam + 0x160), sizeof(fov));"
+  ]
+ ],
+ "112": [
+  [
+   "vm_main.cpp",
+   419,
+   "ctx",
+   "auto* mats = ctx ? *reinterpret_cast<float**>(ctx + 0x70) : nullptr;"
+  ],
+  [
+   "vm_main.cpp",
+   536,
+   "ctx",
+   "auto* live = *reinterpret_cast<float**>(ctx + 0x70);"
+  ]
+ ],
+ "12128": [
+  [
+   "vm_main.cpp",
+   425,
+   "proc",
+   "uintptr_t ctl = *reinterpret_cast<uintptr_t*>(proc + 0x2F60), w = 0;"
+  ],
+  [
+   "vm_main.cpp",
+   439,
+   "proc",
+   "if (*reinterpret_cast<uintptr_t*>(proc + 12128)) {"
+  ]
+ ],
+ "448": [
+  [
+   "vm_main.cpp",
+   428,
+   "w",
+   "g_weaponFg = w ? *reinterpret_cast<uintptr_t*>(w + 0x1C0) : 0;"
+  ],
+  [
+   "vm_main.cpp",
+   469,
+   "player",
+   "uintptr_t fg = *reinterpret_cast<uintptr_t*>(player + 0x1C0);"
+  ],
+  [
+   "vm_main.cpp",
+   1151,
+   "proc",
+   "if (proc) ReadMem(proc + 0x1C0, fg);"
+  ]
+ ],
+ "12152": [
+  [
+   "vm_main.cpp",
+   440,
+   "proc",
+   "uintptr_t rc = *reinterpret_cast<uintptr_t*>(proc + 12152);"
+  ]
+ ],
+ "200": [
+  [
+   "vm_main.cpp",
+   496,
+   "ctx",
+   "uint64_t done = *reinterpret_cast<volatile uint32_t*>(ctx + 0xC8);"
+  ],
+  [
+   "vm_main.cpp",
+   508,
+   "ctx",
+   "uint64_t done = *reinterpret_cast<volatile uint32_t*>(ctx + 0xC8);"
+  ],
+  [
+   "vm_main.cpp",
+   540,
+   "ctx",
+   "uint32_t doneNow = *reinterpret_cast<volatile uint32_t*>(ctx + 0xC8);"
+  ]
+ ],
+ "464": [
+  [
+   "vm_main.cpp",
+   565,
+   "wfg",
+   "const float* wl = reinterpret_cast<const float*>(wfg + 0x1D0);"
+  ],
+  [
+   "vm_main.cpp",
+   586,
+   "wfg",
+   "const float* wl = reinterpret_cast<const float*>(wfg + 0x1D0);"
+  ],
+  [
+   "vm_main.cpp",
+   632,
+   "wfg",
+   "const float* wl = reinterpret_cast<const float*>(wfg + 0x1D0);"
+  ]
+ ],
+ "152": [
+  [
+   "vm_main.cpp",
+   825,
+   "p",
+   "if (!ReadMem(p + 152, a) || !a || !ReadMem(a, b) || !b || !ReadMem(b + 16, c) || !c || !ReadMem(c + 24, id)) return 0;"
+  ]
+ ],
+ "440": [
+  [
+   "vm_main.cpp",
+   835,
+   "p",
+   "if (!ReadMem(p + 440, ctl) || !ctl || !ReadMem(ctl + 32, n) || !ReadMem(ctl + 40, arr) || !arr || n > 64) return 0;"
+  ]
+ ],
+ "1600": [
+  [
+   "vm_main.cpp",
+   840,
+   "layer",
+   "if (!layer || !ReadMem(layer + 8, type) || type != 2 || !ReadMem(layer + 1600, has) || !has) return 0;"
+  ]
+ ],
+ "1592": [
+  [
+   "vm_main.cpp",
+   842,
+   "layer",
+   "if (!ReadMem(layer + 1592, a) || !a || !ReadMem(a, b) || !b || !ReadMem(b + 18, cnt) || !cnt || !ReadMem(b, c) || !c) return 0;"
+  ]
+ ],
+ "18": [
+  [
+   "vm_main.cpp",
+   842,
+   "b",
+   "if (!ReadMem(layer + 1592, a) || !a || !ReadMem(a, b) || !b || !ReadMem(b + 18, cnt) || !cnt || !ReadMem(b, c) || !c) return 0;"
+  ]
+ ],
+ "60": [
+  [
+   "vm_main.cpp",
+   864,
+   "hier",
+   "if (!ReadMem(hier + 0x10, nJ) || !ReadMem(hier + 0x16, nSeg) || !ReadMem(hier + 0x2C, oSeg) || !ReadMem(hier + 0x3C, oX)) return si;"
+  ]
+ ],
+ "232": [
+  [
+   "vm_main.cpp",
+   1176,
+   "fg",
+   "if (si && si->eye >= 0 && ReadMem(fg + 0xE8, locs) && locs && ReadMem(fg + 0xA0, valid) && valid &&"
+  ]
+ ],
+ "160": [
+  [
+   "vm_main.cpp",
+   1176,
+   "fg",
+   "if (si && si->eye >= 0 && ReadMem(fg + 0xE8, locs) && locs && ReadMem(fg + 0xA0, valid) && valid &&"
+  ]
+ ],
+ "272": [
+  [
+   "game_bridge.cpp",
+   25,
+   "at",
+   "auto own = Read<Vec3>(at), base = Read<Vec3>(at - 32);"
+  ]
+ ],
+ "12552": [
+  [
+   "fiber_hook.cpp",
+   849,
+   "p1",
+   "uintptr_t her = p1 ? *reinterpret_cast<uintptr_t*>(p1 + 0x3108) : 0;"
+  ]
+ ],
+ "336": [
+  [
+   "fiber_hook.cpp",
+   850,
+   "her",
+   "if (!her || !*reinterpret_cast<uintptr_t*>(her + 0x150)) return;"
+  ]
+ ],
+ "34": [
+  [
+   "game_bridge.cpp",
+   1923,
+   "info",
+   "info[34] |= 2;"
+  ]
+ ]
+}

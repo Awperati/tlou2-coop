@@ -1,0 +1,214 @@
+{
+ "Component+1": {
+  "feature": "second player",
+  "rules": [
+   [
+    "F",
+    "S",
+    "void __cdecl RailVehicleManagerImpl::PreProcessUpdate(void)",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl GestureTargetManager::TickSlot(int)",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "03a302d630e44647",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "3e2c7bb6f127e835",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "0f2f61e62edd091f",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "64fabca43fb34d03",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ]
+  ]
+ },
+ "Component+6": {
+  "feature": "enemies",
+  "rules": [
+   [
+    "F",
+    "N",
+    "0ba8f78afe46ef2d",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "370b2a1161b085ef",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "57ee1b92ffef3c3d",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "c7021bac96915809",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl NdActorViewer::OnResetActors(void)",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "83c1cef7e313bcea",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ]
+  ]
+ },
+ "Component+16": {
+  "feature": "hide story companion",
+  "rules": [
+   [
+    "F",
+    "S",
+    "void __cdecl Npc::ReleasePostPathCacheUnsafe(void)",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "a4ddff8f43b250fd",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "a5ddcaefa9349fd7",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "0f0d71c8a28db7df",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl ExploreSkill::OnExit(class Npc *)",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "52c8cf04dc3ded24",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ]
+  ]
+ },
+ "Component+19": {
+  "feature": "partner weapon",
+  "rules": [
+   [
+    "F",
+    "S",
+    "class Err __cdecl Human::PostInit(const class ProcessSpawnInfo &)",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "e05b8aa018651150",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "65f23bba4f449e25",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "78f7ee826873bf60",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "2085e5dc1b161355",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "eea2f54ff3583262",
+    "33 D2 8D 4A ?? E8 ?? ?? ?? ??",
+    "4",
+    "1"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+0x160f950	script native invoke
+0xb3c330	bump
+0x316c50	dialog (off)
+0x3172a0	dialog facts
+0x331a80	vox (off)
+0x1200770	checkpoint save
+0x105f4e0	checkpoint restart
+0x105f8f0	encounter restart
+0x1d4a120	demeanor forced
+0x1d51060	demeanor normal
+0x133ec60	user id
+0x8215e0	camera assist
+0xc5a3b0	camera pick
+0x1a4d870	level listener add
+0x1a4e210	level listener remove
+0xed9bf0	grab camera
+0xec4780	melee probes
+0x1589350	buttons taken
+0xa83f30	edge logout
+0x1b6f4d0	load request
+0xad61e0	player active update
+0x15b6c90	command group push
+0x15b6d70	command group pop
+0x88fbf0	pickup
+0xc6e800	clone aim dir
+0xc6f020	clone aim ray
+0x3921e0	send attack
+0x392070	post attack
+0xb7af30	handle attack
+0xb8d9a0	grenade release
+0xd1e150	throw launch
+0x156b280	print script (off)
+0x1240c70	print tty (off)
+0x1b1a020	camera locator
+0x158f710	controller copy
+0xc31230	clone facing
+0x1b6fb00	task update (phase)
+0xdb9840	vm post joint
+0x1698f20	vm eval segs
+0x1696c30	vm snapshot
+0x1376d40	vm rope
+0x1473ba0	vm camera set
+0xda8a80	get player (fiber)

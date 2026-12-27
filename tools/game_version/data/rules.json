@@ -1,0 +1,8764 @@
+{
+ "0x36a8658": {
+  "sec": ".data",
+  "file": "src/mod/dllmain.cpp",
+  "N": [],
+  "S": [],
+  "X": [],
+  "P": [],
+  "nX": 0,
+  "U": [
+   [
+    "E8 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 48 85 DB 74 74",
+    8
+   ]
+  ]
+ },
+ "0x9363e60": {
+  "sec": ".data",
+  "file": "src/mod/dllmain.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "GameLoading::MountCoreArchiveSync",
+     ""
+    ],
+    "8b5c0d",
+    515
+   ],
+   [
+    [
+     "S",
+     "GameLoading::MountCoreArchiveSync",
+     ""
+    ],
+    "895c0d",
+    515
+   ]
+  ],
+  "P": [],
+  "nX": 2,
+  "U": [
+   [
+    "00 00 00 74 2C 48 8B 15 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 8B 0D ?? ??",
+    8
+   ],
+   [
+    "?? 84 C0 74 07 48 FF 05 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 8B 0D ?? ??",
+    8
+   ],
+   [
+    "33 F6 41 8B FE 48 39 3D ?? ?? ?? ?? 76 6B 41 8B DE 4C 8D 3D ?? ?? ?? ??",
+    8
+   ]
+  ]
+ },
+ "0x9363e70": {
+  "sec": ".data",
+  "file": "src/mod/dllmain.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "GameLoading::MountCoreArchiveSync",
+     ""
+    ],
+    "8b5c0d2e2e2e2e4c8d05",
+    515
+   ]
+  ],
+  "P": [],
+  "nX": 1,
+  "U": [
+   [
+    "15 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 C1 E2 04 48",
+    8
+   ],
+   [
+    "76 6B 41 8B DE 4C 8D 3D ?? ?? ?? ?? 0F 1F 80 00 00 00 00 33 D2 4C 89 74",
+    8
+   ],
+   [
+    "0D ?? ?? ?? ?? 4C 8D 05 ?? ?? ?? ?? 48 8B D1 C7 44 24 28 00 00 00 00 48",
+    8
+   ]
+  ]
+ },
+ "0x3603788": {
+  "sec": ".data",
+  "file": "src/mod/dllmain.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "b2377dfdf6aa674a",
+     "load-level"
+    ],
+    "8b5c0d",
+    200
+   ],
+   [
+    [
+     "N",
+     "d17fef46a07e1183",
+     ""
+    ],
+    "5c0d",
+    42
+   ],
+   [
+    [
+     "N",
+     "55f1a25492a338b6",
+     ""
+    ],
+    "5c0d",
+    116
+   ],
+   [
+    [
+     "N",
+     "358ff2f12195dc3e",
+     ""
+    ],
+    "5c0d",
+    166
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NetGameManager::RemoveMaterialRemapActor(class StringId64,class StringId64)",
+     ""
+    ],
+    "5c0d",
+    196
+   ],
+   [
+    [
+     "N",
+     "df34bceb35756366",
+     ""
+    ],
+    "d2488b5c0d",
+    200
+   ],
+   [
+    [
+     "S",
+     "void __cdecl LevelMgr::Sync(bool)",
+     ""
+    ],
+    "90488b5c0d",
+    439
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ParticleRtManager::GameFrameUpdateBeforeParticles(void)",
+     ""
+    ],
+    "d0488b5c0d",
+    1238
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ParticleRtManager::GameFrameUpdateBeforeParticles(void)",
+     ""
+    ],
+    "5c24488b5c0d",
+    1238
+   ],
+   [
+    [
+     "S",
+     "void __cdecl BlockmeshMgr::OnLevelLoaded(class Level *)",
+     ""
+    ],
+    "040000488b5c0d",
+    1306
+   ],
+   [
+    [
+     "S",
+     "void __cdecl BlockmeshMgr::OnLevelLoaded(class Level *)",
+     ""
+    ],
+    "1b488bd3488b5c0d",
+    1306
+   ],
+   [
+    [
+     "S",
+     "void __cdecl BlockmeshMgr::OnLevelLoaded(class Level *)",
+     ""
+    ],
+    "00488bd3488b5c0d",
+    1306
+   ]
+  ],
+  "P": [],
+  "nX": 84,
+  "U": [
+   [
+    "06 48 89 58 18 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 83 C4 50 5B C3",
+    8
+   ],
+   [
+    "?? ?? ?? 41 B0 01 48 8B D0 80 60 22 FE 80 48 22 06 48 C7 40 18 00 00 00 00 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? BA 01 00 00 00 4C 8D 05 ?? ?? ?? ?? 48 8D 4C 24 20 E8 ?? ?? ?? ?? 48 8D 0D ?? ??",
+    28
+   ],
+   [
+    "06 48 89 48 18 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 80 3D ?? ?? ?? ?? 00",
+    8
+   ]
+  ]
+ },
+ "0x160f950": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 55 56 57 41 54 41 56 41 57 48 83 EC 40 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 4D 8B F1"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x1d91f80": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "647f3489f5a443d3",
+     "terminate"
+    ],
+    "5c0d2e2e2e2ee8",
+    183
+   ],
+   [
+    [
+     "N",
+     "df9e8bcc31e26eaa",
+     "npc-stop"
+    ],
+    "00488d5c0d2e2e2e2ee8",
+    282
+   ],
+   [
+    [
+     "N",
+     "df9e8bcc31e26eaa",
+     "npc-stop"
+    ],
+    "f0488d5c0d2e2e2e2ee8",
+    282
+   ],
+   [
+    [
+     "N",
+     "49d37f7a8fcd6250",
+     "signal"
+    ],
+    "5c0d2e2e2e2ee8",
+    321
+   ],
+   [
+    [
+     "N",
+     "552d9267bca02333",
+     "npc-fire-at-object"
+    ],
+    "5c0d2e2e2e2ee8",
+    402
+   ],
+   [
+    [
+     "N",
+     "e159784614e710fc",
+     "npc-set-script-mode"
+    ],
+    "00488d5c0d2e2e2e2ee8",
+    440
+   ],
+   [
+    [
+     "N",
+     "e159784614e710fc",
+     "npc-set-script-mode"
+    ],
+    "d8488d5c0d2e2e2e2ee8",
+    440
+   ],
+   [
+    [
+     "N",
+     "a0ea272cf6a4815e",
+     "wait"
+    ],
+    "e82e2e2e2e488d5c0d2e2e2e2ee8",
+    447
+   ],
+   [
+    [
+     "N",
+     "a0ea272cf6a4815e",
+     "wait"
+    ],
+    "d8488d5c0d2e2e2e2ee8",
+    447
+   ],
+   [
+    [
+     "N",
+     "a0ea272cf6a4815e",
+     "wait"
+    ],
+    "f0488d5c0d2e2e2e2ee8",
+    447
+   ],
+   [
+    [
+     "N",
+     "1f2bb62c96493b4c",
+     "npc-stop-and-face"
+    ],
+    "00488d5c0d2e2e2e2ee8",
+    648
+   ],
+   [
+    [
+     "N",
+     "1f2bb62c96493b4c",
+     "npc-stop-and-face"
+    ],
+    "f0488d5c0d2e2e2e2ee8",
+    648
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 83 EC 38 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? B9 05 00 00 00"
+   ]
+  ],
+  "nX": 282
+ },
+ "0xb3c330": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "4C 8B DC 55 57 41 56 41 57 49 8D 6B A9 48 81 EC ?? ?? ?? ?? 4C 8B 7D ?? 4D 8B F0 48 8B FA 48 85 D2 0F 84 ?? ?? ?? ?? 44 8B 0D ?? ?? ?? ?? 48 8B 42 40 45 8B C1 49 C1 E8 06 41 83 E1 3F 49 89 5B 20 33 DB C4 A2 B3 F7 44 C0 28 A8 01 0F 84 ?? ?? ?? ?? 48 8B 41 08 49 89 73 D8 8B F3 48 85 C0 74 21 8B 49 10 85 C9 74 1A 48 8B 40 08 48 85 C0 74 11 39 88 ?? ?? ?? ?? 75 09 90 48 8B F0 C6 40 32 01 90 48 8B 06"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x316c50": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [
+   "void __cdecl DialogManager::RequestDialog(class StringId64,int,const class StringId64 [],const class FactDictionary *,const class ConversationHandle &,struct VoxCallbackContext *,unsigned char)"
+  ],
+  "X": [
+   [
+    [
+     "N",
+     "11d6e854919c004d",
+     "request-dialog"
+    ],
+    "c8e8",
+    424
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 48 89 74 24 ?? 48 89 7C 24 ?? 55 41 54 41 55 41 56 41 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 4D 8B E9 45 8B F0"
+   ]
+  ],
+  "nX": 1
+ },
+ "0x3172a0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [
+   "struct RequestedDialog *__cdecl VoxRequestQueue::AllocRequest<struct RequestedDialog>(void)"
+  ],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl DialogManager::RequestDialog(class StringId64,const class FactDictionary &,const class ConversationHandle &,struct VoxCallbackContext *,unsigned char)",
+     ""
+    ],
+    "cfe8",
+    319
+   ],
+   [
+    [
+     "S",
+     "void __cdecl DialogManager::RequestDialog(class StringId64,int,const class StringId64 [],const class FactDictionary *,const class ConversationHandle &,struct VoxCallbackContext *,unsigned char)",
+     ""
+    ],
+    "48e8",
+    547
+   ],
+   [
+    [
+     "S",
+     "void __cdecl DialogManager::RequestDialog(class StringId64,int,const class StringId64 [],const class StringId64 [],const class FactDictionary *,const class ConversationHandle &,struct VoxCallbackContext *,unsigned char)",
+     ""
+    ],
+    "48e8",
+    560
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? C5 F8 29 B4 24 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 4D 8B E1"
+   ]
+  ],
+  "nX": 3
+ },
+ "0x12432f0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl NotifyEnterLeglessState(class StringId64)",
+     ""
+    ],
+    "d94c8d5c0d2e2e2e2e41b85c24000000488d152e2e2e2e488d5c0d2e2e2e2ee8",
+    87
+   ],
+   [
+    [
+     "S",
+     "void __cdecl AiEncounterKnowledge::NotifyDeadBodyDiscovered(void)",
+     ""
+    ],
+    "404c8d5c0d2e2e2e2e41b846040000488d152e2e2e2e488bcfe8",
+    96
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NotifyExitLeglessState(class StringId64)",
+     ""
+    ],
+    "00488d152e2e2e2e488d5c0d2e2e2e2ee8",
+    102
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ScentGenerator::Reset(void)",
+     ""
+    ],
+    "00488d152e2e2e2e488bcfe8",
+    108
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl CrashTheGameReadDeadlockFunc(class DMENU::Item &,enum DMENU::Message)",
+     ""
+    ],
+    "fa5c0a0000488d152e2e2e2e488d4c5c245c20e8",
+    111
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl CrashTheGameWriteDeadlockFunc(class DMENU::Item &,enum DMENU::Message)",
+     ""
+    ],
+    "085c0b0000488d152e2e2e2e488d4c5c245c20e8",
+    111
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ProcessBackpack::SetIsVisible(bool)",
+     ""
+    ],
+    "004c8d5c0d2e2e2e2e41b801010000488d152e2e2e2e488bcee8",
+    113
+   ],
+   [
+    [
+     "S",
+     "void __cdecl VehicleDeathHintMgr::Register(class VehicleDeathHint *)",
+     ""
+    ],
+    "d94c8d5c0d2e2e2e2e41b81c000000488d152e2e2e2e488d5c0d2e2e2e2ee8",
+    150
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Npc::ReleasePostPathCache(void)",
+     ""
+    ],
+    "77e8",
+    152
+   ],
+   [
+    [
+     "S",
+     "void __cdecl AiPostInfoMgr::ResetExposure(void)",
+     ""
+    ],
+    "00488d152e2e2e2e488bcee8",
+    170
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PostRaycaster::Reset(void)",
+     ""
+    ],
+    "77e8",
+    170
+   ],
+   [
+    [
+     "S",
+     "void __cdecl AiLogicControl::ClearControl(enum AiLogicControl::LogicPriority,class StringId64,const char *,unsigned int,const char *)",
+     ""
+    ],
+    "77e8",
+    174
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 30 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 33 FF 48 BE ?? ?? ?? ?? 00 00 00 80"
+   ]
+  ],
+  "nX": 296
+ },
+ "0x1243a50": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl NotifyEnterLeglessState(class StringId64)",
+     ""
+    ],
+    "1d2e2e2e2e4c8d5c0d2e2e2e2e41b85c24000000488d152e2e2e2e488d5c0d2e2e2e2ee8",
+    87
+   ],
+   [
+    [
+     "S",
+     "void __cdecl AiEncounterKnowledge::NotifyDeadBodyDiscovered(void)",
+     ""
+    ],
+    "1d4c8d5c0d2e2e2e2e41b846040000488d152e2e2e2e488bcfe8",
+    96
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NotifyExitLeglessState(class StringId64)",
+     ""
+    ],
+    "5c2d488d152e2e2e2e488d5c0d2e2e2e2ee8",
+    102
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ScentGenerator::Reset(void)",
+     ""
+    ],
+    "5c2e488d152e2e2e2e488bcfe8",
+    108
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ProcessBackpack::SetIsVisible(bool)",
+     ""
+    ],
+    "1d4c8d5c0d2e2e2e2e41b801010000488d152e2e2e2e488bcee8",
+    113
+   ],
+   [
+    [
+     "S",
+     "void __cdecl VehicleDeathHintMgr::Register(class VehicleDeathHint *)",
+     ""
+    ],
+    "052e2e2e2e4c8d5c0d2e2e2e2e41b81c000000488d152e2e2e2e488d5c0d2e2e2e2ee8",
+    150
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Npc::ReleasePostPathCache(void)",
+     ""
+    ],
+    "cfe8",
+    152
+   ],
+   [
+    [
+     "S",
+     "void __cdecl AiPostInfoMgr::ResetExposure(void)",
+     ""
+    ],
+    "75488d152e2e2e2e488bcee8",
+    170
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PostRaycaster::Reset(void)",
+     ""
+    ],
+    "cbe8",
+    170
+   ],
+   [
+    [
+     "S",
+     "void __cdecl AiLogicControl::ClearControl(enum AiLogicControl::LogicPriority,class StringId64,const char *,unsigned int,const char *)",
+     ""
+    ],
+    "cde8",
+    174
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ScentGenerator::Init(class TypedProcessHandle<class NdGameObject const >,class TTimeDelta<__int64,1288490188800>)",
+     ""
+    ],
+    "1e488d152e2e2e2e488bcde8",
+    175
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NpcManager::RegisterExploreLookAtPoint(const class EntitySpawner &)",
+     ""
+    ],
+    "1d4c8d5c0d2e2e2e2e41b85c7c030000488d152e2e2e2e488bcee8",
+    177
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "40 55 56 48 83 EC 38 33 ED 90 48 87 29"
+   ]
+  ],
+  "nX": 317
+ },
+ "0x2b049e0": {
+  "sec": ".rdata",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl DialogManager::RequestDialog(class StringId64,const class FactDictionary &,const class ConversationHandle &,struct VoxCallbackContext *,unsigned char)",
+     ""
+    ],
+    "8d5c2d",
+    319
+   ],
+   [
+    [
+     "S",
+     "void __cdecl DialogManager::DetermineValidSpeakers(class ConversationHandle &,const struct DC::VoxRemapOptions &,const class FactDictionary &)",
+     ""
+    ],
+    "8b15",
+    472
+   ],
+   [
+    [
+     "S",
+     "void __cdecl DialogManager::DetermineValidSpeakers(class ConversationHandle &,const struct DC::VoxRemapOptions &,const class FactDictionary &)",
+     ""
+    ],
+    "25",
+    472
+   ],
+   [
+    [
+     "S",
+     "void __cdecl DialogManager::RequestDialog(class StringId64,int,const class StringId64 [],const class FactDictionary *,const class ConversationHandle &,struct VoxCallbackContext *,unsigned char)",
+     ""
+    ],
+    "e82e2e2e2e488d5c0d",
+    547
+   ],
+   [
+    [
+     "S",
+     "const class FactDictionary *__cdecl DialogManager::GetNextSpeakerContext(const struct DC::FactKeySpec &,const class FactDictionary *)",
+     ""
+    ],
+    "db488d5c2d",
+    608
+   ],
+   [
+    [
+     "S",
+     "const class FactDictionary *__cdecl DialogManager::GetNextSpeakerContext(const struct DC::FactKeySpec &,const class FactDictionary *)",
+     ""
+    ],
+    "fe488d5c2d",
+    608
+   ],
+   [
+    [
+     "S",
+     "void __cdecl DialogManager::PlayNextDialog(const class ConversationHandle &,const struct DC::VoxLinkDef &,const class FactDictionary *,bool,struct VoxCallbackContext *)",
+     ""
+    ],
+    "f8488d15",
+    1163
+   ],
+   [
+    [
+     "N",
+     "82b5b9a19af41a0c",
+     ""
+    ],
+    "004c8d3d",
+    1981
+   ],
+   [
+    [
+     "S",
+     "void __cdecl VoxController::OnVoxStart(const struct VoxParams &,class ConversationHandle,const class FactDictionary *)",
+     ""
+    ],
+    "4c07000000488b05",
+    2217
+   ]
+  ],
+  "P": [],
+  "nX": 9,
+  "U": [
+   [
+    "24 30 49 8B 38 48 8D 05 ?? ?? ?? ?? 48 63 EA 48 8B F1 48 8B 1C E8 48 85",
+    8
+   ],
+   [
+    "E8 ?? ?? ?? ?? 48 8B 15 ?? ?? ?? ?? 49 8B CE E8 ?? ?? ?? ?? 48 83 7B 18",
+    8
+   ],
+   [
+    "48 3B F8 74 73 4C 8D 25 ?? ?? ?? ?? 48 8D 2D ?? ?? ?? ?? 0F 1F 40 00 48",
+    8
+   ]
+  ]
+ },
+ "0x313fb0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "int __cdecl VoxRequestQueue::CountExistingRequests(class StringId64,enum VoxRequestQueue::Type,const class NdGameObject *,__int64)",
+     ""
+    ],
+    "c9e8",
+    473
+   ],
+   [
+    [
+     "S",
+     "struct RequestedDialog *__cdecl VoxRequestQueue::AllocRequest<struct RequestedDialog>(void)",
+     ""
+    ],
+    "e82e2e2e2e33d28d4a0ee82e2e2e2e498bd733c9e8",
+    1286
+   ],
+   [
+    [
+     "S",
+     "struct RequestedDialog *__cdecl VoxRequestQueue::AllocRequest<struct RequestedDialog>(void)",
+     ""
+    ],
+    "f833d28d4a0ee82e2e2e2e498bd7b901000000e8",
+    1286
+   ],
+   [
+    [
+     "S",
+     "struct RequestedDialog *__cdecl VoxRequestQueue::AllocRequest<struct RequestedDialog>(void)",
+     ""
+    ],
+    "e92e2e2e2e33d28d4a0ee82e2e2e2e498bd733c9e8",
+    1286
+   ],
+   [
+    [
+     "S",
+     "struct RequestedDialog *__cdecl VoxRequestQueue::AllocRequest<struct RequestedDialog>(void)",
+     ""
+    ],
+    "e82e2e2e2e33d28d4a0ee82e2e2e2e498bd7b901000000e8",
+    1286
+   ],
+   [
+    [
+     "S",
+     "void __cdecl VoxRequestQueue::ProcessAllRequests(void)",
+     ""
+    ],
+    "c9e8",
+    1578
+   ],
+   [
+    [
+     "S",
+     "void __cdecl VoxController::OnVoxStart(const struct VoxParams &,class ConversationHandle,const class FactDictionary *)",
+     ""
+    ],
+    "d533c9e8",
+    2217
+   ],
+   [
+    [
+     "S",
+     "void __cdecl VoxController::OnVoxStart(const struct VoxParams &,class ConversationHandle,const class FactDictionary *)",
+     ""
+    ],
+    "01e8",
+    2217
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC 50 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F2 48 63 D9"
+   ]
+  ],
+  "nX": 8
+ },
+ "0x331a80": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [
+   "struct RequestedVox *__cdecl VoxRequestQueue::AllocRequest<struct RequestedVox>(void)"
+  ],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 4C 8B F2"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x1200770": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [
+   "GameSave::RememberCheckpoint",
+   "pActivatingSubnode",
+   "ActivateContinueAndRememberCheckpoint called with null subnode!"
+  ],
+  "X": [
+   [
+    [
+     "S",
+     "GameSave::ActivateContinueAndRememberCheckpoint",
+     ""
+    ],
+    "c5488bd3498bcee8",
+    1281
+   ],
+   [
+    [
+     "S",
+     "no-trapdoor",
+     ""
+    ],
+    "c6e8",
+    1764
+   ],
+   [
+    [
+     "S",
+     "no-trapdoor",
+     ""
+    ],
+    "c0e8",
+    1764
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 55 56 57 41 54 41 55 41 56 41 57 48 81 EC ?? ?? ?? ?? C5 F8 29 B4 24 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 4D 8B E9 4D 63 F0"
+   ]
+  ],
+  "nX": 3
+ },
+ "0x105f4e0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [
+   "bool __cdecl GameRestartCheckpoint(bool,bool)",
+   "restart-checkpoint",
+   "GameRestartCheckpoint"
+  ],
+  "X": [
+   [
+    [
+     "N",
+     "c93d4f2ced56054c",
+     "task-restart-from-continue"
+    ],
+    "e8",
+    34
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Menu2::RootGame::EventHandlerMessageBox(class Event &)",
+     ""
+    ],
+    "1e000033d233c9e8",
+    8491
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Menu2::RootGame::EventHandlerMessageBox(class Event &)",
+     ""
+    ],
+    "5c0933d233c9e8",
+    8491
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Menu2::RootGame::EventHandlerMessageBox(class Event &)",
+     ""
+    ],
+    "d2b101e8",
+    8491
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Menu2::RootGame::EventHandlerMessageBox(class Event &)",
+     ""
+    ],
+    "c8e82e2e2e2e33d233c9e8",
+    8491
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 7C 24 ?? 55 41 56 41 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 0F B6 FA"
+   ]
+  ],
+  "nX": 5
+ },
+ "0x105f8f0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [
+   "bool __cdecl GameRestartEncounter(bool,bool)",
+   "restart-encounter"
+  ],
+  "X": [
+   [
+    [
+     "N",
+     "2a923d818b2ff9fd",
+     "task-restart-encounter"
+    ],
+    "e8",
+    34
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Menu2::RootGame::EventHandlerMessageBox(class Event &)",
+     ""
+    ],
+    "5c0b33d233c9e8",
+    8491
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Menu2::RootGame::EventHandlerMessageBox(class Event &)",
+     ""
+    ],
+    "052e2e2e2e0133d233c9e8",
+    8491
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 55 57 41 56 48 81 EC ?? ?? ?? ?? 0F B6 E9"
+   ]
+  ],
+  "nX": 3
+ },
+ "0x1d4a120": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "dbb398035f3da90a",
+     "npc-set-demeanor"
+    ],
+    "07e8",
+    289
+   ],
+   [
+    [
+     "S",
+     "void __cdecl BehaviorInfectedMeleeApproach::Start(void)",
+     ""
+    ],
+    "cbe8",
+    391
+   ],
+   [
+    [
+     "S",
+     "void __cdecl AiFullBodyScriptController::HookFadeOutLayer(void)",
+     ""
+    ],
+    "0e41b8ffffffff488bcfe8",
+    1502
+   ],
+   [
+    [
+     "S",
+     "void __cdecl AiFullBodyScriptController::HookFadeOutLayer(void)",
+     ""
+    ],
+    "0400000041b8ffffffff488bcfe8",
+    1502
+   ],
+   [
+    [
+     "S",
+     "void __cdecl AiFullBodyScriptController::HookFadeOutLayer(void)",
+     ""
+    ],
+    "0300000041b8ffffffff488bcfe8",
+    1502
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl AiPerformanceController::ExecuteNextPerformanceStage(void)",
+     ""
+    ],
+    "10488bcee8",
+    1700
+   ],
+   [
+    [
+     "S",
+     "void __cdecl VehicleCtrl::UpdateExitAction(void)",
+     ""
+    ],
+    "ff488bcbe8",
+    1920
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl AiHitController::TakeHitInternal(const struct HitDescription *,class ProcessMeleeAction *&,class Npc *&)",
+     ""
+    ],
+    "ff498bcfe8",
+    4427
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "40 53 55 57 48 83 EC 40 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 63 DA"
+   ]
+  ],
+  "nX": 8
+ },
+ "0x1d51060": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "dbb398035f3da90a",
+     "npc-set-demeanor"
+    ],
+    "05e8",
+    289
+   ],
+   [
+    [
+     "S",
+     "void __cdecl DogPanicSkill::OnEnter(class Npc *,const unsigned __int64)",
+     ""
+    ],
+    "ffe8",
+    104
+   ],
+   [
+    [
+     "S",
+     "void __cdecl AvoidVehicleSkill::OnEnter(class Npc *,const unsigned __int64)",
+     ""
+    ],
+    "cbe8",
+    132
+   ],
+   [
+    [
+     "S",
+     "void __cdecl AdvanceSkill::OnExit(class Npc *)",
+     ""
+    ],
+    "ffff488bcfe8",
+    134
+   ],
+   [
+    [
+     "S",
+     "void __cdecl SearchSkill::OnExit(class Npc *)",
+     ""
+    ],
+    "ffff488bcfe8",
+    149
+   ],
+   [
+    [
+     "S",
+     "void __cdecl CombatSkill::OnExit(class Npc *)",
+     ""
+    ],
+    "ffff488bcbe8",
+    159
+   ],
+   [
+    [
+     "S",
+     "void __cdecl MeleeSkill::SurpriseAtTargetInProneSpace::OnEnter(void)",
+     ""
+    ],
+    "68488bcee8",
+    160
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Npc::SkillWaitOnDemeanor(class Demeanor)",
+     ""
+    ],
+    "ff488bcee8",
+    185
+   ],
+   [
+    [
+     "S",
+     "void __cdecl MeleeSkill::OnExit(class Npc *)",
+     ""
+    ],
+    "ff488bcbe8",
+    194
+   ],
+   [
+    [
+     "S",
+     "void __cdecl MeleeSkill::Melee::OnEnter(void)",
+     ""
+    ],
+    "ff488bcbe8",
+    202
+   ],
+   [
+    [
+     "S",
+     "void __cdecl SurpriseSkill::OnEnter(class Npc *,const unsigned __int64)",
+     ""
+    ],
+    "cfe8",
+    220
+   ],
+   [
+    [
+     "S",
+     "void __cdecl SneakSkill::OnExit(class Npc *)",
+     ""
+    ],
+    "ffff488bcfe8",
+    271
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "40 53 55 57 48 83 EC 30 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 63 DA"
+   ]
+  ],
+  "nX": 46
+ },
+ "0x133ec60": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [
+   "Process::SetUserId",
+   "userFullId != INVALID_STRING_ID_64"
+  ],
+  "X": [
+   [
+    [
+     "N",
+     "c1c8e0f3616e9060",
+     ""
+    ],
+    "cfe8",
+    254
+   ],
+   [
+    [
+     "S",
+     "class Err __cdecl ParticleMultiSpawner::Init(const class ProcessSpawnInfo &)",
+     ""
+    ],
+    "cee8",
+    1471
+   ],
+   [
+    [
+     "S",
+     "class Err __cdecl Npc::PostInit(const class ProcessSpawnInfo &)",
+     ""
+    ],
+    "000000488bcee8",
+    2990
+   ],
+   [
+    [
+     "S",
+     "class Err __cdecl Player::Init(const class ProcessSpawnInfo &)",
+     ""
+    ],
+    "448bc7488bd0498bcee8",
+    10678
+   ],
+   [
+    [
+     "S",
+     "class Err __cdecl Player::Init(const class ProcessSpawnInfo &)",
+     ""
+    ],
+    "c7498bcee8",
+    10678
+   ],
+   [
+    [
+     "S",
+     "class Err __cdecl Npc::Init(const class ProcessSpawnInfo &)",
+     ""
+    ],
+    "30050000498bcee8",
+    13917
+   ],
+   [
+    [
+     "S",
+     "process-armor-%d",
+     ""
+    ],
+    "10e8",
+    702
+   ],
+   [
+    [
+     "S",
+     "-npc-group",
+     ""
+    ],
+    "48488bc8e8",
+    827
+   ],
+   [
+    [
+     "S",
+     "NetEventSyncNpcSpawn::Execute",
+     ""
+    ],
+    "5618e8",
+    899
+   ],
+   [
+    [
+     "S",
+     "CinematicProcess::Init",
+     ""
+    ],
+    "10488bcee8",
+    1320
+   ],
+   [
+    [
+     "S",
+     "TurretBrain::Init",
+     ""
+    ],
+    "10498bcee8",
+    2046
+   ],
+   [
+    [
+     "S",
+     "NetEventAddDroppedInteractable::Execute",
+     ""
+    ],
+    "5c20488bc8e8",
+    2159
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "40 53 56 57 41 56 48 83 EC 48 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 89 6C 24 ??"
+   ]
+  ],
+  "nX": 17
+ },
+ "0x8215e0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [
+   "void __cdecl CameraControlStrafe::UpdateCameraAssist(const class Player *,int,const struct CameraInstanceInfo &,struct CameraJoypad &,const struct DC::CameraStrafeSettings *,float &)"
+  ],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 8B C4 48 89 58 20 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? C5 F8 29 70 B8 C5 F8 29 78 A8 C5 78 29 40 98 C5 78 29 48 88 C5 78 29 90 ?? ?? ?? ?? C5 78 29 98 ?? ?? ?? ?? C5 78 29 A0 ?? ?? ?? ?? C5 78 29 A8 ?? ?? ?? ?? C5 78 29 B0 ?? ?? ?? ?? C5 78 29 B8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 4C 89 4D ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xed9bf0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 56 57 41 56 48 81 EC ?? ?? ?? ?? C5 F8 29 7C 24 ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xed9770": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "bb99a7603984e421",
+     ""
+    ],
+    "c8e8",
+    218
+   ],
+   [
+    [
+     "N",
+     "bb99a7603984e421",
+     ""
+    ],
+    "d0488bcfe8",
+    218
+   ],
+   [
+    [
+     "N",
+     "abef49ff4d83e347",
+     ""
+    ],
+    "c8e8",
+    276
+   ],
+   [
+    [
+     "N",
+     "4a270a50d48bdae3",
+     ""
+    ],
+    "c8e8",
+    276
+   ],
+   [
+    [
+     "N",
+     "4a2a6e206d9338cc",
+     ""
+    ],
+    "c8e8",
+    503
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Player::PreUpdateCameraAnimation(void)",
+     ""
+    ],
+    "d5488bc8e8",
+    564
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NpcMeleeManager::UpdatePathPenaltySegments(void)",
+     ""
+    ],
+    "d3488bcfe8",
+    985
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NpcMeleeManager::UpdatePathPenaltySegments(void)",
+     ""
+    ],
+    "d6488bcfe8",
+    985
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NetCharacter::PostAnimUpdate_Async(void)",
+     ""
+    ],
+    "d6488bc8e8",
+    2923
+   ],
+   [
+    [
+     "S",
+     "const class SMath::Point __cdecl GameCharacter::AdjustToOtherCharacters(const class SMath::Point &,const class SMath::Point &,const class SMath::Scalar &,bool *,bool,bool) const",
+     ""
+    ],
+    "d7488bc8e8",
+    3603
+   ],
+   [
+    [
+     "S",
+     "const class SMath::Point __cdecl GameCharacter::AdjustToOtherCharacters(const class SMath::Point &,const class SMath::Point &,const class SMath::Scalar &,bool *,bool,bool) const",
+     ""
+    ],
+    "d6488bcbe8",
+    3603
+   ],
+   [
+    [
+     "S",
+     "void __cdecl BuddyCombatLogic::UpdateThreatKnowledge(class Npc *)",
+     ""
+    ],
+    "d4488bc8e8",
+    3954
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 48 8B F2 48 8D B9 ?? ?? ?? ?? 48 8B E9"
+   ]
+  ],
+  "nX": 18
+ },
+ "0xedb730": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "ProcessExplosion::Active::Update",
+     ""
+    ],
+    "2f488bc8e8",
+    9677
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 33 DB 48 8D B9 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 1
+ },
+ "0xec4790": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 56 B8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ?? 48 33 C4"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xec4780": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 8B 89 ?? ?? ?? ?? 48 8B 01 48 FF 60 10 CC CC 40 56"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xda5c30": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "fc269b6908029fbe",
+     ""
+    ],
+    "00e8",
+    265
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PostRenderUpdateAfterHavokStep(unsigned __int64)",
+     ""
+    ],
+    "cbe8",
+    364
+   ],
+   [
+    [
+     "S",
+     "void __cdecl CameraControlStrafe::KickAimTargetPointJob(const class SMath::Point &,const class SMath::Vector &)",
+     ""
+    ],
+    "010000e8",
+    540
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl CameraControlZoom::IsEquivalentTo(const struct CameraStartInfo &) const",
+     ""
+    ],
+    "00e8",
+    643
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NetGameManager::KickVisibilityJob(void)",
+     ""
+    ],
+    "418bcfe8",
+    655
+   ],
+   [
+    [
+     "S",
+     "struct ZoomCameraSettingsInfo __cdecl GetZoomCameraSettingsId(enum ICameraControlZoom::EOffsetType,class TypedProcessHandle<class ProcessWeaponBase const >,int,enum Player::GunSide,const class FactDictionary *)",
+     ""
+    ],
+    "5c2a8bcee8",
+    691
+   ],
+   [
+    [
+     "S",
+     "struct ZoomCameraSettingsInfo __cdecl GetZoomCameraSettingsId(enum ICameraControlZoom::EOffsetType,class TypedProcessHandle<class ProcessWeaponBase const >,int,enum Player::GunSide,const class FactDictionary *)",
+     ""
+    ],
+    "6b8bcee8",
+    691
+   ],
+   [
+    [
+     "S",
+     "void __cdecl CameraControlZoom::KickAimTargetPointJob(const class SMath::Point &,const class SMath::Vector &)",
+     ""
+    ],
+    "010000e8",
+    706
+   ],
+   [
+    [
+     "S",
+     "void __cdecl FreeRopeTargetFinder::KickArcProbe(class HavokSphereCastJob &,const class SMath::Point &,const class SMath::Vector &,const class CollideFilter &,float *)",
+     ""
+    ],
+    "f2e8",
+    780
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl LedgeCollisionProbe::Gather(int)",
+     ""
+    ],
+    "77e8",
+    921
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NpcManager::PostCharacterBucketUpdate_Async(void)",
+     ""
+    ],
+    "4e8bcfe8",
+    1396
+   ],
+   [
+    [
+     "S",
+     "void __cdecl CameraUpdate(unsigned __int64)",
+     ""
+    ],
+    "cbe8",
+    1493
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 83 EC 18 48 63 C1 48 8D 0D ?? ?? ?? ?? 48 03 C0 C5 F8 10 04 C1 C4 E1 F9 7E C0 C5 F8 11 04 24 48 85 C0 74 24"
+   ]
+  ],
+  "nX": 45
+ },
+ "0x412bc10": {
+  "sec": ".data",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [],
+  "P": [],
+  "nX": 0,
+  "U": []
+ },
+ "0x412bdcc": {
+  "sec": ".data",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [],
+  "P": [],
+  "nX": 0,
+  "U": [
+   [
+    "53 48 83 EC 20 44 8B 0D ?? ?? ?? ?? 33 DB 45 85 C9 0F 84 91 00 00 00",
+    8
+   ]
+  ]
+ },
+ "0x1589350": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [
+   "Joypad::GetDisabledButtonsForCommand",
+   "pCommand->m_inputButtons && ((pCommand->m_inputButtons->m_count == pCommand->m_inputs->m_count) || (pCommand->m_inputButtons->m_count <= pCommand->m_inputs->m_count * 2))"
+  ],
+  "X": [
+   [
+    [
+     "S",
+     "Joypad::IsHoldButtonCommandHeld",
+     ""
+    ],
+    "70e8",
+    478
+   ],
+   [
+    [
+     "S",
+     "Joypad::IsButtonCommandActiveInternal",
+     ""
+    ],
+    "cfe8",
+    1992
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "40 53 56 57 41 56 41 57 48 83 EC 40 33 F6"
+   ]
+  ],
+  "nX": 2
+ },
+ "0x126cc80": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "c26860d6ce48d234",
+     "unpause-game-clock"
+    ],
+    "01e8",
+    43
+   ],
+   [
+    [
+     "N",
+     "50116518a08a5be0",
+     "kill-all-attachables"
+    ],
+    "f98d4a13e8",
+    140
+   ],
+   [
+    [
+     "N",
+     "50116518a08a5be0",
+     "kill-all-attachables"
+    ],
+    "f98d4a13e82e2e2e2e33d2488bd88d4a13e8",
+    140
+   ],
+   [
+    [
+     "N",
+     "50116518a08a5be0",
+     "kill-all-attachables"
+    ],
+    "d28d4a13e8",
+    140
+   ],
+   [
+    [
+     "N",
+     "50116518a08a5be0",
+     "kill-all-attachables"
+    ],
+    "d28d4a13e82e2e2e2e33d2488bd88d4a13e8",
+    140
+   ],
+   [
+    [
+     "N",
+     "d79f34a9efcadda5",
+     "npc-kill"
+    ],
+    "10e8",
+    153
+   ],
+   [
+    [
+     "N",
+     "f1ed29512d936992",
+     "game-paused?"
+    ],
+    "cbe8",
+    177
+   ],
+   [
+    [
+     "N",
+     "45d5932d73f377c2",
+     "npc-alive?"
+    ],
+    "0fe8",
+    185
+   ],
+   [
+    [
+     "N",
+     "09589196ac1b02c7",
+     "is-level-loaded?"
+    ],
+    "06e8",
+    197
+   ],
+   [
+    [
+     "N",
+     "6267d8c774c05248",
+     "set-nav-mesh-enable-by-level"
+    ],
+    "0fe8",
+    229
+   ],
+   [
+    [
+     "N",
+     "554263491bcfed96",
+     "pause-game-clock"
+    ],
+    "01e8",
+    265
+   ],
+   [
+    [
+     "N",
+     "c2c2e91647f6d9a1",
+     "debug-break"
+    ],
+    "4a01e8",
+    322
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "8B C1 48 8D 0D ?? ?? ?? ?? 48 8B 04 C1 C3 CC CC 44 8B C9"
+   ]
+  ],
+  "nX": 5576
+ },
+ "0xc5a3b0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 55 56 57 48 83 EC 60 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B 69 08"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x1a4d870": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl ParticleManager::Init(void)",
+     ""
+    ],
+    "210600488bc8e8",
+    3145
+   ],
+   [
+    [
+     "S",
+     "ToggleWireframe",
+     ""
+    ],
+    "38488bc8e8",
+    567
+   ],
+   [
+    [
+     "S",
+     "BlockmeshMgr::Init",
+     ""
+    ],
+    "08488bc8e8",
+    1176
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "4C 8D 42 08 33 C0 4D 85 C0 48 0F 44 D0 48 8D 81 ?? ?? ?? ?? 49 89 10 49 89 50 08 48 8B 48 08 49 89 40 08 49 89 08 48 89 51 10 49 8B 40 08 48 89 50 08 C3 CC CC CC CC CC CC CC CC CC CC CC CC CC 48 89 5C 24 ?? 4C 8B 49 08"
+   ]
+  ],
+  "nX": 3
+ },
+ "0x1a4e210": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 8B 4A 08 48 8B 42 10 48 89 41 10 48 8B 42 08 48 8B 4A 10 48 89 41 08 33 C0 48 89 42 10 48 89 42 08 C3 CC CC CC CC CC CC CC CC CC CC CC CC CC 48 8B C4"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xa83f30": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [
+   "void __cdecl NearbyEdgeMgr::NotifyFeatureDbLogout(const class FeatureDb *)"
+  ],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 30 48 8B FA 48 8B D9 83 7A 08 00"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x1c129d0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl PlayerWaterController::KickAsyncWaterQueries(void)",
+     ""
+    ],
+    "d9e8",
+    139
+   ],
+   [
+    [
+     "S",
+     "class Err __cdecl PlayerArrowPullController::Init(const struct SubsystemSpawnInfo &)",
+     ""
+    ],
+    "00e82e2e2e2e488bcee8",
+    232
+   ],
+   [
+    [
+     "S",
+     "class Err __cdecl PlayerArrowPullController::Init(const struct SubsystemSpawnInfo &)",
+     ""
+    ],
+    "c0e82e2e2e2e488bcee8",
+    232
+   ],
+   [
+    [
+     "S",
+     "class Err __cdecl PlayerDoorController::Init(const struct SubsystemSpawnInfo &)",
+     ""
+    ],
+    "00e82e2e2e2e488bcee8",
+    232
+   ],
+   [
+    [
+     "S",
+     "class Err __cdecl PlayerDoorController::Init(const struct SubsystemSpawnInfo &)",
+     ""
+    ],
+    "c0e82e2e2e2e488bcee8",
+    232
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PlayerMountHorseAnimAction::InstancePrepare(const struct DC::AnimState *,struct FadeToStateParams *)",
+     ""
+    ],
+    "41e8",
+    321
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PlayerMountHorseAnimAction::InstancePrepare(const struct DC::AnimState *,struct FadeToStateParams *)",
+     ""
+    ],
+    "cfe8",
+    321
+   ],
+   [
+    [
+     "S",
+     "void __cdecl CharacterLadder::SetCurrentEdge(struct EdgeInfo,enum ArmIndex)",
+     ""
+    ],
+    "f1e8",
+    343
+   ],
+   [
+    [
+     "S",
+     "void __cdecl CharacterProne::InstanceCreate(class AnimStateInstance *)",
+     ""
+    ],
+    "f9e8",
+    363
+   ],
+   [
+    [
+     "S",
+     "void __cdecl CharacterLadderMove::InstanceCreate(class AnimStateInstance *)",
+     ""
+    ],
+    "cee8",
+    372
+   ],
+   [
+    [
+     "S",
+     "void __cdecl CharacterLedgeClimbUpIk::InstanceIkFunc(const class AnimStateInstance *,struct AnimPluginContext *,const struct AnimSnapshotNodeSubsystemIK::SubsystemIkPluginParams *)",
+     ""
+    ],
+    "08010000e8",
+    372
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PlayerWaterController::UpdateDispWaterQueryRegular(void)",
+     ""
+    ],
+    "f0e8",
+    440
+   ]
+  ],
+  "P": [],
+  "nX": 74,
+  "U": [
+   [
+    "00 00 48 89 4C 24 50 E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B D8 48",
+    8
+   ],
+   [
+    "00 00 00 89 44 24 50 E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 4C 8B E8 48",
+    8
+   ],
+   [
+    "48 83 EC 28 E8 ?? ?? ?? ?? 48 8B C8 48 8B 10 FF 92 28 10 00 00",
+    5
+   ]
+  ]
+ },
+ "0x1b6f4d0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [
+   "void __cdecl GameTaskGraphMgr::Reset(int,bool,bool) const"
+  ],
+  "X": [
+   [
+    [
+     "S",
+     "bool __cdecl GameTaskGraphMgr::Update(void)",
+     ""
+    ],
+    "60010000488bcee8",
+    784
+   ],
+   [
+    [
+     "S",
+     "void __cdecl GameTaskSubnode::Play(class StringId64,int,class TTimeFrame<__int64,1288490188800>,bool,bool,bool (__cdecl *)(void)) const",
+     ""
+    ],
+    "010000e8",
+    1593
+   ],
+   [
+    [
+     "S",
+     "pSubnode",
+     ""
+    ],
+    "5102e8",
+    78
+   ],
+   [
+    [
+     "S",
+     "Cinematics Menu",
+     ""
+    ],
+    "02e8",
+    541
+   ],
+   [
+    [
+     "S",
+     "Menu2::RootGame::GoBackToMainMenu",
+     ""
+    ],
+    "02488d5c0d2e2e2e2ee8",
+    1396
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 8B C4 48 89 58 10 48 89 68 18 48 89 70 20 57 41 54 41 55 41 56 41 57 48 83 EC 70 41 0F B6 D9"
+   ]
+  ],
+  "nX": 5
+ },
+ "0xad61e0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [
+   "Player::Active::Update",
+   "void __cdecl Player::Active::Update(void)",
+   "Player::Active::Update() is called more than once in 1 game frame!"
+  ],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl Player::WaterfallDeath::Update(void)",
+     ""
+    ],
+    "cfe8",
+    542
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Player::GunMove::Update(void)",
+     ""
+    ],
+    "140000498bcee8",
+    752
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Player::GunMove::Update(void)",
+     ""
+    ],
+    "110000498bcee8",
+    752
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Player::GrappleNpc::Update(void)",
+     ""
+    ],
+    "cfe8",
+    2332
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Player::DebugFly::KickGroundProbe(void)",
+     ""
+    ],
+    "cfe8",
+    2742
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Player::Evade::Update(void)",
+     ""
+    ],
+    "498bcee8",
+    3046
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Player::Fall::Update(void)",
+     ""
+    ],
+    "488bcee8",
+    6471
+   ],
+   [
+    [
+     "S",
+     "player-move-scripted",
+     ""
+    ],
+    "570000488bcee8",
+    2294
+   ],
+   [
+    [
+     "S",
+     "player-move-scripted",
+     ""
+    ],
+    "110000488bcee8",
+    2294
+   ],
+   [
+    [
+     "S",
+     "player-velocity-death",
+     ""
+    ],
+    "cee82e2e2e2e498bcee8",
+    11646
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 48 89 74 24 ?? 48 89 7C 24 ?? 55 41 54 41 55 41 56 41 57 B8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 2B E0 C5 F8 29 B4 24 ?? ?? ?? ?? C5 F8 29 BC 24 ?? ?? ?? ?? C5 78 29 84 24 ?? ?? ?? ?? C5 78 29 8C 24 ?? ?? ?? ?? C5 78 29 94 24 ?? ?? ?? ?? C5 78 29 9C 24 ?? ?? ?? ?? C5 78 29 A4 24 ?? ?? ?? ?? C5 78 29 AC 24 ?? ?? ?? ?? 48 8D AC 24 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 10
+ },
+ "0x15b6c90": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "dfcc5ce212c69687",
+     ""
+    ],
+    "c8e8",
+    154
+   ],
+   [
+    [
+     "S",
+     "ListenModeMgr::Enable",
+     ""
+    ],
+    "08488bc8e8",
+    875
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "4C 63 91 ?? ?? ?? ?? 4C 8D 99 ?? ?? ?? ?? 45 33 C0 83 FA 09"
+   ]
+  ],
+  "nX": 2
+ },
+ "0x15b6d70": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "46ed0e5cab27e1f1",
+     ""
+    ],
+    "c8e8",
+    154
+   ],
+   [
+    [
+     "S",
+     "ListenModeMgr::Disable",
+     ""
+    ],
+    "08488bc8e8",
+    652
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 81 C1 ?? ?? ?? ?? E9 ?? ?? ?? ?? CC CC CC CC C7 81 ?? ?? ?? ?? 00 00 00 00"
+   ]
+  ],
+  "nX": 2
+ },
+ "0x88fbf0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [
+   "ProcessPickup::PickedUp::Enter",
+   "!pickup.m_instantRespawn"
+  ],
+  "X": [
+   [
+    [
+     "S",
+     "pick-up-artifact",
+     ""
+    ],
+    "cbe8",
+    401
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 57 48 83 EC 60 48 8B 59 08 48 8B F9 C5 F8 29 74 24 ??"
+   ]
+  ],
+  "nX": 1
+ },
+ "0xc6e800": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "e0c8bdd7687a3b4b",
+     "camera-get-dir-through-reticle"
+    ],
+    "00e8",
+    236
+   ],
+   [
+    [
+     "S",
+     "void __cdecl TestShotgunTargetting(class Player &)",
+     ""
+    ],
+    "320000e8",
+    624
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PlayerAimController::KickJobs(void)",
+     ""
+    ],
+    "320000e8",
+    3965
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B FA 48 8B D9 48 8D 54 24 ?? E8 ?? ?? ?? ?? 48 8B 03 8B 88 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8B C8 E8 ?? ?? ?? ?? C5 FA 10 44 24 ?? C5 FA 10 5C 24 ?? 4C 8D 44 24 ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? C5 FA 11 44 24 ?? E8 ?? ?? ?? ?? C4 E2 79 18 4C 24 ?? C4 E2 79 18 44 24 ?? C5 F0 15 D0"
+   ]
+  ],
+  "nX": 3
+ },
+ "0xc6f020": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "a86979031c3e4142",
+     ""
+    ],
+    "320000e8",
+    431
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B FA 48 8B D9 48 8D 54 24 ?? E8 ?? ?? ?? ?? 48 8B 03 8B 88 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8B C8 E8 ?? ?? ?? ?? C5 FA 10 44 24 ?? C5 FA 10 5C 24 ?? 4C 8D 44 24 ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? C5 FA 11 44 24 ?? E8 ?? ?? ?? ?? C4 E2 79 18 4C 24 ?? C4 E2 79 18 44 24 ?? C4 E2 79 18 5C 24 ??"
+   ]
+  ],
+  "nX": 1
+ },
+ "0x3921e0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "5b93c4083dfee8ba",
+     "npc-take-damage-from-position"
+    ],
+    "d7488d4da0e8",
+    671
+   ],
+   [
+    [
+     "N",
+     "8bd43e6483f76e48",
+     ""
+    ],
+    "d3488d4d80e8",
+    367
+   ],
+   [
+    [
+     "N",
+     "6f9f5e5b5abf1fa2",
+     ""
+    ],
+    "00498bd6488d4d80e8",
+    488
+   ],
+   [
+    [
+     "N",
+     "01762791e4866359",
+     ""
+    ],
+    "d0488d4d80e8",
+    511
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Horse::DoKillNpcRiders(void)",
+     ""
+    ],
+    "d6488d4d00e8",
+    599
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Horse::DoKillNpcRiders(void)",
+     ""
+    ],
+    "d7488d4d00e8",
+    599
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PlayerExplosionController::EnterExplosion(struct ExplosionAttackInfo *)",
+     ""
+    ],
+    "d7488d8de0020000e8",
+    7707
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ProjectileThrowable::OnCollision(const struct ProjectileProcess::CachedCollisionInfo &)",
+     ""
+    ],
+    "d4488bcbe8",
+    9817
+   ],
+   [
+    [
+     "S",
+     "TrampleKillNpc",
+     ""
+    ],
+    "d7488d8c5c24c0000000e8",
+    631
+   ],
+   [
+    [
+     "S",
+     "KnockdownDamageNpc",
+     ""
+    ],
+    "d7488d8c5c24c0000000e8",
+    666
+   ],
+   [
+    [
+     "S",
+     "NetEventAttackExplosion::Execute",
+     ""
+    ],
+    "d3488d4de0e8",
+    1300
+   ],
+   [
+    [
+     "S",
+     "UpdateDamagePulse",
+     ""
+    ],
+    "08488d4de0e8",
+    1577
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 55 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B EA 48 8B D9 48 8B 41 08"
+   ]
+  ],
+  "nX": 19
+ },
+ "0x392070": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "2b3282e020a067ef",
+     ""
+    ],
+    "d7488d4c5c2470e8",
+    283
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Player::HandleAttackEvent(class Event &,struct AttackInfo *)",
+     ""
+    ],
+    "d0488bcbe8",
+    11384
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 81 EC ?? ?? ?? ?? 48 8B 59 08"
+   ]
+  ],
+  "nX": 2
+ },
+ "0xb7af30": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [
+   "void __cdecl Player::HandleAttackEvent(class Event &,struct AttackInfo *)",
+   "was_fatal",
+   "attacker_id"
+  ],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? B8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 2B E0 C5 F8 29 B4 24 ?? ?? ?? ?? C5 F8 29 BC 24 ?? ?? ?? ?? C5 78 29 84 24 ?? ?? ?? ?? C5 78 29 8C 24 ?? ?? ?? ?? C5 78 29 94 24 ?? ?? ?? ?? C5 78 29 9C 24 ?? ?? ?? ?? C5 78 29 A4 24 ?? ?? ?? ?? C5 78 29 AC 24 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 4D 8B F8"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x133d360": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "d93ce59080f10721",
+     "simple-gesture"
+    ],
+    "e82e2e2e2ee8",
+    376
+   ],
+   [
+    [
+     "N",
+     "3cb5a377df5fb0d6",
+     ""
+    ],
+    "d9e8",
+    67
+   ],
+   [
+    [
+     "N",
+     "9a9b246ba344cd59",
+     ""
+    ],
+    "d9e8",
+    71
+   ],
+   [
+    [
+     "N",
+     "6555e22228d335e9",
+     ""
+    ],
+    "d9e8",
+    71
+   ],
+   [
+    [
+     "N",
+     "d6d665d463306122",
+     ""
+    ],
+    "d9e8",
+    71
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PlayerDriveController::RequestVehicleCamera(void)",
+     ""
+    ],
+    "f1e8",
+    103
+   ],
+   [
+    [
+     "N",
+     "8b13a1690fa23d57",
+     ""
+    ],
+    "5c26e8",
+    181
+   ],
+   [
+    [
+     "N",
+     "ad0e845a31a152b9",
+     ""
+    ],
+    "f0e8",
+    230
+   ],
+   [
+    [
+     "N",
+     "ad0e845a31a152b9",
+     ""
+    ],
+    "5c29e8",
+    230
+   ],
+   [
+    [
+     "N",
+     "f0e1368024a8438b",
+     ""
+    ],
+    "445c2434e8",
+    252
+   ],
+   [
+    [
+     "N",
+     "f0e1368024a8438b",
+     ""
+    ],
+    "e82e2e2e2ee8",
+    252
+   ],
+   [
+    [
+     "N",
+     "00b861bbdd976496",
+     ""
+    ],
+    "15e8",
+    276
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 83 EC 38 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? B9 0C 00 00 00 E8 ?? ?? ?? ?? 84 C0 74 19 48 8D 54 24 ?? B9 0C 00 00 00"
+   ]
+  ],
+  "nX": 105
+ },
+ "0xb8d9a0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [
+   "void __cdecl FastGrenadeController::Release(void)",
+   "grenade-player-arc-thrown",
+   "grenade-player-aim-thrown"
+  ],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 8B C4 48 89 58 10 48 89 70 18 57 48 81 EC ?? ?? ?? ?? C5 F8 29 70 E8 C5 F8 29 78 D8 C5 78 29 40 C8 C5 78 29 48 B8 C5 78 29 50 A8 C5 78 29 58 98 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xd1e150": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl PlayerThrowObjectController::ThrowAction::KickHandSmashProbe(const class SMath::Point &,const class SMath::Point &)",
+     ""
+    ],
+    "d3488bcee8",
+    1273
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 8B C4 48 89 58 18 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? C5 F8 29 70 B8 C5 F8 29 78 A8 C5 78 29 40 98 C5 78 29 48 88 C5 78 29 90 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 48 8B F2"
+   ]
+  ],
+  "nX": 1
+ },
+ "0x156b280": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl AmbientShadowsManager::AddAmbientOccludersList(struct AmbientShadowsOccluderList *,class StringId64)",
+     ""
+    ],
+    "5c0d2e2e2e2ee8",
+    156
+   ],
+   [
+    [
+     "S",
+     "void __cdecl AmbientShadowsManager::AddVolumeAmbientOccludersList(struct AmbientShadowsVolumeOccluderList *,class StringId64)",
+     ""
+    ],
+    "5c0d2e2e2e2ee8",
+    156
+   ],
+   [
+    [
+     "N",
+     "595180ac1ac530cc",
+     ""
+    ],
+    "d7488d5c0d2e2e2e2ee8",
+    224
+   ],
+   [
+    [
+     "S",
+     "void __cdecl MotionMatchingManager::OnSymbolImported(class StringId64,class StringId64,class StringId64,const void *,const void *,class Memory::Context)",
+     ""
+    ],
+    "5c0d2e2e2e2ee8",
+    224
+   ],
+   [
+    [
+     "N",
+     "f2d7c9ebb31221d6",
+     ""
+    ],
+    "5c0d2e2e2e2ee8",
+    255
+   ],
+   [
+    [
+     "N",
+     "dbdd6ecc31f84caa",
+     ""
+    ],
+    "5c0d2e2e2e2ee8",
+    273
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ActionPackMutex::AddOwnerRef(class ActionPack *)",
+     ""
+    ],
+    "052e2e2e2e488d152e2e2e2e488d5c0d2e2e2e2ee8",
+    323
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ActionPackMutex::AddOwnerRef(class ActionPack *)",
+     ""
+    ],
+    "e82e2e2e2e488d5c0d2e2e2e2ee8",
+    323
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ActionPackMutex::AddOwnerRef(class ActionPack *)",
+     ""
+    ],
+    "c0488d152e2e2e2e488d5c0d2e2e2e2ee8",
+    323
+   ],
+   [
+    [
+     "N",
+     "fc97eafa4eceb0bf",
+     ""
+    ],
+    "5c0d2e2e2e2ee8",
+    371
+   ],
+   [
+    [
+     "N",
+     "b467527abfbdf0af",
+     ""
+    ],
+    "5c0d2e2e2e2ee8",
+    420
+   ],
+   [
+    [
+     "N",
+     "5529d0a0f73563e7",
+     ""
+    ],
+    "0e8bd7488d5c0d2e2e2e2ee8",
+    508
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "4C 8B DC 49 89 4B 08 49 89 53 10 4D 89 43 18 4D 89 4B 20 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 49 8D 7B 10 E8 ?? ?? ?? ?? 48 89 7C 24 ?? 48 8D 54 24 ?? 4C 8B CB 48 C7 44 24 ?? 00 00 00 00 41 B8 ?? ?? ?? ?? 48 8B 08 48 83 C9 01 E8 ?? ?? ?? ?? BA 01 00 00 00 8D 4A 02"
+   ]
+  ],
+  "nX": 71
+ },
+ "0x1240c70": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl CinematicTransitionProcess::Active::Update(void)",
+     ""
+    ],
+    "5c0d2e2e2e2ee8",
+    80
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Level::DebugDisplayTotalDependentProcessNodes(void)",
+     ""
+    ],
+    "5c0d2e2e2e2ee8",
+    182
+   ],
+   [
+    [
+     "S",
+     "void __cdecl VibrationManager::ForEachActiveVibration<class VibrationMsgConActive::<lambda_b31a30b3c7ec55bd043193ba57314f71>>(class VibrationMsgConActive::<lambda_b31a30b3c7ec55bd043193ba57314f71> &&)",
+     ""
+    ],
+    "5c0d2e2e2e2ee8",
+    301
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Gui2::WidgetManager::PrintStrikeThroughMemory(void)",
+     ""
+    ],
+    "00488d5c0d2e2e2e2ee8",
+    304
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Gui2::WidgetManager::PrintStrikeThroughMemory(void)",
+     ""
+    ],
+    "d7488d5c0d2e2e2e2ee8",
+    304
+   ],
+   [
+    [
+     "N",
+     "08a99c84baaffc1d",
+     ""
+    ],
+    "d0488d5c0d2e2e2e2ee8",
+    321
+   ],
+   [
+    [
+     "S",
+     "class CameraLocation __cdecl CameraControlSpline::UpdateLocation(const struct CameraInstanceInfo &)",
+     ""
+    ],
+    "5c0d2e2e2e2ee8",
+    322
+   ],
+   [
+    [
+     "N",
+     "f56cb8431d1cc680",
+     ""
+    ],
+    "5c0d2e2e2e2ee8",
+    334
+   ],
+   [
+    [
+     "N",
+     "7c14f26963794af0",
+     ""
+    ],
+    "5c0d2e2e2e2ee8",
+    355
+   ],
+   [
+    [
+     "N",
+     "4e05a6c218589f51",
+     ""
+    ],
+    "d0488d5c0d2e2e2e2ee8",
+    378
+   ],
+   [
+    [
+     "S",
+     "void __cdecl SubtitlePlayer::DebugDraw(void)",
+     ""
+    ],
+    "e82e2e2e2e488d5c0d2e2e2e2ee8",
+    378
+   ],
+   [
+    [
+     "S",
+     "void __cdecl SubtitlePlayer::DebugDraw(void)",
+     ""
+    ],
+    "d7488d5c0d2e2e2e2ee8",
+    378
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 4C 24 ?? 48 89 54 24 ?? 4C 89 44 24 ?? 4C 89 4C 24 ?? 48 83 EC 38 48 85 C9"
+   ]
+  ],
+  "nX": 518
+ },
+ "0x824c860": {
+  "sec": ".data",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [],
+  "P": [],
+  "nX": 0,
+  "U": [
+   [
+    "B8 80 0A 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 33 D2 41 B8 80 1F 00",
+    8
+   ],
+   [
+    "00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8",
+    16
+   ],
+   [
+    "9E 50 06 00 00 4C 8D 3D ?? ?? ?? ?? 48 89 6B F8 48 89 2B 40 38 6E 10 75",
+    8
+   ]
+  ]
+ },
+ "0x631c70": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "92fa8a4a51bccf07",
+    "npc-disable-character-collider"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "strict",
+    "40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 68 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 30 C5 F8 11 44 24 50 48 89 44 24 60 C7 44 24 20 01 00 00 00 48 8D 4C 24 30 C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 30 E8 ?? ?? ?? ?? 48 85 C0 74 0C 48 8B 10 48 8B C8 FF 92 48 18 00 00"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x62d110": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "45d5932d73f377c2",
+    "npc-alive?"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? BB 01 00 00 00 89 5C 24 ?? 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 33 D2 8D 4B 0F"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xd4bb40": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "87acf5751534d7f4",
+    "kill-entity"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 48 83 EC 30 C6 44 24 ?? 00 48 8B D9"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xc9cc10": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "6eb69687b4ed1b96",
+    "player-ignore-object-collision"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B D8 E8 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x645800": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "058e71076e66bd38",
+    "npc-set-ignore-for-pathfinding"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 FF 74 30"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x6351a0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "a13e8dbc29a8e715",
+    "npc-flock-set-ignore-player-region-blocking"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B 10 48 8B C8 FF 92 ?? ?? ?? ?? 48 8B F8 48 8D 4C 24 ?? 48 85 C0 75 11 48 8D 15 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 89 3B EB 15 8B 15 ?? ?? ?? ?? E8 ?? ?? ?? ?? 88 47 50"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x644620": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "dbb398035f3da90a",
+    "npc-set-demeanor"
+   ]
+  ],
+  "S": [
+   "FORCE ",
+   "npc-set-demeanor %s%s"
+  ],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 55 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F1 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 8B 15 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x64bb40": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "136a0ed5aa835b1d",
+    "npc-weapon-up"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "strict",
+    "40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 68 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 30 C5 F8 11 44 24 50 48 89 44 24 60 C7 44 24 20 01 00 00 00 48 8D 4C 24 30 C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 30 E8 ?? ?? ?? ?? 48 85 C0 74 1E 48 8B 88 C8 1B 00 00 48 8B 11 FF 52 48 48 85 C0 74 0C 48 8B 10 48 8B C8 FF 92 78 01 00 00"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x632e20": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "a98eedb3b9030981",
+    "npc-enable-character-collider"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "strict",
+    "40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 68 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 30 C5 F8 11 44 24 50 48 89 44 24 60 C7 44 24 20 01 00 00 00 48 8D 4C 24 30 C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 30 E8 ?? ?? ?? ?? 48 85 C0 74 0C 48 8B 10 48 8B C8 FF 92 40 18 00 00"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x647210": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "e159784614e710fc",
+    "npc-set-script-mode"
+   ]
+  ],
+  "S": [
+   "npc-set-script-mode %s/%s"
+  ],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 55 56 57 41 56 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F1 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x63f0e0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "7867ae0ace0a6eb1",
+    "npc-move-to"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 55 53 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 45 ?? C5 F8 11 45 ?? 48 89 45 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4D ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4D ?? E8 ?? ?? ?? ?? 48 8B D8 33 C0 89 45 ?? 89 45 ?? 48 89 45 ?? 48 89 45 ?? 66 89 45 ?? 88 45 ?? 48 89 45 ?? 48 89 45 ?? 48 89 45 ?? 48 89 45 ?? C5 F8 57 C0 C5 FC 11 45 ?? 66 89 45 ?? 88 45 ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x646740": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "703197afedabab69",
+    "npc-set-movement-speed-scale"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 C0 74 2B"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x648b60": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "df9e8bcc31e26eaa",
+    "npc-stop"
+   ]
+  ],
+  "S": [
+   "struct ScriptValue __cdecl DcNpcStop(int,struct ScriptValue *,unsigned __int64)"
+  ],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 56 57 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 0F 84 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x63e7f0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "2a9dbce6bcf8af30",
+    "npc-move-in-direction"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 8B C4 55 53 56 57 41 54 41 56 41 57 48 8D A8 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? C5 F8 29 70 B8 C5 F8 29 78 A8 C5 78 29 40 98 C5 78 29 48 88 C5 78 29 90 ?? ?? ?? ?? C5 78 29 98 ?? ?? ?? ?? C5 78 29 A0 ?? ?? ?? ?? C5 78 29 A8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 48 8B F1"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x427500": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "c93d4f2ced56054c",
+    "task-restart-from-continue"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 48 83 EC 20 48 8B D9 B2 01 33 C9"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x41a060": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "554263491bcfed96",
+    "pause-game-clock"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x427b40": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "c26860d6ce48d234",
+    "unpause-game-clock"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 48 83 EC 20 33 D2 48 8B D9 8D 4A 01 E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B C3"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x3603768": {
+  "sec": ".data",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "f1ed29512d936992",
+     "game-paused?"
+    ],
+    "5c0d488b05",
+    177
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ReloadFavoritesMenu(bool,bool)",
+     ""
+    ],
+    "8b05",
+    183
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ReloadQuickMenu(bool,bool)",
+     ""
+    ],
+    "8b05",
+    197
+   ],
+   [
+    [
+     "S",
+     "void __cdecl DMENU::Menu::DeferDeleteAllItems(bool)",
+     ""
+    ],
+    "8b5c0d",
+    205
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ReloadDevMenu(bool,bool)",
+     ""
+    ],
+    "8b05",
+    222
+   ],
+   [
+    [
+     "N",
+     "b63a138a49a1d15e",
+     ""
+    ],
+    "3c488b05",
+    240
+   ],
+   [
+    [
+     "N",
+     "113062f8af69e203",
+     ""
+    ],
+    "35",
+    246
+   ],
+   [
+    [
+     "N",
+     "113062f8af69e203",
+     ""
+    ],
+    "8b5c0d",
+    246
+   ],
+   [
+    [
+     "S",
+     "class DMENU::Menu *__cdecl NdDevMenuBeginCreate(enum NdDevMenuPlatform)",
+     ""
+    ],
+    "152e2e2e2e488b5c0d",
+    287
+   ],
+   [
+    [
+     "S",
+     "class DMENU::Menu *__cdecl NdDevMenuBeginCreate(enum NdDevMenuPlatform)",
+     ""
+    ],
+    "e82e2e2e2e488b5c0d",
+    287
+   ],
+   [
+    [
+     "S",
+     "class DMENU::Menu *__cdecl NdDevMenuBeginCreate(enum NdDevMenuPlatform)",
+     ""
+    ],
+    "d0488b5c0d",
+    287
+   ],
+   [
+    [
+     "N",
+     "56a637a366c7e8df",
+     ""
+    ],
+    "35",
+    396
+   ]
+  ],
+  "P": [],
+  "nX": 82,
+  "U": [
+   [
+    "C8 7A 02 74 4C 48 8B 05 ?? ?? ?? ?? 80 78 63 00 75 3F 3B FB 73 3D E8 ??",
+    8
+   ],
+   [
+    "C8 7A 02 74 17 48 8B 05 ?? ?? ?? ?? 80 78 63 00 75 0A B8 06 00 00 00 3B",
+    8
+   ],
+   [
+    "?? ?? ?? ?? 01 48 8B 05 ?? ?? ?? ?? C7 40 24 00 00 80 3F C7 05 ?? ?? ??",
+    8
+   ]
+  ]
+ },
+ "0x4a5a30": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [
+   "class Npc *__cdecl NpcManager::FindNpcByUserId(class StringId64,const unsigned int) const"
+  ],
+  "X": [
+   [
+    [
+     "N",
+     "45d5932d73f377c2",
+     "npc-alive?"
+    ],
+    "c8e8",
+    185
+   ],
+   [
+    [
+     "N",
+     "24ed3ddc04cfc852",
+     ""
+    ],
+    "c8e8",
+    169
+   ],
+   [
+    [
+     "N",
+     "d43876f7e5a2b615",
+     ""
+    ],
+    "8b545c2440488bc8e8",
+    318
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl ScriptSkill::WaitForFriend::Eval(void)",
+     ""
+    ],
+    "c8e8",
+    555
+   ],
+   [
+    [
+     "N",
+     "835629ed136f1ce4",
+     ""
+    ],
+    "8bc8e8",
+    1376
+   ],
+   [
+    [
+     "S",
+     "[%s]%s%s%s",
+     ""
+    ],
+    "00488bc8e8",
+    440
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 48 89 74 24 ?? 48 89 7C 24 ?? 55 41 54 41 55 41 56 41 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 45 8B F0"
+   ]
+  ],
+  "nX": 6
+ },
+ "0x122d520": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl ClearMaterialConflictTable(void)",
+     ""
+    ],
+    "e8",
+    47
+   ],
+   [
+    [
+     "S",
+     "class DMENU::Menu *__cdecl NdDevMenuAppend_Process(class DMENU::Menu *,enum NdDevMenuPlatform)",
+     ""
+    ],
+    "c9e8",
+    93
+   ],
+   [
+    [
+     "S",
+     "void __cdecl DebugSelection::Shutdown(void)",
+     ""
+    ],
+    "c9e8",
+    118
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NavTesterMakeDebugMenu(class DMENU::Menu *)",
+     ""
+    ],
+    "c9e8",
+    144
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ProfileCtrl::Initialize(void)",
+     ""
+    ],
+    "c9e8",
+    151
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ScriptDebug::Init(void)",
+     ""
+    ],
+    "c9e8",
+    164
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NavMeshMgr::Init(void)",
+     ""
+    ],
+    "c9e8",
+    173
+   ],
+   [
+    [
+     "S",
+     "void __cdecl FootPlantIk::HeelToePlantTargetInfo::Init(class StringId64,enum FootIkCharacterType)",
+     ""
+    ],
+    "c9e8",
+    175
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ReloadFavoritesMenu(bool,bool)",
+     ""
+    ],
+    "f133c9e8",
+    183
+   ],
+   [
+    [
+     "S",
+     "void __cdecl DMENU::MenuMgr::AddToDeadList(class DMENU::Component *)",
+     ""
+    ],
+    "c9e8",
+    190
+   ],
+   [
+    [
+     "S",
+     "const char *__cdecl ProfileMgr::CopyProfileSampleString(const char *)",
+     ""
+    ],
+    "c9e8",
+    193
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ReloadQuickMenu(bool,bool)",
+     ""
+    ],
+    "f133c9e8",
+    197
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "32 C0 C3 CC CC CC CC CC CC CC CC CC CC CC CC CC 0F B6 05 ?? ?? ?? ?? C3 CC CC CC CC CC CC CC CC 80 79 32 00"
+   ]
+  ],
+  "nX": 189
+ },
+ "0x1353df0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "d31d06f94033f252",
+     ""
+    ],
+    "e8",
+    39
+   ],
+   [
+    [
+     "N",
+     "c91838ebe3d3fa26",
+     ""
+    ],
+    "10e8",
+    146
+   ],
+   [
+    [
+     "N",
+     "7c27fbdb3a7caee4",
+     ""
+    ],
+    "07e8",
+    181
+   ],
+   [
+    [
+     "N",
+     "7064e53c29c85271",
+     ""
+    ],
+    "07e8",
+    189
+   ],
+   [
+    [
+     "N",
+     "38bc38f31e01c6d7",
+     ""
+    ],
+    "07e8",
+    195
+   ],
+   [
+    [
+     "N",
+     "c603fd7b85911841",
+     ""
+    ],
+    "07e8",
+    204
+   ],
+   [
+    [
+     "N",
+     "5529f71f185ed4f0",
+     ""
+    ],
+    "30e8",
+    214
+   ],
+   [
+    [
+     "N",
+     "3bd64d8d2b5ee6ed",
+     ""
+    ],
+    "cfe8",
+    217
+   ],
+   [
+    [
+     "N",
+     "bb2cf7bac0cad79c",
+     ""
+    ],
+    "40e8",
+    219
+   ],
+   [
+    [
+     "N",
+     "b2dc3997a6cc07a3",
+     ""
+    ],
+    "30e8",
+    223
+   ],
+   [
+    [
+     "N",
+     "cdcc9edf9485aab2",
+     ""
+    ],
+    "4be8",
+    245
+   ],
+   [
+    [
+     "N",
+     "5f2c4d6be23a28c1",
+     ""
+    ],
+    "4be8",
+    245
+   ]
+  ],
+  "P": [],
+  "nX": 199,
+  "U": [
+   [
+    "83 09 F5 B8 54 22 19 E8 ?? ?? ?? ?? 48 8B D8 48 85 C0 0F 84 C1 01 00 00",
+    8
+   ],
+   [
+    "?? ?? ?? 48 8B 48 18 E8 ?? ?? ?? ?? 8B 80 CC 00 00 00 48 83 C4 28 C3",
+    8
+   ],
+   [
+    "8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 48 18 E8 ?? ?? ?? ?? 8B 80 CC 00 00 00 48 83 C4 20 5B C3 48 8B D3 48 8D 0D ?? ??",
+    16
+   ]
+  ]
+ },
+ "0xd45850": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "9ec15372883c3f28",
+    "get-spawner"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 89 03"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x1c3f180": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "e0d5d55c198a2d82",
+     "say"
+    ],
+    "77e8",
+    124
+   ],
+   [
+    [
+     "N",
+     "9ec15372883c3f28",
+     "get-spawner"
+    ],
+    "77e8",
+    127
+   ],
+   [
+    [
+     "N",
+     "5c9025bb7f21cfe2",
+     "task-get-current-symbol"
+    ],
+    "77e8",
+    131
+   ],
+   [
+    [
+     "N",
+     "dc76010d19fc04f6",
+     "cos"
+    ],
+    "77e8",
+    133
+   ],
+   [
+    [
+     "N",
+     "adc4ec5c19a14882",
+     "sin"
+    ],
+    "77e8",
+    133
+   ],
+   [
+    [
+     "N",
+     "d8b0484419b2d756",
+     "tan"
+    ],
+    "77e8",
+    133
+   ],
+   [
+    [
+     "N",
+     "76b6f40ec0573b12",
+     "entity-exists?"
+    ],
+    "77e8",
+    135
+   ],
+   [
+    [
+     "N",
+     "d744564c8ebb4de5",
+     "npc-get-archetype-id"
+    ],
+    "77e8",
+    137
+   ],
+   [
+    [
+     "N",
+     "bd43db42a9743aa0",
+     "floor"
+    ],
+    "77e8",
+    137
+   ],
+   [
+    [
+     "N",
+     "9f6101d7408894b0",
+     "npc-disable-perception"
+    ],
+    "77e8",
+    143
+   ],
+   [
+    [
+     "N",
+     "44430478e60fb694",
+     "npc-enable-perception"
+    ],
+    "77e8",
+    143
+   ],
+   [
+    [
+     "N",
+     "92fa8a4a51bccf07",
+     "npc-disable-character-collider"
+    ],
+    "77e8",
+    144
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "40 53 48 83 EC 20 33 C0 4C 89 01 44 8B 44 24 ??"
+   ]
+  ],
+  "nX": 4243
+ },
+ "0x3ff7d0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [
+   "symbol (name of npc)"
+  ],
+  "X": [
+   [
+    [
+     "N",
+     "d744564c8ebb4de5",
+     "npc-get-archetype-id"
+    ],
+    "152e2e2e2e488d4c5c2430e8",
+    137
+   ],
+   [
+    [
+     "N",
+     "9f6101d7408894b0",
+     "npc-disable-perception"
+    ],
+    "152e2e2e2e488d4c5c2430e8",
+    143
+   ],
+   [
+    [
+     "N",
+     "44430478e60fb694",
+     "npc-enable-perception"
+    ],
+    "152e2e2e2e488d4c5c2430e8",
+    143
+   ],
+   [
+    [
+     "N",
+     "92fa8a4a51bccf07",
+     "npc-disable-character-collider"
+    ],
+    "152e2e2e2e488d4c5c2430e8",
+    144
+   ],
+   [
+    [
+     "N",
+     "a98eedb3b9030981",
+     "npc-enable-character-collider"
+    ],
+    "152e2e2e2e488d4c5c2430e8",
+    144
+   ],
+   [
+    [
+     "N",
+     "70c273580acb13a2",
+     "npc-stop-behavior"
+    ],
+    "152e2e2e2e488d4c5c2430e8",
+    144
+   ],
+   [
+    [
+     "N",
+     "c534132233a5b298",
+     "npc-is-in-scripted-anim?"
+    ],
+    "152e2e2e2e488d4c5c2430e8",
+    147
+   ],
+   [
+    [
+     "N",
+     "2f5d8e03991ea480",
+     "npc-get-demeanor"
+    ],
+    "152e2e2e2e488d4c5c2430e8",
+    151
+   ],
+   [
+    [
+     "N",
+     "b67fa6c44979fc4c",
+     "npc-get-current-behavior"
+    ],
+    "152e2e2e2e488d4c5c2430e8",
+    153
+   ],
+   [
+    [
+     "N",
+     "d79f34a9efcadda5",
+     "npc-kill"
+    ],
+    "152e2e2e2e488d4c5c2430e8",
+    153
+   ],
+   [
+    [
+     "N",
+     "136a0ed5aa835b1d",
+     "npc-weapon-up"
+    ],
+    "152e2e2e2e488d4c5c2430e8",
+    162
+   ],
+   [
+    [
+     "N",
+     "d4adc8876e69e028",
+     "npc-in-combat?"
+    ],
+    "152e2e2e2e488d4c5c2430e8",
+    169
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "40 57 41 56 48 83 EC 38 48 8B 05 ?? ?? ?? ?? 48 33 C4"
+   ]
+  ],
+  "nX": 574
+ },
+ "0x1afd810": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "5a03c8526a05fda2",
+     "set-all-meshes-visible"
+    ],
+    "3b488bcbe8",
+    221
+   ],
+   [
+    [
+     "N",
+     "5a03c8526a05fda2",
+     "set-all-meshes-visible"
+    ],
+    "5c2e488bcbe8",
+    221
+   ],
+   [
+    [
+     "N",
+     "36d3c9aa9404286d",
+     ""
+    ],
+    "15488bc8e8",
+    157
+   ],
+   [
+    [
+     "N",
+     "98538fff62dd6f6d",
+     ""
+    ],
+    "15488bc8e8",
+    157
+   ],
+   [
+    [
+     "N",
+     "9de97222e605536c",
+     ""
+    ],
+    "15488bc8e8",
+    157
+   ],
+   [
+    [
+     "N",
+     "d5b29763685ac847",
+     ""
+    ],
+    "1e488bc8e8",
+    164
+   ],
+   [
+    [
+     "N",
+     "b0690041cc234d74",
+     ""
+    ],
+    "1d488bc8e8",
+    165
+   ],
+   [
+    [
+     "N",
+     "3ca9a378cba26209",
+     ""
+    ],
+    "cfe8",
+    182
+   ],
+   [
+    [
+     "N",
+     "d4a8c4a5f9629d88",
+     ""
+    ],
+    "5c2a488bc8e8",
+    183
+   ],
+   [
+    [
+     "N",
+     "d4a8c4a5f9629d88",
+     ""
+    ],
+    "cfe8",
+    183
+   ],
+   [
+    [
+     "N",
+     "c43c660cd1174774",
+     ""
+    ],
+    "1f488bcfe8",
+    200
+   ],
+   [
+    [
+     "N",
+     "9d86775c15fa0e5f",
+     ""
+    ],
+    "1f488bcfe8",
+    200
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 8B 81 ?? ?? ?? ?? C3 CC CC CC CC CC CC CC CC 8B 81 ?? ?? ?? ?? 48 0F BA E0 08"
+   ]
+  ],
+  "nX": 151
+ },
+ "0x1484610": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "5a03c8526a05fda2",
+     "set-all-meshes-visible"
+    ],
+    "d1e8",
+    221
+   ],
+   [
+    [
+     "N",
+     "0f62720f1ebaddfa",
+     ""
+    ],
+    "d1e8",
+    318
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NetGrenade::UpdatePosition(void)",
+     ""
+    ],
+    "d1488bc8e8",
+    532
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NavCharacter::HandleTriggeredEffect(const class EffectAnimInfo *)",
+     ""
+    ],
+    "d1488bc8e8",
+    1769
+   ],
+   [
+    [
+     "S",
+     "Barrel::Init",
+     ""
+    ],
+    "d1488bc8e8",
+    809
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 41 56 41 57 48 83 EC 20 49 8B E9 45 0F B6 F0"
+   ]
+  ],
+  "nX": 5
+ },
+ "0x147ecd0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "5a03c8526a05fda2",
+     "set-all-meshes-visible"
+    ],
+    "ffe8",
+    221
+   ],
+   [
+    [
+     "N",
+     "0f62720f1ebaddfa",
+     ""
+    ],
+    "ffe8",
+    318
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NetGrenade::UpdatePosition(void)",
+     ""
+    ],
+    "ff488bc8e8",
+    532
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NavCharacter::HandleTriggeredEffect(const class EffectAnimInfo *)",
+     ""
+    ],
+    "ff488bc8e8",
+    1769
+   ],
+   [
+    [
+     "S",
+     "NdAttachableObject::Init",
+     ""
+    ],
+    "c033d2498bcce8",
+    2428
+   ],
+   [
+    [
+     "S",
+     "NdAttachableObject::Init",
+     ""
+    ],
+    "c0418bd5498bcce8",
+    2428
+   ],
+   [
+    [
+     "S",
+     "NdGameObject::Init",
+     ""
+    ],
+    "d2498bcce8",
+    7463
+   ],
+   [
+    [
+     "S",
+     "NdGameObject::Init",
+     ""
+    ],
+    "5001498bcce8",
+    7463
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 41 0F B6 E8"
+   ]
+  ],
+  "nX": 8
+ },
+ "0x1e1d050": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl NpcArmor::OnPropDestroyed(class Character *,const struct AttackInfo *,int,bool)",
+     ""
+    ],
+    "30e8",
+    744
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Npc::OnDeath(void)",
+     ""
+    ],
+    "008bd7498bcee8",
+    6842
+   ],
+   [
+    [
+     "S",
+     "ProcessRagdoll::Init",
+     ""
+    ],
+    "5c5b8bd3498bcde8",
+    7575
+   ],
+   [
+    [
+     "S",
+     "ProcessRagdoll::Init",
+     ""
+    ],
+    "1ce8",
+    7575
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "85 D2 78 1B 3B 91 ?? ?? ?? ?? 73 13 8B C2 48 8D 14 80"
+   ]
+  ],
+  "nX": 4
+ },
+ "0x1e1d2d0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "d4d37683c442e1a0",
+     ""
+    ],
+    "d0488bcfe8",
+    190
+   ],
+   [
+    [
+     "N",
+     "ee5b50c9e40990af",
+     ""
+    ],
+    "cde8",
+    244
+   ],
+   [
+    [
+     "N",
+     "ad2bc5038f7aa11e",
+     ""
+    ],
+    "cde8",
+    247
+   ],
+   [
+    [
+     "N",
+     "7b6c1a0913d64f50",
+     ""
+    ],
+    "cfe8",
+    285
+   ],
+   [
+    [
+     "N",
+     "5c1155d1f8444b82",
+     ""
+    ],
+    "cfe8",
+    287
+   ],
+   [
+    [
+     "N",
+     "52eeaa57861b4e49",
+     ""
+    ],
+    "d0488bcbe8",
+    309
+   ],
+   [
+    [
+     "N",
+     "6d5205ed0a732416",
+     ""
+    ],
+    "cfe8",
+    314
+   ],
+   [
+    [
+     "N",
+     "e5a1accaba69137f",
+     ""
+    ],
+    "cfe8",
+    573
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NpcArmor::OnPropDamaged(class Character *,const struct AttackInfo *,int,bool)",
+     ""
+    ],
+    "d0498bcee8",
+    579
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NpcArmor::OnPropDestroyed(class Character *,const struct AttackInfo *,int,bool)",
+     ""
+    ],
+    "e88bd0488bcfe8",
+    744
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NpcArmor::OnPropDestroyed(class Character *,const struct AttackInfo *,int,bool)",
+     ""
+    ],
+    "1f8bd0488bcfe8",
+    744
+   ],
+   [
+    [
+     "S",
+     "class Err __cdecl Buddy::PostInit(const class ProcessSpawnInfo &)",
+     ""
+    ],
+    "488bcee8",
+    1422
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "85 D2 78 4A 3B 91 ?? ?? ?? ?? 73 42 8B C2 48 8D 14 80"
+   ]
+  ],
+  "nX": 27
+ },
+ "0x1448c10": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "50116518a08a5be0",
+     "kill-all-attachables"
+    ],
+    "00020000e8",
+    140
+   ],
+   [
+    [
+     "N",
+     "50116518a08a5be0",
+     "kill-all-attachables"
+    ],
+    "10020000e8",
+    140
+   ],
+   [
+    [
+     "N",
+     "a289bbaa5d10a56b",
+     ""
+    ],
+    "00e8",
+    87
+   ],
+   [
+    [
+     "N",
+     "ecf0758932d401d9",
+     ""
+    ],
+    "00e8",
+    87
+   ],
+   [
+    [
+     "N",
+     "a31014cf292e6473",
+     ""
+    ],
+    "00e8",
+    87
+   ],
+   [
+    [
+     "N",
+     "d618c3e82547d505",
+     ""
+    ],
+    "0000e8",
+    100
+   ],
+   [
+    [
+     "S",
+     "void __cdecl SyncVoxMpMetadata(void)",
+     ""
+    ],
+    "cbe8",
+    148
+   ],
+   [
+    [
+     "N",
+     "8520a8debb0ef0df",
+     ""
+    ],
+    "c8e8",
+    193
+   ],
+   [
+    [
+     "N",
+     "bf5405c75fad0ee3",
+     ""
+    ],
+    "cfe8",
+    198
+   ],
+   [
+    [
+     "S",
+     "void __cdecl VoxCharacterTableScriptObserver::OnSymbolImported(class StringId64,class StringId64,class StringId64,const void *,const void *,class Memory::Context)",
+     ""
+    ],
+    "cfe8",
+    215
+   ],
+   [
+    [
+     "N",
+     "44b941805d2a984b",
+     ""
+    ],
+    "c8e8",
+    222
+   ],
+   [
+    [
+     "S",
+     "void __cdecl SendNetEventSyncCarryObjects(unsigned int)",
+     ""
+    ],
+    "cbe8",
+    254
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 54 41 55 41 56 41 57 48 83 EC 50 49 8B E9"
+   ]
+  ],
+  "nX": 65
+ },
+ "0xc9e260": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "8d9cdab30c108112",
+    "player-is-prone?"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 8B F8 32 C0"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xc9df90": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "52bf41117b69d916",
+    "player-is-crouched?"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 48 8B F9 E8 ?? ?? ?? ?? 32 DB"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xc9dec0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "fa84cb8b1eb8eb23",
+    "player-is-aiming?"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 17 48 8B C8"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xb92990": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "caa7ff3c2e101ff1",
+    "player-is-firing?"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 25 E8 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x407a70": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "e0c8bdd7687a3b4b",
+    "camera-get-dir-through-reticle"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 84 24 ?? ?? ?? ?? 89 44 24 ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xc9b110": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "7bc7ca24ddd7ac12",
+    "player-get-aimed-grenade"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 57 48 83 EC 30 48 8B D9 E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 74 4D"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xc8f1d0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "ec0e019812f3b7b8",
+    "get-player-weapon-id"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 48 83 EC 30 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 32"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xc9c070": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "2dd044a7d01a39cd",
+    "player-get-target"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 48 83 EC 30 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 4B"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xd4d170": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "b2377dfdf6aa674a",
+    "load-level"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 84 24 ?? ?? ?? ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? C5 F9 EF C0"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xd48660": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "09589196ac1b02c7",
+    "is-level-loaded?"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [],
+  "nX": 0,
+  "U": []
+ },
+ "0x3603798": {
+  "sec": ".data",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl BlockmeshMgr::OnLevelLoaded(class Level *)",
+     ""
+    ],
+    "48488b5c0d",
+    1306
+   ],
+   [
+    [
+     "S",
+     "void __cdecl BlockmeshMgr::OnLevelLoaded(class Level *)",
+     ""
+    ],
+    "010000488b5c0d",
+    1306
+   ],
+   [
+    [
+     "S",
+     "void __cdecl DataLoading::Initialize(const class DataLoading::Config &)",
+     ""
+    ],
+    "16488bcbe82e2e2e2e48891d",
+    1332
+   ],
+   [
+    [
+     "S",
+     "  %-*s",
+     ""
+    ],
+    "5c0d",
+    107
+   ],
+   [
+    [
+     "S",
+     "LevelUtil::CacheFilenames",
+     ""
+    ],
+    "e82e2e2e2e488b5c0d",
+    689
+   ],
+   [
+    [
+     "S",
+     "LevelUtil::CacheFilenames",
+     ""
+    ],
+    "a0488b5c0d",
+    689
+   ],
+   [
+    [
+     "S",
+     "LevelDefCollection::AllocateLevelDef",
+     ""
+    ],
+    "8b5c0d",
+    1100
+   ],
+   [
+    [
+     "S",
+     "LevelDefCollection::Load",
+     ""
+    ],
+    "504885c0745c26488d9580080000488b5c0d",
+    1808
+   ],
+   [
+    [
+     "S",
+     "LevelDefCollection::Load",
+     ""
+    ],
+    "084885c0745c26488d9580080000488b5c0d",
+    1808
+   ],
+   [
+    [
+     "S",
+     "GameLoading::LoadChunksTxt",
+     ""
+    ],
+    "488b5c0d",
+    2006
+   ],
+   [
+    [
+     "S",
+     "ParseInfo::AddActor",
+     ""
+    ],
+    "cb488d490144382c0875f6488d845c0d2e2e2e2e483bd0400f94c7488d95e04f0000488b5c0d",
+    5874
+   ],
+   [
+    [
+     "S",
+     "ParseInfo::AddActor",
+     ""
+    ],
+    "90488d490144382c0875f6488d845c0d2e2e2e2e483bd0400f94c7488d95e04f0000488b5c0d",
+    5874
+   ]
+  ],
+  "P": [],
+  "nX": 13,
+  "U": [
+   [
+    "8B 10 49 8B D8 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 89 06 48 8B CE 4C",
+    8
+   ],
+   [
+    "B7 FA 4C 8B F1 48 8B 0D ?? ?? ?? ?? 49 8B D0 49 8B F0 E8 ?? ?? ?? ?? 45",
+    8
+   ],
+   [
+    "24 60 48 8B D1 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? C5 F9 EF C0 33 C9 C5",
+    8
+   ]
+  ]
+ },
+ "0x28f2010": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [
+   "StringCache::Cache",
+   "m_offset + len < m_cacheSize",
+   "Ran out of space in the string cache with string '%s'!"
+  ],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl BlockmeshMgr::OnLevelLoaded(class Level *)",
+     ""
+    ],
+    "48488b5c0d2e2e2e2ee8",
+    1306
+   ],
+   [
+    [
+     "S",
+     "void __cdecl BlockmeshMgr::OnLevelLoaded(class Level *)",
+     ""
+    ],
+    "00488b5c0d2e2e2e2ee8",
+    1306
+   ],
+   [
+    [
+     "S",
+     "LevelUtil::CacheFilenames",
+     ""
+    ],
+    "5c0d2e2e2e2ee8",
+    689
+   ],
+   [
+    [
+     "S",
+     "LevelDefCollection::AllocateLevelDef",
+     ""
+    ],
+    "5c0d2e2e2e2ee8",
+    1100
+   ],
+   [
+    [
+     "S",
+     "LevelDefCollection::Load",
+     ""
+    ],
+    "504885c0745c26488d9580080000488b5c0d2e2e2e2ee8",
+    1808
+   ],
+   [
+    [
+     "S",
+     "LevelDefCollection::Load",
+     ""
+    ],
+    "084885c0745c26488d9580080000488b5c0d2e2e2e2ee8",
+    1808
+   ],
+   [
+    [
+     "S",
+     "GameLoading::LoadChunksTxt",
+     ""
+    ],
+    "8b5c0d2e2e2e2ee8",
+    2006
+   ],
+   [
+    [
+     "S",
+     "ParseInfo::AddActor",
+     ""
+    ],
+    "604f0000488b5c0d2e2e2e2ee8",
+    5874
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "40 53 56 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F1 45 33 C0"
+   ]
+  ],
+  "nX": 8
+ },
+ "0x1aaee20": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl ParticleRtManager::GameFrameUpdateBeforeParticles(void)",
+     ""
+    ],
+    "f8488d4d80e8",
+    1238
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "40 53 48 83 EC 20 33 C0 4C 89 01 66 83 FA 02"
+   ]
+  ],
+  "nX": 1
+ },
+ "0x1aedf40": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "b2377dfdf6aa674a",
+     "load-level"
+    ],
+    "5c0d2e2e2e2ee8",
+    200
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ParticleRtManager::GameFrameUpdateBeforeParticles(void)",
+     ""
+    ],
+    "d0488b5c0d2e2e2e2ee8",
+    1238
+   ],
+   [
+    [
+     "S",
+     "void __cdecl MaterialReload::ReloadMaterial(bool,const char *,const class ListArray<char const *> &,const class ListArray<char const *> &)",
+     ""
+    ],
+    "5c0d2e2e2e2ee8",
+    1451
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl NdiNetInit(bool)",
+     ""
+    ],
+    "2241b001488bd0488b5c0d2e2e2e2ee8",
+    2107
+   ],
+   [
+    [
+     "S",
+     "void __cdecl LevelStreamingMgr::Update(float,bool)",
+     ""
+    ],
+    "00488b5c0d2e2e2e2ee8",
+    4928
+   ],
+   [
+    [
+     "S",
+     "void __cdecl GameInitInternal(unsigned __int64)",
+     ""
+    ],
+    "90010000e82e2e2e2e8048220241b001488bd0488b5c0d2e2e2e2ee8",
+    10596
+   ],
+   [
+    [
+     "S",
+     "void __cdecl GameInitInternal(unsigned __int64)",
+     ""
+    ],
+    "b8010000e82e2e2e2e8048220241b001488bd0488b5c0d2e2e2e2ee8",
+    10596
+   ],
+   [
+    [
+     "S",
+     "void __cdecl GameInitInternal(unsigned __int64)",
+     ""
+    ],
+    "e0010000e82e2e2e2e8048220241b001488bd0488b5c0d2e2e2e2ee8",
+    10596
+   ],
+   [
+    [
+     "S",
+     "void __cdecl GameInitInternal(unsigned __int64)",
+     ""
+    ],
+    "08020000e82e2e2e2e8048220241b001488bd0488b5c0d2e2e2e2ee8",
+    10596
+   ],
+   [
+    [
+     "S",
+     "void __cdecl GameInitInternal(unsigned __int64)",
+     ""
+    ],
+    "30020000e82e2e2e2e8048220241b001488bd0488b5c0d2e2e2e2ee8",
+    10596
+   ],
+   [
+    [
+     "S",
+     "void __cdecl GameInitInternal(unsigned __int64)",
+     ""
+    ],
+    "58020000e82e2e2e2e8048220241b001488bd0488b5c0d2e2e2e2ee8",
+    10596
+   ],
+   [
+    [
+     "S",
+     "void __cdecl GameInitInternal(unsigned __int64)",
+     ""
+    ],
+    "80020000e82e2e2e2e8048220241b001488bd0488b5c0d2e2e2e2ee8",
+    10596
+   ]
+  ],
+  "P": [
+   [
+    "strict",
+    "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 30 41 0F B6 D8 48 8B FA 48 8B F1 48 8D A9 50 01 00 00 48 89 6C 24 40 48 8D 05 ?? ?? ?? ?? 48 89 44 24 20 41 B9 19 07 00 00"
+   ]
+  ],
+  "nX": 21
+ },
+ "0x1af1270": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "358ff2f12195dc3e",
+     ""
+    ],
+    "5c0d2e2e2e2ee8",
+    166
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NetGameManager::RemoveMaterialRemapActor(class StringId64,class StringId64)",
+     ""
+    ],
+    "5c0d2e2e2e2ee8",
+    196
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ParticleRtManager::GameFrameUpdateBeforeParticles(void)",
+     ""
+    ],
+    "5c24488b5c0d2e2e2e2ee8",
+    1238
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ParticleRtManager::GameFrameUpdate(void)",
+     ""
+    ],
+    "8b5c0d2e2e2e2ee8",
+    1877
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl NdiNetInit(bool)",
+     ""
+    ],
+    "c84533c0488b5c0d2e2e2e2ee8",
+    2107
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl NdiNetInit(bool)",
+     ""
+    ],
+    "584533c0488b5c0d2e2e2e2ee8",
+    2107
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl NdiNetInit(bool)",
+     ""
+    ],
+    "104533c0488b5c0d2e2e2e2ee8",
+    2107
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl NdiNetInit(bool)",
+     ""
+    ],
+    "ad4533c0488b5c0d2e2e2e2ee8",
+    2107
+   ],
+   [
+    [
+     "S",
+     "void __cdecl LevelStreamingMgr::Update(float,bool)",
+     ""
+    ],
+    "cbe8",
+    4928
+   ],
+   [
+    [
+     "S",
+     "NetGameManager::AddWantLoads",
+     ""
+    ],
+    "152e2e2e2e488d4c5c2440e82e2e2e2e4533c0488b10488bcbe8",
+    4097
+   ],
+   [
+    [
+     "S",
+     "NetGameManager::AddWantLoads",
+     ""
+    ],
+    "5722488b1d2e2e2e2e4533c0488b17488d4c5c2440e82e2e2e2e4533c0488b10488bcbe8",
+    4097
+   ],
+   [
+    [
+     "S",
+     "NetGameManager::AddWantLoads",
+     ""
+    ],
+    "f84533c0488b10488d4c5c2430e82e2e2e2e4533c0488b10488bcbe8",
+    4097
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC 30 41 0F B6 F8"
+   ]
+  ],
+  "nX": 14
+ },
+ "0xd3ba00": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "76b6f40ec0573b12",
+    "entity-exists?"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [],
+  "nX": 0,
+  "U": []
+ },
+ "0x411a510": {
+  "sec": ".data",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "bool __cdecl GetGlobalPlayerLocation(int,class BoundFrame *)",
+     ""
+    ],
+    "5c0d",
+    182
+   ],
+   [
+    [
+     "S",
+     "player_spawn",
+     ""
+    ],
+    "c9488d05",
+    1143
+   ]
+  ],
+  "P": [],
+  "nX": 2,
+  "U": [
+   [
+    "?? ?? ?? 33 FF 48 8D 35 ?? ?? ?? ?? 90 F6 43 24 02 74 1F 48 8B CB E8 ??",
+    8
+   ],
+   [
+    "48 83 EC 18 48 63 C1 48 8D 0D ?? ?? ?? ?? 48 03 C0 C5 F8 10 04 C1 C4 E1 F9 7E C0 C5 F8 11 04 24 48 85 C0 74 24 8B 4C 24 08 85 C9 74 1C 48",
+    10
+   ],
+   [
+    "83 C4 30 5B C3 48 8D 0D ?? ?? ?? ?? 48 8B C3 48 03 C0 C5 F8 10 04 C1 C4",
+    8
+   ]
+  ]
+ },
+ "0xdbb470": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "3e96b00129b5c84e",
+     "player-swap-look-id"
+    ],
+    "c8e8",
+    214
+   ],
+   [
+    [
+     "N",
+     "2f693b80689e6af8",
+     "player-request-set-look-id"
+    ],
+    "c8e8",
+    306
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "0F B6 44 24 ?? 88 44 24 ?? 48 89 91 ?? ?? ?? ?? E9 ?? ?? ?? ?? CC"
+   ]
+  ],
+  "nX": 2
+ },
+ "0x63c270": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "c534132233a5b298",
+    "npc-is-in-scripted-anim?"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [],
+  "nX": 0,
+  "U": []
+ },
+ "0x636280": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "ba537691768ef30d",
+    "npc-get-entered-ap-type"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B C8 48 85 C0 74 28"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x1dda660": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl PlayerInvestigateController::Start(void)",
+     ""
+    ],
+    "55a0e8",
+    3066
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PlayerInvestigateController::Update(void)",
+     ""
+    ],
+    "945c2430010000e8",
+    9944
+   ],
+   [
+    [
+     "S",
+     "Player::Active::Update",
+     ""
+    ],
+    "080000488bcbe8",
+    13607
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 55 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B F9 48 8D 05 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 3
+ },
+ "0x187b110": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "d93ce59080f10721",
+    "simple-gesture"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 55 53 56 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 45 ?? C5 F8 11 45 ?? 48 89 45 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4D ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4D ?? E8 ?? ?? ?? ?? 48 8B D8 44 8B 05 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x156f870": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "15e33b77ff9e83d2",
+     "npc-disable-drop-pickup-on-death"
+    ],
+    "f7e8",
+    282
+   ],
+   [
+    [
+     "N",
+     "113f497c3b191201",
+     "npc-drop-pickup"
+    ],
+    "f7e8",
+    282
+   ],
+   [
+    [
+     "N",
+     "4f103ee8bbb39c6e",
+     "is-speaking?"
+    ],
+    "f7e8",
+    299
+   ],
+   [
+    [
+     "N",
+     "56158e24cea728fb",
+     "is-vox-busy?"
+    ],
+    "f7e8",
+    299
+   ],
+   [
+    [
+     "N",
+     "35b6846e26f3a52b",
+     "holster-player-weapon"
+    ],
+    "b0e8",
+    302
+   ],
+   [
+    [
+     "N",
+     "d93ce59080f10721",
+     "simple-gesture"
+    ],
+    "a0e8",
+    376
+   ],
+   [
+    [
+     "N",
+     "44a0f31a9a7338b1",
+     "attach"
+    ],
+    "e0e8",
+    526
+   ],
+   [
+    [
+     "N",
+     "92cb4141a132c9a8",
+     "detach"
+    ],
+    "e7e8",
+    622
+   ],
+   [
+    [
+     "N",
+     "92cb4141a132c9a8",
+     "detach"
+    ],
+    "d7e8",
+    622
+   ],
+   [
+    [
+     "N",
+     "857df8f1682f09ce",
+     "npc-aim-at-point"
+    ],
+    "50488d4da0e8",
+    688
+   ],
+   [
+    [
+     "N",
+     "49dff8cbea8c7cdc",
+     "give-player-weapon"
+    ],
+    "a0e8",
+    713
+   ],
+   [
+    [
+     "N",
+     "4c4739306044b996",
+     "set-all-character-weapons-visible"
+    ],
+    "5c20e8",
+    742
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 48 89 74 24 ?? 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? C5 F8 10 02"
+   ]
+  ],
+  "nX": 409
+ },
+ "0xd61110": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "d5c3349f39fbaa6f",
+    "task-get-current"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? 89 44 24 ?? 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xd61380": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "ee315e1ea21fa3f8",
+    "task-get-current-world-id"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? 89 44 24 ?? 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xd611a0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "56bbe69719a782dd",
+    "task-get-current-node-id"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? 33 DB 89 5C 24 ?? 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 33 D2 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 85 C0 75 13 48 8D 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? EB 10"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xd612f0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "5c9025bb7f21cfe2",
+    "task-get-current-symbol"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? 89 44 24 ?? 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 33 D2 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 85 C0 75 05"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xd60f60": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "3049d16b07343840",
+    "task-find"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 4C 8B 44 24 ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xd61500": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "0e8b4e9671d1d419",
+    "task-play-debug!"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 03 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xc8ed20": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "b9acba11d20750be",
+    "get-player-slotted-pistol"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 E8 ?? ?? ?? ?? 48 8B F8 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 44 8B C0 48 85 FF 74 46 48 8B 8F ?? ?? ?? ?? 48 85 C9 74 3A 48 8B 01 48 8D 54 24 ?? FF 50 50"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xc8f870": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "49dff8cbea8c7cdc",
+    "give-player-weapon"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 55 53 56 57 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 48 8B D9"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xc9c980": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "399ab4c52eb9b826",
+    "player-has-weapon?"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 55 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? BD 01 00 00 00"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xda8a80": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "8ef08a285824874c",
+     "player-reload"
+    ],
+    "e8",
+    51
+   ],
+   [
+    [
+     "N",
+     "fa84cb8b1eb8eb23",
+     "player-is-aiming?"
+    ],
+    "d9e8",
+    57
+   ],
+   [
+    [
+     "N",
+     "6f60e939a519b981",
+     "player-climbing-up?"
+    ],
+    "d9e8",
+    60
+   ],
+   [
+    [
+     "N",
+     "1fc64988b8868a32",
+     "get-player-acc-clamber-vault-to-death?"
+    ],
+    "d9e8",
+    64
+   ],
+   [
+    [
+     "N",
+     "caa7ff3c2e101ff1",
+     "player-is-firing?"
+    ],
+    "d9e8",
+    70
+   ],
+   [
+    [
+     "N",
+     "caa7ff3c2e101ff1",
+     "player-is-firing?"
+    ],
+    "25e8",
+    70
+   ],
+   [
+    [
+     "N",
+     "9a9542ad47ac8bc2",
+     "player-is-reloading?"
+    ],
+    "e8",
+    75
+   ],
+   [
+    [
+     "N",
+     "11f6ed41fe2c59b4",
+     "player-is-aiming-throwable?"
+    ],
+    "e8",
+    76
+   ],
+   [
+    [
+     "N",
+     "ec0e019812f3b7b8",
+     "get-player-weapon-id"
+    ],
+    "d9e8",
+    85
+   ],
+   [
+    [
+     "N",
+     "559847cd03051aa4",
+     "player-fire-weapon-at-reticle"
+    ],
+    "f1e8",
+    94
+   ],
+   [
+    [
+     "N",
+     "52bf41117b69d916",
+     "player-is-crouched?"
+    ],
+    "f9e8",
+    97
+   ],
+   [
+    [
+     "N",
+     "2dd044a7d01a39cd",
+     "player-get-target"
+    ],
+    "e8",
+    110
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 83 EC 38 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? E8 ?? ?? ?? ?? 84 C0 74 27"
+   ]
+  ],
+  "nX": 792
+ },
+ "0xc9da80": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "b6f95cdb523fa9a4",
+    "player-instant-draw-weapon-by-name"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 57 48 81 EC ?? ?? ?? ?? C5 F8 29 B4 24 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? C5 F8 28 F0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 0F B6 F8"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x133d6b0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "0d50463e309119a1",
+     "get-player-jump-or-fall-top-pos-y"
+    ],
+    "c8e8",
+    215
+   ],
+   [
+    [
+     "N",
+     "0d50463e309119a1",
+     "get-player-jump-or-fall-top-pos-y"
+    ],
+    "cfe8",
+    215
+   ],
+   [
+    [
+     "N",
+     "0be6525cd00a49d7",
+     ""
+    ],
+    "c8e8",
+    167
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PlayerItemController::HolsterWeapon(enum HolsterSpeedAnimOverlay,float,bool)",
+     ""
+    ],
+    "e8",
+    196
+   ],
+   [
+    [
+     "N",
+     "2004bdc92be5b8fc",
+     ""
+    ],
+    "cbe8",
+    229
+   ],
+   [
+    [
+     "N",
+     "555ae3c424fda5d3",
+     ""
+    ],
+    "38488bc8e8",
+    231
+   ],
+   [
+    [
+     "N",
+     "584aee79e70b0b80",
+     ""
+    ],
+    "30488bcbe8",
+    332
+   ],
+   [
+    [
+     "N",
+     "f2a2cb26b1e7dfa7",
+     ""
+    ],
+    "30488bc8e8",
+    492
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PlayerCrouchController::InTunnelProbe(void)",
+     ""
+    ],
+    "55488d545c2440488b8b18010000e8",
+    643
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PlayerCrouchController::InTunnelProbe(void)",
+     ""
+    ],
+    "00488d545c2440488b8b18010000e8",
+    643
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PlayerStrafeMeleeController::InTunnelProbe(void)",
+     ""
+    ],
+    "55488d545c2440488b8b18010000e8",
+    659
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PlayerStrafeMeleeController::InTunnelProbe(void)",
+     ""
+    ],
+    "00488d545c2440488b8b18010000e8",
+    659
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 8B 81 ?? ?? ?? ?? 48 85 C0 74 17 48 8B 00 48 85 C0"
+   ]
+  ],
+  "nX": 70
+ },
+ "0x133dd70": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "52bf41117b69d916",
+     "player-is-crouched?"
+    ],
+    "d8e8",
+    97
+   ],
+   [
+    [
+     "N",
+     "45cbaecf70e9460a",
+     "player-force-jump-forward"
+    ],
+    "cbe8",
+    350
+   ],
+   [
+    [
+     "N",
+     "7d931a67333fcb38",
+     "player-force-jump-at"
+    ],
+    "15488bd3488bcfe8",
+    822
+   ],
+   [
+    [
+     "N",
+     "affa0f7e9fd5f3ae",
+     ""
+    ],
+    "c8e8",
+    73
+   ],
+   [
+    [
+     "N",
+     "3a6434d0ffd3a31f",
+     ""
+    ],
+    "c8e8",
+    73
+   ],
+   [
+    [
+     "N",
+     "be383f15e61ac330",
+     ""
+    ],
+    "c8e8",
+    85
+   ],
+   [
+    [
+     "N",
+     "2497be845956a5ae",
+     ""
+    ],
+    "c8e8",
+    168
+   ],
+   [
+    [
+     "N",
+     "2497be845956a5ae",
+     ""
+    ],
+    "cee8",
+    168
+   ],
+   [
+    [
+     "N",
+     "4ff2f40ef6fdc301",
+     ""
+    ],
+    "c8e8",
+    169
+   ],
+   [
+    [
+     "N",
+     "442d4b8b2cd1e249",
+     ""
+    ],
+    "c8e8",
+    178
+   ],
+   [
+    [
+     "N",
+     "442d4b8b2cd1e249",
+     ""
+    ],
+    "cbe8",
+    178
+   ],
+   [
+    [
+     "N",
+     "f184f2b795060e83",
+     ""
+    ],
+    "cfe8",
+    202
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 8B 81 ?? ?? ?? ?? 48 85 C0 74 14 48 8B 00 48 85 C0"
+   ]
+  ],
+  "nX": 240
+ },
+ "0x1afcad0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "703197afedabab69",
+     "npc-set-movement-speed-scale"
+    ],
+    "5c2b488bc8e8",
+    177
+   ],
+   [
+    [
+     "N",
+     "4b04dbaf8879ec91",
+     "player-is-landing-from-fall?"
+    ],
+    "00488bc8e8",
+    642
+   ],
+   [
+    [
+     "N",
+     "9ee6cdd464d94f1b",
+     ""
+    ],
+    "5c28488bc8e8",
+    75
+   ],
+   [
+    [
+     "S",
+     "void __cdecl AiHitController::FadeOutAnim(void)",
+     ""
+    ],
+    "f0e8",
+    86
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl SsAnimateController::HookFadeToState(const struct SsAnimateParams &,class StringId64,bool,class BoundFrame *,class StateChangeRequest::ID &)",
+     ""
+    ],
+    "e8",
+    141
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NetSkill::OnEnter(class Npc *,const unsigned __int64)",
+     ""
+    ],
+    "e82e2e2e2e488bcbe8",
+    147
+   ],
+   [
+    [
+     "N",
+     "8738b294527bec8f",
+     ""
+    ],
+    "12488bc8e8",
+    154
+   ],
+   [
+    [
+     "S",
+     "void __cdecl AiRideHorseController::OnDismount(float,unsigned char)",
+     ""
+    ],
+    "e82e2e2e2e488bc8e8",
+    157
+   ],
+   [
+    [
+     "N",
+     "748007be9f7dfa62",
+     ""
+    ],
+    "cee8",
+    166
+   ],
+   [
+    [
+     "N",
+     "1f6d75f260ec0128",
+     ""
+    ],
+    "cee8",
+    172
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl AiHitController::PlayHitAnim(const struct AiHitController::PlayAnimParams &)",
+     ""
+    ],
+    "f0e8",
+    177
+   ],
+   [
+    [
+     "N",
+     "c482892dae52b3a0",
+     ""
+    ],
+    "22488bc8e8",
+    178
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 8B 81 ?? ?? ?? ?? C3 CC CC CC CC CC CC CC CC 48 8B 81 ?? ?? ?? ?? C3 CC CC CC CC CC CC CC CC 48 8B 81 ?? ?? ?? ?? C3 CC CC CC CC CC CC CC CC 48 8B 81 ?? ?? ?? ?? 48 85 C0"
+   ]
+  ],
+  "nX": 731
+ },
+ "0x1440cd0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "4b04dbaf8879ec91",
+     "player-is-landing-from-fall?"
+    ],
+    "9a488bc8e8",
+    642
+   ],
+   [
+    [
+     "S",
+     "void __cdecl AiRideHorseController::OnDismount(float,unsigned char)",
+     ""
+    ],
+    "152e2e2e2e488bc8e8",
+    157
+   ],
+   [
+    [
+     "N",
+     "6bf333ea887a9b7d",
+     ""
+    ],
+    "30488bc8e8",
+    228
+   ],
+   [
+    [
+     "N",
+     "5a7cbb922e1dd52d",
+     ""
+    ],
+    "30488bc8e8",
+    333
+   ],
+   [
+    [
+     "N",
+     "645ce1c887e855ed",
+     ""
+    ],
+    "30488bc8e8",
+    350
+   ],
+   [
+    [
+     "N",
+     "2a3f32870742b260",
+     ""
+    ],
+    "9a488bc8e8",
+    366
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PlayerWeaponAnimControl::FadeToCustomAnim(const struct DC::ItemActionInfo &,class StringId64,float,float,bool,class StringId64,class StringId64,float,class StringId64,bool,bool)",
+     ""
+    ],
+    "10e8",
+    482
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl PlayerBalanceMgr::TryBalanceFall(void)",
+     ""
+    ],
+    "ef488bc8e8",
+    517
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PlayerAnimMoveUpdateCollideApAdjustGroundOnlyCollision::UpdatePostAnim(class Player &)",
+     ""
+    ],
+    "9a488bd6488bc8e8",
+    1139
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PlayerAnimMoveUpdateCollideApAdjustGroundOnlyCollision::UpdatePostAnim(class Player &)",
+     ""
+    ],
+    "e82e2e2e2e488bd6488bc8e8",
+    1139
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl PlayerDeathController::DieFromFallingTooFar(float)",
+     ""
+    ],
+    "9a488bc8e8",
+    1158
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PlayerRopeCarryController::UpdateHandIk(void)",
+     ""
+    ],
+    "f9488bc8e8",
+    1208
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 85 D2 74 4A 44 8B 49 20 45 33 C0 45 85 C9 74 3E 4C 8B 51 28 66 66 66 0F 1F 84 00 00 00 00 00 41 8B C0 48 C1 E0 05 42 80 7C 10 14 00 74 06 4A 39 14 10 74 0A 41 FF C0 45 3B C1 73 12 EB E1 4A 8B 44 10 08 48 85 C0 74 06 83 78 08 02 74 02 33 C0 C3 CC CC CC CC CC CC CC CC CC CC CC CC CC CC 48 85 D2"
+   ]
+  ],
+  "nX": 56
+ },
+ "0x15fdc10": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "4b04dbaf8879ec91",
+     "player-is-landing-from-fall?"
+    ],
+    "30488bc8e8",
+    642
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PlayerMeleeControl::MeleeSwimMove(class Locator)",
+     ""
+    ],
+    "f8e8",
+    188
+   ],
+   [
+    [
+     "N",
+     "217ddda040f56c97",
+     ""
+    ],
+    "30488bc8e8",
+    236
+   ],
+   [
+    [
+     "N",
+     "217ddda040f56c97",
+     ""
+    ],
+    "38488bc8e8",
+    236
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NetCharacterMeleeControl::MoveNoCollision(class Locator)",
+     ""
+    ],
+    "50488bcfe8",
+    266
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PlayerMeleeControl::MoveNoCollision(class Locator)",
+     ""
+    ],
+    "50488bcde8",
+    279
+   ],
+   [
+    [
+     "N",
+     "8f2447116a6fe921",
+     ""
+    ],
+    "30488bc8e8",
+    287
+   ],
+   [
+    [
+     "N",
+     "2a3f32870742b260",
+     ""
+    ],
+    "30488bc8e8",
+    366
+   ],
+   [
+    [
+     "S",
+     "void __cdecl AiCinematicController::Exit(const class PathWaypointsEx *)",
+     ""
+    ],
+    "00498bcee8",
+    477
+   ],
+   [
+    [
+     "S",
+     "void __cdecl CeilingProbe::Kick(class Player &)",
+     ""
+    ],
+    "00488bc8e8",
+    753
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PlayerAnimGroundMoveUpdateNoCollision::UpdatePostAnim(class Player &)",
+     ""
+    ],
+    "c0488bc8e8",
+    955
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PlayerInvestigateHandIkAction::UpdateProcedural(class Player &)",
+     ""
+    ],
+    "80000000488bc8e8",
+    1026
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 57 48 83 EC 20 33 FF 48 8B DA 39 B9 ?? ?? ?? ?? 74 34 48 8B 81 ?? ?? ?? ?? 48 8B 08 E8 ?? ?? ?? ?? 48 85 C0 48 8D 48 60 48 0F 44 CF 48 85 C9 74 15 48 8B 41 08"
+   ]
+  ],
+  "nX": 60
+ },
+ "0x133b8c0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl ProcessWeapon::SpawnProjectile(const class SpawnInfo &,class Process **)",
+     ""
+    ],
+    "cee8",
+    309
+   ],
+   [
+    [
+     "S",
+     "void __cdecl EventQueue::DispatchEvents(void)",
+     ""
+    ],
+    "cee8",
+    555
+   ],
+   [
+    [
+     "S",
+     "void __cdecl EventQueue::DispatchEvents(void)",
+     ""
+    ],
+    "cfe8",
+    555
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NpcManager::NpcKnowledgeUpdateAsleep(void)",
+     ""
+    ],
+    "cbe8",
+    803
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NpcManager::NpcKnowledgeUpdate(void)",
+     ""
+    ],
+    "be5c0a0000498bd5488bcbe8",
+    884
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NpcManager::NpcKnowledgeUpdate(void)",
+     ""
+    ],
+    "e15c0a0000498bd5488bcbe8",
+    884
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ProcessPlayerAnimFollower::UpdateNpcApRef(void)",
+     ""
+    ],
+    "498bcee8",
+    972
+   ],
+   [
+    [
+     "S",
+     "void __cdecl JumpLandingSearch::DoSearch(class Player &,const class SMath::Vector &,const class SMath::Point &,struct IPlayerJump::sEnvironmentData &)",
+     ""
+    ],
+    "152e2e2e2e488bcbe8",
+    2063
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl FindMeleeMove(struct MeleeMoveSearchParams &,struct MeleeMoveStartParams &)",
+     ""
+    ],
+    "152e2e2e2e488bcbe8",
+    8302
+   ],
+   [
+    [
+     "S",
+     "Process::SpawnProcess",
+     ""
+    ],
+    "d4488bcfe8",
+    2706
+   ],
+   [
+    [
+     "S",
+     "Process::SpawnProcess",
+     ""
+    ],
+    "498bcee8",
+    2706
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "4C 8B C1 48 BA ?? ?? ?? ?? E7 B0 F4 4A B9 0C 00 00 00 E9 ?? ?? ?? ?? CC CC CC CC CC CC CC CC CC 40 53"
+   ]
+  ],
+  "nX": 11
+ },
+ "0x133c140": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl ProcessWeapon::SpawnProjectile(const class SpawnInfo &,class Process **)",
+     ""
+    ],
+    "f0e8",
+    309
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NpcManager::NpcKnowledgeUpdateAsleep(void)",
+     ""
+    ],
+    "8bcce8",
+    803
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NpcManager::NpcKnowledgeUpdate(void)",
+     ""
+    ],
+    "ce5c0a0000498bcde8",
+    884
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NpcManager::NpcKnowledgeUpdate(void)",
+     ""
+    ],
+    "e95c0a0000498bcde8",
+    884
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ProcessPlayerAnimFollower::UpdateNpcApRef(void)",
+     ""
+    ],
+    "5c0d2e2e2e2ee8",
+    972
+   ],
+   [
+    [
+     "S",
+     "void __cdecl JumpLandingSearch::DoSearch(class Player &,const class SMath::Vector &,const class SMath::Point &,struct IPlayerJump::sEnvironmentData &)",
+     ""
+    ],
+    "5c0d2e2e2e2ee8",
+    2063
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl FindMeleeMove(struct MeleeMoveSearchParams &,struct MeleeMoveStartParams &)",
+     ""
+    ],
+    "5c0c0000488d5c0d2e2e2e2ee8",
+    8302
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "45 33 C0 48 BA ?? ?? ?? ?? E7 B0 F4 4A 41 8D 48 0C"
+   ]
+  ],
+  "nX": 7
+ },
+ "0xc8ef60": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "36e135bce74ced0f",
+    "get-player-weapon-ammo-in-clip"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 84 24 ?? ?? ?? ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? E8 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xc8f270": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "62e0aaa37ac6355b",
+    "get-player-weapon-total-ammo"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 8B F8 48 85 C0"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xc9e3a0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "9a9542ad47ac8bc2",
+    "player-is-reloading?"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 2A 48 83 B8 ?? ?? ?? ?? 00"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xc90b80": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "a4c172151af92c74",
+    "is-player-switching-weapon?"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 57 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 48"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xc9df00": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "11f6ed41fe2c59b4",
+    "player-is-aiming-throwable?"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 29 48 8B 88 ?? ?? ?? ?? 48 85 C9 74 1D 48 8B 01 FF 90 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xc96ef0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "42246f9a414b1dcd",
+    "player-draw-weapon-by-name"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 57 48 81 EC ?? ?? ?? ?? C5 F8 29 B4 24 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xc900f0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "35b6846e26f3a52b",
+    "holster-player-weapon"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 55 53 56 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 45 ?? C5 F8 11 45 ?? 48 89 45 ?? C7 44 24 ?? 01 00 00 00 48 8D 4D ?? C5 F8 77 E8 ?? ?? ?? ?? 90 8B 15 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xca1bb0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "d4c3e4557f65b1f2",
+    "player-select-grenade"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 8B F8 E8 ?? ?? ?? ?? 48 85 C0 74 16"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xca8a40": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "a446e46b1998ab40",
+    "set-player-weapon-clip-ammo"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 55 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 8B 15 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xc885e0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "f442a12e6ba3464b",
+    "set-player-weapon-reserve-ammo"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 55 56 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 8B E8"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xca15f0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "8ef08a285824874c",
+    "player-reload"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 89 74 24 ?? 57 48 83 EC 30 48 8B F1 E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 0F 84 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xc987f0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "559847cd03051aa4",
+    "player-fire-weapon-at-reticle"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 89 6C 24 ?? 56 48 83 EC 50 48 8B F1"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x1b1a020": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 57 48 83 EC 30 48 8B D9 48 8D 4C 24 ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x7faad0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "c1bd78afaa7d5bb5",
+     "camera-aim-override-direction"
+    ],
+    "c9e8",
+    177
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 8B C4 48 89 58 20 57 48 81 EC ?? ?? ?? ?? C5 F8 29 70 E8 C5 F8 29 78 D8 C5 78 29 48 C8"
+   ]
+  ],
+  "nX": 1
+ },
+ "0x7fa650": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "2222d77fb571a439",
+     ""
+    ],
+    "c8e8",
+    37
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "8B C1 48 8D 0C 40 48 03 C9 48 8D 05 ?? ?? ?? ?? C7 04 C8 00 00 00 00"
+   ]
+  ],
+  "nX": 1
+ },
+ "0x158f710": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 41 55 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 80 B9 ?? ?? ?? ?? 00"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xc31230": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 55 56 57 48 83 EC 60 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 48 8B FA"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x40fc87e": {
+  "sec": ".data",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [],
+  "P": [],
+  "nX": 0,
+  "U": [
+   [
+    "40 53 48 83 EC 40 48 8B D9 C6 44 24 50 00 48 8D 0D ?? ?? ?? ?? 48 8D 54 24 50 E8 ?? ?? ?? ?? C5 FA 10 05 ?? ?? ?? ?? 48 8D 44 24 58 C6 44 24 30 00 48 89 44 24",
+    17
+   ],
+   [
+    "C6 44 24 50 01 48 8D 15 ?? ?? ?? ?? C5 FA 11 44 24 20 E8 ?? ?? ?? ?? C5",
+    8
+   ]
+  ]
+ },
+ "0x40fc880": {
+  "sec": ".data",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [],
+  "P": [],
+  "nX": 0,
+  "U": [
+   [
+    "50 01 48 8D 15 ?? ?? ?? ?? C5 FA 11 44 24 20 E8 ?? ?? ?? ?? C5 F8 10 03 C5 F8 11 05 ?? ?? ?? ?? 48 83 C4 40 5B C3",
+    28
+   ]
+  ]
+ },
+ "0xc34c80": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B DA 48 8B F9 48 8B 91 ?? ?? ?? ?? 48 8D 8C 24 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xdbef60": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "4e994e5807ab41b9",
+     "spawn-player"
+    ],
+    "052e2e2e2e488d4c5c2430e8",
+    479
+   ],
+   [
+    [
+     "S",
+     "void __cdecl GameInitInternal(unsigned __int64)",
+     ""
+    ],
+    "80010000e8",
+    10596
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 55 56 57 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 4C 8B F1"
+   ]
+  ],
+  "nX": 2
+ },
+ "0xd54d00": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "5a03c8526a05fda2",
+    "set-all-meshes-visible"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 56 57 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B D8 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 0F B6 F0 48 85 DB"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xca1880": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "2f693b80689e6af8",
+    "player-request-set-look-id"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "4C 8B DC 53 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 C5 F9 EF C0 33 C0 C4 C1 7C 11 43 B0 C4 C1 78 11 43 D0 49 89 43 E0 C7 44 24 ?? 01 00 00 00 49 8D 4B B0 C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x632260": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "9f6101d7408894b0",
+    "npc-disable-perception"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 C0 74 0B 48 8B 88 ?? ?? ?? ?? 80 49 38 01"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x633300": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "44430478e60fb694",
+    "npc-enable-perception"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 C0 74 0B 48 8B 88 ?? ?? ?? ?? 80 61 38 FE"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x423490": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "c052d7ddc508297b",
+    "set-object-invisible-to-ai"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [],
+  "nX": 0,
+  "U": []
+ },
+ "0x421ff0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "5c9d67eba3e1dd79",
+    "set-invisible-to-npcs"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B D8 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 DB 74 15"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x63a8e0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "396916d6dad2ac8b",
+    "npc-holster-weapon"
+   ]
+  ],
+  "S": [
+   "npc-holster-weapon %s %d (blend: %0.3f %s)"
+  ],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 55 56 57 41 54 41 56 41 57 48 81 EC ?? ?? ?? ?? C5 F8 29 B4 24 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x1bbe450": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "834df41d9989b9de",
+     "get-object-position"
+    ],
+    "cee8",
+    429
+   ],
+   [
+    [
+     "N",
+     "00c0bcbcfa9d35cf",
+     "npc-teleport"
+    ],
+    "50488bcbe8",
+    458
+   ],
+   [
+    [
+     "N",
+     "6be1948cd687cab6",
+     "c-spawn-npc-with-look"
+    ],
+    "498bcee8",
+    554
+   ],
+   [
+    [
+     "N",
+     "56015bdd924ba939",
+     "c-spawn-npc"
+    ],
+    "8bcce8",
+    686
+   ],
+   [
+    [
+     "N",
+     "de9a933a92e57826",
+     ""
+    ],
+    "cee8",
+    304
+   ],
+   [
+    [
+     "N",
+     "3319f315344c59d9",
+     ""
+    ],
+    "cee8",
+    304
+   ],
+   [
+    [
+     "S",
+     "class SimpleGridHashId __cdecl CharacterNameManager::Register(const class EntitySpawner &)",
+     ""
+    ],
+    "cde8",
+    447
+   ],
+   [
+    [
+     "N",
+     "72273e88777ae41f",
+     ""
+    ],
+    "70488bcbe8",
+    463
+   ],
+   [
+    [
+     "N",
+     "9f135a2aee6ac9fb",
+     ""
+    ],
+    "f7498bcee8",
+    487
+   ],
+   [
+    [
+     "N",
+     "59b078d1ae634dea",
+     ""
+    ],
+    "50488bcbe8",
+    488
+   ],
+   [
+    [
+     "N",
+     "b485a3218ee6ac55",
+     ""
+    ],
+    "cfe8",
+    536
+   ],
+   [
+    [
+     "N",
+     "d81e6990dcc07cc8",
+     ""
+    ],
+    "cde8",
+    539
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "4C 8B DC 56 57 48 81 EC ?? ?? ?? ?? C4 C1 78 29 73 D8 C5 F8 29 7C 24 ??"
+   ]
+  ],
+  "nX": 54
+ },
+ "0x626710": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "6be1948cd687cab6",
+    "c-spawn-npc-with-look"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 55 53 56 57 41 56 48 8D AC 24 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 45 ?? C5 F8 11 45 ?? 48 89 45 ?? C7 44 24 ?? 03 00 00 00"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x422fb0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "ac51de8248d3306a",
+    "set-object-faction"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F0 48 85 C0 74 5A"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x4230a0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "12cffc305acbc2ca",
+    "set-object-health"
+   ]
+  ],
+  "S": [
+   "DcSetObjectHealth",
+   "Attempting to set health on a remote player, must only set health locally!"
+  ],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 55 56 57 41 56 48 81 EC ?? ?? ?? ?? C5 F8 29 74 24 ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 4C 8B F1 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 8B 15 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x63ac80": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "d4adc8876e69e028",
+    "npc-in-combat?"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? BF 01 00 00 00 89 7C 24 ?? 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 48 C7 03 00 00 00 00"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x63ddd0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "140147aa40ec9119",
+    "npc-make-aware-of"
+   ]
+  ],
+  "S": [
+   "struct ScriptValue __cdecl DcNpcMakeAwareOf(int,struct ScriptValue *,unsigned __int64)",
+   "npc-make-aware-of %s"
+  ],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 55 53 56 57 41 56 41 57 48 81 EC ?? ?? ?? ?? 48 8D 6C 24 ?? 48 83 E5 E0"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x63d300": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "2bac161df3994ffb",
+    "npc-killed?"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 44 8B 05 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x626240": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "56015bdd924ba939",
+    "c-spawn-npc"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 48 8B F1 C5 F9 EF C0 33 C0 C5 FC 11 45 ?? C5 F8 11 45 ?? 48 89 45 ?? C7 44 24 ?? 01 00 00 00"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x40f7a0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "865cad73e30735cc",
+    "get-object-health"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 56 57 48 81 EC ?? ?? ?? ?? C5 F8 29 74 24 ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F1 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 C5 C8 57 F6 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 0F 84 ?? ?? ?? ?? 48 BA ?? ?? ?? ?? 55 92 7E 0D 48 8B 48 40 E8 ?? ?? ?? ?? 84 C0 74 22 48 8B CF E8 ?? ?? ?? ?? C5 C8 57 F6 C5 CA 2A F0 E9 ?? ?? ?? ?? 0F 1F 40 00 66 0F 1F 84 00 00 00 00 00 48 BA ?? ?? ?? ?? 95 C4 F3 B7 48 8B 4F 40 E8 ?? ?? ?? ?? 84 C0 74 15"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x634350": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "552d9267bca02333",
+    "npc-fire-at-object"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 55 56 57 41 56 41 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B F9"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x6346a0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "6acb81585fff3173",
+    "npc-fire-weapon"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 55 56 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B E8"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x40f700": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "00c48dc62067bf79",
+    "get-object-faction"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 C0 74 14 0F B6 88 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x6382c0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "0db4d3a0e2f95e75",
+    "npc-get-script-mode"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 75 39"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x635fe0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "b67fa6c44979fc4c",
+    "npc-get-current-behavior"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 33 DB"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x636130": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "2f5d8e03991ea480",
+    "npc-get-demeanor"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 C0 74 13 8B 88 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x133d550": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "enum ProcessBucket __cdecl ProcessMgr::GetProcessBucket(const class Process &) const",
+     ""
+    ],
+    "21488bcbe8",
+    433
+   ],
+   [
+    [
+     "S",
+     "enum ProcessBucket __cdecl ProcessMgr::GetProcessBucket(const class Process &) const",
+     ""
+    ],
+    "10488bcbe8",
+    433
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 8B 81 ?? ?? ?? ?? 48 85 C0 74 0E 48 8B 40 28 48 85 C0 74 05 48 8B 40 08 C3 33 C0 C3 CC CC CC 48 8B 81 ?? ?? ?? ?? 48 85 C0 74 0E 48 8B 40 40"
+   ]
+  ],
+  "nX": 2
+ },
+ "0x1447eb0": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [
+   "ProcessMgr::RequestChangeParentNextFrame",
+   "void __cdecl ProcessMgr::RequestChangeParentNextFrame(unsigned int,class Process *)"
+  ],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 41 56 41 57 48 83 EC 40 4D 8B F8"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x41ff10": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [
+   [
+    "4c4739306044b996",
+    "set-all-character-weapons-visible"
+   ]
+  ],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 4C 8B E1 48 89 4C 24 ?? C5 F9 EF C0 33 C0 C5 FC 11 45 ?? C5 F8 11 45 ?? 48 89 85 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x1696820": {
+  "sec": ".text",
+  "file": "src/vm/vm_main.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl WrinkleMgr::UpdateWrinkles(class FgInstance *,const struct FgAnimData *)",
+     ""
+    ],
+    "cde8",
+    282
+   ],
+   [
+    [
+     "S",
+     "void __cdecl AnimMgr::KickEarlyDeferredAnimCmd(const struct FgAnimData *,unsigned int,unsigned int)",
+     ""
+    ],
+    "dae8",
+    667
+   ],
+   [
+    [
+     "S",
+     "struct ClothBody::JobContext __cdecl ClothBody::BeginJobContext(bool,unsigned int)",
+     ""
+    ],
+    "f8488bc8e8",
+    700
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)",
+     ""
+    ],
+    "e82e2e2e2e488bcfe8",
+    907
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PrepareInstanceForRendering(struct FgAnimData *,class FgInstance *,bool,class TransientLinearBlockAllocator &,class TransientLinearBlockAllocator &,const class FrameParams *)",
+     ""
+    ],
+    "48e8",
+    2521
+   ],
+   [
+    [
+     "S",
+     "spinea_mocap",
+     ""
+    ],
+    "f0e8",
+    185
+   ],
+   [
+    [
+     "S",
+     "NdGameObject::DisableAnimation",
+     ""
+    ],
+    "020000e8",
+    284
+   ],
+   [
+    [
+     "S",
+     "cloth-upload",
+     ""
+    ],
+    "e82e2e2e2e488bc8e8",
+    634
+   ],
+   [
+    [
+     "S",
+     "JAFAnimRecorder::ShowFrame",
+     ""
+    ],
+    "f6498bcce8",
+    1706
+   ],
+   [
+    [
+     "S",
+     "ClothBody::InitComputeBuffers",
+     ""
+    ],
+    "40e8",
+    7065
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "40 53 48 83 EC 20 33 D2 48 8B D9 8D 4A 11 E8 ?? ?? ?? ?? 48 2B 98 ?? ?? ?? ?? 48 B8 ?? ?? ?? ?? AA AA AA 2A 48 F7 EB 48 8B DA 48 C1 FB 07 48 8B C3 48 C1 E8 3F 48 03 D8 48 81 FB ?? ?? ?? ?? 77 44"
+   ]
+  ],
+  "nX": 10
+ },
+ "0x12d15f0": {
+  "sec": ".text",
+  "file": "src/vm/vm_main.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl DeformerBufferAllocator::SubMeshCollectVertexStreamsJob(unsigned __int64)",
+     ""
+    ],
+    "e8",
+    58
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ParticleManagerSurfaceTypeCallback(const struct MeshProbe::FullCallbackObject *,union MeshRayCastJob::CallbackContext *,const struct MeshProbe::Probe &)",
+     ""
+    ],
+    "41e8",
+    297
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ParticleManagerSurfaceTypeCallback(const struct MeshProbe::FullCallbackObject *,union MeshRayCastJob::CallbackContext *,const struct MeshProbe::Probe &)",
+     ""
+    ],
+    "e82e2e2e2ee8",
+    297
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ParticleManagerSurfaceTypeCallback(const struct MeshProbe::FullCallbackObject *,union MeshRayCastJob::CallbackContext *,const struct MeshProbe::Probe &)",
+     ""
+    ],
+    "30e8",
+    297
+   ],
+   [
+    [
+     "S",
+     "void __cdecl FxMgr::FrameBegin(void)",
+     ""
+    ],
+    "cbe82e2e2e2ee8",
+    340
+   ],
+   [
+    [
+     "S",
+     "void __cdecl CreateSubLogInAction(struct TextPrintResults &,struct UnpackContext &,const char *,const char *)",
+     ""
+    ],
+    "e82e2e2e2ee8",
+    380
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl AnimStream::AttachAnim(class SkeletonId,class StringId64,const class ArtItemAnim *)",
+     ""
+    ],
+    "f1e8",
+    450
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl AnimStream::AttachAnim(class SkeletonId,class StringId64,const class ArtItemAnim *)",
+     ""
+    ],
+    "4650e8",
+    450
+   ],
+   [
+    [
+     "S",
+     "struct WinCommandAllocator *__cdecl WinFactory::AllocateCommandAllocator(enum ndgi::CommandQueueType)",
+     ""
+    ],
+    "55e8",
+    475
+   ],
+   [
+    [
+     "S",
+     "struct ndrg::ResourceTableAllocatorWin::EstimatedUsage __cdecl ndrg::ResourceTable::EstimateUsageForCommitResources(const class ndrg::ResourceDataTable &,struct ndrg::ResourceLifetime *,unsigned int)",
+     ""
+    ],
+    "e82e2e2e2ee8",
+    496
+   ],
+   [
+    [
+     "S",
+     "void __cdecl WinFactory::MarkCommandAllocatorsUnused(const class BitArray<2432> &)",
+     ""
+    ],
+    "f1e8",
+    509
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ParticleManagerMeshRayCallback(const struct MeshProbe::CallbackObject *,union MeshRayCastJob::CallbackContext *,const struct MeshProbe::Probe &)",
+     ""
+    ],
+    "4740e8",
+    617
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 83 EC 28 E8 ?? ?? ?? ?? 48 85 C0 74 08 48 8B 00"
+   ]
+  ],
+  "nX": 98
+ },
+ "0x124b1f0": {
+  "sec": ".text",
+  "file": "src/vm/vm_main.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl HavokSyncRigidBodiesKick(unsigned int)",
+     ""
+    ],
+    "c2e8",
+    263
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl RailVehicleManagerImpl::WalkMoveAlongRails(class Process *,void *)",
+     ""
+    ],
+    "c2e8",
+    321
+   ],
+   [
+    [
+     "S",
+     "void __cdecl HorseAvoidanceBase::DoEarlyNavProbes(void)",
+     ""
+    ],
+    "c2e8",
+    378
+   ],
+   [
+    [
+     "S",
+     "void __cdecl BgJointWind::SpawnJob(const class FrameParams *,const class BgGeometry *,const class ExternalBitArray *,class ndjob::CounterHandle)",
+     ""
+    ],
+    "c2e8",
+    400
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Rope2::WaitAndGatherCompute(void)",
+     ""
+    ],
+    "c2e8",
+    507
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ParticleInternal::ParticleEngine::KickCopyForRenderStaticJob(void)",
+     ""
+    ],
+    "c2488d4b5c20e8",
+    540
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ParticleInternal::ParticleEngine::KickGameUpdateJob(void)",
+     ""
+    ],
+    "c2488d4b5c20e8",
+    543
+   ],
+   [
+    [
+     "S",
+     "void __cdecl SpawnerJob(unsigned __int64)",
+     ""
+    ],
+    "c2e8",
+    587
+   ],
+   [
+    [
+     "S",
+     "void __cdecl CharacterStirrupsIk::AdjustFeetToStirrups(class Locator,class Locator,float,float)",
+     ""
+    ],
+    "c2488d4b5c20e8",
+    679
+   ],
+   [
+    [
+     "S",
+     "void __cdecl QuickSort<struct TtsManager::TtsSound,class TtsManager::FeedTracks::<lambda_3c7f7f61bc27fe4d6ad84dd6b8ad086c>>(struct TtsManager::TtsSound *,unsigned int,class TtsManager::FeedTracks::<lambda_3c7f7f61bc27fe4d6ad84dd6b8ad086c>)",
+     ""
+    ],
+    "00e8",
+    688
+   ],
+   [
+    [
+     "S",
+     "void __cdecl FrameCleanup(unsigned __int64)",
+     ""
+    ],
+    "5c20e8",
+    800
+   ],
+   [
+    [
+     "S",
+     "void __cdecl MaterialTable::Release(const class ndgi::PsoLibraryContext &,bool)",
+     ""
+    ],
+    "c2488d4b5c20e8",
+    812
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 57 48 83 EC 30 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 48 C7 44 24 ?? ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 78
+ },
+ "0x124b130": {
+  "sec": ".text",
+  "file": "src/vm/vm_main.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl HavokSyncRigidBodiesKick(unsigned int)",
+     ""
+    ],
+    "5c20e8",
+    263
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl RailVehicleManagerImpl::WalkMoveAlongRails(class Process *,void *)",
+     ""
+    ],
+    "5c20e8",
+    321
+   ],
+   [
+    [
+     "S",
+     "void __cdecl HorseAvoidanceBase::DoEarlyNavProbes(void)",
+     ""
+    ],
+    "5c20e8",
+    378
+   ],
+   [
+    [
+     "S",
+     "void __cdecl BgJointWind::SpawnJob(const class FrameParams *,const class BgGeometry *,const class ExternalBitArray *,class ndjob::CounterHandle)",
+     ""
+    ],
+    "5c20e8",
+    400
+   ],
+   [
+    [
+     "S",
+     "void __cdecl Rope2::WaitAndGatherCompute(void)",
+     ""
+    ],
+    "5c20e8",
+    507
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ParticleInternal::ParticleEngine::KickCopyForRenderStaticJob(void)",
+     ""
+    ],
+    "e82e2e2e2e488d4b5c20e8",
+    540
+   ],
+   [
+    [
+     "S",
+     "void __cdecl ParticleInternal::ParticleEngine::KickGameUpdateJob(void)",
+     ""
+    ],
+    "e82e2e2e2e488d4b5c20e8",
+    543
+   ],
+   [
+    [
+     "S",
+     "void __cdecl SpawnerJob(unsigned __int64)",
+     ""
+    ],
+    "5c20e8",
+    587
+   ],
+   [
+    [
+     "S",
+     "void __cdecl CharacterStirrupsIk::AdjustFeetToStirrups(class Locator,class Locator,float,float)",
+     ""
+    ],
+    "e82e2e2e2e488d4b5c20e8",
+    679
+   ],
+   [
+    [
+     "S",
+     "void __cdecl QuickSort<struct TtsManager::TtsSound,class TtsManager::FeedTracks::<lambda_3c7f7f61bc27fe4d6ad84dd6b8ad086c>>(struct TtsManager::TtsSound *,unsigned int,class TtsManager::FeedTracks::<lambda_3c7f7f61bc27fe4d6ad84dd6b8ad086c>)",
+     ""
+    ],
+    "4b0000c5f877e8",
+    688
+   ],
+   [
+    [
+     "S",
+     "void __cdecl FrameCleanup(unsigned __int64)",
+     ""
+    ],
+    "e9",
+    800
+   ],
+   [
+    [
+     "S",
+     "void __cdecl MaterialTable::Release(const class ndgi::PsoLibraryContext &,bool)",
+     ""
+    ],
+    "e82e2e2e2e488d4b5c20e8",
+    812
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 83 EC 28 33 C0 90 48 87 01 E8 ?? ?? ?? ?? 90"
+   ]
+  ],
+  "nX": 88
+ },
+ "0x122a4f0": {
+  "sec": ".text",
+  "file": "src/vm/vm_main.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "725cffef8e60db64",
+     "format"
+    ],
+    "30e8",
+    257
+   ],
+   [
+    [
+     "S",
+     "void __cdecl SharedCBufferInfoMgr::Init(void)",
+     ""
+    ],
+    "00e8",
+    99
+   ],
+   [
+    [
+     "N",
+     "78453123c31b011f",
+     ""
+    ],
+    "000000e8",
+    101
+   ],
+   [
+    [
+     "N",
+     "3fff2b8fad09a52e",
+     ""
+    ],
+    "00e8",
+    140
+   ],
+   [
+    [
+     "N",
+     "6aff548cf8244d99",
+     ""
+    ],
+    "cee8",
+    168
+   ],
+   [
+    [
+     "N",
+     "ec316df940a07db6",
+     ""
+    ],
+    "00e8",
+    195
+   ],
+   [
+    [
+     "N",
+     "8b67e08e2e4756bf",
+     ""
+    ],
+    "5c20e8",
+    201
+   ],
+   [
+    [
+     "S",
+     "void __cdecl NetEventUpdateString64CacheUpdated::Read(class BitStream *)",
+     ""
+    ],
+    "5c20e8",
+    208
+   ],
+   [
+    [
+     "N",
+     "3a4a02de93c26b3c",
+     ""
+    ],
+    "00e8",
+    234
+   ],
+   [
+    [
+     "N",
+     "70805a97f6bbb606",
+     ""
+    ],
+    "cfe8",
+    244
+   ],
+   [
+    [
+     "N",
+     "6d6d659033174554",
+     ""
+    ],
+    "30e8",
+    257
+   ],
+   [
+    [
+     "N",
+     "fd76a1d9b2d8de4a",
+     ""
+    ],
+    "00e8",
+    257
+   ]
+  ],
+  "P": [],
+  "nX": 270,
+  "U": [
+   [
+    "48 8B C8 48 8D 55 40 E8 ?? ?? ?? ?? 4C 8B C3 48 8D 0D ?? ?? ?? ?? 48 8B",
+    8
+   ],
+   [
+    "?? ?? 41 B8 80 00 00 00 48 8D 55 40 48 8B C8 E8 ?? ?? ?? ?? 4C 8B C3 48 8D 0D ?? ?? ?? ?? 48 8B D0 E8 ?? ?? ?? ?? B9 D9",
+    16
+   ],
+   [
+    "?? ?? 41 B8 80 00 00 00 48 8D 55 40 48 8B C8 E8 ?? ?? ?? ?? 4C 8B C3 48 8D 0D ?? ?? ?? ?? 48 8B D0 E8 ?? ?? ?? ?? 44 8B",
+    16
+   ]
+  ]
+ },
+ "0xdb9840": {
+  "sec": ".text",
+  "file": "src/vm/vm_main.cpp",
+  "N": [],
+  "S": [
+   "void __cdecl Player::PostJointUpdate_Async(void)",
+   "pupil_size",
+   "(in ai darkness)"
+  ],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 8B C4 48 89 58 10 48 89 70 18 48 89 78 20 55 41 54 41 55 41 56 41 57 48 81 EC ?? ?? ?? ?? C5 F8 29 70 C8 C5 F8 29 78 B8 C5 78 29 40 A8 C5 78 29 48 98 C5 78 29 50 88 C5 78 29 98 ?? ?? ?? ?? C5 78 29 A0 ?? ?? ?? ?? C5 78 29 A8 ?? ?? ?? ?? C5 78 29 B0 ?? ?? ?? ?? 48 8D A8 ?? ?? ?? ?? 48 83 E5 C0 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 48 8B F1 48 8B D1"
+   ]
+  ],
+  "nX": 0
+ },
+ "0xbd9100": {
+  "sec": ".text",
+  "file": "src/vm/vm_main.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "N",
+     "f1e1b348a786bf7e",
+     ""
+    ],
+    "00e8",
+    114
+   ]
+  ],
+  "P": [],
+  "nX": 1,
+  "U": [
+   [
+    "48 8B 89 60 2F 00 00 E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B F0 E8",
+    8
+   ],
+   [
+    "08 C6 87 B8 0A 00 00 00 48 8B 89 60 2F 00 00 E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 85 C0 74 07 C6 80 14 0D 00 00 00",
+    16
+   ],
+   [
+    "1F 01 00 00 48 8B 4F 08 48 8B 89 60 2F 00 00 E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B F0 48 85 C0 0F 84 FB 00 00 00",
+    16
+   ]
+  ]
+ },
+ "0x1698f20": {
+  "sec": ".text",
+  "file": "src/vm/vm_main.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)",
+     ""
+    ],
+    "e82e2e2e2ec6445c245c2800c6445c245c20014d8bce4c8bc38bd68bcde8",
+    907
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)",
+     ""
+    ],
+    "19c6445c245c2800c6445c245c20014d8bce4c8bc38bd68bcde8",
+    907
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)",
+     ""
+    ],
+    "418bcfe8",
+    907
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)",
+     ""
+    ],
+    "004d8bce4c8bc38bd68bcde8",
+    907
+   ],
+   [
+    [
+     "S",
+     "bool __cdecl AnimateObject(const class SMath::Transform &,const class ArtItemSkeleton *,const class ArtItemAnim *,float,class SMath::Transform *,struct ndanim::JointParams *,const float *,float *,enum AnimateFlags)",
+     ""
+    ],
+    "5c5ce8",
+    1118
+   ],
+   [
+    [
+     "S",
+     "void __cdecl AnimateJoints(const class SMath::Transform &,const class ArtItemSkeleton *,const class ArtItemAnim *,float,const unsigned int *,unsigned int,class SMath::Transform *,struct ndanim::JointParams *,const float *,float *)",
+     ""
+    ],
+    "cbe8",
+    1417
+   ],
+   [
+    [
+     "S",
+     "void __cdecl RetargetPoseForSegment(const struct RetargetInput &,const class ArtItemSkeleton *,const class ArtItemSkeleton *,const struct SkelTable::RetargetEntry *,unsigned int,struct ndanim::AnimatedJointPose *)",
+     ""
+    ],
+    "cfc5f877e8",
+    1723
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PerformAnimBlend(const struct AsyncUpdateJobData *,bool)",
+     ""
+    ],
+    "008bcbe8",
+    2349
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PerformAnimBlend(const struct AsyncUpdateJobData *,bool)",
+     ""
+    ],
+    "54e8",
+    2349
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PerformAnimBlend(const struct AsyncUpdateJobData *,bool)",
+     ""
+    ],
+    "60c5f877e8",
+    2349
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PerformAnimBlend(const struct AsyncUpdateJobData *,bool)",
+     ""
+    ],
+    "d38bcfe8",
+    2349
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 70 4C 89 4C 24 ??"
+   ]
+  ],
+  "nX": 11
+ },
+ "0x1696c30": {
+  "sec": ".text",
+  "file": "src/vm/vm_main.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "struct ClothBody::JobContext __cdecl ClothBody::BeginJobContext(bool,unsigned int)",
+     ""
+    ],
+    "cbe8",
+    700
+   ],
+   [
+    [
+     "S",
+     "void __cdecl PrepareInstanceForRendering(struct FgAnimData *,class FgInstance *,bool,class TransientLinearBlockAllocator &,class TransientLinearBlockAllocator &,const class FrameParams *)",
+     ""
+    ],
+    "e82e2e2e2e488bcee8",
+    2521
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 57 48 83 EC 20 48 8B F9 48 83 79 78 00"
+   ]
+  ],
+  "nX": 2
+ },
+ "0x1376d40": {
+  "sec": ".text",
+  "file": "src/vm/vm_main.cpp",
+  "N": [],
+  "S": [
+   "void __cdecl RopeSkinning::PrepareRopeSkinning(struct RopeSkinningData *)"
+  ],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 8B C4 48 89 58 10 48 89 70 18 48 89 78 20 55 41 54 41 55 41 56 41 57 48 81 EC ?? ?? ?? ?? C5 F8 29 70 C8 C5 F8 29 78 B8 C5 78 29 40 A8 C5 78 29 48 98 C5 78 29 50 88 C5 78 29 98 ?? ?? ?? ?? C5 78 29 A0 ?? ?? ?? ?? 48 8D A8 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x1473ba0": {
+  "sec": ".text",
+  "file": "src/vm/vm_main.cpp",
+  "N": [],
+  "S": [
+   "CameraFinalInfo::Set",
+   "m_finalCamera.IsValid()",
+   "m_finalCamera.m_zoom > 0.f"
+  ],
+  "X": [
+   [
+    [
+     "S",
+     "CameraManager::RunCameras",
+     ""
+    ],
+    "000000488d8f30010000e8",
+    4909
+   ],
+   [
+    [
+     "S",
+     "CameraManager::RunCameras",
+     ""
+    ],
+    "010000488d8f50050000e8",
+    4909
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 8B C4 48 89 58 18 48 89 68 20 56 57 41 56 48 81 EC ?? ?? ?? ?? C5 F8 10 02"
+   ]
+  ],
+  "nX": 2
+ },
+ "0x1474480": {
+  "sec": ".text",
+  "file": "src/vm/vm_main.cpp",
+  "N": [],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 57 48 83 EC 30 48 8B D9 C5 F8 29 74 24 ?? 48 8B D1"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x1474510": {
+  "sec": ".text",
+  "file": "src/vm/vm_main.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "Trying to set style to %d when only %d to %d is supported. Using style %d instead",
+     ""
+    ],
+    "5fe9",
+    160
+   ]
+  ],
+  "P": [
+   [
+    "loose",
+    "48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 8B FA 48 8D 35 ?? ?? ?? ??"
+   ]
+  ],
+  "nX": 1
+ },
+ "0x147a190": {
+  "sec": ".text",
+  "file": "src/vm/vm_main.cpp",
+  "N": [],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "40 53 57 41 54 41 56 48 83 EC 28 48 8B F9"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x147ed80": {
+  "sec": ".text",
+  "file": "src/vm/vm_main.cpp",
+  "N": [],
+  "S": [
+   "IDrawControl::HideMesh"
+  ],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 89 6C 24 ?? 57 48 83 EC 30 48 8B F9 48 89 74 24 ?? 41 8B F0 4C 89 74 24 ?? 45 0F B6 F1 8B EA 3B 51 14 72 7B 48 89 5C 24 ?? E8 ?? ?? ?? ?? 48 8B D8 48 85 C0 74 04 B1 01 FF D3 E8 ?? ?? ?? ?? 48 85 C0 74 02 FF D0 E8 ?? ?? ?? ?? 48 85 C0 74 02 FF D0 E8 ?? ?? ?? ?? 48 85 C0 74 2F 48 C7 44 24 ?? 00 00 00 00 4C 8D 0D ?? ?? ?? ?? 4C 8D 05 ?? ?? ?? ?? C7 44 24 ?? ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? FF D0 E8 ?? ?? ?? ?? CC 48 85 DB 74 04 33 C9 FF D3 48 8B 5C 24 ?? 83 FE FF 74 0B"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x14846d0": {
+  "sec": ".text",
+  "file": "src/vm/vm_main.cpp",
+  "N": [],
+  "S": [
+   "IDrawControl::ShowMesh"
+  ],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 89 6C 24 ?? 57 48 83 EC 30 48 8B F9 48 89 74 24 ?? 41 8B F0 4C 89 74 24 ?? 45 0F B6 F1 8B EA 3B 51 14 72 7B 48 89 5C 24 ?? E8 ?? ?? ?? ?? 48 8B D8 48 85 C0 74 04 B1 01 FF D3 E8 ?? ?? ?? ?? 48 85 C0 74 02 FF D0 E8 ?? ?? ?? ?? 48 85 C0 74 02 FF D0 E8 ?? ?? ?? ?? 48 85 C0 74 2F 48 C7 44 24 ?? 00 00 00 00 4C 8D 0D ?? ?? ?? ?? 4C 8D 05 ?? ?? ?? ?? C7 44 24 ?? ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? FF D0 E8 ?? ?? ?? ?? CC 48 85 DB 74 04 33 C9 FF D3 48 8B 5C 24 ?? 83 FE FF 74 0D"
+   ]
+  ],
+  "nX": 0
+ },
+ "0x92ae950": {
+  "sec": ".data",
+  "file": "src/vm/vm_main.cpp",
+  "N": [],
+  "S": [],
+  "X": [
+   [
+    [
+     "S",
+     "CameraManager::Get",
+     ""
+    ],
+    "488d05",
+    373
+   ],
+   [
+    [
+     "S",
+     "CameraManager::Init",
+     ""
+    ],
+    "1d",
+    503
+   ]
+  ],
+  "P": [],
+  "nX": 2,
+  "U": [
+   [
+    "48 83 EC 30 C5 F8 10 05 ?? ?? ?? ?? C4 E1 F9 7E C7 48 8B D9 C5 F8 11 44",
+    8
+   ],
+   [
+    "C8 48 8B 10 FF 92 D8 00 00 00 48 63 C8 48 8D 05 ?? ?? ?? ?? 48 C1 E1 04 48 03 C8 48 8B 01 48 85 C0 74 24 8B 49 08 85 C9",
+    16
+   ],
+   [
+    "C9 FF D3 33 ED 48 8D 1D ?? ?? ?? ?? 8B FD 4C 8D 3D ?? ?? ?? ?? 49 BE 9D",
+    8
+   ]
+  ]
+ }
+}
