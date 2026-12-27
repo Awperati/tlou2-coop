@@ -27,7 +27,7 @@ void InitWinsock() {
     std::call_once(once, [] { WSADATA d; WSAStartup(MAKEWORD(2, 2), &d); });
 }
 
-SOCKET MakeUdp(uint16_t port, bool reuse, bool broadcast) {
+SOCKET MakeUdp(uint16_t port, bool reuse, bool broadcast, uint32_t ip = INADDR_ANY) {   // ip: network order
     InitWinsock();
     SOCKET s = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
     if (s == kBad) return kBad;
@@ -37,7 +37,7 @@ SOCKET MakeUdp(uint16_t port, bool reuse, bool broadcast) {
     // Stop ICMP "port unreachable" from surfacing as WSAECONNRESET on recvfrom.
     BOOL off = FALSE; DWORD ret = 0;
     WSAIoctl(s, SIO_UDP_CONNRESET, &off, sizeof(off), nullptr, 0, &ret, nullptr, nullptr);
-    sockaddr_in a{}; a.sin_family = AF_INET; a.sin_addr.s_addr = htonl(INADDR_ANY); a.sin_port = htons(port);
+    sockaddr_in a{}; a.sin_family = AF_INET; a.sin_addr.s_addr = ip; a.sin_port = htons(port);
     if (bind(s, reinterpret_cast<sockaddr*>(&a), sizeof(a)) != 0) { closesocket(s); return kBad; }
     u_long nb = 1; ioctlsocket(s, FIONBIO, &nb);
     return s;
@@ -534,26 +534,47 @@ std::vector<FoundHost> Session::Discover(uint32_t timeoutMs, uint16_t discoveryP
     to.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
     sendto(s, reinterpret_cast<const char*>(pkt.data()), static_cast<int>(pkt.size()), 0, reinterpret_cast<sockaddr*>(&to), sizeof(to));
 
+    // Windows sends a broadcast out of one network card only, usually not the VPN's. So ask from every card.
+    std::vector<SOCKET> all{s};
+    INTERFACE_INFO cards[32]; DWORD got = 0;
+    if (WSAIoctl(s, SIO_GET_INTERFACE_LIST, nullptr, 0, cards, sizeof(cards), &got, nullptr, nullptr) == 0) {
+        for (DWORD i = 0; i < got / sizeof(cards[0]); ++i) {
+            uint32_t ip = cards[i].iiAddress.AddressIn.sin_addr.s_addr, mask = cards[i].iiNetmask.AddressIn.sin_addr.s_addr;
+            if (!ip || !(cards[i].iiFlags & IFF_UP) || (cards[i].iiFlags & IFF_LOOPBACK)) continue;
+            SOCKET c = MakeUdp(0, false, true, ip);
+            if (c == kBad) continue;
+            all.push_back(c);
+            for (uint32_t dest : {static_cast<uint32_t>(htonl(INADDR_BROADCAST)), ip | ~mask}) {
+                to.sin_addr.s_addr = dest;
+                sendto(c, reinterpret_cast<const char*>(pkt.data()), static_cast<int>(pkt.size()), 0, reinterpret_cast<sockaddr*>(&to), sizeof(to));
+            }
+        }
+    }
+
     std::set<std::string> seen;
     SteadyMs end = NowMs() + timeoutMs;
     uint8_t buf[512];
     while (NowMs() < end) {
-        fd_set rs; FD_ZERO(&rs); FD_SET(s, &rs);
+        fd_set rs; FD_ZERO(&rs);
+        for (SOCKET c : all) FD_SET(c, &rs);
         timeval tv{0, 20000};
         if (select(0, &rs, nullptr, nullptr, &tv) <= 0) continue;
-        sockaddr_in from{}; int fl = sizeof(from);
-        int n = recvfrom(s, reinterpret_cast<char*>(buf), sizeof(buf), 0, reinterpret_cast<sockaddr*>(&from), &fl);
-        if (n <= 0) continue;
-        Reader r(buf, static_cast<size_t>(n));
-        Header h; Announce a;
-        if (!Read(r, h) || h.type != MsgType::Announce || !Read(r, a)) continue;
-        char ip[INET_ADDRSTRLEN]{};
-        inet_ntop(AF_INET, &from.sin_addr, ip, sizeof(ip));
-        std::string key = std::string(ip) + ":" + std::to_string(a.gamePort);
-        if (!seen.insert(key).second) continue;
-        found.push_back({ip, a});
+        for (SOCKET c : all) {
+            if (!FD_ISSET(c, &rs)) continue;
+            sockaddr_in from{}; int fl = sizeof(from);
+            int n = recvfrom(c, reinterpret_cast<char*>(buf), sizeof(buf), 0, reinterpret_cast<sockaddr*>(&from), &fl);
+            if (n <= 0) continue;
+            Reader r(buf, static_cast<size_t>(n));
+            Header h; Announce a;
+            if (!Read(r, h) || h.type != MsgType::Announce || !Read(r, a)) continue;
+            char ip[INET_ADDRSTRLEN]{};
+            inet_ntop(AF_INET, &from.sin_addr, ip, sizeof(ip));
+            std::string key = std::string(ip) + ":" + std::to_string(a.gamePort);
+            if (!seen.insert(key).second) continue;
+            found.push_back({ip, a});
+        }
     }
-    closesocket(s);
+    for (SOCKET c : all) closesocket(c);
     return found;
 }
 
