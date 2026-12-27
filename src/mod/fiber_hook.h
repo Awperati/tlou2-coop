@@ -75,6 +75,14 @@ void SetCloneRawButtons(uint64_t held);
 uint32_t CloneRawHits();
 // CameraControlStrafe::UpdateCameraAssist (rva 0x8215E0) runs for player 0 only.
 bool CamAssistHookInstall(uintptr_t target);
+// Melee with a second player: the grab camera (rva 0xED9BF0), the melee probes (0xEC4780) and the buttons a command
+// loses (0x1589350) know only one player.
+struct MeleeAddresses {
+    uintptr_t movePose, findInMove, playerInMove;               // hooked; (move, player), (move)
+    uintptr_t meleeKick, playerAt, kicked, kickedCount;         // hooked; (index); list of {node, id}, its count
+    uintptr_t takenAway, component;                             // hooked; (index, 0)
+};
+bool MeleeHooksInstall(const MeleeAddresses& a);
 uint32_t CamAssistSkips();
 uint32_t CamAssistFaults();
 bool CamLocatorHookInstall(uintptr_t target);

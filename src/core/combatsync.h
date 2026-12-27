@@ -107,11 +107,12 @@ private:
     unsigned long long throwableAt_ = 0;
 };
 
-// New events since the last counter seen, capped so a long gap (lost packets, a reload of the mod) never
-// replays a burst.
-inline int CombatNew(uint8_t seen, uint8_t now, int cap) {
+// Receiver side: new shots since the last count seen, capped so a long gap (lost packets,
+// a reload) never fires a burst. A jump of more than 8 is no gap: their game restarted or they joined again, and
+// their count starts over (as in WeaponPress), so nothing is new.
+inline int NewShots(uint8_t seen, uint8_t now, int cap = 3) {
     int d = static_cast<uint8_t>(now - seen);
-    return d > cap ? cap : d;
+    return d > 8 ? 0 : d > cap ? cap : d;
 }
 
 // Receiver: the partner's wire and the clone's own reading in, actions on the clone out. Called every ~33 ms.
@@ -136,8 +137,8 @@ struct CombatReplay {
     CombatActions Update(unsigned long long now, const CombatWire& p, const CombatReading& clone, bool fresh) {
         CombatActions a;
         if (!have_) { seen_ = p; have_ = true; }
-        int shots = CombatNew(seen_.fireSeq, p.fireSeq, 3), throws = CombatNew(seen_.throwSeq, p.throwSeq, 1);
-        int reloads = CombatNew(seen_.reloadSeq, p.reloadSeq, 1), swings = CombatNew(seen_.meleeSeq, p.meleeSeq, 2);
+        int shots = NewShots(seen_.fireSeq, p.fireSeq, 3), throws = NewShots(seen_.throwSeq, p.throwSeq, 1);
+        int reloads = NewShots(seen_.reloadSeq, p.reloadSeq, 1), swings = NewShots(seen_.meleeSeq, p.meleeSeq, 2);
         seen_ = p;
         if (!fresh) { pendingShots_ = pendingThrows_ = pendingSwings_ = 0; triggerUntil_ = meleeUntil_ = 0; return a; }
         pendingShots_ += shots; if (pendingShots_ > 3) pendingShots_ = 3;
@@ -149,11 +150,14 @@ struct CombatReplay {
         // Only for a reason: the partner just drew it (owed until she holds it), aims, shoots or reloads, or she holds
         // another weapon. Both games put an idle weapon away after ~10 s on their own (live 10-21 08:04: hers at 9.6 s,
         // theirs at 10.4 s); redrawing whenever she put hers away first had her draw it again for a second.
-        if (p.weapon != lastPartnerWeapon_) { drawOwed_ = p.weapon != 0; lastPartnerWeapon_ = p.weapon; }
+        if (p.weapon != lastPartnerWeapon_) { drawOwed_ = p.weapon != 0; lastPartnerWeapon_ = p.weapon; holsterAsked_ = holsterDone_ = false; }
         if (p.weapon && clone.weapon == p.weapon) drawOwed_ = false;
+        // Her game draws a weapon by itself while enemies are alert. Once she has put hers away for the partner, one she
+        // holds again is her game's choice: asking again only had her draw and holster it every 1.6 s.
+        if (holsterAsked_ && !clone.weapon) holsterDone_ = true;
         bool drawReason = drawOwed_ || a.aim || pendingShots_ || shots || reloads || (p.flags & kCombatReload) || clone.weapon != 0;
         if (p.weapon && clone.weapon != p.weapon && drawReason && !clone.switching && now >= nextDrawAt_) { a.draw = p.weapon; nextDrawAt_ = now + drawRetryMs; }
-        else if (!p.weapon && clone.weapon && !a.aim && !(p.flags & kCombatSwitch) && !clone.switching && now >= nextDrawAt_) { a.holster = true; nextDrawAt_ = now + drawRetryMs; }
+        else if (!p.weapon && clone.weapon && !holsterDone_ && !a.aim && !(p.flags & kCombatSwitch) && !clone.switching && now >= nextDrawAt_) { a.holster = holsterAsked_ = true; nextDrawAt_ = now + drawRetryMs; }
         if (p.grenade && p.grenade != lastGrenade_) { a.selectGrenade = p.grenade; }
         lastGrenade_ = p.grenade;
         bool sameGun = p.weapon && clone.weapon == p.weapon && p.clip >= 0 && clone.clip >= 0;
@@ -183,7 +187,7 @@ private:
     CombatWire seen_; bool have_ = false;
     int pendingShots_ = 0, pendingThrows_ = 0, pendingSwings_ = 0;
     uint64_t lastGrenade_ = 0, lastPartnerWeapon_ = 0;
-    bool drawOwed_ = false;
+    bool drawOwed_ = false, holsterAsked_ = false, holsterDone_ = false;
     unsigned long long nextDrawAt_ = 0, nextClipAt_ = 0, triggerUntil_ = 0, triggerFreeAt_ = 0, meleeUntil_ = 0, meleeFreeAt_ = 0;
 };
 

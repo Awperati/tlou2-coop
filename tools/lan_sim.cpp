@@ -4,11 +4,19 @@
 //   coop_lan_sim client 192.168.1.20
 //   coop_lan_sim walk <x> <y> <z> [addr]   client walking a 3 m circle around a
 //                                          point, to drive the in-game puppet
+// Everything a real player sends, on a schedule (any mode):
+//   --at <s> <action>    stand crouch prone aim aim-off fire reload melee jump combat combat-off
+//                        weapon=<name|0xid|none> clip=<rounds> throw=<name|0xid> health=<0-100>
+//                        look=<yaw>:<pitch> gesture=<name|0xid|none> pad=0x<mask>
+//   --show               print what changes in the states received
+//   --seconds <n>        how long to run
+//   coop_lan_sim follow 127.0.0.1 --at 5 crouch --at 8 weapon=0x226cdcf298320a8c --at 10 aim --at 11 fire
 // The client walks away from the host; once far enough it auto-holds teleport
 // and should land back behind the host.
 #include "core/session.h"
 #include "core/relay.h"
 #include "core/teleport.h"
+#include "sim_player.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
@@ -19,17 +27,19 @@
 using namespace coop;
 
 int main(int argc, char** argv) {
+    std::setvbuf(stdout, nullptr, _IONBF, 0);   // keep the output when a test stops this program early
     std::string mode = argc > 1 ? argv[1] : "host";
     // walk x y z [addr]: a 3 m circle at 1.5 m/s. line x y z heading len speed [addr]: back
     // and forth along a straight line (heading in radians, x += sin, z += cos), 2 s stop at each end.
     // hostwalk / hostline: the same motion, but the sim is the host (tests the partner's side).
     // follow [addr]: client that stands 2 m behind the host for an hour (a stand-in partner for solo tests).
+    // hostfollow: the same as host, 2 m behind the client.
     bool asHost = mode.rfind("host", 0) == 0 && mode.size() > 4;
     if (asHost) mode = mode.substr(4);
     bool line = mode == "line";
     bool walk = mode == "walk" || line;
     bool follow = mode == "follow";
-    if (follow) mode = "client";
+    if (follow) mode = asHost ? "host" : "client";
     Vec3 origin;
     float heading = 0.f, lineLen = 8.f, lineSpeed = 1.5f;
     if (walk) {
@@ -76,6 +86,18 @@ int main(int argc, char** argv) {
         }
         if (a == "--aim" && i + 2 < argc) { aimFrom = static_cast<float>(std::atof(argv[i + 1])); aimTo = static_cast<float>(std::atof(argv[i + 2])); }
     }
+    // --at / --show / --seconds: see the top of this file.
+    SimPlayer sim; bool scripted = false, show = false; float runSeconds = follow ? 3600.f : line ? 45.f : 30.f;
+    for (int i = 1; i < argc; ++i) {
+        std::string a = argv[i];
+        if (a == "--at") {
+            SimAction act;
+            if (i + 2 >= argc || !ParseSimAction(argv[i + 1], argv[i + 2], act)) { std::printf("bad --at %s %s\n", i + 1 < argc ? argv[i + 1] : "", i + 2 < argc ? argv[i + 2] : ""); return 1; }
+            sim.Add(act); scripted = true; i += 2;
+        } else if (a == "--show") show = true;
+        else if (a == "--seconds" && (i + 1 >= argc || !ParseSimNumber(argv[++i], runSeconds) || runSeconds <= 0 || runSeconds > 86400)) { std::printf("bad --seconds\n"); return 1; }
+    }
+    if (scripted && (fireEvery > 0.f || aimFrom < 1e9f)) { std::printf("--at does not mix with --fire and --aim\n"); return 1; }
     // --relay <addr> <port> <secret> (M8): host registers with the relay, client joins through it.
     std::string relayAddr, relaySecret; uint16_t relayPort = kRelayDefaultPort;
     for (int i = 1; i + 3 < argc; ++i)
@@ -89,11 +111,15 @@ int main(int argc, char** argv) {
     TeleportConfig tc; tc.farDistance = 20; tc.holdSeconds = 1.0f;
     TeleportController tp(tc);
 
+    ULONGLONG start = GetTickCount64();
     Session::Callbacks cb;
     cb.onPeerJoined = [](uint8_t slot, const Hello& h) { std::printf("[host] %s joined as slot %u\n", h.playerName.c_str(), slot); };
     cb.onPeerLeft = [](uint8_t slot) { std::printf("slot %u left\n", slot); };
     cb.onWelcome = [](const Welcome& w) { std::printf("[client] welcomed, slot %u\n", w.slot); };
-    cb.onPlayerState = [&](uint8_t, const PlayerState& p) { other = p; haveOther = true; ++statesIn; };
+    cb.onPlayerState = [&](uint8_t, const PlayerState& p) {
+        if (show) if (std::string d = DescribeStateChange(other, p); !d.empty()) std::printf("t=%.2f got%s\n", (GetTickCount64() - start) / 1000.f, d.c_str());
+        other = p; haveOther = true; ++statesIn;
+    };
     cb.onTeleportRequest = [&](uint8_t slot) {
         auto t = ComputeTeleportTarget(me.pos, me.yaw, nullptr, slot, tc);
         std::printf("[host] slot %u asked to teleport -> (%.1f, %.1f)\n", slot, t.pos.x, t.pos.z);
@@ -140,9 +166,10 @@ int main(int argc, char** argv) {
         if (!s.StartClient(addr, port, h)) return 1;
     }
 
-    ULONGLONG start = GetTickCount64(), last = start;
+    start = GetTickCount64();
+    ULONGLONG last = start, sentAt = 0;
     int teleports = 0;
-    while (GetTickCount64() - start < (follow ? 3600000u : line ? 45000u : 30000u)) {
+    while (GetTickCount64() - start < static_cast<ULONGLONG>(runSeconds * 1000.f)) {
         ULONGLONG now = GetTickCount64();
         float dt = (now - last) / 1000.f; last = now;
         s.Poll();
@@ -171,8 +198,9 @@ int main(int argc, char** argv) {
             std::printf("t=%.1f shot %u\n", tsec, me.shots);
         }
         static bool charSent = false;
-        if (follow && !charSent && s.connected()) { s.SendCharacterSelect(CharacterId::Dina); charSent = true; }
-        s.SendPlayerState(me);
+        if (follow && !asHost && !charSent && s.connected()) { s.SendCharacterSelect(CharacterId::Dina); charSent = true; }
+        if (scripted) for (const auto& l : sim.Update(now - start, me)) std::printf("t=%.2f %s\n", tsec, l.c_str());
+        if (!scripted || now - sentAt >= 50) { s.SendPlayerState(me); sentAt = now; }   // scripted: as often as the mod
         for (auto& h : hits) if (!h.sent && tsec >= h.at && s.connected()) { s.SendEnemyDamage({h.sid, h.amount, static_cast<uint8_t>(h.alert ? kReportAlert : h.spawned ? kReportSpawned : 0)}); h.sent = true; std::printf("[client] t=%.1f reported a %.1f hit\n", tsec, h.amount); }
         if (!restartSent && tsec >= restartAt && s.connected()) {
             restartSent = true;

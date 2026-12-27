@@ -23,6 +23,7 @@
 #include "core/yawwrap.h"
 #include "core/combat.h"
 #include "core/weaponsync.h"
+#include "../tools/sim_player.h"
 #include <cstdio>
 #include <thread>
 #include <windows.h>
@@ -87,7 +88,9 @@ static void TestShots() {
     CHECK(NewShots(3, 3) == 0);
     CHECK(NewShots(254, 1) == 3);        // wraps, capped at 3
     CHECK(NewShots(255, 0) == 1);
-    CHECK(NewShots(0, 200) == 3);
+    CHECK(NewShots(0, 8) == 3);          // a gap
+    CHECK(NewShots(0, 200) == 0);        // too far for a gap
+    CHECK(NewShots(2, 0) == 0);          // the partner joined again and counts from 0
 }
 
 static void TestProtocolRoundTrip() {
@@ -680,6 +683,11 @@ static void TestCombatSync() {
         CHECK(reloads == 1 && throws == 1 && holsters == 1);
         CHECK(draws == 2);                         // the pistol, then the rifle
     }
+    {   // a position on a moving object: the object's place and turn (a quarter turn to the left), then our own
+        Vec3 w = ToWorld({10, 0, 5}, {0, 0.70710678f, 0, 0.70710678f}, {1, 2, 0});
+        CHECK(std::fabs(w.x - 10) < 1e-4f && std::fabs(w.y - 2) < 1e-4f && std::fabs(w.z - 4) < 1e-4f);
+        w = ToWorld({10, 0, 5}, {0, 0, 0, 0}, {1, 2, 3}); CHECK(w.x == 1 && w.y == 2 && w.z == 3);   // no object
+    }
     {   // Stale news: nothing held; what happened meanwhile does not replay when news comes back.
         CombatReplay rep; CombatWire p; CombatReading her; her.weapon = pistol; her.clip = 5;
         p.weapon = pistol; p.clip = 5; p.flags = kCombatAim;
@@ -709,6 +717,20 @@ static void TestCombatSync() {
         // Throwable selection follows the partner's aimed grenade once per change.
         CombatReplay g; CombatWire gw; gw.grenade = molotov; a = g.Update(1000, gw, her, true); CHECK(a.selectGrenade == molotov);
         a = g.Update(1033, gw, her, true); CHECK(a.selectGrenade == 0);
+        // The partner left and joined again: their counts start at 0, and nothing happened.
+        CombatReplay again; CombatWire old; old.weapon = pistol; old.clip = 5; old.fireSeq = 4; old.throwSeq = old.reloadSeq = 1; old.meleeSeq = 2;
+        CombatReading ah; ah.weapon = pistol; ah.clip = 5; again.Update(1000, old, ah, true);
+        CombatWire joined; joined.weapon = pistol; joined.clip = 5;
+        a = again.Update(5000, joined, ah, true); CHECK(!a.triggerUntil && !a.meleeUntil && !a.reload && again.PendingShots() == 0);
+        joined.reloadSeq = 1; a = again.Update(5033, joined, ah, true); CHECK(a.reload);   // their first real one counts
+        // Enemies are alert: her game draws again what she put away for the partner. Asked once per change of theirs.
+        CombatReplay tug; CombatWire none; CombatReading th; th.weapon = pistol; th.clip = 5;
+        a = tug.Update(1000, none, th, true); CHECK(a.holster);
+        a = tug.Update(2300, none, th, true); CHECK(a.holster);                // refused: asked again
+        th.weapon = 0; th.clip = -1; a = tug.Update(2900, none, th, true); CHECK(!a.holster);
+        th.weapon = pistol; th.clip = 5; for (unsigned long long t = 3300; t < 9000; t += 33) { a = tug.Update(t, none, th, true); CHECK(!a.holster); }
+        none.weapon = pistol; none.clip = 5; tug.Update(9000, none, th, true); none = CombatWire{};
+        a = tug.Update(10300, none, th, true); CHECK(a.holster);               // the partner put theirs away again
     }
 }
 
@@ -980,6 +1002,72 @@ static void TestLossySession() {
                 statesGot, sentStates, static_cast<unsigned long long>(host.staleStatesDropped()), events.size(),
                 static_cast<unsigned long long>(proxy.stats().dropped), static_cast<unsigned long long>(proxy.stats().delayed));
     host.Stop(); client.Stop(); proxy.Stop();
+}
+
+static void TestSimPlayer() {
+    SimAction a;
+    CHECK(ParseSimAction("1.5", "crouch", a) && a.at == 1500 && a.a == 1);
+    CHECK(ParseSimAction("0", "weapon=0x226cdcf298320a8c", a) && a.id == 0x226cdcf298320a8cull);
+    CHECK(ParseSimAction("0", "weapon=none", a) && a.id == 0);
+    CHECK(ParseSimAction("0", "throw=molotov", a) && a.id == CombatFnv("molotov"));
+    CHECK(ParseSimAction("0", "look=1.5:-0.25", a) && a.a == 1.5f && a.b == -0.25f);
+    for (const char* bad : {"", "crouc", "crouch=1", "weapon", "weapon=", "weapon=0x", "weapon=0xzz", "throw=none", "clip=-1", "clip=x", "health=101", "look=1", "pad=20"})
+        CHECK(!ParseSimAction("0", bad, a));
+    CHECK(!ParseSimAction("-1", "crouch", a) && !ParseSimAction("x", "crouch", a) && !ParseSimAction("nan", "crouch", a));
+
+    // One script through a real session, both ways round: every field has to arrive as it was sent, and the mod's own
+    // receiver has to turn it into the same actions on the clone.
+    for (bool fromHost : {false, true}) {
+        Session host, client; PlayerState got; bool any = false;
+        Session::Callbacks cb; cb.onPlayerState = [&](uint8_t, const PlayerState& p) { got = p; any = true; };
+        (fromHost ? client : host).setCallbacks(cb);
+        const uint16_t port = TP(static_cast<uint16_t>(fromHost ? 47931 : 47930));
+        CHECK(host.StartHost("sim", port, 2)); CHECK(client.StartClient("127.0.0.1", port, Hello{"sim", CharacterId::Dina}));
+        for (int i = 0; i < 300 && !client.connected(); ++i) { host.Poll(); client.Poll(); std::this_thread::sleep_for(std::chrono::milliseconds(5)); }
+        CHECK(client.connected());
+        Session& tx = fromHost ? host : client;
+
+        SimPlayer sim; PlayerState me; me.character = CharacterId::Dina;
+        auto at = [&](const char* s, const char* what) { SimAction x; CHECK(ParseSimAction(s, what, x)); sim.Add(x); };
+        at("3", "fire"); at("1", "weapon=0x226cdcf298320a8c"); at("2", "aim"); at("0.2", "crouch"); at("0.5", "fire");   // any order
+        at("5", "reload"); at("5.5", "fire"); at("8", "aim-off"); at("8.5", "melee"); at("10", "throw=molotov"); at("12", "jump");
+        at("13", "prone"); at("14", "stand"); at("15", "health=0"); at("15.5", "fire");
+        CombatReplay replay; CombatReading clone; clone.weapon = 0x226cdcf298320a8cull; clone.clip = 6;
+        int fired = 0, reloads = 0, refused = 0, missing = 0, wrong = 0; bool aimed = false, crouched = false, proned = false, jumped = false, molotov = false, stillAiming = false, stick = false, stopped = false;
+        for (unsigned long long now = 0; now <= 16000; now += 50) {
+            const float d = now < 4000 ? now * 0.0015f : 6.f;   // 1.5 m/s along x, then still
+            me.pos = {d, 2, 3}; me.yaw = 1.57f;
+            for (const auto& l : sim.Update(now, me)) if (l.find("refused") != std::string::npos) ++refused;
+            any = false; tx.SendPlayerState(me);
+            for (int i = 0; i < 200 && !any; ++i) { host.Poll(); client.Poll(); if (!any) std::this_thread::sleep_for(std::chrono::milliseconds(1)); }
+            if (!any) { ++missing; continue; }
+            Writer w1, w2; Write(w1, me); Write(w2, got);
+            if (w1.data() != w2.data()) ++wrong;
+            CombatActions act = replay.Update(now + 1, got.combat, clone, true);
+            if (act.triggerUntil == now + 1 + 70 && now < 9000) ++fired;
+            if (act.reload) ++reloads;
+            if (now == 2500) aimed = act.aim && (got.flags & 1) && got.state == kStateGunMove && (got.padHeld & kPadLT);
+            if (now == 1500) { crouched = got.stance == 1; stick = (got.flags & kMoving) && std::fabs(got.moveX - 0.5f) < 0.01f && got.moveZ == 0; }
+            if (now == 4500) stopped = !(got.flags & kMoving) && got.moveX == 0 && got.combat.clip == 5;
+            if (now == 10300) molotov = got.combat.grenade == CombatFnv("molotov") && (got.combat.flags & kCombatAimThrow) && got.throws == 0;
+            if (now == 10800) stillAiming = got.throws == 1 && got.combat.throwSeq == 1 && (got.combat.flags & kCombatAim);
+            if (now == 12100) jumped = (got.flags & kJumped) && got.state == kStateJump;
+            if (now == 13500) proned = got.stance == 2;
+        }
+        CHECK(missing == 0); CHECK(wrong == 0);
+        CHECK(aimed); CHECK(crouched); CHECK(stick); CHECK(stopped); CHECK(molotov); CHECK(stillAiming); CHECK(jumped); CHECK(proned);
+        CHECK(fired == 1); CHECK(reloads == 1);
+        CHECK(refused == 3);   // unarmed, while reloading, dead
+        CHECK(got.combat.fireSeq == 1 && got.combat.reloadSeq == 1 && got.combat.meleeSeq == 1 && got.combat.throwSeq == 1 && got.throws == 1 && got.shots == 1);
+        CHECK(got.combat.clip == 6 && got.stance == 0 && got.health == 0 && (got.flags & 8) && sim.Done());
+    }
+    {   // Neither a drift below the moving speed nor a teleport is motion: no stick, no velocity.
+        SimPlayer sim; PlayerState me;
+        for (unsigned long long now = 0; now <= 1000; now += 50) { me.pos.x = now * 0.0003f; sim.Update(now, me); CHECK(me.moveX == 0 && me.vel.x == 0 && !(me.flags & kMoving)); }
+        me.pos.x = 50; sim.Update(1100, me); CHECK(me.moveX == 0 && me.vel.x == 0 && !(me.flags & kMoving));
+    }
+    PlayerState x, y; CHECK(DescribeStateChange(x, y).empty());
+    y.stance = 1; y.combat.fireSeq = 2; y.pos.x = 9; CHECK(DescribeStateChange(x, y) == " stance=1 fired=2");
 }
 
 static void TestLoopbackSession() {
@@ -1322,6 +1410,7 @@ int main() {
     TestTeleportTarget();
     TestRoster();
     TestLoopbackSession();
+    TestSimPlayer();
     TestRelaySession();
     TestCloneCatchUp();
     TestAlertLatch();
