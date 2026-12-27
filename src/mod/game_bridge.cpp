@@ -2816,7 +2816,7 @@ static std::string CombatText(const CombatReading& r) {
 }
 unsigned long long GameBridge::GetTickCount64Ms() { return GetTickCount64(); }
 
-// Script functions (natives) for this. They act on GetPlayer(), so on this PC's own player, except the first.
+// Script functions (natives) for this. They act on this PC's own player.
 void GameBridge::OrderDown(const DownOut& order) {
     { std::lock_guard lk(downMu_); downOrder_ = order; }
     if (downQueued_.exchange(true)) return;
@@ -2827,15 +2827,17 @@ void GameBridge::OrderDown(const DownOut& order) {
         const uintptr_t me = PlayerProcess(0);
         if (!me) return;
         if (PlayerStateOf(me) == CombatFnv("Death")) { o = DownOut{}; }   // the game's own death is under way
-        // Neither player dies of a hit here while the guard is on: whether the partner does, their own PC says.
-        if (o.guard != downGuard_ || (o.guard && now - downGuardAt_ > 2000)) {
-            if (o.guard != downGuard_) Log("downed: a deadly hit now %s", o.guard ? "knocks down" : "kills");
-            downGuard_ = o.guard; downGuardAt_ = now;
-            for (const char* who : {"player", "player-2"}) {
-                if (who[6] && !PlayerProcess(1)) continue;
-                bool ok = false;
-                CombatNative(0x2102680, 2, Fnv1a(who), static_cast<uint32_t>(o.guard ? 1 : -1), 0, &ok);   // character-set-invincibility-cannot-die-threshold
-                if (!ok) Log("downed: the guard of %s FAILED", who);
+        // Mode 1 of the health object = damage stops at 1 health; 0 = normal. Any other mode, and a 1 set by the game, stays.
+        if (now - downGuardAt_ > 250 || o.guard != downWant_) {
+            downGuardAt_ = now;
+            bool ok = false;
+            const auto mode = CombatNative(0xC89470, 1, Fnv1a("player"), 0, 0, &ok);                        // character-get-invincibility
+            if (o.guard != downWant_) Log("downed: a deadly hit now %s (mode was %lld)", o.guard ? "knocks down" : "kills", ok ? static_cast<long long>(mode) : -1);
+            downWant_ = o.guard;
+            if (ok && mode != 1) downGuard_ = false;                                                        // a new player object, or the game changed it
+            if (ok && ((o.guard && mode == 0) || (!o.guard && downGuard_))) {
+                CombatNative(0x2102570, 3, Fnv1a("player"), o.guard ? 1 : 0, 0, &ok);                       // character-set-invincibility
+                downGuard_ = o.guard && ok;
             }
         }
         if (o.health > 0) CombatNative(0xCA8170, 1, static_cast<uint64_t>(o.health));                       // set-player-health
@@ -2853,6 +2855,14 @@ void GameBridge::OrderDown(const DownOut& order) {
         bool ok = false;
         const auto hp = CombatNative(0xC8E720, 0, 0, 0, 0, &ok);                                            // get-player-health
         if (ok) { downHealth_ = static_cast<int>(static_cast<int32_t>(hp)); downHealthAt_ = now; }
+    });
+}
+
+void GameBridge::QueueHurt(const std::string& npc, int amount) {
+    RunInScriptContext([npc, amount] {
+        bool ok = false;
+        CombatNative(0xCA5660, 3, Fnv1a(npc.c_str()), static_cast<uint64_t>(amount), 0, &ok);               // player-take-melee-damage
+        Log("hurt: %s hits our player for %d%s", npc.c_str(), amount, ok ? "" : " FAILED");
     });
 }
 

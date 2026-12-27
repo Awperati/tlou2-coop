@@ -14,7 +14,7 @@
   ],
   [
    "game_bridge.cpp",
-   3695,
+   3705,
    "sp",
    "if (auto f = Read<uint8_t>(*sp + 128); !f || (*f & 8)) continue;"
   ],
@@ -112,7 +112,7 @@
   ],
   [
    "game_bridge.cpp",
-   4145,
+   4155,
    "p",
    "auto pid = Read<uint32_t>(p + 0x94);"
   ],
@@ -168,19 +168,19 @@
   ],
   [
    "game_bridge.cpp",
-   2900,
+   2910,
    "p1",
    "auto aimByte = Read<uint8_t>(p1 + 19632 + 0x294);"
   ],
   [
    "game_bridge.cpp",
-   3016,
+   3026,
    "p",
    "auto wx = Read<float>(p + 19632 + 0xD0), wz = Read<float>(p + 19632 + 0xD8);"
   ],
   [
    "game_bridge.cpp",
-   3284,
+   3294,
    "p0",
    "if (uintptr_t p0 = PlayerProcess(0)) if (auto lx = Read<float>(p0 + 19632 + 0xD0), lz = Read<float>(p0 + 19632 + 0xD8); lx && lz) localMoving = *lx * "
   ],
@@ -398,37 +398,37 @@
   ],
   [
    "game_bridge.cpp",
-   3409,
+   3419,
    "i",
    "auto id = Read<uint32_t>(tab + 16ull * i + 8);"
   ],
   [
    "game_bridge.cpp",
-   3411,
+   3421,
    "proc",
    "auto pr = proc ? Read<uintptr_t>(proc + 8) : std::nullopt;"
   ],
   [
    "game_bridge.cpp",
-   3432,
+   3442,
    "out",
    "uint64_t h0, h1; std::memcpy(&h0, out, 8); std::memcpy(&h1, out + 8, 8);"
   ],
   [
    "game_bridge.cpp",
-   3675,
+   3685,
    "tab",
    "auto arr = Read<uintptr_t>(*tab + 8);"
   ],
   [
    "game_bridge.cpp",
-   3709,
+   3719,
    "tab",
    "auto arr = Read<uintptr_t>(*tab + 8);"
   ],
   [
    "game_bridge.cpp",
-   3926,
+   3936,
    "tab",
    "auto arr = Read<uintptr_t>(*tab + 8);"
   ],
@@ -506,19 +506,19 @@
   ],
   [
    "dllmain.cpp",
-   927,
+   929,
    "obj",
    "if (obj) ReadProcessMemory(GetCurrentProcess(), reinterpret_cast<void*>(obj + 8), path, 199, &got);"
   ],
   [
    "dllmain.cpp",
-   944,
+   946,
    "lst",
    "ReadProcessMemory(GetCurrentProcess(), reinterpret_cast<void*>(lst + 8), &arr, 8, &got);"
   ],
   [
    "dllmain.cpp",
-   949,
+   951,
    "w",
    "if (*reinterpret_cast<uint64_t*>(w + 8) != sid) continue;"
   ],
@@ -660,7 +660,7 @@
   ],
   [
    "game_bridge.cpp",
-   4171,
+   4181,
    "lv",
    "auto np = Read<uintptr_t>(lv + 0x48);"
   ],
@@ -722,19 +722,19 @@
   ],
   [
    "game_bridge.cpp",
-   3676,
+   3686,
    "tab",
    "auto cnt = Read<int32_t>(*tab + 16);"
   ],
   [
    "game_bridge.cpp",
-   3710,
+   3720,
    "tab",
    "auto cnt = Read<int32_t>(*tab + 16);"
   ],
   [
    "game_bridge.cpp",
-   3927,
+   3937,
    "tab",
    "auto cnt = Read<int32_t>(*tab + 16);"
   ],
@@ -764,7 +764,7 @@
   ],
   [
    "dllmain.cpp",
-   953,
+   955,
    "w",
    "static_cast<unsigned long long>(*reinterpret_cast<uint64_t*>(w + 16)));"
   ],
@@ -888,7 +888,7 @@
   ],
   [
    "dllmain.cpp",
-   915,
+   917,
    "m",
    "Log(\"mount %d: at '%s' order %u fh %u\", n, point, *reinterpret_cast<uint16_t*>(m + 256), *reinterpret_cast<uint32_t*>(m + 64));"
   ]
@@ -922,13 +922,13 @@
   ],
   [
    "game_bridge.cpp",
-   4176,
+   4186,
    "p",
    "auto oldLevel = Read<uintptr_t>(p + 168);"
   ],
   [
    "game_bridge.cpp",
-   4182,
+   4192,
    "p",
    "auto newLevel = Read<uintptr_t>(p + 168);"
   ]
@@ -1002,7 +1002,7 @@
   ],
   [
    "dllmain.cpp",
-   952,
+   954,
    "w",
    "static_cast<unsigned long long>(e), *reinterpret_cast<uint16_t*>(w + 32), w[34],"
   ],
@@ -1084,25 +1084,25 @@
   ],
   [
    "game_bridge.cpp",
-   3673,
+   3683,
    "level",
    "auto tab = Read<uintptr_t>(level + 256);"
   ],
   [
    "game_bridge.cpp",
-   3707,
+   3717,
    "level",
    "auto tab = Read<uintptr_t>(level + 256);"
   ],
   [
    "game_bridge.cpp",
-   3924,
+   3934,
    "level",
    "auto tab = Read<uintptr_t>(level + 256);"
   ],
   [
    "dllmain.cpp",
-   915,
+   917,
    "m",
    "Log(\"mount %d: at '%s' order %u fh %u\", n, point, *reinterpret_cast<uint16_t*>(m + 256), *reinterpret_cast<uint32_t*>(m + 64));"
   ]
@@ -1388,13 +1388,13 @@
   ],
   [
    "game_bridge.cpp",
-   4254,
+   4264,
    "b",
    "auto inv = Read<uintptr_t>(b + 11264);"
   ],
   [
    "game_bridge.cpp",
-   4272,
+   4282,
    "pl",
    "auto inv = Read<uintptr_t>(pl + 11264);"
   ]
@@ -1424,19 +1424,19 @@
   ],
   [
    "game_bridge.cpp",
-   3681,
+   3691,
    "sp",
    "auto np = Read<uintptr_t>(*sp + 0x30);"
   ],
   [
    "game_bridge.cpp",
-   3715,
+   3725,
    "sp",
    "auto np = Read<uintptr_t>(*sp + 0x30);"
   ],
   [
    "game_bridge.cpp",
-   3932,
+   3942,
    "sp",
    "auto np = Read<uintptr_t>(*sp + 0x30);"
   ],
@@ -1466,7 +1466,7 @@
  "300": [
   [
    "game_bridge.cpp",
-   3098,
+   3108,
    "tq",
    "if (IsStrafing(ty, mx, mz)) strafeWriteUntil_ = tq + 300;"
   ]
@@ -1474,13 +1474,13 @@
  "332": [
   [
    "game_bridge.cpp",
-   3222,
+   3232,
    "slot",
    "auto src = Read<uint8_t>(slot + 0x14C);"
   ],
   [
    "game_bridge.cpp",
-   3224,
+   3234,
    "slot",
    "if (src && *src != 0) SafeWrite(slot + 0x14C, &zero, 1);"
   ]
@@ -1488,7 +1488,7 @@
  "21040": [
   [
    "game_bridge.cpp",
-   3496,
+   3506,
    "pl",
    "auto pending = pl ? Read<uint64_t>(pl + 21040) : std::nullopt;"
   ]
@@ -1496,13 +1496,13 @@
  "120": [
   [
    "game_bridge.cpp",
-   3687,
+   3697,
    "sp",
    "auto ap = Read<uintptr_t>(*sp + 0x78);"
   ],
   [
    "game_bridge.cpp",
-   3718,
+   3728,
    "sp",
    "auto ap = Read<uintptr_t>(*sp + 0x78);"
   ],
@@ -1558,19 +1558,19 @@
  "104": [
   [
    "game_bridge.cpp",
-   3696,
+   3706,
    "sp",
    "if (auto hid = Read<uint32_t>(*sp + 104); hid && *hid) continue;"
   ],
   [
    "game_bridge.cpp",
-   3724,
+   3734,
    "sp",
    "if (auto hid = Read<uint32_t>(*sp + 104); hid && *hid) continue;"
   ],
   [
    "game_bridge.cpp",
-   3936,
+   3946,
    "sp",
    "auto hid = Read<uint32_t>(*sp + 104);"
   ],
@@ -1590,7 +1590,7 @@
  "280": [
   [
    "game_bridge.cpp",
-   4178,
+   4188,
    "vt",
    "auto fn = vt ? Read<uintptr_t>(*vt + 280) : std::nullopt;"
   ],
@@ -1616,7 +1616,7 @@
  "2128": [
   [
    "game_bridge.cpp",
-   4191,
+   4201,
    "p",
    "auto s = p ? Read<uintptr_t>(p + 2128) : std::nullopt;"
   ]
@@ -1755,7 +1755,7 @@
  "184": [
   [
    "dllmain.cpp",
-   912,
+   914,
    "m",
    "uintptr_t mp = *reinterpret_cast<uintptr_t*>(m + 184);"
   ]

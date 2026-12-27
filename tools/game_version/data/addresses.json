@@ -615,9 +615,9 @@
   "used_in": "src/mod/game_bridge.cpp",
   "rules": {
    "via": {
-    "function": "npc-take-damage-from-position",
+    "function": "player-take-melee-damage",
     "kind": "name",
-    "bytes_before_reference": "D7 48 8D 4D A0 E8"
+    "bytes_before_reference": "D0 48 8D 4D 80 E8"
    },
    "pattern": "48 89 5C 24 ?? 55 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B EA 48 8B D9 48 8B 41 08"
   },
@@ -1843,19 +1843,33 @@
   "1.4": "0xca0f10",
   "1.6": "0xca1320"
  },
- "0x2102680": {
+ "0xc89470": {
   "section": ".text",
   "used_in": "src/mod/game_bridge.cpp",
   "rules": {
    "name": {
-    "fnv1a64": "0x1cb755343a5d6dfa",
-    "name": "character-set-invincibility-cannot-die-threshold"
+    "fnv1a64": "0xa4e8e33fafadf501",
+    "name": "character-get-invincibility"
    },
-   "pattern": "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 FF 74 16"
+   "pattern": "40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 C0 74 57"
   },
-  "10407": "0x2102810",
-  "1.4": "0x2107420",
-  "1.6": "0x2108e80"
+  "10407": "0xc896d0",
+  "1.4": "0xc8c480",
+  "1.6": "0xc8c890"
+ },
+ "0x2102570": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x3b11ceb81af023ed",
+    "name": "character-set-invincibility"
+   },
+   "pattern": "40 53 55 56 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 68 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 30 C5 F8 11 44 24 50 48 89 44 24 60 C7 44 24 20 02 00 00 00 48 8D 4C 24 30 C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 30 E8 ?? ?? ?? ?? 48 8B D8 8B 15 ?? ?? ?? ?? 48 8D 4C 24 30 E8 ?? ?? ?? ?? 8B F0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 30 E8 ?? ?? ?? ?? 0F B6 E8 48 85 DB 74 4E 83 FE FF 75 20 48 8B 03 48 8B CB FF 50 28 4C 8B C8 44 8B C6 48 8D 15 ?? ?? ?? ?? 48 8D 4C 24 30 E8 ?? ?? ?? ?? 48 8B 03 48 8B CB FF 90 E0 0C 00 00 48 8B 8B 10 06 00 00 48 8B 11 4C 8B 8A 30 01 00 00"
+  },
+  "10407": "0x2102700",
+  "1.4": "0x2107310",
+  "1.6": "0x2108d70"
  },
  "0xca8170": {
   "section": ".text",
@@ -1969,6 +1983,20 @@
   "10407": "0xc8e980",
   "1.4": "0xc91730",
   "1.6": "0xc91b40"
+ },
+ "0xca5660": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x596386e491277601",
+    "name": "player-take-melee-damage"
+   },
+   "pattern": "40 55 53 56 57 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 03 00 00 00"
+  },
+  "10407": "0xca58c0",
+  "1.4": "0xca8670",
+  "1.6": "0xca8a80"
  },
  "0xc96ef0": {
   "section": ".text",

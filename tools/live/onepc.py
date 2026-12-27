@@ -122,10 +122,18 @@ class Log:
         self.mark = 0       # lines() starts here
 
     def lines(self):
-        try:
-            st = self.path.stat()
-        except FileNotFoundError:
-            return []
+        for tries in range(26):     # right after a game start another program can hold the new file for a moment
+            try:
+                return self.read()
+            except FileNotFoundError:
+                return []
+            except PermissionError:
+                if tries == 25:
+                    raise
+                time.sleep(0.2)
+
+    def read(self):
+        st = self.path.stat()
         if st.st_ino != self.file or st.st_size < self.start:
             self.file, self.start = st.st_ino, 0
         with open(self.path, 'rb') as f:
@@ -742,26 +750,33 @@ def downed(s):
     """A deadly hit knocks us down while the partner stands. They help us up once, the second time nobody comes: then it is a real death."""
     enemy = s.cfg['enemies'][0]
     s.load()
-    out = s.join(*s.partner('follow'), '--downed', '--show', '--at', s.at(60), 'help', '--at', s.at(74), 'help-off',
-                 *([] if s.client else ['--alert', enemy, s.at(76)]), seconds=260)
+    out = s.join(*s.partner('follow'), '--downed', '--show', '--at', s.at(60), 'help', '--at', s.at(74), 'help-off', seconds=200)
     s.not_yet(out, ' help')
     start = len(s.log.lines())
     lines = lambda text: s.count(text, start)
     s.said(out, r'(?m) help$', 60)
-    s.native('set_own_health', 1)
+    s.do(f'hurt {enemy} 500')
     s.until('we are knocked down', lambda: lines('downed: knocked down') == 1, 5)
     s.said(out, r'got.* down=1', 5)
     s.until('the partner helps us up', lambda: lines('downed: picked up by the partner') == 1, 12)
     s.said(out, r'got.* down=0', 5)
     s.said(out, r'(?m) help-off$', 30)
-    if s.client:                                    # nobody shoots there: the host's enemies are not simulated
-        s.sleep(3)
-        s.native('set_own_health', 1)
-    s.until('knocked down again', lambda: lines('downed: knocked down') == 2, 100, Fail if s.client else Blocked)
+    s.sleep(3)                                      # the protection after a pick-up is over
+    s.do(f'hurt {enemy} 500')
+    s.until('knocked down again', lambda: lines('downed: knocked down') == 2, 5)
+    s.sleep(3)
+    s.do(f'hurt {enemy} 20')                        # hits on the ground only cost time
+    s.sleep(3)
     if lines('load request: mode 1,'):
         raise Fail('a real death although the partner was standing')
     s.until('we die when nobody comes', lambda: lines('downed: bled out') == 1, 30)
     s.until('the game loads the checkpoint', lambda: lines('load request: mode 1,') >= 1, 40)
+    loading = len(s.log.lines())
+    for _ in range(12):                             # after a death the game waits for a key
+        s.sleep(5)
+        if s.count('local game resumed', loading):
+            break
+        s.do('press a')
     s.until('second player ready again', lambda: second_player_ready(s.log.lines()[start:]), s.limit['ready'])
 
 

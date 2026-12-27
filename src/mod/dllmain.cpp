@@ -131,6 +131,7 @@ static bool HandleToggle(const std::string& line, GameBridge& b) {
     if (line == "facepartner") { b.QueueFacePartner(); return true; }
     if (line == "collisiontest") { b.StartCollisionTest(); return true; }
     if (line == "clonerespawn") { b.QueueKillClone(); b.cloneRespawnReq_ = true; Log("clonerespawn: player 1 removed, spawning her again (debug)"); return true; }
+    if (line.rfind("hurt ", 0) == 0) { std::istringstream in(line.substr(5)); std::string npc; int n = 0; if (in >> npc >> n) b.QueueHurt(npc, n); return true; }   // hurt <npc> <damage>: that NPC hits our player
     for (const auto& t : kToggles) {
         std::string n = t.name;
         if (line == n + " on" || line == n + " off") { b.*(t.flag) = line == n + " on"; Log("%s: %s", t.name, b.*(t.flag) ? "on" : "off"); return true; }
@@ -544,7 +545,8 @@ void CoopMain() {
     }
     ULONGLONG lastJoinWait = GetTickCount64();
     bool selfMovingLogged = false;
-    std::string cloneLook; int cloneStage = 0; ULONGLONG cloneAt = 0, cloneWaitStart = 0;
+    std::string cloneLook; int cloneStage = 0; bool cloneAuto = false;   // cloneAuto: made because she was not found, not by a command
+    ULONGLONG cloneAt = 0, cloneWaitStart = 0;
     const bool cloneEnabled = cfg.getBool("clone", "Enabled", true);   // on unless a coop.ini says otherwise (user, 2026-10-18)
     ULONGLONG lastCloneCheck = 0, player0Since = 0; uint64_t lastApLogged = 0; bool lastScriptedLogged = false;
     // Action-pack types that should not take the companion's place from the clone (cover-like).
@@ -1027,7 +1029,7 @@ void CoopMain() {
                     else if (line.rfind("clonebuttons ", 0) == 0) { bridge.cloneButtonMask_ = std::stoull(Trim(line.substr(13)), nullptr, 16); Log("clonebuttons: mask %016llx", static_cast<unsigned long long>(bridge.cloneButtonMask_)); }
                     else if (line == "clonedrive on" || line == "clonedrive off") { bridge.cloneDrive_ = line == "clonedrive on"; if (!bridge.cloneDrive_) { SetCloneWorldStick(false, 0, 0); SetCloneRawStick(false, 0, 0); } Log("clonedrive: %s", bridge.cloneDrive_ ? "on (the other player's stick drives player 1)" : "off"); }
                     else if (line.rfind("clone ", 0) == 0) {   // clone <look>: spawn player 1 beside us wearing <look>
-                        cloneLook = Trim(line.substr(6)); cloneStage = 1; cloneAt = GetTickCount64();
+                        cloneLook = Trim(line.substr(6)); cloneStage = 1; cloneAuto = false; cloneAt = GetTickCount64();
                     }
                     else if (line.rfind("standdem ", 0) == 0) { bridge.standDemeanor_ = std::atoi(line.c_str() + 9); Log("standdem: %d", bridge.standDemeanor_); }
                     else if (line.rfind("playerlook ", 0) == 0) {   // playerlook <index> <look>
@@ -1264,7 +1266,7 @@ void CoopMain() {
                         look = info ? info->LookFor(Lower(pack)) : std::string();
                     }
                     if (look.empty()) look = "ellie-seattle";
-                    cloneLook = look; cloneStage = 1; cloneAt = now;
+                    cloneLook = look; cloneStage = 1; cloneAt = now; cloneAuto = true;
                     // A mod reload finds the clone from the last instance still there: dress that one
                     // instead of spawning another. Every reload spawned a new player 1 and orphaned the
                     // old one, until a state-script pool ran out and the game crashed (08:37, null+0x10
@@ -1336,7 +1338,12 @@ void CoopMain() {
                 bodyPollUntil = 0;
             } else bridge.QueueCloneMeshPoll();
         }
-        if (bridge.cloneRespawnReq_.exchange(false)) { cloneStage = 1; cloneAt = now + 1500; }
+        if (bridge.cloneRespawnReq_.exchange(false)) { cloneStage = 1; cloneAuto = false; cloneAt = now + 1500; }
+        // "Not there" can be one wrong reading while the game moves her in memory. A second player 1 would share her controller.
+        if ((cloneStage == 1 || cloneStage == 2) && cloneAuto && now >= cloneAt && bridge.HasPlayer(1)) {
+            cloneStage = 0;
+            Log("clone: player 1 is there after all, not making another one");
+        }
         if (cloneStage && now >= cloneAt) {
             // A removed clone's handle stays in player 1's table entry, also after a level load (PC B 10:11, the
             // spawn then works). Spawning 0.5 s after a kill, while she was still being torn down, faulted and

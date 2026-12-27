@@ -159,7 +159,7 @@ public:
     Vec3 lastOwnSpot_; unsigned long long lastOwnSpotAt_ = 0;   // OriginGlitch
     std::mutex downMu_; DownOut downOrder_;
     std::atomic<bool> downQueued_{false}; std::atomic<int> downHealth_{-1}; std::atomic<unsigned long long> downHealthAt_{0};
-    bool downGuard_ = false, downWas_ = false;   // game fiber only
+    bool downGuard_ = false, downWant_ = false, downWas_ = false;   // game fiber only; downGuard_: the guard on the player is ours
     unsigned long long downGuardAt_ = 0, downPoseAt_ = 0, downKillAt_ = 0;
     bool partnerFar_ = false;
     void StartCollisionTest();
@@ -464,6 +464,7 @@ public:
     std::optional<bool> IsPaused() const;
     // Knocked down and picked up (core/downed.h). Asked for in every round of the main loop; the latest one counts.
     void OrderDown(const DownOut& o);
+    void QueueHurt(const std::string& npc, int amount);   // test: that NPC deals this damage to our player
     int OwnHealth() const { return GetTickCount64Ms() - downHealthAt_ < 600 ? downHealth_.load() : -1; }
     std::optional<Objective> CurrentObjective();
     bool InCombat();

@@ -237,10 +237,10 @@ A	0xc6f020	src/mod/game_bridge.cpp
 V	N	42413e1c037969a8	32 00 00 E8
 P	48 89 5C 24 ?? 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B FA 48 8B D9 48 8D 54 24 ?? E8 ?? ?? ?? ?? 48 8B 03 8B 88 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8B C8 E8 ?? ?? ?? ?? C5 FA 10 44 24 ?? C5 FA 10 5C 24 ?? 4C 8D 44 24 ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? C5 FA 11 44 24 ?? E8 ?? ?? ?? ?? C4 E2 79 18 4C 24 ?? C4 E2 79 18 44 24 ?? C4 E2 79 18 5C 24 ??
 A	0x3921e0	src/mod/game_bridge.cpp
+V	N	596386e491277601	D0 48 8D 4D 80 E8
 V	N	bae8fe3d08c4935b	D7 48 8D 4D A0 E8
 V	N	486ef783643ed48b	D3 48 8D 4D 80 E8
 V	N	a21fbf5a5b5e9f6f	00 49 8B D6 48 8D 4D 80 E8
-V	N	596386e491277601	D0 48 8D 4D 80 E8
 V	S	void __cdecl Horse::DoKillNpcRiders(void)	D6 48 8D 4D 00 E8
 V	S	void __cdecl Horse::DoKillNpcRiders(void)	D7 48 8D 4D 00 E8
 P	48 89 5C 24 ?? 55 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B EA 48 8B D9 48 8B 41 08
@@ -647,9 +647,12 @@ P	48 89 5C 24 ?? 57 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 48
 A	0xc9df00	src/mod/game_bridge.cpp
 N	b4592cfe41edf611	player-is-aiming-throwable?
 P	40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 29 48 8B 88 ?? ?? ?? ?? 48 85 C9 74 1D 48 8B 01 FF 90 ?? ?? ?? ??
-A	0x2102680	src/mod/game_bridge.cpp
-N	1cb755343a5d6dfa	character-set-invincibility-cannot-die-threshold
-P	40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 FF 74 16
+A	0xc89470	src/mod/game_bridge.cpp
+N	a4e8e33fafadf501	character-get-invincibility
+P	40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 C0 74 57
+A	0x2102570	src/mod/game_bridge.cpp
+N	3b11ceb81af023ed	character-set-invincibility
+P	40 53 55 56 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 68 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 30 C5 F8 11 44 24 50 48 89 44 24 60 C7 44 24 20 02 00 00 00 48 8D 4C 24 30 C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 30 E8 ?? ?? ?? ?? 48 8B D8 8B 15 ?? ?? ?? ?? 48 8D 4C 24 30 E8 ?? ?? ?? ?? 8B F0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 30 E8 ?? ?? ?? ?? 0F B6 E8 48 85 DB 74 4E 83 FE FF 75 20 48 8B 03 48 8B CB FF 50 28 4C 8B C8 44 8B C6 48 8D 15 ?? ?? ?? ?? 48 8D 4C 24 30 E8 ?? ?? ?? ?? 48 8B 03 48 8B CB FF 90 E0 0C 00 00 48 8B 8B 10 06 00 00 48 8B 11 4C 8B 8A 30 01 00 00
 A	0xca8170	src/mod/game_bridge.cpp
 N	f6c3dfc1e2d34820	set-player-health
 S	set-player-health
@@ -675,6 +678,9 @@ P	40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 10 48 8B 88 F8 31 00 00
 A	0xc8e720	src/mod/game_bridge.cpp
 N	b81e5247aaf0c52c	get-player-health
 P	40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 68 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 30 C5 F8 11 44 24 50 48 89 44 24 60 89 44 24 20 48 8D 4C 24 30 C5 F8 77 E8 ?? ?? ?? ?? 90 E8 ?? ?? ?? ?? 48 85 C0 74 18 48 8B 88 10 06 00 00 48 8B 11 FF 92 B8 00 00 00
+A	0xca5660	src/mod/game_bridge.cpp
+N	596386e491277601	player-take-melee-damage
+P	40 55 53 56 57 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 03 00 00 00
 A	0xc96ef0	src/mod/game_bridge.cpp
 N	cd1d4b419a6f2442	player-draw-weapon-by-name
 P	40 53 57 48 81 EC ?? ?? ?? ?? C5 F8 29 B4 24 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ??
@@ -1943,4 +1949,4 @@ R	pickups	0x88fbf0	0xd3ba00	0xd4bb40	PickupState+8
 R	dialog and script calls	0x1240c70	0x12432f0	0x1243a50	0x156b280	0x160f950	0x1d4a120	0x1d51060	0x1d91f80	0x2b049e0	0x313fb0	0x316c50	0x3172a0	0x331a80	FactEntry+8	Facts+16	Facts+32	HandleNode+8	Process+148	SsContext+896	VoxController+80	VoxController+88
 R	first-person view	0x122a4f0	0x124b130	0x124b1f0	0x12d15f0	0x1376d40	0x1473ba0	0x1474480	0x1474510	0x147a190	0x147ed80	0x14846d0	0x1696820	0x1696c30	0x1698f20	0x411a510	0x92ae950	0xbd9100	0xdb9840	AnimControl+32	AnimControl+40	AnimLayer+1592	AnimLayer+1600	AnimLayer+8	AnimState+104	AnimTrack+18	CamInfo+16	CameraManager+304	CameraManager+320	CameraManager+352	DrawControl+20	DrawControl+8	ExecCtx+112	ExecCtx+120	ExecCtx+16	ExecCtx+200	ExecCtx+24	ExecCtx+80	FgAnimData+160	FgAnimData+232	FgAnimData+40	FgAnimData+464	HandleNode+8	Hierarchy+16	Hierarchy+22	Hierarchy+40	Hierarchy+44	Hierarchy+60	ItemReloadVt+72	LayerEntry+20	LayerEntry+8	MeshEntry+900	MeshEntry+902	Player+12128	Player+12152	Player+152	Process+148	Process+304	Process+320	Process+432	Process+440	Process+448	Skeleton+104	Skeleton+68	Skeleton+80	StateInfo+24	StateMachine+16	process handle+8
 R	rifle sling	0x12d15f0	0x1376d40	FgAnimData+464	Rope+176	Rope+224	Rope+240
-R	developer commands	0x122d520	0x133d550	0x1353df0	0x1447eb0	0x187b110	0x1af1270	0x1c3f180	0x2102680	0x36a8658	0x3ff7d0	0x40f700	0x41a060	0x41ff10	0x427b40	0x635fe0	0x636130	0x6382c0	0x9363e60	0x9363e70	0xc8e720	0xc8ed20	0xc91260	0xc94c90	0xc9aad0	0xc9ad10	0xca8170	0xd499b0	0xd4d170	0xda8a80
+R	developer commands	0x122d520	0x133d550	0x1353df0	0x1447eb0	0x187b110	0x1af1270	0x1c3f180	0x2102570	0x36a8658	0x3ff7d0	0x40f700	0x41a060	0x41ff10	0x427b40	0x635fe0	0x636130	0x6382c0	0x9363e60	0x9363e70	0xc89470	0xc8e720	0xc8ed20	0xc91260	0xc94c90	0xc9aad0	0xc9ad10	0xca5660	0xca8170	0xd499b0	0xd4d170	0xda8a80
