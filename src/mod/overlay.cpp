@@ -2,7 +2,9 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <sapi.h>
+#include <algorithm>
 #include <atomic>
+#include <cstdint>
 #include <mutex>
 #include <thread>
 #include <deque>
@@ -37,20 +39,15 @@ HWND FindGameWindow() {
     return ctx.best;
 }
 
-void Paint(HWND w) {
-    PAINTSTRUCT ps;
-    HDC dc = BeginPaint(w, &ps);
-    RECT rc; GetClientRect(w, &rc);
-    HBRUSH key = CreateSolidBrush(RGB(255, 0, 255));
-    FillRect(dc, &rc, key);
-    DeleteObject(key);
+struct Content {
+    std::wstring prompt, status, notice;
+    float progress = -1;
+    LONG w = 0, h = 0;
+    bool operator==(const Content&) const = default;
+};
 
-    std::wstring prompt, status, notice; float progress;
-    {
-        std::lock_guard lk(g.mu);
-        prompt = g.prompt; status = g.status; progress = g.progress;
-        if (GetTickCount64() < g.noticeUntil) notice = g.notice;
-    }
+void Draw(HDC dc, const RECT& rc, const Content& c) {
+    const auto& [prompt, status, notice, progress, cw, ch] = c;
     SetBkMode(dc, TRANSPARENT);
     int h = rc.bottom - rc.top;
     HFONT big = CreateFontW(-(h / 28 > 18 ? h / 28 : 18), 0, 0, 0, FW_BOLD, 0, 0, 0, DEFAULT_CHARSET, 0, 0,
@@ -89,12 +86,46 @@ void Paint(HWND w) {
         RECT r{rc.left + 16, rc.top + 12, rc.right - 16, rc.top + 60};
         shadowText(status, r, DT_RIGHT | DT_TOP | DT_SINGLELINE);
     }
+    SelectObject(dc, GetStockObject(SYSTEM_FONT));
     DeleteObject(big); DeleteObject(smallFont);
-    EndPaint(w, &ps);
+}
+
+// Real transparency instead of a key colour, which Proton shows as black. Drawn once on black and once on white:
+// the difference is how much shines through, and the picture on black already is the premultiplied colour.
+bool Present(HWND w, POINT at, const Content& c) {
+    BITMAPINFO bi{};
+    bi.bmiHeader = {sizeof(BITMAPINFOHEADER), c.w, -2 * c.h, 1, 32, BI_RGB};
+    uint32_t* px = nullptr;
+    HDC dc = CreateCompatibleDC(nullptr);
+    HBITMAP bmp = CreateDIBSection(dc, &bi, DIB_RGB_COLORS, reinterpret_cast<void**>(&px), nullptr, 0);
+    bool ok = false;
+    if (bmp) {
+        HGDIOBJ old = SelectObject(dc, bmp);
+        RECT black{0, 0, c.w, c.h}, white{0, c.h, c.w, 2 * c.h};
+        FillRect(dc, &black, static_cast<HBRUSH>(GetStockObject(BLACK_BRUSH)));
+        FillRect(dc, &white, static_cast<HBRUSH>(GetStockObject(WHITE_BRUSH)));
+        Draw(dc, black, c);
+        Draw(dc, white, c);
+        GdiFlush();
+        const size_t n = static_cast<size_t>(c.w) * c.h;
+        for (size_t i = 0; i < n; ++i) {
+            const uint32_t b = px[i] & 0xFFFFFF, v = px[n + i] & 0xFFFFFF;
+            const int through = static_cast<int>(v >> 8 & 0xFF) - static_cast<int>(b >> 8 & 0xFF);
+            const uint32_t least = (std::max)({b >> 16, b >> 8 & 0xFF, b & 0xFF});   // premultiplied: no colour above alpha
+            px[i] = (std::max)(static_cast<uint32_t>(255 - (std::max)(through, 0)), (std::max)(least, 1u)) << 24 | b;   // never 0: Proton leaves such pixels as they were
+        }
+        SIZE size{c.w, c.h};
+        POINT from{0, 0};
+        BLENDFUNCTION blend{AC_SRC_OVER, 0, 255, AC_SRC_ALPHA};
+        ok = UpdateLayeredWindow(w, nullptr, &at, &size, dc, &from, 0, &blend, ULW_ALPHA);
+        SelectObject(dc, old);
+        DeleteObject(bmp);
+    }
+    DeleteDC(dc);
+    return ok;
 }
 
 LRESULT CALLBACK WndProc(HWND w, UINT m, WPARAM wp, LPARAM lp) {
-    if (m == WM_PAINT) { Paint(w); return 0; }
     if (m == WM_NCHITTEST) return HTTRANSPARENT;
     return DefWindowProcW(w, m, wp, lp);
 }
@@ -109,7 +140,7 @@ void ThreadMain() {
     RegisterClassW(&wc);
     g_wnd = CreateWindowExW(WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
                             wc.lpszClassName, L"", WS_POPUP, 0, 0, 1, 1, nullptr, nullptr, wc.hInstance, nullptr);
-    SetLayeredWindowAttributes(g_wnd, RGB(255, 0, 255), 0, LWA_COLORKEY);
+    Content shown;
 
     while (g_run) {
         MSG msg;
@@ -120,8 +151,16 @@ void ThreadMain() {
         if (show) {
             RECT rc; GetClientRect(game, &rc);
             POINT tl{0, 0}; ClientToScreen(game, &tl);
-            SetWindowPos(g_wnd, HWND_TOPMOST, tl.x, tl.y, rc.right, rc.bottom, SWP_NOACTIVATE | SWP_SHOWWINDOW);
-            InvalidateRect(g_wnd, nullptr, FALSE);
+            // One pixel smaller: Wine hands a popup that covers the screen to the window manager, which gives it the focus.
+            SetWindowPos(g_wnd, HWND_TOPMOST, tl.x, tl.y, rc.right - 1, rc.bottom - 1, SWP_NOACTIVATE | SWP_SHOWWINDOW);
+            Content now;
+            now.w = rc.right - 1; now.h = rc.bottom - 1;
+            {
+                std::lock_guard lk(g.mu);
+                now.prompt = g.prompt; now.status = g.status; now.progress = g.progress;
+                if (GetTickCount64() < g.noticeUntil) now.notice = g.notice;
+            }
+            if (now.w > 0 && now.h > 0 && !(now == shown) && Present(g_wnd, tl, now)) shown = now;
         } else {
             ShowWindow(g_wnd, SW_HIDE);
         }

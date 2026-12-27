@@ -24,19 +24,23 @@
 #include "core/combat.h"
 #include "core/weaponsync.h"
 #include "../tools/sim_player.h"
+#include <chrono>
 #include <cstdio>
+#include <filesystem>
+#include <random>
 #include <thread>
-#include <windows.h>
 
 using namespace coop;
 
 static int g_fail = 0, g_pass = 0;
 #define CHECK(x) do { if (x) ++g_pass; else { ++g_fail; std::printf("FAIL %s:%d  %s\n", __FILE__, __LINE__, #x); } } while (0)
 
-// Network test ports, unique per process (10-20 07:43: two predeploy runs at once failed on the same fixed
+static void SleepMs(int ms) { std::this_thread::sleep_for(std::chrono::milliseconds(ms)); }
+
+// Network test ports, picked anew for each run (10-20 07:43: two predeploy runs at once failed on the same fixed
 // loopback ports, 9-30 checks). Each run gets its own block of 200 ports in 20000-39999.
 static uint16_t TP(uint16_t base) {
-    static const uint16_t off = static_cast<uint16_t>(20000 + (GetCurrentProcessId() % 100) * 200);
+    static const uint16_t off = static_cast<uint16_t>(20000 + (std::random_device{}() % 100) * 200);
     return static_cast<uint16_t>(off + (base - 47800));
 }
 
@@ -437,12 +441,11 @@ static void TestSections() {
     CHECK(log.Classify(tower, odd) == SectionWhere::Unexplored);             // unknown chapter: warn
     CHECK(log.Classify(tower, Section{}) == SectionWhere::Unknown);
     // Saved and loaded.
-    char tmp[MAX_PATH]; GetTempPathA(MAX_PATH, tmp);
-    std::string path = std::string(tmp) + "coop_explored_test.txt";
+    const auto path = (std::filesystem::temp_directory_path() / "coop_explored_test.txt").string();
     CHECK(log.Save(path));
     ExploredLog back({"world-patrol", "world-seattle-arrival", "world-watchtower", "world-theater"});
     CHECK(back.Load(path) && back.size() == 3 && back.Visited(arrive) && back.Classify(tower, theater) == SectionWhere::Unexplored);
-    DeleteFileA(path.c_str());
+    std::filesystem::remove(path);
     // Over the wire.
     Section w{"world-theater", "thr-lobby", 0x1122334455667788ull, 0x99AABBCCDDEEFF00ull}, r;
     CHECK(SectionFromArgs(SectionArgs(w), r) && r.sameAs(w) && r.findA == w.findA && r.findB == w.findB);
@@ -927,7 +930,7 @@ static void TestRelaySession() {
             client.SendPlayerState(s);
             if (!requested) { client.SendTeleportRequest(); requested = true; }
         }
-        Sleep(5);
+        SleepMs(5);
     }
     CHECK(host.relayRegistered());
     CHECK(welcomed);
@@ -939,14 +942,14 @@ static void TestRelaySession() {
 
     uint64_t over = relay.stats().droppedOversize;
     CHECK(RelayTestSend(TP(47960), std::vector<uint8_t>(kRelayMaxFrame + 100, 0x43)));
-    for (int i = 0; i < 20; ++i) { relay.Poll(); Sleep(2); }
+    for (int i = 0; i < 20; ++i) { relay.Poll(); SleepMs(2); }
     CHECK(relay.stats().droppedOversize == over + 1);
     host.Stop(); client.Stop(); stranger.Stop(); relay.Stop();
 
     Relay slow;   // rate limit: 20 packets/s per sender, burst 40
     CHECK(slow.Start(TP(47961), "correct-horse", 20));
     CHECK(RelayTestSend(TP(47961), RelaySecretFrame(kRelayJoin, "correct-horse"), 200));
-    for (int i = 0; i < 50; ++i) { slow.Poll(); Sleep(2); }
+    for (int i = 0; i < 50; ++i) { slow.Poll(); SleepMs(2); }
     CHECK(slow.stats().droppedRate >= 100);
     CHECK(slow.partners() == 1);
     slow.Stop();
@@ -981,7 +984,7 @@ static void TestLossySession() {
                 PlayerState s; s.tick = tick++; client.SendPlayerState(s); ++sentStates;
                 if (sentEvents < 40 && tick % 7 == 0) { WorldEvent e; e.eventId = 1000 + sentEvents++; client.SendWorldEvent(e); }
             }
-            Sleep(5);
+            SleepMs(5);
         }
     };
     run(4000, true);
@@ -1107,7 +1110,7 @@ static void TestLoopbackSession() {
             client.SendPlayerState(s);
             if (!requested) { client.SendTeleportRequest(); requested = true; }
         }
-        Sleep(5);
+        SleepMs(5);
     }
     if (!(gotState && gotTeleport) || host.peerCount() != 1) std::printf("  debug: welcomed=%d connected=%d slot=%u hostPeers=%zu role=%d\n", welcomed, client.connected(), client.localSlot(), host.peerCount(), (int)client.role());
     CHECK(welcomed);
@@ -1121,7 +1124,7 @@ static void TestLoopbackSession() {
     for (size_t i = 0; i < enemies.size(); ++i) enemies[i] = {static_cast<uint64_t>(i), 40.f, static_cast<uint8_t>(i & 1)};
     host.SendEnemyStates(enemies);
     client.SendEnemyDamage({0xabcdef0123456789ull, 12.5f});
-    for (int i = 0; i < 400 && !(gotEnemies >= 170 && gotDamage); ++i) { host.Poll(); client.Poll(); Sleep(5); }
+    for (int i = 0; i < 400 && !(gotEnemies >= 170 && gotDamage); ++i) { host.Poll(); client.Poll(); SleepMs(5); }
     CHECK(gotEnemies == 170);
     CHECK(gotDamage);
 
@@ -1131,7 +1134,7 @@ static void TestLoopbackSession() {
     host.SendPaused({0});
     client.SendCheckpointRestart({3, RestartReason::PartnerDied});
     client.SendPaused({1});
-    for (int i = 0; i < 400 && !(gotCheckpoint && gotHostRestart && gotDeathAsk && gotPauseOnHost && gotPauseOnClient); ++i) { host.Poll(); client.Poll(); Sleep(5); }
+    for (int i = 0; i < 400 && !(gotCheckpoint && gotHostRestart && gotDeathAsk && gotPauseOnHost && gotPauseOnClient); ++i) { host.Poll(); client.Poll(); SleepMs(5); }
     CHECK(gotCheckpoint);
     CHECK(gotHostRestart);
     CHECK(gotDeathAsk);
@@ -1141,10 +1144,10 @@ static void TestLoopbackSession() {
     // The host restarts: the client rejoins on its own.
     host.Stop();
     welcomed = false;
-    for (int i = 0; i < 50; ++i) { client.Poll(); Sleep(5); }
+    for (int i = 0; i < 50; ++i) { client.Poll(); SleepMs(5); }
     CHECK(!client.connected());
     CHECK(host.StartHost("test", TP(47890), 2, false));
-    for (int i = 0; i < 600 && !client.connected(); ++i) { host.Poll(); client.Poll(); Sleep(5); }
+    for (int i = 0; i < 600 && !client.connected(); ++i) { host.Poll(); client.Poll(); SleepMs(5); }
     CHECK(client.connected());
     CHECK(welcomed);
 
@@ -1153,7 +1156,7 @@ static void TestLoopbackSession() {
     Session::Callbacks ecb; ecb.onRejected = [&](const std::string& r) { why = r; };
     extra.setCallbacks(ecb);
     extra.StartClient("127.0.0.1", TP(47890), h);
-    for (int i = 0; i < 600 && why.empty(); ++i) { host.Poll(); client.Poll(); extra.Poll(); Sleep(5); }
+    for (int i = 0; i < 600 && why.empty(); ++i) { host.Poll(); client.Poll(); extra.Poll(); SleepMs(5); }
     CHECK(!why.empty());
 }
 
