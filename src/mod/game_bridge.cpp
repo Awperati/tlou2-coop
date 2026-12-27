@@ -249,6 +249,8 @@ std::optional<PlayerState> GameBridge::ReadLocalPlayer(uint32_t tick) {
     s.tick = tick;
     auto pos = WorldPos(p + offPos_);
     if (!pos) return std::nullopt;
+    if (auto t = GetTickCount64(); lastOwnSpotAt_ && t - lastOwnSpotAt_ < 500 && OriginGlitch(lastOwnSpot_, *pos)) pos = lastOwnSpot_;
+    else { lastOwnSpot_ = *pos; lastOwnSpotAt_ = t; }
     s.pos = *pos;
     if (offVel_) if (auto v = Read<Vec3>(p + offVel_)) s.vel = *v;
     if (offYaw_) if (auto y = Read<float>(p + offYaw_)) s.yaw = *y;
@@ -1692,6 +1694,12 @@ bool GameBridge::PartnerFar() {
     if (!have || !me || !SpotSane(tgt) || !SpotSane(*me)) return partnerFar_;
     float d = Distance(tgt, *me);
     bool isFar = partnerFar_ ? d > cloneFarMetres_ * 0.67f : d > cloneFarMetres_;
+    if (!isFar) partnerFarSince_ = 0;
+    else if (!partnerFar_) {
+        auto t = GetTickCount64();
+        if (!partnerFarSince_) partnerFarSince_ = t;
+        if (t - partnerFarSince_ < 1500) return false;
+    }
     if (isFar != partnerFar_) { partnerFar_ = isFar; Log("clone: partner is %.0f m from this PC's player: %s", d, isFar ? "another area, clone hidden, not driven or spawned" : "close again"); }
     return partnerFar_;
 }
@@ -2807,6 +2815,46 @@ static std::string CombatText(const CombatReading& r) {
     return b;
 }
 unsigned long long GameBridge::GetTickCount64Ms() { return GetTickCount64(); }
+
+// Script functions (natives) for this. They act on GetPlayer(), so on this PC's own player, except the first.
+void GameBridge::OrderDown(const DownOut& order) {
+    { std::lock_guard lk(downMu_); downOrder_ = order; }
+    if (downQueued_.exchange(true)) return;
+    RunInScriptContext([this] {
+        DownOut o; { std::lock_guard lk(downMu_); o = downOrder_; }
+        downQueued_ = false;
+        const auto now = GetTickCount64();
+        const uintptr_t me = PlayerProcess(0);
+        if (!me) return;
+        if (PlayerStateOf(me) == CombatFnv("Death")) { o = DownOut{}; }   // the game's own death is under way
+        // Neither player dies of a hit here while the guard is on: whether the partner does, their own PC says.
+        if (o.guard != downGuard_ || (o.guard && now - downGuardAt_ > 2000)) {
+            if (o.guard != downGuard_) Log("downed: a deadly hit now %s", o.guard ? "knocks down" : "kills");
+            downGuard_ = o.guard; downGuardAt_ = now;
+            for (const char* who : {"player", "player-2"}) {
+                if (who[6] && !PlayerProcess(1)) continue;
+                bool ok = false;
+                CombatNative(0x2102680, 2, Fnv1a(who), static_cast<uint32_t>(o.guard ? 1 : -1), 0, &ok);   // character-set-invincibility-cannot-die-threshold
+                if (!ok) Log("downed: the guard of %s FAILED", who);
+            }
+        }
+        if (o.health > 0) CombatNative(0xCA8170, 1, static_cast<uint64_t>(o.health));                       // set-player-health
+        if (o.die && now - downKillAt_ > 1000) { downKillAt_ = now; CombatNative(0xC91260); Log("downed: the game's own death asked for"); }   // kill-player
+        const int stance = PlayerStanceOf(me);
+        if (o.down != downWas_) { downWas_ = o.down; if (o.down) CombatNative(0xC900F0, 1); Log("downed: %s, stance %d", o.down ? "on the ground" : "no longer on the ground", stance); }   // holster-player-weapon
+        if (o.down) {
+            CombatNative(0xC94C90);                                                                         // player-disable-auto-stand-up
+            CombatNative(0xD499B0, 2, Fnv1a("camera"), Fnv1a("move"));                                      // joypad-disable-all-commands-except
+        }
+        if (now - downPoseAt_ > 400 && ((o.down && stance != 2) || (o.rise && stance != 0))) {
+            downPoseAt_ = now;
+            CombatNative(o.down ? 0xC9AAD0 : 0xC9AD10);                                                     // player-force-prone, player-force-stand
+        }
+        bool ok = false;
+        const auto hp = CombatNative(0xC8E720, 0, 0, 0, 0, &ok);                                            // get-player-health
+        if (ok) { downHealth_ = static_cast<int>(static_cast<int32_t>(hp)); downHealthAt_ = now; }
+    });
+}
 
 void GameBridge::TickCombat() {
     if (combatQueued_.exchange(true)) return;

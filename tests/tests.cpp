@@ -952,6 +952,41 @@ static void TestRelaySession() {
     slow.Stop();
 }
 
+static void TestDowned() {
+    // Two players, 16 ms rounds, each one's state arriving at the other in the next round.
+    Downed a, b; DownWire wa, wb; int ha = 100, hb = 100; float dist = 1.f; bool hold = false; uint64_t t = 1000; DownOut oa, ob;
+    auto run = [&](int ms) {
+        for (int i = 0; i < ms; i += 16) {
+            t += 16;
+            DownIn ia; ia.now = t; ia.usable = true; ia.health = ha; ia.partner = wb; ia.distance = dist;
+            DownIn ib = ia; ib.health = hb; ib.partner = wa; ib.held = hold;
+            oa = a.Tick(ia); ob = b.Tick(ib); wa = a.Wire(); wb = b.Wire();
+            if (oa.health) ha = oa.health;
+            if (ob.health) hb = ob.health;
+        }
+    };
+    DownIn alone; alone.now = 1; alone.usable = true; alone.health = 1;
+    CHECK(!Downed().Tick(alone).guard && !Downed().Tick(alone).down);   // no partner, or one with an older version: dies as always
+    run(100); CHECK(oa.guard && ob.guard && !oa.down);
+    ha = 1; run(16); CHECK(oa.down && ha == Downed::kDownHealth);
+    run(100); CHECK(!ob.guard && !ob.text.empty());                     // the one left standing can die
+    float before = wa.left; run(2000); ha -= 20; run(32); CHECK(wa.left <= before - 7 && ha == 50);   // 2 s and a hit worth 6 s
+    dist = 5.f; hold = true; run(6000); CHECK(oa.down && !ob.helping);  // too far
+    dist = 1.f; uint8_t left = wa.left; run(4000); CHECK(ob.helping && wa.left >= left - 1);   // time stands still
+    hb -= 10; run(32); CHECK(!ob.helping); run(6000); CHECK(oa.down);  // a hit breaks it off until the key is pressed again
+    hold = false; run(32); hold = true; run(5200);
+    CHECK(!oa.down && ha == Downed::kUpHealth && !ob.helping && !wa.down); run(3100); CHECK(!oa.rise && oa.guard && ob.guard && wb.raised == 0);
+    hold = false; ha = 0; run(16); CHECK(oa.down); run(16); CHECK(wa.left <= 23 && wa.count == 2);   // the second time is shorter
+    run(24000); CHECK(oa.die && !oa.guard);
+    a.Reset(); ha = 100; run(100); CHECK(!oa.die && oa.guard);
+    ha = 1; run(48); hb = 1; CHECK(oa.down && !ob.guard);               // the other one down as well: the game's own death there
+    b.Reset(); wb = b.Wire(); wb.down = true; wb.count = 9; DownIn i; i.now = t += 16; i.usable = true; i.health = 50; i.partner = wb; CHECK(a.Tick(i).die);
+    PlayerState s; s.down = {true, true, false, 7, 21, 3}; Writer w; Write(w, s); Reader r(w.data().data(), w.data().size()); PlayerState got;
+    CHECK(Read(r, got) && got.down.known && got.down.down && !got.down.helping && got.down.count == 7 && got.down.left == 21 && got.down.raised == 3);
+    auto old = w.data(); old.resize(old.size() - 4); Reader ro(old.data(), old.size()); CHECK(Read(ro, got) && !got.down.known);
+    CHECK(OriginGlitch({1166, -12, 61}, {0, -1, 0}) && !OriginGlitch({10, 0, 5}, {0, 0, 0}) && !OriginGlitch({1166, -12, 61}, {1160, -12, 60}));
+}
+
 static void TestLossySession() {
     // Backlog #3 (10-20): host <- lossy proxy (25 % drop, 15 % held 40 ms so later packets overtake)
     // <- client, on loopback. The handshake must get through, reliable events must arrive exactly
@@ -1427,6 +1462,7 @@ int main() {
     TestCombatSync();
     TestClockSync();
     TestLossySession();
+    TestDowned();
     TestTraversalCopy();
     TestTraversalThreads();
     TestFreshHeld();

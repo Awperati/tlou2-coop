@@ -155,6 +155,12 @@ public:
     std::atomic<bool> cloneRespawnReq_{false};
     bool PartnerFar();        // reported spot > [clone] FarMetres from this PC's own player
     float cloneFarMetres_ = 150.f;
+    unsigned long long partnerFarSince_ = 0;   // it must last: one wrong reading does not hide her
+    Vec3 lastOwnSpot_; unsigned long long lastOwnSpotAt_ = 0;   // OriginGlitch
+    std::mutex downMu_; DownOut downOrder_;
+    std::atomic<bool> downQueued_{false}; std::atomic<int> downHealth_{-1}; std::atomic<unsigned long long> downHealthAt_{0};
+    bool downGuard_ = false, downWas_ = false;   // game fiber only
+    unsigned long long downGuardAt_ = 0, downPoseAt_ = 0, downKillAt_ = 0;
     bool partnerFar_ = false;
     void StartCollisionTest();
     void QueueFacePartner();
@@ -456,6 +462,9 @@ public:
     // stopped: clock component 1 +0xF8 time scale is 0, or byte [0x143603768]+99 is set.
     // std::nullopt if the fields can't be read.
     std::optional<bool> IsPaused() const;
+    // Knocked down and picked up (core/downed.h). Asked for in every round of the main loop; the latest one counts.
+    void OrderDown(const DownOut& o);
+    int OwnHealth() const { return GetTickCount64Ms() - downHealthAt_ < 600 ? downHealth_.load() : -1; }
     std::optional<Objective> CurrentObjective();
     bool InCombat();
     bool GameWindowFocused() const;

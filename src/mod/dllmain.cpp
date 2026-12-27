@@ -253,6 +253,13 @@ void CoopMain() {
     // host restart both. [sync] Pause: either side pausing freezes the other's game clock.
     const bool syncCheckpoints = cfg.getBool("sync", "Checkpoints", true);
     const bool syncPause = cfg.getBool("sync", "Pause", true);
+    // Knocked down instead of dead while the partner can help (core/downed.h). Off by itself with an older partner.
+    const bool syncDowned = cfg.getBool("sync", "Downed", true);
+    const int reviveKey = ParseKey(cfg.get("sync", "ReviveKey", "E"));
+    const std::wstring reviveLabel = Wide(cfg.get("sync", "ReviveKey", "E"));
+    Downed downed;
+    uint32_t downRestartsSeen = 0;
+    ULONGLONG downOrderUntil = 0;
     uint32_t restartsToIgnore = 0;      // restarts we caused ourselves: don't report them back
     ULONGLONG ownRestartAt = 0;         // partner: when it last restarted (death or ours)
     bool remotePauseApplied = false;    // our clock is paused because the other side paused
@@ -646,8 +653,29 @@ void CoopMain() {
             std::string w = Lower(bridge.CurrentChapterWorld());
             OverlaySetInGame(self.has_value() && !w.empty() && w != "world-game-start");
         }
+        std::wstring downText; float downProgress = -1.f;
+        if (syncDowned) {
+            const bool linked = isHost ? session.peerCount() == 1 : session.connected();
+            const uint32_t restarts = CheckpointRestarts();
+            if (!self || !linked || bridge.InCinematic() || restarts != downRestartsSeen) downed.Reset();
+            downRestartsSeen = restarts;
+            DownIn in;
+            in.now = now; in.usable = self && linked && pausedSeen != 1; in.health = bridge.OwnHealth();
+            if (auto p = remote.find(isHost ? 1 : 0); linked && self && p != remote.end() && !bridge.cloneApart_.load() && !bridge.InCinematic()) {
+                in.partner = p->second.down; in.distance = Distance(p->second.pos, self->pos);
+            }
+            in.held = bridge.GameWindowFocused() && (GetAsyncKeyState(reviveKey) & 0x8000);
+            if (XINPUT_STATE xs{}; xinput && xinput(0, &xs) == ERROR_SUCCESS && (xs.Gamepad.wButtons & XINPUT_GAMEPAD_Y)) in.held = true;
+            DownOut o = downed.Tick(in);
+            if (o.event) Log("downed: %s (health %d, partner %.1f m away)", o.event, in.health, in.distance > 1e8f ? -1.f : in.distance);
+            if (in.partner.known || downed.Active()) downOrderUntil = now + 1000;   // a second longer, so that everything is let go
+            if (self && now < downOrderUntil) bridge.OrderDown(o);
+            downText = o.text; downProgress = o.progress;
+            if (auto at = downText.find(L"{key}"); at != std::wstring::npos) downText.replace(at, 5, reviveLabel + L" (Y)");
+        }
         if (self) {
             self->character = myCharacter;
+            if (syncDowned) self->down = downed.Wire();
             if (bool mv = (self->flags & kMoving) != 0; mv != selfMovingLogged) { selfMovingLogged = mv; Log("self: %s (stick world %.2f %.2f)", mv ? "moving" : "stopped", self->moveX, self->moveZ); }
             if (now - lastSend >= 50) { session.SendPlayerState(*self); lastSend = now; }
             if (isHost) gate.ReportPosition(0, self->pos);
@@ -678,7 +706,8 @@ void CoopMain() {
 
         // No teleport prompt while a cinematic plays: it owns the characters. None while the partner is in another
         // section either: their spot is in a level we don't have (the F9 section jump is the way there).
-        if (self && session.connected() && !bridge.InCinematic() && !bridge.cloneApart_.load()) {
+        if (!downText.empty()) OverlaySetPrompt(downText, downProgress);
+        else if (self && session.connected() && !bridge.InCinematic() && !bridge.cloneApart_.load()) {
             TeleportController::Inputs in;
             in.dt = dt;
             in.selfPos = self->pos;

@@ -1644,7 +1644,7 @@
   "used_in": "src/mod/game_bridge.cpp",
   "rules": {
    "via": {
-    "function": "player-reload",
+    "function": "player-force-stand",
     "kind": "name",
     "bytes_before_reference": "E8"
    },
@@ -1843,19 +1843,48 @@
   "1.4": "0xca0f10",
   "1.6": "0xca1320"
  },
- "0xc96ef0": {
+ "0x2102680": {
   "section": ".text",
   "used_in": "src/mod/game_bridge.cpp",
   "rules": {
    "name": {
-    "fnv1a64": "0xcd1d4b419a6f2442",
-    "name": "player-draw-weapon-by-name"
+    "fnv1a64": "0x1cb755343a5d6dfa",
+    "name": "character-set-invincibility-cannot-die-threshold"
    },
-   "pattern": "40 53 57 48 81 EC ?? ?? ?? ?? C5 F8 29 B4 24 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ??"
+   "pattern": "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 FF 74 16"
   },
-  "10407": "0xc97150",
-  "1.4": "0xc99f00",
-  "1.6": "0xc9a310"
+  "10407": "0x2102810",
+  "1.4": "0x2107420",
+  "1.6": "0x2108e80"
+ },
+ "0xca8170": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xf6c3dfc1e2d34820",
+    "name": "set-player-health"
+   },
+   "text": "set-player-health",
+   "pattern": "40 53 56 57 41 56 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 4C 8B F1 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 8B F0"
+  },
+  "10407": "0xca83d0",
+  "1.4": "0xcab180",
+  "1.6": "0xcab590"
+ },
+ "0xc91260": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xce62a1879cd5f951",
+    "name": "kill-player"
+   },
+   "pattern": "40 55 53 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 45 ?? C5 F8 11 45 ?? 48 89 45 ?? 33 FF 89 7C 24 ?? 48 8D 4D ?? C5 F8 77 E8 ?? ?? ?? ?? 90 E8 ?? ?? ?? ?? 48 85 C0"
+  },
+  "10407": "0xc914c0",
+  "1.4": "0xc94270",
+  "1.6": "0xc94680"
  },
  "0xc900f0": {
   "section": ".text",
@@ -1870,6 +1899,90 @@
   "10407": "0xc90350",
   "1.4": "0xc93100",
   "1.6": "0xc93510"
+ },
+ "0xc94c90": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x43cf525ad5f1dfd4",
+    "name": "player-disable-auto-stand-up"
+   },
+   "pattern": "40 53 48 83 EC 50 C5 FA 10 05 ?? ?? ?? ?? 48 8D 44 24 ?? C6 44 24 ?? 00 48 8B D9 48 89 44 24 ?? 48 B9 ?? ?? ?? ?? 5A 52 CF 43"
+  },
+  "10407": "0xc94ef0",
+  "1.4": "0xc97ca0",
+  "1.6": "0xc980b0"
+ },
+ "0xd499b0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x8dd7a4b7c6efdc88",
+    "name": "joypad-disable-all-commands-except"
+   },
+   "pattern": "40 53 48 83 EC 30 49 8B C1 C7 44 24 ?? ?? 00 00 00 4D 8B D0 44 8B DA 48 8B D9 4C 8B C0 49 8B D2 41 8B CB 41 B9 01 00 00 00"
+  },
+  "10407": "0xd49c10",
+  "1.4": "0xd4c9c0",
+  "1.6": "0xd4cdd0"
+ },
+ "0xc9aad0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xceb7b8753f97a94d",
+    "name": "player-force-prone"
+   },
+   "pattern": "40 53 48 83 EC 30 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 2D 48 8B 88 ?? ?? ?? ?? 45 33 C9"
+  },
+  "10407": "0xc9ad30",
+  "1.4": "0xc9dae0",
+  "1.6": "0xc9def0"
+ },
+ "0xc9ad10": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x7747500a663e8a9b",
+    "name": "player-force-stand"
+   },
+   "pattern": "40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 10 48 8B 88 F8 31 00 00"
+  },
+  "10407": "0xc9af70",
+  "1.4": "0xc9dd20",
+  "1.6": "0xc9e130"
+ },
+ "0xc8e720": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xb81e5247aaf0c52c",
+    "name": "get-player-health"
+   },
+   "pattern": "40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 68 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 30 C5 F8 11 44 24 50 48 89 44 24 60 89 44 24 20 48 8D 4C 24 30 C5 F8 77 E8 ?? ?? ?? ?? 90 E8 ?? ?? ?? ?? 48 85 C0 74 18 48 8B 88 10 06 00 00 48 8B 11 FF 92 B8 00 00 00"
+  },
+  "10407": "0xc8e980",
+  "1.4": "0xc91730",
+  "1.6": "0xc91b40"
+ },
+ "0xc96ef0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xcd1d4b419a6f2442",
+    "name": "player-draw-weapon-by-name"
+   },
+   "pattern": "40 53 57 48 81 EC ?? ?? ?? ?? C5 F8 29 B4 24 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ??"
+  },
+  "10407": "0xc97150",
+  "1.4": "0xc99f00",
+  "1.6": "0xc9a310"
  },
  "0xca1bb0": {
   "section": ".text",

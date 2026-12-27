@@ -71,6 +71,7 @@ void Write(Writer& w, const PlayerState& s) {
     w.u64(s.weapon); w.u32(s.throws); w.u32(0);
     w.u64(s.combat.weapon); w.u64(s.combat.grenade); w.u16(static_cast<uint16_t>(s.combat.clip)); w.u8(s.combat.flags);
     w.u8(s.combat.fireSeq); w.u8(s.combat.throwSeq); w.u8(s.combat.reloadSeq); w.u8(s.combat.meleeSeq);
+    w.u8(static_cast<uint8_t>((s.down.known ? 4 : 0) | (s.down.down ? 1 : 0) | (s.down.helping ? 2 : 0))); w.u8(s.down.count); w.u8(s.down.left); w.u8(s.down.raised);
 }
 bool Read(Reader& r, PlayerState& s) {
     s.tick = r.u32(); s.pos = r.vec(); s.vel = r.vec(); s.yaw = r.f32(); s.pitch = r.f32();
@@ -91,6 +92,11 @@ bool Read(Reader& r, PlayerState& s) {
     if (r.ok() && r.remaining() >= 23) {
         s.combat.weapon = r.u64(); s.combat.grenade = r.u64(); s.combat.clip = static_cast<int16_t>(r.u16()); s.combat.flags = r.u8();
         s.combat.fireSeq = r.u8(); s.combat.throwSeq = r.u8(); s.combat.reloadSeq = r.u8(); s.combat.meleeSeq = r.u8();
+    }
+    s.down = DownWire{};
+    if (r.ok() && r.remaining() >= 4) {
+        uint8_t b = r.u8();
+        s.down.known = b & 4; s.down.down = b & 1; s.down.helping = b & 2; s.down.count = r.u8(); s.down.left = r.u8(); s.down.raised = r.u8();
     }
     return r.ok();
 }
