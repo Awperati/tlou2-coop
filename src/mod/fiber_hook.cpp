@@ -1,5 +1,8 @@
 #include <intrin.h>
 #include "mod/fiber_hook.h"
+#include "hook/hook.h"
+#include "hook/hook_windows.h"
+#include "version/game_version.h"
 #include "mod/log.h"
 #include "mod/code_patch.h"
 #include "core/clonedrive.h"
@@ -121,9 +124,8 @@ extern "C" uintptr_t HookedGetPlayer() {
 }
 // GameTaskGraphMgr::Update (rva 0x1B6FB00): runs once per frame in game-logic order.
 // Its first 15 bytes are position-independent (mov rax,rsp; 3x mov [rax+x],reg).
-constexpr size_t kPhaseStolen = 15;
 uintptr_t g_phaseTarget = 0;
-uint8_t g_phaseSaved[kPhaseStolen];
+uint8_t g_phaseSaved[hook::kPatch];
 uint8_t* g_phaseTramp = nullptr;
 std::atomic<bool> g_phaseInstalled{false};
 using PhaseFn = bool (*)(void*);
@@ -138,7 +140,7 @@ extern "C" bool HookedTaskUpdate(void* self) {
 // NativeObject::Invoke (rva 0x160F950): the script VM calls every native through it, with the
 // calling state script on the SsContext stack. Prologue: 7 pushes + sub rsp,40h = 15 bytes.
 uintptr_t g_nativeTarget = 0;
-uint8_t g_nativeSaved[15];
+uint8_t g_nativeSaved[hook::kPatch];
 uint8_t* g_nativeTramp = nullptr;
 std::atomic<bool> g_nativeInstalled{false};
 using InvokeFn = char (*)(void*, void*, unsigned, void*, void*);
@@ -198,18 +200,18 @@ extern "C" char HookedNativeInvoke(void* self, void* argv, unsigned argc, void* 
 // Trampolines live in one executable pool per process that outlives a DLL instance (a named file
 // mapping), one 128-byte slot per hooked address. A hot reload re-hooks the same addresses and gets
 // the same slots back, so trampolines no longer pile up (one 64 KB VirtualAlloc reservation per hook
-// per reload before, 2026-10-19 leak audit). Rewriting a slot writes the same bytes, which is safe
-// even if a game thread is still inside it.
+// per reload before, 2026-10-19 leak audit). Rewriting a slot changes only the address of the hook;
+// the moved instructions stay the same, which is safe even if a game thread is still inside it.
 namespace {
 constexpr size_t kTrampSlot = 128, kTrampPool = 64 * 1024;
 uint8_t* g_trampPool = nullptr;
 } // namespace
-uint8_t* TrampolineSlot(uintptr_t target) {
+bool HookMemoryReady() {
     if (!g_trampPool) {
         // One view for the whole process: its address is kept in a process environment variable,
         // so a reloaded instance reuses the view instead of mapping another (and leaving a handle).
         wchar_t env[32] = {};
-        if (GetEnvironmentVariableW(L"TLOU2COOP_TRAMP", env, 32)) {
+        if (GetEnvironmentVariableW(L"TLOU2COOP_TRAMP_NEAR", env, 32)) {
             auto a = static_cast<uintptr_t>(wcstoull(env, nullptr, 16));
             MEMORY_BASIC_INFORMATION mb{};
             if (a && VirtualQuery(reinterpret_cast<void*>(a), &mb, sizeof(mb)) == sizeof(mb) && mb.State == MEM_COMMIT && mb.Type == MEM_MAPPED)
@@ -217,15 +219,26 @@ uint8_t* TrampolineSlot(uintptr_t target) {
         }
     }
     if (!g_trampPool) {
-        wchar_t name[64]; swprintf(name, 64, L"Local\\TLOU2Coop.Tramp.%lu", GetCurrentProcessId());
+        wchar_t name[64]; swprintf(name, 64, L"Local\\TLOU2Coop.TrampNear.%lu", GetCurrentProcessId());
         HANDLE m = CreateFileMappingW(INVALID_HANDLE_VALUE, nullptr, PAGE_EXECUTE_READWRITE, 0, static_cast<DWORD>(kTrampPool), name);
-        if (!m) return nullptr;
-        g_trampPool = static_cast<uint8_t*>(MapViewOfFile(m, FILE_MAP_ALL_ACCESS | FILE_MAP_EXECUTE, 0, 0, kTrampPool));
+        if (!m) return false;
+        // Within 2 GB of the exe, so that a 5-byte jump reaches it. Another thread can take the place found first: try again.
+        const auto exe = reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr));
+        const auto nt = reinterpret_cast<const IMAGE_NT_HEADERS64*>(exe + reinterpret_cast<const IMAGE_DOS_HEADER*>(exe)->e_lfanew);
+        for (int i = 0; i < 10 && !g_trampPool; ++i) {
+            void* at = hook::FindNear(exe, nt->OptionalHeader.SizeOfImage, kTrampPool);
+            if (!at) break;
+            g_trampPool = static_cast<uint8_t*>(MapViewOfFileEx(m, FILE_MAP_ALL_ACCESS | FILE_MAP_EXECUTE, 0, 0, kTrampPool, at));
+        }
         CloseHandle(m);   // the view keeps the mapping alive; never unmapped (game threads may run in it)
-        if (!g_trampPool) return nullptr;
+        if (!g_trampPool) return false;
         wchar_t v[32]; swprintf(v, 32, L"%llx", static_cast<unsigned long long>(reinterpret_cast<uintptr_t>(g_trampPool)));
-        SetEnvironmentVariableW(L"TLOU2COOP_TRAMP", v);
+        SetEnvironmentVariableW(L"TLOU2COOP_TRAMP_NEAR", v);
     }
+    return true;
+}
+uint8_t* TrampolineSlot(uintptr_t target) {
+    if (!HookMemoryReady()) return nullptr;
     for (size_t off = 0; off + kTrampSlot <= kTrampPool; off += kTrampSlot) {
         auto* slotTarget = reinterpret_cast<uintptr_t*>(g_trampPool + off);
         if (*slotTarget == target) return g_trampPool + off + 8;
@@ -240,33 +253,28 @@ size_t TrampolineSlotsUsed() {
     return n;
 }
 namespace {
-bool InstallTrampoline(uintptr_t target, const uint8_t* expect, size_t stolen, void* hook, uint8_t* saved, uint8_t*& tramp) {
-    if (std::memcmp(reinterpret_cast<void*>(target), expect, stolen) != 0) return false;
-    tramp = TrampolineSlot(target);
-    if (!tramp) return false;
-    std::memcpy(tramp, reinterpret_cast<void*>(target), stolen);
-    uint8_t back[14] = {0xFF, 0x25, 0, 0, 0, 0};
-    uintptr_t ret = target + stolen;
-    std::memcpy(back + 6, &ret, 8);
-    std::memcpy(tramp + stolen, back, sizeof(back));
-    uint8_t jmp[12] = {0x48, 0xB8, 0, 0, 0, 0, 0, 0, 0, 0, 0xFF, 0xE0};
-    auto h = reinterpret_cast<uintptr_t>(hook);
-    std::memcpy(jmp + 2, &h, 8);
-    std::memcpy(saved, reinterpret_cast<void*>(target), stolen);
-    return WriteCodeSafely(reinterpret_cast<void*>(target), jmp, sizeof(jmp));   // threads may be running these bytes (code_patch.h)
+bool WriteHook(void* at, const void* bytes, size_t n) { return WriteCodeSafely(at, bytes, n); }   // threads may be running these bytes (code_patch.h)
+// `tramp` runs the original function. It is set before the hook is written: a game thread can arrive right after that.
+bool InstallHook(uintptr_t target, void* detour, uint8_t* saved, uint8_t*& tramp) {
+    uint8_t* slot = TrampolineSlot(target);
+    if (!slot) return false;
+    std::memcpy(saved, reinterpret_cast<void*>(target), hook::kPatch);
+    tramp = slot + hook::kEntry;
+    hook::Hook h;
+    const auto st = hook::Install(reinterpret_cast<void*>(target), GameFunctionSize(target), detour, slot, WriteHook, &h);
+    if (st == hook::Status::Ok) return true;
+    Log("hook at %llX: %s", static_cast<unsigned long long>(target - reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr))), hook::Name(st));
+    tramp = nullptr;
+    return false;
 }
-
-void RemoveTrampoline(uintptr_t target, const uint8_t* saved, size_t stolen) {
-    WriteCodeSafely(reinterpret_cast<void*>(target), saved, stolen);   // threads may be running these bytes (code_patch.h)
-}
+void RemoveHook(uintptr_t target, const uint8_t* saved) { WriteHook(reinterpret_cast<void*>(target), saved, hook::kPatch); }   // the slot stays: a thread may be in it
 } // namespace
 
 bool ScriptHookInstall(uintptr_t nativeInvoke, uintptr_t ssContextGetter) {
     g_ssContext = reinterpret_cast<SsContextFn>(ssContextGetter);
     if (g_nativeInstalled || !nativeInvoke) return g_nativeInstalled;
-    static const uint8_t expect[] = {0x40, 0x53, 0x55, 0x56, 0x57, 0x41, 0x54, 0x41, 0x56, 0x41, 0x57, 0x48, 0x83, 0xEC, 0x40};
-    if (!InstallTrampoline(nativeInvoke, expect, sizeof(expect), reinterpret_cast<void*>(&HookedNativeInvoke), g_nativeSaved, g_nativeTramp)) {
-        Log("script hook: NativeObject::Invoke prologue changed, not hooking");
+    if (!InstallHook(nativeInvoke, reinterpret_cast<void*>(&HookedNativeInvoke), g_nativeSaved, g_nativeTramp)) {
+        Log("script hook: NativeObject::Invoke not hooked");
         return false;
     }
     g_nativeTarget = nativeInvoke;
@@ -279,7 +287,7 @@ bool ScriptHookInstall(uintptr_t nativeInvoke, uintptr_t ssContextGetter) {
 // is bumped. It sends the "bump" event that makes the NPC step out of the player's way.
 namespace {
 using BumpFn = char (*)(void*, uintptr_t, void*, void*, void*);
-uint8_t g_bumpSaved[13];
+uint8_t g_bumpSaved[hook::kPatch];
 uint8_t* g_bumpTramp = nullptr;
 uintptr_t g_bumpTarget = 0;
 bool g_bumpInstalled = false;
@@ -337,11 +345,6 @@ void HookedPrint1(const char* fmt, uint64_t a, uint64_t b, uint64_t c, uint64_t 
 } // namespace
 
 bool PrintHookInstall(uintptr_t scriptPrint, uintptr_t ttyPrint) {
-    // mov r11,rsp; mov [r11+8],rcx; mov [r11+10h],rdx; mov [r11+18h],r8
-    static const uint8_t e0[15] = {0x4C, 0x8B, 0xDC, 0x49, 0x89, 0x4B, 0x08, 0x49, 0x89, 0x53, 0x10, 0x4D, 0x89, 0x43, 0x18};
-    // mov [rsp+8],rcx; mov [rsp+10h],rdx; mov [rsp+18h],r8
-    static const uint8_t e1[15] = {0x48, 0x89, 0x4C, 0x24, 0x08, 0x48, 0x89, 0x54, 0x24, 0x10, 0x4C, 0x89, 0x44, 0x24, 0x18};
-    const uint8_t* ex[2] = {e0, e1};
     uintptr_t tg[2] = {scriptPrint, ttyPrint};
     void* hk[2] = {reinterpret_cast<void*>(&HookedPrint0), reinterpret_cast<void*>(&HookedPrint1)};
     const char* tags[2] = {"script", "tty"};
@@ -349,10 +352,10 @@ bool PrintHookInstall(uintptr_t scriptPrint, uintptr_t ttyPrint) {
     for (int i = 0; i < 2; ++i) {
         if (g_print[i].on || !tg[i]) continue;
         g_print[i].tag = tags[i];
-        if (InstallTrampoline(tg[i], ex[i], 15, hk[i], g_print[i].saved, g_print[i].tramp)) {
+        if (InstallHook(tg[i], hk[i], g_print[i].saved, g_print[i].tramp)) {
             g_print[i].target = tg[i]; g_print[i].on = true; ++ok;
         } else {
-            Log("print hook: %s prologue changed, not hooking", tags[i]);
+            Log("print hook: %s not hooked", tags[i]);
         }
     }
     Log("print hook: %d of 2 engine print functions hooked", ok);
@@ -371,7 +374,7 @@ void SetEngineLog(int mode, const std::string& filter) {
 // by the body that represents the host.
 namespace {
 using DialogFn = uint64_t (*)(void*, uint64_t, int, const uint64_t*, void*, void*, void*, uint8_t);
-uint8_t g_dlgSaved[15];
+uint8_t g_dlgSaved[hook::kPatch];
 uint8_t* g_dlgTramp = nullptr;
 uintptr_t g_dlgTarget = 0;
 bool g_dlgInstalled = false;
@@ -410,10 +413,8 @@ uint64_t HookedRequestDialog(void* mgr, uint64_t dialog, int count, const uint64
 
 bool DialogHookInstall(uintptr_t target) {
     if (g_dlgInstalled || !target) return g_dlgInstalled;
-    // mov [rsp+10h],rbx; mov [rsp+18h],rsi; mov [rsp+20h],rdi
-    static const uint8_t expect[15] = {0x48, 0x89, 0x5C, 0x24, 0x10, 0x48, 0x89, 0x74, 0x24, 0x18, 0x48, 0x89, 0x7C, 0x24, 0x20};
-    if (!InstallTrampoline(target, expect, sizeof(expect), reinterpret_cast<void*>(&HookedRequestDialog), g_dlgSaved, g_dlgTramp)) {
-        Log("dialog hook: prologue changed, not hooking");
+    if (!InstallHook(target, reinterpret_cast<void*>(&HookedRequestDialog), g_dlgSaved, g_dlgTramp)) {
+        Log("dialog hook: not hooked");
         return false;
     }
     g_dlgTarget = target;
@@ -431,7 +432,7 @@ bool DialogHookInstall(uintptr_t target) {
 namespace {
 using FactsFn = uint64_t (*)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint8_t);
 using LockFn = void (*)(void*);
-uint8_t g_factsSaved[14];
+uint8_t g_factsSaved[hook::kPatch];
 uint8_t* g_factsTramp = nullptr;
 uintptr_t g_factsTarget = 0, g_factsLock = 0, g_factsUnlock = 0;
 bool g_factsInstalled = false;
@@ -508,7 +509,7 @@ uint64_t HookedDialogFacts(uint64_t mgr, uint64_t dialog, uint64_t facts, uint64
 // the target's controller instead (once the target has been seen speaking).
 namespace {
 using VoxReqFn = uint64_t (*)(uint64_t, uint64_t);
-uint8_t g_voxSaved[14];
+uint8_t g_voxSaved[hook::kPatch];
 uint8_t* g_voxTramp = nullptr;
 uintptr_t g_voxTarget = 0;
 bool g_voxInstalled = false;
@@ -569,7 +570,7 @@ namespace {
 // crash (null+0x224 in the job system) followed a checkpoint with the 4-arg version.
 // Integer/pointer args only: none of the first four is a float.
 using Fwd12 = uint64_t (*)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-uint8_t g_cpSaved[14], g_rsSaved[15];
+uint8_t g_cpSaved[hook::kPatch], g_rsSaved[hook::kPatch];
 uint8_t* g_cpTramp = nullptr;
 uint8_t* g_rsTramp = nullptr;
 uintptr_t g_cpTarget = 0, g_rsTarget = 0;
@@ -586,7 +587,7 @@ uint64_t HookedRememberCheckpoint(uint64_t a1, uint64_t a2, uint64_t a3, uint64_
 // only callers are the menu message-box handlers, the save-slot load (sub_1403678F0) and the native
 // task-restart-from-continue; the encounter restart did not reach our hook, so it counts here too.
 uint8_t* g_reTramp = nullptr;
-uint8_t g_reSaved[16];
+uint8_t g_reSaved[hook::kPatch];
 uintptr_t g_reTarget = 0;
 uint64_t HookedRestartEncounter(uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4, uint64_t a5, uint64_t a6,
                                 uint64_t a7, uint64_t a8, uint64_t a9, uint64_t a10, uint64_t a11, uint64_t a12) {
@@ -601,28 +602,22 @@ uint64_t HookedRestartCheckpoint(uint64_t a1, uint64_t a2, uint64_t a3, uint64_t
 } // namespace
 
 bool CheckpointHooksInstall(uintptr_t remember, uintptr_t restart) {
-    // mov [rsp+10h],rbx; push rbp; push rsi; push rdi; push r12; push r13; push r14
-    static const uint8_t cpExpect[14] = {0x48, 0x89, 0x5C, 0x24, 0x10, 0x55, 0x56, 0x57, 0x41, 0x54, 0x41, 0x55, 0x41, 0x56};
-    // mov [rsp+18h],rdi; push rbp; push r14; push r15; lea rbp,[rsp-47h]
-    static const uint8_t rsExpect[15] = {0x48, 0x89, 0x7C, 0x24, 0x18, 0x55, 0x41, 0x56, 0x41, 0x57, 0x48, 0x8D, 0x6C, 0x24, 0xB9};
     if (!g_cpInstalled && remember) {
-        if (InstallTrampoline(remember, cpExpect, sizeof(cpExpect), reinterpret_cast<void*>(&HookedRememberCheckpoint), g_cpSaved, g_cpTramp)) {
+        if (InstallHook(remember, reinterpret_cast<void*>(&HookedRememberCheckpoint), g_cpSaved, g_cpTramp)) {
             g_cpTarget = remember; g_cpInstalled = true; Log("checkpoint hook: GameSave::RememberCheckpoint hooked");
-        } else Log("checkpoint hook: RememberCheckpoint prologue changed, not hooking");
+        } else Log("checkpoint hook: RememberCheckpoint not hooked");
     }
     if (!g_rsInstalled && restart) {
-        if (InstallTrampoline(restart, rsExpect, sizeof(rsExpect), reinterpret_cast<void*>(&HookedRestartCheckpoint), g_rsSaved, g_rsTramp)) {
+        if (InstallHook(restart, reinterpret_cast<void*>(&HookedRestartCheckpoint), g_rsSaved, g_rsTramp)) {
             g_rsTarget = restart; g_rsInstalled = true; Log("checkpoint hook: GameRestartCheckpoint hooked");
-        } else Log("checkpoint hook: GameRestartCheckpoint prologue changed, not hooking");
+        } else Log("checkpoint hook: GameRestartCheckpoint not hooked");
     }
     return g_cpInstalled && g_rsInstalled;
 }
 bool RestartEncounterHookInstall(uintptr_t target) {
     if (g_reTarget) return true;
-    // mov [rsp+10h],rbx; push rbp; push rdi; push r14; sub rsp,90h
-    static const uint8_t expect[16] = {0x48, 0x89, 0x5C, 0x24, 0x10, 0x55, 0x57, 0x41, 0x56, 0x48, 0x81, 0xEC, 0x90, 0x00, 0x00, 0x00};
-    if (!InstallTrampoline(target, expect, sizeof(expect), reinterpret_cast<void*>(&HookedRestartEncounter), g_reSaved, g_reTramp)) {
-        Log("checkpoint hook: GameRestartEncounter prologue changed, not hooking"); return false;
+    if (!InstallHook(target, reinterpret_cast<void*>(&HookedRestartEncounter), g_reSaved, g_reTramp)) {
+        Log("checkpoint hook: GameRestartEncounter not hooked"); return false;
     }
     g_reTarget = target;
     Log("checkpoint hook: GameRestartEncounter hooked (counts as a restart)");
@@ -639,7 +634,7 @@ uint32_t CheckpointRestarts() { return g_rsCount.load(); }
 namespace {
 using DemFn = uint64_t (*)(uint64_t npc, int dem, uint32_t blend);
 uint8_t* g_demTramp[2] = {};
-uint8_t g_demSaved[2][15];
+uint8_t g_demSaved[2][hook::kPatch];
 uintptr_t g_demTarget[2] = {};
 std::atomic<uintptr_t> g_demNpc{0};
 std::atomic<int> g_demWant{-1};
@@ -659,50 +654,12 @@ uint64_t DemCommon(int i, uint64_t npc, int dem, uint32_t blend, uintptr_t calle
 uint64_t HookedDemForce(uint64_t npc, int dem, uint32_t blend) { return DemCommon(0, npc, dem, blend, reinterpret_cast<uintptr_t>(_ReturnAddress())); }
 uint64_t HookedDemNormal(uint64_t npc, int dem, uint32_t blend) { return DemCommon(1, npc, dem, blend, reinterpret_cast<uintptr_t>(_ReturnAddress())); }
 
-// Steals `prefixLen` plain bytes plus the mov rax,[rip+disp32] after them, and rebuilds that
-// load from the absolute address. Fills tramp/saved; returns the stolen length (0 = mismatch).
-size_t InstallRipMovTrampolineEx(uintptr_t target, const uint8_t* prefix, size_t prefixLen, void* hook, uint8_t*& tramp, uint8_t* saved) {
-    auto* t = reinterpret_cast<uint8_t*>(target);
-    static const uint8_t movRip[3] = {0x48, 0x8B, 0x05};
-    if (std::memcmp(t, prefix, prefixLen) != 0 || std::memcmp(t + prefixLen, movRip, 3) != 0) return 0;
-    size_t stolen = prefixLen + 7;
-    int32_t disp; std::memcpy(&disp, t + prefixLen + 3, 4);
-    uintptr_t abs = target + stolen + disp;
-    uint8_t* tr = TrampolineSlot(target);
-    if (!tr) return 0;
-    size_t k = 0;
-    std::memcpy(tr, t, prefixLen); k = prefixLen;
-    tr[k++] = 0x48; tr[k++] = 0xB8; std::memcpy(tr + k, &abs, 8); k += 8;   // mov rax, abs
-    tr[k++] = 0x48; tr[k++] = 0x8B; tr[k++] = 0x00;                   // mov rax, [rax]
-    uint8_t back[14] = {0xFF, 0x25, 0, 0, 0, 0};
-    uintptr_t ret = target + stolen;
-    std::memcpy(back + 6, &ret, 8);
-    std::memcpy(tr + k, back, sizeof(back));
-    std::memcpy(saved, t, stolen);
-    uint8_t jmp[24];
-    std::memset(jmp, 0x90, sizeof(jmp));
-    jmp[0] = 0x48; jmp[1] = 0xB8;
-    auto h = reinterpret_cast<uintptr_t>(hook);
-    std::memcpy(jmp + 2, &h, 8);
-    jmp[10] = 0xFF; jmp[11] = 0xE0;
-    tramp = tr;
-    WriteCodeSafely(t, jmp, stolen);   // threads may be running these bytes (code_patch.h)
-    return stolen;
-}
-
-bool InstallRipMovTrampoline(int i, uintptr_t target, uint8_t subImm, void* hook) {
-    const uint8_t prefix[8] = {0x40, 0x53, 0x55, 0x57, 0x48, 0x83, 0xEC, subImm};   // push rbx/rbp/rdi; sub rsp,imm8
-    if (!InstallRipMovTrampolineEx(target, prefix, sizeof(prefix), hook, g_demTramp[i], g_demSaved[i])) return false;
-    g_demTarget[i] = target;
-    return true;
-}
-
 // Process::SetUserId (sub_14133EC60; process, id, ?, id). Player::Init gives a player with
 // index > 0 the id 0 (only index 0 has an entry, 'player'), which asserts "Invalid user id"
 // (crash 2026-10-17 18:06). While g_userIdFix is set, an id of 0 becomes that id instead.
 using SetUidFn = uint64_t (*)(uint64_t, uint64_t, uint64_t, uint64_t);
 uint8_t* g_uidTramp = nullptr;
-uint8_t g_uidSaved[17];
+uint8_t g_uidSaved[hook::kPatch];
 uintptr_t g_uidTarget = 0;
 std::atomic<uint64_t> g_userIdFix{0};
 uint64_t HookedSetUserId(uint64_t proc, uint64_t id, uint64_t a3, uint64_t id2) {
@@ -713,20 +670,22 @@ uint64_t HookedSetUserId(uint64_t proc, uint64_t id, uint64_t a3, uint64_t id2) 
 } // namespace
 
 bool DemeanorHooksInstall(uintptr_t forced, uintptr_t normal) {
-    bool a = g_demTarget[0] || InstallRipMovTrampoline(0, forced, 0x40, reinterpret_cast<void*>(&HookedDemForce));
-    bool b = g_demTarget[1] || InstallRipMovTrampoline(1, normal, 0x30, reinterpret_cast<void*>(&HookedDemNormal));
-    Log("demeanor hooks: forced %s, normal %s", a ? "hooked" : "prologue changed", b ? "hooked" : "prologue changed");
+    bool a = g_demTarget[0] || InstallHook(forced, reinterpret_cast<void*>(&HookedDemForce), g_demSaved[0], g_demTramp[0]);
+    bool b = g_demTarget[1] || InstallHook(normal, reinterpret_cast<void*>(&HookedDemNormal), g_demSaved[1], g_demTramp[1]);
+    if (a) g_demTarget[0] = forced;
+    if (b) g_demTarget[1] = normal;
+    Log("demeanor hooks: forced %s, normal %s", a ? "hooked" : "NOT hooked", b ? "hooked" : "NOT hooked");
     return a && b;
 }
 void DemeanorHooksRemove() {
-    for (int i = 0; i < 2; ++i) if (g_demTarget[i]) { RemoveTrampoline(g_demTarget[i], g_demSaved[i], 15); g_demTarget[i] = 0; }
+    for (int i = 0; i < 2; ++i) if (g_demTarget[i]) { RemoveHook(g_demTarget[i], g_demSaved[i]); g_demTarget[i] = 0; }
 }
 // Player::Active::Update (0xAD61E0, this = state, player = *(this+8)): counts calls per player,
 // to see whether a spawned second player is updated at all (2026-10-18).
 namespace {
 using ActFn = uint64_t (*)(uint64_t);
 uint8_t* g_actTramp = nullptr;
-uint8_t g_actSaved[15];
+uint8_t g_actSaved[hook::kPatch];
 uintptr_t g_actTarget = 0;
 std::atomic<uintptr_t> g_actPlayer[4];
 std::atomic<uint32_t> g_actCount[4];
@@ -798,10 +757,8 @@ uint64_t HookedActiveUpdate(uint64_t self) {
 
 bool ActiveUpdateHookInstall(uintptr_t target) {
     if (g_actTarget) return true;
-    // mov [rsp+10h],rbx; mov [rsp+18h],rsi; mov [rsp+20h],rdi
-    static const uint8_t expect[15] = {0x48, 0x89, 0x5C, 0x24, 0x10, 0x48, 0x89, 0x74, 0x24, 0x18, 0x48, 0x89, 0x7C, 0x24, 0x20};
-    if (!InstallTrampoline(target, expect, sizeof(expect), reinterpret_cast<void*>(&HookedActiveUpdate), g_actSaved, g_actTramp)) {
-        Log("active hook: prologue changed, not hooking");
+    if (!InstallHook(target, reinterpret_cast<void*>(&HookedActiveUpdate), g_actSaved, g_actTramp)) {
+        Log("active hook: not hooked");
         return false;
     }
     g_actTarget = target;
@@ -828,7 +785,7 @@ std::string ActiveUpdateCounts() {
 // That camera belongs to player 0; skip it for any player whose index (+21800) is not 0.
 namespace {
 uint8_t* g_camTramp = nullptr;
-uint8_t g_camSaved[18];
+uint8_t g_camSaved[hook::kPatch];
 uintptr_t g_camTarget = 0;
 std::atomic<uint32_t> g_camSkips{0};
 std::atomic<uint32_t> g_camFaults{0};
@@ -851,10 +808,8 @@ uint64_t HookedCamAssist(uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4, uin
 
 bool CamAssistHookInstall(uintptr_t target) {
     if (g_camTarget) return true;
-    // mov rax,rsp; mov [rax+20h],rbx; push rbp/rsi/rdi/r12/r13/r14/r15
-    static const uint8_t expect[18] = {0x48, 0x8B, 0xC4, 0x48, 0x89, 0x58, 0x20, 0x55, 0x56, 0x57, 0x41, 0x54, 0x41, 0x55, 0x41, 0x56, 0x41, 0x57};
-    if (!InstallTrampoline(target, expect, sizeof(expect), reinterpret_cast<void*>(&HookedCamAssist), g_camSaved, g_camTramp)) {
-        Log("camassist hook: prologue changed, not hooking");
+    if (!InstallHook(target, reinterpret_cast<void*>(&HookedCamAssist), g_camSaved, g_camTramp)) {
+        Log("camassist hook: not hooked");
         return false;
     }
     g_camTarget = target;
@@ -867,7 +822,7 @@ uint32_t CamAssistFaults() { return g_camFaults.load(); }
 // Melee with a second player. Three places in the game know only one:
 // - The melee camera asks where its player is in the move (sub_140ED9BF0) for the active player, not for the one who is
 //   in the move. An enemy who grabbed player 1 crashed the game there on a null read (0xED9C9F).
-// - The job that kicks the players' melee probes (sub_140EC4E50; controller Player+0x3108, vfuncs +0x168 and +0x178)
+// - The job that kicks the players' melee probes (sub_140EC4E50; controller Player+0x3108, sub_140EC4790 and sub_140EC4780)
 //   and lists them for its later wait goes up to the player count, which is 1 in the story. Player 1's entry stayed
 //   empty and the first enemy looking for a melee move near her read through it (0xE4EBE0).
 // - "Which buttons are taken away from this command" (sub_141589350) asks the one command manager, which follows
@@ -877,7 +832,7 @@ using MovePoseFn = float* (*)(uintptr_t move, float* out, uintptr_t player, floa
 using MeleeKickFn = void (*)(uintptr_t controller);
 using TakenFn = uint64_t (*)(uintptr_t slot, uint64_t* out, uint64_t command, const uint8_t* binding);
 uint8_t *g_poseTramp = nullptr, *g_kickTramp = nullptr, *g_takenTramp = nullptr;
-uint8_t g_poseSaved[19], g_kickSaved[15], g_takenSaved[14];
+uint8_t g_poseSaved[hook::kPatch], g_kickSaved[hook::kPatch], g_takenSaved[hook::kPatch];
 MeleeAddresses g_melee{};
 int PlayerIndexOfProc(uintptr_t p, uint64_t* typeOut);   // below
 float* HookedMovePose(uintptr_t move, float* out, uintptr_t player, float t) {
@@ -893,7 +848,7 @@ void HookedMeleeKick(uintptr_t controller) {
     uintptr_t p1 = reinterpret_cast<uintptr_t (*)(int)>(g_melee.playerAt)(1);
     uintptr_t her = p1 ? *reinterpret_cast<uintptr_t*>(p1 + 0x3108) : 0;
     if (!her || !*reinterpret_cast<uintptr_t*>(her + 0x150)) return;
-    reinterpret_cast<MeleeKickFn>(*reinterpret_cast<uintptr_t*>(*reinterpret_cast<uintptr_t*>(her) + 0x168))(her);
+    reinterpret_cast<MeleeKickFn>(g_melee.meleeStart)(her);
     reinterpret_cast<MeleeKickFn>(g_kickTramp)(her);
     // The loop reads the count again after this call and appends player 0 behind her.
     int n = (*reinterpret_cast<int*>(g_melee.kickedCount))++;
@@ -912,16 +867,10 @@ uint64_t HookedTaken(uintptr_t slot, uint64_t* out, uint64_t command, const uint
 } // namespace
 
 bool MeleeHooksInstall(const MeleeAddresses& a) {
-    // push rbx/rsi/rdi/r14; sub rsp,98h; vmovaps [rsp+70h],xmm7
-    static const uint8_t exP[19] = {0x40, 0x53, 0x56, 0x57, 0x41, 0x56, 0x48, 0x81, 0xEC, 0x98, 0x00, 0x00, 0x00, 0xC5, 0xF8, 0x29, 0x7C, 0x24, 0x70};
-    // mov rcx,[rcx+150h]; mov rax,[rcx]; jmp [rax+10h]; int3
-    static const uint8_t exK[15] = {0x48, 0x8B, 0x89, 0x50, 0x01, 0x00, 0x00, 0x48, 0x8B, 0x01, 0x48, 0xFF, 0x60, 0x10, 0xCC};
-    // push rbx/rsi/rdi/r14/r15; sub rsp,40h; xor esi,esi
-    static const uint8_t exT[14] = {0x40, 0x53, 0x56, 0x57, 0x41, 0x56, 0x41, 0x57, 0x48, 0x83, 0xEC, 0x40, 0x33, 0xF6};
     g_melee = a;
-    bool pose = g_poseTramp || InstallTrampoline(a.movePose, exP, sizeof(exP), reinterpret_cast<void*>(&HookedMovePose), g_poseSaved, g_poseTramp);
-    bool kick = g_kickTramp || InstallTrampoline(a.meleeKick, exK, sizeof(exK), reinterpret_cast<void*>(&HookedMeleeKick), g_kickSaved, g_kickTramp);
-    bool taken = g_takenTramp || InstallTrampoline(a.takenAway, exT, sizeof(exT), reinterpret_cast<void*>(&HookedTaken), g_takenSaved, g_takenTramp);
+    bool pose = g_poseTramp || InstallHook(a.movePose, reinterpret_cast<void*>(&HookedMovePose), g_poseSaved, g_poseTramp);
+    bool kick = g_kickTramp || InstallHook(a.meleeKick, reinterpret_cast<void*>(&HookedMeleeKick), g_kickSaved, g_kickTramp);
+    bool taken = g_takenTramp || InstallHook(a.takenAway, reinterpret_cast<void*>(&HookedTaken), g_takenSaved, g_takenTramp);
     Log("melee hooks: grab camera %s, probes %s, buttons %s", pose ? "hooked" : "NOT hooked", kick ? "hooked" : "NOT hooked", taken ? "hooked" : "NOT hooked");
     return pose && kick && taken;
 }
@@ -933,7 +882,7 @@ bool MeleeHooksInstall(const MeleeAddresses& a) {
 namespace {
 using CamPickFn = uint64_t* (*)(uint64_t self, uint64_t* out);
 uint8_t* g_pickTramp = nullptr;
-uint8_t g_pickSaved[12];
+uint8_t g_pickSaved[hook::kPatch];
 uintptr_t g_pickTarget = 0;
 std::atomic<uint32_t> g_pickSkips{0};
 uint64_t* HookedCamPick(uint64_t self, uint64_t* out) {
@@ -946,10 +895,8 @@ uint64_t* HookedCamPick(uint64_t self, uint64_t* out) {
 
 bool CamPickHookInstall(uintptr_t target) {
     if (g_pickTarget) return true;
-    // mov [rsp+20h],rbx; push rbp/rsi/rdi; sub rsp,60h
-    static const uint8_t expect[12] = {0x48, 0x89, 0x5C, 0x24, 0x20, 0x55, 0x56, 0x57, 0x48, 0x83, 0xEC, 0x60};
-    if (!InstallTrampoline(target, expect, sizeof(expect), reinterpret_cast<void*>(&HookedCamPick), g_pickSaved, g_pickTramp)) {
-        Log("campick hook: prologue changed, not hooking");
+    if (!InstallHook(target, reinterpret_cast<void*>(&HookedCamPick), g_pickSaved, g_pickTramp)) {
+        Log("campick hook: not hooked");
         return false;
     }
     g_pickTarget = target;
@@ -967,7 +914,7 @@ uint32_t CamPickSkips() { return g_pickSkips.load(); }
 namespace {
 using ListenFn = uint64_t (*)(uint64_t mgr, uint64_t node);
 uint8_t* g_addTramp = nullptr; uint8_t* g_remTramp = nullptr;
-uint8_t g_addSaved[13], g_remSaved[12];
+uint8_t g_addSaved[hook::kPatch], g_remSaved[hook::kPatch];
 uintptr_t g_addTarget = 0, g_remTarget = 0;
 std::atomic<uint32_t> g_addSkips{0}, g_remSkips{0};
 uint64_t HookedListenAdd(uint64_t mgr, uint64_t node) {
@@ -990,15 +937,11 @@ uint64_t HookedListenRemove(uint64_t mgr, uint64_t node) {
 
 bool LevelListenerHooksInstall(uintptr_t add, uintptr_t remove) {
     if (g_addTarget) return true;
-    // lea r8,[rdx+8]; xor eax,eax; test r8,r8; cmovz rdx,rax
-    static const uint8_t addExpect[13] = {0x4C, 0x8D, 0x42, 0x08, 0x33, 0xC0, 0x4D, 0x85, 0xC0, 0x48, 0x0F, 0x44, 0xD0};
-    // mov rcx,[rdx+8]; mov rax,[rdx+10h]; mov [rcx+10h],rax
-    static const uint8_t remExpect[12] = {0x48, 0x8B, 0x4A, 0x08, 0x48, 0x8B, 0x42, 0x10, 0x48, 0x89, 0x41, 0x10};
-    if (!InstallTrampoline(add, addExpect, sizeof(addExpect), reinterpret_cast<void*>(&HookedListenAdd), g_addSaved, g_addTramp)) {
-        Log("level listener hooks: add prologue changed, not hooking"); return false;
+    if (!InstallHook(add, reinterpret_cast<void*>(&HookedListenAdd), g_addSaved, g_addTramp)) {
+        Log("level listener hooks: add not hooked"); return false;
     }
     g_addTarget = add;
-    if (InstallTrampoline(remove, remExpect, sizeof(remExpect), reinterpret_cast<void*>(&HookedListenRemove), g_remSaved, g_remTramp)) g_remTarget = remove;
+    if (InstallHook(remove, reinterpret_cast<void*>(&HookedListenRemove), g_remSaved, g_remTramp)) g_remTarget = remove;
     Log("level listener hooks: double link / unlink guarded (add %d, remove %d)", 1, g_remTarget ? 1 : 0);
     return true;
 }
@@ -1013,7 +956,7 @@ namespace {
 using EdgeLogoutFn = void (*)(uint64_t mgr, uint64_t db);
 using EdgeOwnerFn = uint64_t (*)(uint64_t mgr);
 uint8_t* g_edgeTramp = nullptr;
-uint8_t g_edgeSaved[15];
+uint8_t g_edgeSaved[hook::kPatch];
 uintptr_t g_edgeTarget = 0;
 EdgeOwnerFn g_edgeOwner = nullptr;
 std::atomic<uint32_t> g_edgeDrops{0};
@@ -1052,7 +995,7 @@ void HookedEdgeLogout(uint64_t mgr, uint64_t db) {
 namespace {
 using LoadRequestFn = uint64_t (*)(uint64_t flow, uint64_t mode, uint64_t a3, uint64_t a4);
 uint8_t* g_lrTramp = nullptr;
-uint8_t g_lrSaved[15];
+uint8_t g_lrSaved[hook::kPatch];
 uintptr_t g_lrTarget = 0;
 std::atomic<void (*)(unsigned)> g_lrCallback{nullptr};
 uint64_t HookedLoadRequest(uint64_t flow, uint64_t mode, uint64_t a3, uint64_t a4) {
@@ -1064,10 +1007,8 @@ uint64_t HookedLoadRequest(uint64_t flow, uint64_t mode, uint64_t a3, uint64_t a
 bool LoadRequestHookInstall(uintptr_t target, void (*onRequest)(unsigned mode)) {
     g_lrCallback = onRequest;
     if (g_lrTarget) return true;
-    // mov rax,rsp; mov [rax+10h],rbx; mov [rax+18h],rbp; mov [rax+20h],rsi
-    static const uint8_t expect[15] = {0x48, 0x8B, 0xC4, 0x48, 0x89, 0x58, 0x10, 0x48, 0x89, 0x68, 0x18, 0x48, 0x89, 0x70, 0x20};
-    if (!InstallTrampoline(target, expect, sizeof(expect), reinterpret_cast<void*>(&HookedLoadRequest), g_lrSaved, g_lrTramp)) {
-        Log("load request hook: prologue changed, not hooking"); return false;
+    if (!InstallHook(target, reinterpret_cast<void*>(&HookedLoadRequest), g_lrSaved, g_lrTramp)) {
+        Log("load request hook: not hooked"); return false;
     }
     g_lrTarget = target;
     Log("load request hook: the clone is removed when the game starts a load");
@@ -1076,11 +1017,9 @@ bool LoadRequestHookInstall(uintptr_t target, void (*onRequest)(unsigned mode)) 
 
 bool EdgeLogoutHookInstall(uintptr_t target, uintptr_t ownerOf) {
     if (g_edgeTarget) return true;
-    // mov [rsp+8],rbx; mov [rsp+10h],rsi; push rdi; sub rsp,30h
-    static const uint8_t expect[15] = {0x48, 0x89, 0x5C, 0x24, 0x08, 0x48, 0x89, 0x74, 0x24, 0x10, 0x57, 0x48, 0x83, 0xEC, 0x30};
     g_edgeOwner = reinterpret_cast<EdgeOwnerFn>(ownerOf);
-    if (!InstallTrampoline(target, expect, sizeof(expect), reinterpret_cast<void*>(&HookedEdgeLogout), g_edgeSaved, g_edgeTramp)) {
-        Log("edge logout hook: prologue changed, not hooking"); return false;
+    if (!InstallHook(target, reinterpret_cast<void*>(&HookedEdgeLogout), g_edgeSaved, g_edgeTramp)) {
+        Log("edge logout hook: not hooked"); return false;
     }
     g_edgeTarget = target;
     Log("edge logout hook: nearby-edge lists checked before a level logout walks them");
@@ -1094,38 +1033,26 @@ bool EdgeLogoutHookInstall(uintptr_t target, uintptr_t ownerOf) {
 namespace {
 using GroupFn = uint64_t (*)(uint64_t mgr, uint64_t group, uint64_t a3, uint64_t a4);
 uint8_t* g_pushTramp = nullptr; uint8_t* g_popTramp = nullptr;
-uint8_t g_pushSaved[14], g_popSaved[12];
+uint8_t g_pushSaved[hook::kPatch], g_popSaved[hook::kPatch];
 uintptr_t g_pushTarget = 0, g_popTarget = 0;
 std::atomic<uint32_t> g_groupSkips{0};
-uintptr_t g_popJump = 0;   // GroupStack::Pop, the pop wrapper's jump target
 uint64_t HookedGroupPush(uint64_t mgr, uint64_t group, uint64_t a3, uint64_t a4) {
     if (t_updatingPlayer > 0) { ++g_groupSkips; return 0; }
     return reinterpret_cast<GroupFn>(g_pushTramp)(mgr, group, a3, a4);
 }
 uint64_t HookedGroupPop(uint64_t mgr, uint64_t group, uint64_t a3, uint64_t a4) {
     if (t_updatingPlayer > 0) { ++g_groupSkips; return 0; }
-    // The original is `add rcx,88h; jmp GroupStack::Pop` (a relative jump, not copyable): call Pop directly.
-    return reinterpret_cast<GroupFn>(g_popJump)(mgr + 0x88, group, a3, a4);
+    return reinterpret_cast<GroupFn>(g_popTramp)(mgr, group, a3, a4);
 }
 } // namespace
 
 bool CommandGroupHooksInstall(uintptr_t push, uintptr_t pop) {
     if (g_pushTarget) return true;
-    // movsxd r10,[rcx+4888h]; lea r11,[rcx+88h]
-    static const uint8_t pushExpect[14] = {0x4C, 0x63, 0x91, 0x88, 0x48, 0x00, 0x00, 0x4C, 0x8D, 0x99, 0x88, 0x00, 0x00, 0x00};
-    // add rcx,88h; jmp rel32 (only the first 7 bytes are fixed)
-    static const uint8_t popHead[7] = {0x48, 0x81, 0xC1, 0x88, 0x00, 0x00, 0x00};
-    if (std::memcmp(reinterpret_cast<void*>(pop), popHead, sizeof(popHead)) != 0 || reinterpret_cast<uint8_t*>(pop)[7] != 0xE9) {
-        Log("command group hooks: pop prologue changed, not hooking"); return false;
-    }
-    if (!InstallTrampoline(push, pushExpect, sizeof(pushExpect), reinterpret_cast<void*>(&HookedGroupPush), g_pushSaved, g_pushTramp)) {
-        Log("command group hooks: push prologue changed, not hooking"); return false;
+    if (!InstallHook(push, reinterpret_cast<void*>(&HookedGroupPush), g_pushSaved, g_pushTramp)) {
+        Log("command group hooks: push not hooked"); return false;
     }
     g_pushTarget = push;
-    int32_t rel; std::memcpy(&rel, reinterpret_cast<void*>(pop + 8), 4);
-    g_popJump = pop + 12 + rel;
-    uint8_t popExpect[12]; std::memcpy(popExpect, reinterpret_cast<void*>(pop), 12);
-    if (InstallTrampoline(pop, popExpect, sizeof(popExpect), reinterpret_cast<void*>(&HookedGroupPop), g_popSaved, g_popTramp)) g_popTarget = pop;
+    if (InstallHook(pop, reinterpret_cast<void*>(&HookedGroupPop), g_popSaved, g_popTramp)) g_popTarget = pop;
     Log("command group hooks: player 1's command group push/pop skipped (pop %s)", g_popTarget ? "hooked" : "NOT hooked");
     return true;
 }
@@ -1137,7 +1064,7 @@ uint32_t CommandGroupSkips() { return g_groupSkips.load(); }
 namespace {
 using PickedFn = uint64_t (*)(uint64_t state, uint64_t a2);
 uint8_t* g_pickTramp2 = nullptr;
-uint8_t g_pickSaved2[14];
+uint8_t g_pickSaved2[hook::kPatch];
 uintptr_t g_pickTarget2 = 0;
 std::mutex g_pickMu;
 std::vector<uintptr_t> g_picked;
@@ -1152,10 +1079,8 @@ uint64_t HookedPickedUp(uint64_t state, uint64_t a2) {
 } // namespace
 bool PickupHookInstall(uintptr_t target) {
     if (g_pickTarget2) return true;
-    // mov [rsp+8],rbx; push rdi; sub rsp,60h; mov rbx,[rcx+8]
-    static const uint8_t expect[14] = {0x48, 0x89, 0x5C, 0x24, 0x08, 0x57, 0x48, 0x83, 0xEC, 0x60, 0x48, 0x8B, 0x59, 0x08};
-    if (!InstallTrampoline(target, expect, sizeof(expect), reinterpret_cast<void*>(&HookedPickedUp), g_pickSaved2, g_pickTramp2)) {
-        Log("pickup hook: prologue changed, not hooking"); return false;
+    if (!InstallHook(target, reinterpret_cast<void*>(&HookedPickedUp), g_pickSaved2, g_pickTramp2)) {
+        Log("pickup hook: not hooked"); return false;
     }
     g_pickTarget2 = target;
     Log("pickup hook: ProcessPickup::PickedUp::Enter hooked (log-only sync)");
@@ -1175,7 +1100,7 @@ using HandleAttackFn = void (*)(uint64_t player, uint64_t event, uint64_t info);
 using CurProcFn = uintptr_t (*)();
 constexpr uint64_t kPlayerTypeId = 0x333DC56DDFFD8EA0ull;
 uint8_t* g_atkTramp[3] = {};
-uint8_t g_atkSaved0[15], g_atkSaved1[15], g_atkSaved2[16];
+uint8_t g_atkSaved0[hook::kPatch], g_atkSaved1[hook::kPatch], g_atkSaved2[hook::kPatch];
 uintptr_t g_atkTarget[3] = {};
 CurProcFn g_curProc = nullptr;
 std::atomic<bool> g_atkOn{false};
@@ -1242,15 +1167,7 @@ void HookedHandleAttack(uint64_t player, uint64_t event, uint64_t info) {
 } // namespace
 bool AttackHooksInstall(uintptr_t sendAttack, uintptr_t postAttack, uintptr_t handleAttack, uintptr_t curProc) {
     g_curProc = reinterpret_cast<CurProcFn>(curProc);
-    // mov [rsp+18h],rbx; push rbp; push rsi; push rdi; sub rsp,180h
-    static const uint8_t ex0[15] = {0x48, 0x89, 0x5C, 0x24, 0x18, 0x55, 0x56, 0x57, 0x48, 0x81, 0xEC, 0x80, 0x01, 0x00, 0x00};
-    // mov [rsp+10h],rbx; mov [rsp+18h],rbp; mov [rsp+20h],rsi
-    static const uint8_t ex1[15] = {0x48, 0x89, 0x5C, 0x24, 0x10, 0x48, 0x89, 0x6C, 0x24, 0x18, 0x48, 0x89, 0x74, 0x24, 0x20};
-    // mov [rsp+20h],rbx; push rbp; push rsi; push rdi; push r12; push r13; push r14; push r15
-    static const uint8_t ex2[16] = {0x48, 0x89, 0x5C, 0x24, 0x20, 0x55, 0x56, 0x57, 0x41, 0x54, 0x41, 0x55, 0x41, 0x56, 0x41, 0x57};
     const uintptr_t tg[3] = {sendAttack, postAttack, handleAttack};
-    const uint8_t* ex[3] = {ex0, ex1, ex2};
-    const size_t n[3] = {sizeof(ex0), sizeof(ex1), sizeof(ex2)};
     uint8_t* sv[3] = {g_atkSaved0, g_atkSaved1, g_atkSaved2};
     void* hk[3] = {reinterpret_cast<void*>(&HookedSendAttack), reinterpret_cast<void*>(&HookedPostAttack), reinterpret_cast<void*>(&HookedHandleAttack)};
     const char* names[3] = {"SendAttack", "PostAttack", "Player::HandleAttackEvent"};
@@ -1258,8 +1175,8 @@ bool AttackHooksInstall(uintptr_t sendAttack, uintptr_t postAttack, uintptr_t ha
     for (int i = 0; i < 3; ++i) {
         if (g_atkTarget[i]) { ++ok; continue; }
         if (!tg[i]) continue;
-        if (InstallTrampoline(tg[i], ex[i], n[i], hk[i], sv[i], g_atkTramp[i])) { g_atkTarget[i] = tg[i]; ++ok; }
-        else Log("attack hook: %s prologue changed, not hooking", names[i]);
+        if (InstallHook(tg[i], hk[i], sv[i], g_atkTramp[i])) { g_atkTarget[i] = tg[i]; ++ok; }
+        else Log("attack hook: %s not hooked", names[i]);
     }
     g_atkOn = ok > 0;
     Log("attack hooks: %d of 3 hooked (friendly fire and the clone's hits judged per attack)", ok);
@@ -1286,7 +1203,7 @@ namespace {
 using ReleaseFn = uint64_t (*)(uint64_t ctl, float a2);   // its second argument comes in xmm1
 using LaunchFn = uint64_t (*)(uint64_t self, uint64_t a2);
 uint8_t* g_relTramp = nullptr; uint8_t* g_lchTramp = nullptr;
-uint8_t g_relSaved[12], g_lchSaved[12];
+uint8_t g_relSaved[hook::kPatch], g_lchSaved[hook::kPatch];
 uintptr_t g_relTarget = 0, g_lchTarget = 0;
 std::atomic<uint32_t> g_throws[2] = {};
 std::atomic<unsigned long long> g_lastThrowAt[2] = {};
@@ -1316,17 +1233,13 @@ uint64_t HookedLaunch(uint64_t self, uint64_t a2) {
 }
 } // namespace
 bool ThrowHooksInstall(uintptr_t release, uintptr_t launch) {
-    // mov rax,rsp; mov [rax+10h],rbx; mov [rax+18h],rsi; push rdi
-    static const uint8_t exR[12] = {0x48, 0x8B, 0xC4, 0x48, 0x89, 0x58, 0x10, 0x48, 0x89, 0x70, 0x18, 0x57};
-    // mov rax,rsp; mov [rax+18h],rbx; push rbp; push rsi; push rdi; push r12
-    static const uint8_t exL[12] = {0x48, 0x8B, 0xC4, 0x48, 0x89, 0x58, 0x18, 0x55, 0x56, 0x57, 0x41, 0x54};
     if (!g_relTarget && release) {
-        if (InstallTrampoline(release, exR, sizeof(exR), reinterpret_cast<void*>(&HookedRelease), g_relSaved, g_relTramp)) g_relTarget = release;
-        else Log("throw hook: FastGrenadeController::Release prologue changed, not hooking");
+        if (InstallHook(release, reinterpret_cast<void*>(&HookedRelease), g_relSaved, g_relTramp)) g_relTarget = release;
+        else Log("throw hook: FastGrenadeController::Release not hooked");
     }
     if (!g_lchTarget && launch) {
-        if (InstallTrampoline(launch, exL, sizeof(exL), reinterpret_cast<void*>(&HookedLaunch), g_lchSaved, g_lchTramp)) g_lchTarget = launch;
-        else Log("throw hook: throw-object launch prologue changed, not hooking");
+        if (InstallHook(launch, reinterpret_cast<void*>(&HookedLaunch), g_lchSaved, g_lchTramp)) g_lchTarget = launch;
+        else Log("throw hook: throw-object launch not hooked");
     }
     Log("throw hooks: grenade release %s, thrown-object launch %s", g_relTarget ? "hooked" : "NOT hooked", g_lchTarget ? "hooked" : "NOT hooked");
     return g_relTarget && g_lchTarget;
@@ -1344,7 +1257,7 @@ void ThrowHookHits(uint32_t& release, uint32_t& launch) { release = g_throwHits[
 namespace {
 using AimFn = uint64_t (*)(uint64_t comp, uint64_t out);
 uint8_t* g_aimDirTramp = nullptr; uint8_t* g_aimRayTramp = nullptr;
-uint8_t g_aimDirSaved[13], g_aimRaySaved[13];
+uint8_t g_aimDirSaved[hook::kPatch], g_aimRaySaved[hook::kPatch];
 uintptr_t g_aimDirTarget = 0, g_aimRayTarget = 0;
 std::atomic<bool> g_cloneAimOn{false};
 std::atomic<float> g_aimDx{0}, g_aimDy{0}, g_aimDz{1}, g_eyeX{0}, g_eyeY{0}, g_eyeZ{0};
@@ -1377,13 +1290,11 @@ uint64_t HookedAimRay(uint64_t comp, uint64_t out) {
 } // namespace
 bool CloneAimHooksInstall(uintptr_t dirFn, uintptr_t rayFn) {
     if (g_aimDirTarget) return true;
-    // mov [rsp+18h],rbx; push rdi; sub rsp,440h (both functions)
-    static const uint8_t expect[13] = {0x48, 0x89, 0x5C, 0x24, 0x18, 0x57, 0x48, 0x81, 0xEC, 0x40, 0x04, 0x00, 0x00};
-    if (!InstallTrampoline(dirFn, expect, sizeof(expect), reinterpret_cast<void*>(&HookedAimDir), g_aimDirSaved, g_aimDirTramp)) {
-        Log("clone aim hooks: prologue changed, not hooking"); return false;
+    if (!InstallHook(dirFn, reinterpret_cast<void*>(&HookedAimDir), g_aimDirSaved, g_aimDirTramp)) {
+        Log("clone aim hooks: not hooked"); return false;
     }
     g_aimDirTarget = dirFn;
-    if (InstallTrampoline(rayFn, expect, sizeof(expect), reinterpret_cast<void*>(&HookedAimRay), g_aimRaySaved, g_aimRayTramp)) g_aimRayTarget = rayFn;
+    if (InstallHook(rayFn, reinterpret_cast<void*>(&HookedAimRay), g_aimRaySaved, g_aimRayTramp)) g_aimRayTarget = rayFn;
     Log("clone aim hooks: player 1's aim direction%s answered from the other player's aim", g_aimRayTarget ? " and aim ray" : "");
     return true;
 }
@@ -1402,7 +1313,7 @@ std::string LevelListenerSkips() { return "add " + std::to_string(g_addSkips.loa
 namespace {
 using RawCopyFn = uint64_t (*)(uint64_t slot, uint64_t raw, uint64_t idx);
 uint8_t* g_rawTramp = nullptr;
-uint8_t g_rawSaved[18];
+uint8_t g_rawSaved[hook::kPatch];
 uintptr_t g_rawTarget = 0;
 std::atomic<bool> g_rawOn{false};
 std::atomic<float> g_rawX{0}, g_rawY{0}, g_rawRX{0}, g_rawRY{0};
@@ -1448,10 +1359,8 @@ uint64_t HookedRawCopy(uint64_t slot, uint64_t raw, uint64_t idx) {
 
 bool RawCopyHookInstall(uintptr_t target) {
     if (g_rawTarget) return true;
-    // push rbx; push r13; sub rsp,178h; then mov rax,[rip+d] (stack cookie)
-    static const uint8_t prefix[11] = {0x40, 0x53, 0x41, 0x55, 0x48, 0x81, 0xEC, 0x78, 0x01, 0x00, 0x00};
-    if (InstallRipMovTrampolineEx(target, prefix, sizeof(prefix), reinterpret_cast<void*>(&HookedRawCopy), g_rawTramp, g_rawSaved) != 18) {
-        Log("rawcopy hook: prologue changed, not hooking");
+    if (!InstallHook(target, reinterpret_cast<void*>(&HookedRawCopy), g_rawSaved, g_rawTramp)) {
+        Log("rawcopy hook: not hooked");
         return false;
     }
     g_rawTarget = target;
@@ -1467,9 +1376,8 @@ uint32_t CloneRawHits() { return g_rawHits.load(); }
 
 bool UserIdHookInstall(uintptr_t setUserId) {
     if (g_uidTarget) return true;
-    static const uint8_t prefix[10] = {0x40, 0x53, 0x56, 0x57, 0x41, 0x56, 0x48, 0x83, 0xEC, 0x48};
-    if (InstallRipMovTrampolineEx(setUserId, prefix, sizeof(prefix), reinterpret_cast<void*>(&HookedSetUserId), g_uidTramp, g_uidSaved) != 17) {
-        Log("userid hook: prologue changed, not hooking");
+    if (!InstallHook(setUserId, reinterpret_cast<void*>(&HookedSetUserId), g_uidSaved, g_uidTramp)) {
+        Log("userid hook: not hooked");
         return false;
     }
     g_uidTarget = setUserId;
@@ -1484,10 +1392,8 @@ uint32_t DemeanorOverrides(uintptr_t* lastCaller) { if (lastCaller) *lastCaller 
 
 bool VoxRequestHookInstall(uintptr_t target) {
     if (g_voxInstalled || !target) return g_voxInstalled;
-    // mov [rsp+18h],rbx; push rbp; push rsi; push rdi; push r12; push r13; push r14
-    static const uint8_t expect[14] = {0x48, 0x89, 0x5C, 0x24, 0x18, 0x55, 0x56, 0x57, 0x41, 0x54, 0x41, 0x55, 0x41, 0x56};
-    if (!InstallTrampoline(target, expect, sizeof(expect), reinterpret_cast<void*>(&HookedVoxRequest), g_voxSaved, g_voxTramp)) {
-        Log("vox hook: prologue changed, not hooking");
+    if (!InstallHook(target, reinterpret_cast<void*>(&HookedVoxRequest), g_voxSaved, g_voxTramp)) {
+        Log("vox hook: not hooked");
         return false;
     }
     g_voxTarget = target;
@@ -1501,10 +1407,8 @@ bool DialogFactsHookInstall(uintptr_t target, uintptr_t lockFn, uintptr_t unlock
     if (g_factsInstalled || !target || !lockFn || !unlockFn || !keys) return g_factsInstalled;
     std::memcpy(g_speakerKeys, reinterpret_cast<void*>(keys), sizeof(g_speakerKeys));
     g_factsLock = lockFn; g_factsUnlock = unlockFn;
-    // mov [rsp+10h],rbx; push rbp; push rsi; push rdi; push r12; push r13; push r14
-    static const uint8_t expect[14] = {0x48, 0x89, 0x5C, 0x24, 0x10, 0x55, 0x56, 0x57, 0x41, 0x54, 0x41, 0x55, 0x41, 0x56};
-    if (!InstallTrampoline(target, expect, sizeof(expect), reinterpret_cast<void*>(&HookedDialogFacts), g_factsSaved, g_factsTramp)) {
-        Log("dialog facts hook: prologue changed, not hooking");
+    if (!InstallHook(target, reinterpret_cast<void*>(&HookedDialogFacts), g_factsSaved, g_factsTramp)) {
+        Log("dialog facts hook: not hooked");
         return false;
     }
     g_factsTarget = target;
@@ -1523,10 +1427,8 @@ void SetDialogLog(bool on) { g_dlgLog = on; }
 
 bool BumpHookInstall(uintptr_t target) {
     if (g_bumpInstalled || !target) return g_bumpInstalled;
-    // mov r11,rsp; push rbp; push rdi; push r14; push r15; lea rbp,[r11-57h]
-    static const uint8_t expect[] = {0x4C, 0x8B, 0xDC, 0x55, 0x57, 0x41, 0x56, 0x41, 0x57, 0x49, 0x8D, 0x6B, 0xA9};
-    if (!InstallTrampoline(target, expect, sizeof(expect), reinterpret_cast<void*>(&HookedBump), g_bumpSaved, g_bumpTramp)) {
-        Log("bump hook: prologue changed, not hooking");
+    if (!InstallHook(target, reinterpret_cast<void*>(&HookedBump), g_bumpSaved, g_bumpTramp)) {
+        Log("bump hook: not hooked");
         return false;
     }
     g_bumpTarget = target;
@@ -1546,23 +1448,10 @@ void RunInScriptContext(std::function<void()> fn) {
 
 bool PhaseHookInstall(uintptr_t taskUpdate) {
     if (g_phaseInstalled || !taskUpdate) return g_phaseInstalled;
-    static const uint8_t expect[] = {0x48, 0x8B, 0xC4, 0x48, 0x89, 0x58, 0x10, 0x48, 0x89, 0x68, 0x18, 0x48, 0x89, 0x70, 0x20};
-    if (std::memcmp(reinterpret_cast<void*>(taskUpdate), expect, sizeof(expect)) != 0) {
-        Log("phase hook: GameTaskGraphMgr::Update prologue changed, not hooking");
+    if (!InstallHook(taskUpdate, reinterpret_cast<void*>(&HookedTaskUpdate), g_phaseSaved, g_phaseTramp)) {
+        Log("phase hook: GameTaskGraphMgr::Update not hooked");
         return false;
     }
-    g_phaseTramp = TrampolineSlot(taskUpdate);
-    if (!g_phaseTramp) return false;
-    std::memcpy(g_phaseTramp, reinterpret_cast<void*>(taskUpdate), kPhaseStolen);
-    uint8_t back[14] = {0xFF, 0x25, 0, 0, 0, 0};
-    uintptr_t ret = taskUpdate + kPhaseStolen;
-    std::memcpy(back + 6, &ret, 8);
-    std::memcpy(g_phaseTramp + kPhaseStolen, back, sizeof(back));
-    uint8_t jmp[12] = {0x48, 0xB8, 0, 0, 0, 0, 0, 0, 0, 0, 0xFF, 0xE0};
-    auto h = reinterpret_cast<uintptr_t>(&HookedTaskUpdate);
-    std::memcpy(jmp + 2, &h, 8);
-    std::memcpy(g_phaseSaved, reinterpret_cast<void*>(taskUpdate), kPhaseStolen);
-    WriteCodeSafely(reinterpret_cast<void*>(taskUpdate), jmp, sizeof(jmp));   // threads may be running these bytes (code_patch.h)
     g_phaseTarget = taskUpdate;
     g_phaseInstalled = true;
     Log("phase hook: GameTaskGraphMgr::Update hooked");
@@ -1600,7 +1489,7 @@ bool FiberHookInstall(uintptr_t getPlayer, uintptr_t playerHandle) {
 // (a raw rotation write put her in an A-pose, owner 12:10).
 namespace {
 uint8_t* g_faceTramp = nullptr;
-uint8_t g_faceSaved[12];
+uint8_t g_faceSaved[hook::kPatch];
 uintptr_t g_faceTarget = 0, g_faceFlag = 0, g_faceDir = 0, g_faceStore = 0;
 std::atomic<bool> g_faceStoredMode{false};
 std::atomic<uintptr_t> g_facePlayer{0};
@@ -1706,11 +1595,9 @@ uint64_t HookedFaceCtl(uint64_t ctl, uint64_t req) {
 
 bool FaceCtlHookInstall(uintptr_t target, uintptr_t flag, uintptr_t dir, uintptr_t storeFacing) {
     if (g_faceTarget) return true;
-    // mov [rsp+18h],rbx; push rbp; push rsi; push rdi; sub rsp,60h
-    static const uint8_t expect[12] = {0x48, 0x89, 0x5C, 0x24, 0x18, 0x55, 0x56, 0x57, 0x48, 0x83, 0xEC, 0x60};
     g_faceFlag = flag; g_faceDir = dir; g_faceStore = storeFacing;
-    if (!InstallTrampoline(target, expect, sizeof(expect), reinterpret_cast<void*>(&HookedFaceCtl), g_faceSaved, g_faceTramp)) {
-        Log("face hook: prologue changed, not hooking"); return false;
+    if (!InstallHook(target, reinterpret_cast<void*>(&HookedFaceCtl), g_faceSaved, g_faceTramp)) {
+        Log("face hook: not hooked"); return false;
     }
     g_faceTarget = target;
     Log("face hook: movement controller update hooked (player 1 desired facing)");
@@ -1718,7 +1605,7 @@ bool FaceCtlHookInstall(uintptr_t target, uintptr_t flag, uintptr_t dir, uintptr
 }
 void RequestFaceDiff(int n) { g_faceDiffReq = n; }
 void SetFaceForceStored(bool on) { g_faceStoredMode = on; }
-void FaceCtlHookRemove() { if (g_faceTarget) { RemoveTrampoline(g_faceTarget, g_faceSaved, sizeof(g_faceSaved)); g_faceTarget = 0; Log("face hook: removed"); } }
+void FaceCtlHookRemove() { if (g_faceTarget) { RemoveHook(g_faceTarget, g_faceSaved); g_faceTarget = 0; Log("face hook: removed"); } }
 void SetCloneFaceDir(uintptr_t player, bool on, float x, float z) { g_facePlayer = player; g_faceX = x; g_faceZ = z; g_faceForceOn = on; }
 void TakeFaceCtlCounts(uint32_t& clone, uint32_t& other) { clone = g_faceCalls1.exchange(0); other = g_faceCallsOther.exchange(0); }
 std::string FaceCtlSeen() {
@@ -1760,7 +1647,7 @@ std::string FacePtrs() {
 // along the partner's camera yaw. [clone] CameraAnswer (default off), `camanswer on|off`.
 namespace {
 uint8_t* g_cam1Tramp = nullptr;
-uint8_t g_cam1Saved[13];
+uint8_t g_cam1Saved[hook::kPatch];
 uintptr_t g_cam1Target = 0;
 std::atomic<bool> g_cam1On{false};
 std::atomic<float> g_cam1Loc[8];
@@ -1781,10 +1668,8 @@ uint64_t HookedCamLocator(uint64_t out, uint64_t index) {
 
 bool CamLocatorHookInstall(uintptr_t target) {
     if (g_cam1Target) return true;
-    // mov [rsp+8],rbx; push rdi; sub rsp,30h; mov rbx,rcx
-    static const uint8_t expect[13] = {0x48, 0x89, 0x5C, 0x24, 0x08, 0x57, 0x48, 0x83, 0xEC, 0x30, 0x48, 0x8B, 0xD9};
-    if (!InstallTrampoline(target, expect, sizeof(expect), reinterpret_cast<void*>(&HookedCamLocator), g_cam1Saved, g_cam1Tramp)) {
-        Log("camlocator hook: prologue changed, not hooking"); return false;
+    if (!InstallHook(target, reinterpret_cast<void*>(&HookedCamLocator), g_cam1Saved, g_cam1Tramp)) {
+        Log("camlocator hook: not hooked"); return false;
     }
     g_cam1Target = target;
     Log("camlocator hook: camera locator getter hooked (player 1's camera answered when on)");
@@ -1794,50 +1679,49 @@ void SetCloneCameraLocator(bool on, const float loc[8]) { for (int i = 0; i < 8;
 uint32_t CloneCameraAnswers() { return g_cam1Answers.load(); }
 
 void FiberHookRemove() {
-    if (g_bumpInstalled) { RemoveTrampoline(g_bumpTarget, g_bumpSaved, sizeof(g_bumpSaved)); g_bumpInstalled = false; Log("bump hook: removed"); }
-    if (g_dlgInstalled) { RemoveTrampoline(g_dlgTarget, g_dlgSaved, sizeof(g_dlgSaved)); g_dlgInstalled = false; Log("dialog hook: removed"); }
-    if (g_factsInstalled) { RemoveTrampoline(g_factsTarget, g_factsSaved, sizeof(g_factsSaved)); g_factsInstalled = false; Log("dialog facts hook: removed"); }
-    if (g_voxInstalled) { RemoveTrampoline(g_voxTarget, g_voxSaved, sizeof(g_voxSaved)); g_voxInstalled = false; Log("vox hook: removed"); }
+    if (g_bumpInstalled) { RemoveHook(g_bumpTarget, g_bumpSaved); g_bumpInstalled = false; Log("bump hook: removed"); }
+    if (g_dlgInstalled) { RemoveHook(g_dlgTarget, g_dlgSaved); g_dlgInstalled = false; Log("dialog hook: removed"); }
+    if (g_factsInstalled) { RemoveHook(g_factsTarget, g_factsSaved); g_factsInstalled = false; Log("dialog facts hook: removed"); }
+    if (g_voxInstalled) { RemoveHook(g_voxTarget, g_voxSaved); g_voxInstalled = false; Log("vox hook: removed"); }
     SetDemeanorOverride(0, -1);
     DemeanorHooksRemove();
-    if (g_uidTarget) { RemoveTrampoline(g_uidTarget, g_uidSaved, sizeof(g_uidSaved)); g_uidTarget = 0; }
-    if (g_actTarget) { RemoveTrampoline(g_actTarget, g_actSaved, sizeof(g_actSaved)); g_actTarget = 0; }
-    if (g_faceTarget) { RemoveTrampoline(g_faceTarget, g_faceSaved, sizeof(g_faceSaved)); g_faceTarget = 0; }
-    if (g_poseTramp) { RemoveTrampoline(g_melee.movePose, g_poseSaved, sizeof(g_poseSaved)); g_poseTramp = nullptr; }
-    if (g_kickTramp) { RemoveTrampoline(g_melee.meleeKick, g_kickSaved, sizeof(g_kickSaved)); g_kickTramp = nullptr; }
-    if (g_takenTramp) { RemoveTrampoline(g_melee.takenAway, g_takenSaved, sizeof(g_takenSaved)); g_takenTramp = nullptr; }
-    if (g_camTarget) { RemoveTrampoline(g_camTarget, g_camSaved, sizeof(g_camSaved)); g_camTarget = 0; }
+    if (g_uidTarget) { RemoveHook(g_uidTarget, g_uidSaved); g_uidTarget = 0; }
+    if (g_actTarget) { RemoveHook(g_actTarget, g_actSaved); g_actTarget = 0; }
+    if (g_faceTarget) { RemoveHook(g_faceTarget, g_faceSaved); g_faceTarget = 0; }
+    if (g_poseTramp) { RemoveHook(g_melee.movePose, g_poseSaved); g_poseTramp = nullptr; }
+    if (g_kickTramp) { RemoveHook(g_melee.meleeKick, g_kickSaved); g_kickTramp = nullptr; }
+    if (g_takenTramp) { RemoveHook(g_melee.takenAway, g_takenSaved); g_takenTramp = nullptr; }
+    if (g_camTarget) { RemoveHook(g_camTarget, g_camSaved); g_camTarget = 0; }
     g_cam1On = false;
-    if (g_cam1Target) { RemoveTrampoline(g_cam1Target, g_cam1Saved, sizeof(g_cam1Saved)); g_cam1Target = 0; }
-    if (g_pickTarget) { RemoveTrampoline(g_pickTarget, g_pickSaved, sizeof(g_pickSaved)); g_pickTarget = 0; }
-    if (g_pushTarget) { RemoveTrampoline(g_pushTarget, g_pushSaved, sizeof(g_pushSaved)); g_pushTarget = 0; }
-    if (g_popTarget) { RemoveTrampoline(g_popTarget, g_popSaved, sizeof(g_popSaved)); g_popTarget = 0; }
-    if (g_pickTarget2) { RemoveTrampoline(g_pickTarget2, g_pickSaved2, sizeof(g_pickSaved2)); g_pickTarget2 = 0; }
+    if (g_cam1Target) { RemoveHook(g_cam1Target, g_cam1Saved); g_cam1Target = 0; }
+    if (g_pickTarget) { RemoveHook(g_pickTarget, g_pickSaved); g_pickTarget = 0; }
+    if (g_pushTarget) { RemoveHook(g_pushTarget, g_pushSaved); g_pushTarget = 0; }
+    if (g_popTarget) { RemoveHook(g_popTarget, g_popSaved); g_popTarget = 0; }
+    if (g_pickTarget2) { RemoveHook(g_pickTarget2, g_pickSaved2); g_pickTarget2 = 0; }
     g_atkOn = false;
     {
         uint8_t* sv[3] = {g_atkSaved0, g_atkSaved1, g_atkSaved2};
-        const size_t n[3] = {sizeof(g_atkSaved0), sizeof(g_atkSaved1), sizeof(g_atkSaved2)};
-        for (int i = 0; i < 3; ++i) if (g_atkTarget[i]) { RemoveTrampoline(g_atkTarget[i], sv[i], n[i]); g_atkTarget[i] = 0; }
+        for (int i = 0; i < 3; ++i) if (g_atkTarget[i]) { RemoveHook(g_atkTarget[i], sv[i]); g_atkTarget[i] = 0; }
     }
-    if (g_relTarget) { RemoveTrampoline(g_relTarget, g_relSaved, sizeof(g_relSaved)); g_relTarget = 0; }
-    if (g_lchTarget) { RemoveTrampoline(g_lchTarget, g_lchSaved, sizeof(g_lchSaved)); g_lchTarget = 0; }
-    if (g_aimDirTarget) { RemoveTrampoline(g_aimDirTarget, g_aimDirSaved, sizeof(g_aimDirSaved)); g_aimDirTarget = 0; }
-    if (g_aimRayTarget) { RemoveTrampoline(g_aimRayTarget, g_aimRaySaved, sizeof(g_aimRaySaved)); g_aimRayTarget = 0; }
-    if (g_addTarget) { RemoveTrampoline(g_addTarget, g_addSaved, sizeof(g_addSaved)); g_addTarget = 0; }
-    if (g_remTarget) { RemoveTrampoline(g_remTarget, g_remSaved, sizeof(g_remSaved)); g_remTarget = 0; }
-    if (g_edgeTarget) { RemoveTrampoline(g_edgeTarget, g_edgeSaved, sizeof(g_edgeSaved)); g_edgeTarget = 0; }
+    if (g_relTarget) { RemoveHook(g_relTarget, g_relSaved); g_relTarget = 0; }
+    if (g_lchTarget) { RemoveHook(g_lchTarget, g_lchSaved); g_lchTarget = 0; }
+    if (g_aimDirTarget) { RemoveHook(g_aimDirTarget, g_aimDirSaved); g_aimDirTarget = 0; }
+    if (g_aimRayTarget) { RemoveHook(g_aimRayTarget, g_aimRaySaved); g_aimRayTarget = 0; }
+    if (g_addTarget) { RemoveHook(g_addTarget, g_addSaved); g_addTarget = 0; }
+    if (g_remTarget) { RemoveHook(g_remTarget, g_remSaved); g_remTarget = 0; }
+    if (g_edgeTarget) { RemoveHook(g_edgeTarget, g_edgeSaved); g_edgeTarget = 0; }
     g_lrCallback = nullptr;
-    if (g_lrTarget) { RemoveTrampoline(g_lrTarget, g_lrSaved, sizeof(g_lrSaved)); g_lrTarget = 0; }
+    if (g_lrTarget) { RemoveHook(g_lrTarget, g_lrSaved); g_lrTarget = 0; }
     g_rawOn = false;
-    if (g_rawTarget) { RemoveTrampoline(g_rawTarget, g_rawSaved, sizeof(g_rawSaved)); g_rawTarget = 0; }
-    if (g_cpInstalled) { RemoveTrampoline(g_cpTarget, g_cpSaved, sizeof(g_cpSaved)); g_cpInstalled = false; Log("checkpoint hook: RememberCheckpoint removed"); }
-    if (g_rsInstalled) { RemoveTrampoline(g_rsTarget, g_rsSaved, sizeof(g_rsSaved)); g_rsInstalled = false; Log("checkpoint hook: GameRestartCheckpoint removed"); }
-    if (g_reTarget) { RemoveTrampoline(g_reTarget, g_reSaved, sizeof(g_reSaved)); g_reTarget = 0; }
+    if (g_rawTarget) { RemoveHook(g_rawTarget, g_rawSaved); g_rawTarget = 0; }
+    if (g_cpInstalled) { RemoveHook(g_cpTarget, g_cpSaved); g_cpInstalled = false; Log("checkpoint hook: RememberCheckpoint removed"); }
+    if (g_rsInstalled) { RemoveHook(g_rsTarget, g_rsSaved); g_rsInstalled = false; Log("checkpoint hook: GameRestartCheckpoint removed"); }
+    if (g_reTarget) { RemoveHook(g_reTarget, g_reSaved); g_reTarget = 0; }
     g_printMode = 0;
-    for (auto& p : g_print) if (p.on) { RemoveTrampoline(p.target, p.saved, sizeof(p.saved)); p.on = false; }
-    if (g_nativeInstalled) { RemoveTrampoline(g_nativeTarget, g_nativeSaved, sizeof(g_nativeSaved)); g_nativeInstalled = false; Log("script hook: removed"); }
+    for (auto& p : g_print) if (p.on) { RemoveHook(p.target, p.saved); p.on = false; }
+    if (g_nativeInstalled) { RemoveHook(g_nativeTarget, g_nativeSaved); g_nativeInstalled = false; Log("script hook: removed"); }
     if (g_phaseInstalled) {
-        WriteCodeSafely(reinterpret_cast<void*>(g_phaseTarget), g_phaseSaved, kPhaseStolen);   // threads may be running these bytes (code_patch.h)
+        RemoveHook(g_phaseTarget, g_phaseSaved);
         g_phaseInstalled = false;   // trampoline is leaked on purpose (a caller may be in it)
         Log("phase hook: removed");
     }

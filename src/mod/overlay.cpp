@@ -184,11 +184,11 @@ void OverlaySetStatus(const std::wstring& text) {
     g.status = text;
 }
 
-void OverlayNotify(const std::wstring& text) {
+void OverlayNotify(const std::wstring& text, int ms) {
     if (!g_inGame) { std::lock_guard lk(g.mu); g.held = text; return; }
     {
         std::lock_guard lk(g.mu);
-        g.notice = text; g.noticeUntil = GetTickCount64() + 4000;
+        g.notice = text; g.noticeUntil = GetTickCount64() + ms;
     }
     Speak(text);
 }

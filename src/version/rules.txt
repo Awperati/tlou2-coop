@@ -1,0 +1,1921 @@
+A	0x36a8658	src/mod/dllmain.cpp
+U	E8 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 48 85 DB 74 74	8
+V	S	Mounted archives the dearchiver\n	48 8B 1D
+A	0x9363e60	src/mod/dllmain.cpp
+V	S	GameLoading::MountCoreArchiveSync	8B 0D
+V	S	GameLoading::MountCoreArchiveSync	89 0D
+U	00 00 00 74 2C 48 8B 15 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 8B 0D ?? ??	8
+U	?? 84 C0 74 07 48 FF 05 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 8B 0D ?? ??	8
+A	0x9363e70	src/mod/dllmain.cpp
+V	S	GameLoading::MountCoreArchiveSync	8B 0D ?? ?? ?? ?? 4C 8D 05
+U	15 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 C1 E2 04 48	8
+U	76 6B 41 8B DE 4C 8D 3D ?? ?? ?? ?? 0F 1F 80 00 00 00 00 33 D2 4C 89 74	8
+A	0x3603788	src/mod/dllmain.cpp
+V	N	4a67aaf6fd7d37b2	8B 0D
+V	N	83117ea046ef7fd1	0D
+V	N	b638a39254a2f155	0D
+V	N	3edc9521f1f28f35	0D
+V	S	void __cdecl NetGameManager::RemoveMaterialRemapActor(class StringId64,class StringId64)	0D
+V	N	66637535ebbc34df	D2 48 8B 0D
+U	06 48 89 58 18 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 83 C4 50 5B C3	8
+U	?? ?? ?? 41 B0 01 48 8B D0 80 60 22 FE 80 48 22 06 48 C7 40 18 00 00 00 00 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? BA 01 00 00 00 4C 8D 05 ?? ?? ?? ?? 48 8D 4C 24 20 E8 ?? ?? ?? ?? 48 8D 0D ?? ??	28
+A	0x160f950	src/mod/game_bridge.cpp
+P	40 53 55 56 57 41 54 41 56 41 57 48 83 EC 40 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 4D 8B F1
+I	c277f3732d93d545	0
+A	0x1d91f80	src/mod/game_bridge.cpp
+V	N	d343a4f589347f64	0D ?? ?? ?? ?? E8
+V	N	aa6ee231cc8b9edf	00 48 8D 0D ?? ?? ?? ?? E8
+V	N	aa6ee231cc8b9edf	F0 48 8D 0D ?? ?? ?? ?? E8
+V	N	5062cd8f7a7fd349	0D ?? ?? ?? ?? E8
+V	N	3323a0bc67922d55	0D ?? ?? ?? ?? E8
+V	N	fc10e714467859e1	00 48 8D 0D ?? ?? ?? ?? E8
+P	48 83 EC 38 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? B9 05 00 00 00
+A	0xb3c330	src/mod/game_bridge.cpp
+P	4C 8B DC 55 57 41 56 41 57 49 8D 6B A9 48 81 EC ?? ?? ?? ?? 4C 8B 7D ?? 4D 8B F0 48 8B FA 48 85 D2 0F 84 ?? ?? ?? ?? 44 8B 0D ?? ?? ?? ?? 48 8B 42 40 45 8B C1 49 C1 E8 06 41 83 E1 3F 49 89 5B 20 33 DB C4 A2 B3 F7 44 C0 28 A8 01 0F 84 ?? ?? ?? ?? 48 8B 41 08 49 89 73 D8 8B F3 48 85 C0 74 21 8B 49 10 85 C9 74 1A 48 8B 40 08 48 85 C0 74 11 39 88 ?? ?? ?? ?? 75 09 90 48 8B F0 C6 40 32 01 90 48 8B 06
+T	S	void __cdecl NetCharacterCollisionOwnerPlayer::FindResistWalkEdges(class ListArray<struct EdgeInfo> &,bool,const class SMath::Vector &) const	-9
+A	0x316c50	src/mod/game_bridge.cpp
+S	void __cdecl DialogManager::RequestDialog(class StringId64,int,const class StringId64 [],const class FactDictionary *,const class ConversationHandle &,struct VoxCallbackContext *,unsigned char)
+V	N	4d009c9154e8d611	C8 E8
+P	48 89 5C 24 ?? 48 89 74 24 ?? 48 89 7C 24 ?? 55 41 54 41 55 41 56 41 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 4D 8B E9 45 8B F0
+A	0x3172a0	src/mod/game_bridge.cpp
+S	struct RequestedDialog *__cdecl VoxRequestQueue::AllocRequest<struct RequestedDialog>(void)
+V	S	void __cdecl DialogManager::RequestDialog(class StringId64,const class FactDictionary &,const class ConversationHandle &,struct VoxCallbackContext *,unsigned char)	CF E8
+V	S	void __cdecl DialogManager::RequestDialog(class StringId64,int,const class StringId64 [],const class FactDictionary *,const class ConversationHandle &,struct VoxCallbackContext *,unsigned char)	48 E8
+V	S	void __cdecl DialogManager::RequestDialog(class StringId64,int,const class StringId64 [],const class StringId64 [],const class FactDictionary *,const class ConversationHandle &,struct VoxCallbackContext *,unsigned char)	48 E8
+P	48 89 5C 24 ?? 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? C5 F8 29 B4 24 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 4D 8B E1
+A	0x12432f0	src/mod/game_bridge.cpp
+V	S	void __cdecl NotifyEnterLeglessState(class StringId64)	D9 4C 8D 0D ?? ?? ?? ?? 41 B8 24 00 00 00 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8
+V	S	void __cdecl AiEncounterKnowledge::NotifyDeadBodyDiscovered(void)	40 4C 8D 0D ?? ?? ?? ?? 41 B8 46 04 00 00 48 8D 15 ?? ?? ?? ?? 48 8B CF E8
+V	S	void __cdecl NotifyExitLeglessState(class StringId64)	00 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8
+V	S	void __cdecl ScentGenerator::Reset(void)	00 48 8D 15 ?? ?? ?? ?? 48 8B CF E8
+V	S	bool __cdecl CrashTheGameReadDeadlockFunc(class DMENU::Item &,enum DMENU::Message)	FA 0A 00 00 48 8D 15 ?? ?? ?? ?? 48 8D 4C 24 20 E8
+V	S	bool __cdecl CrashTheGameWriteDeadlockFunc(class DMENU::Item &,enum DMENU::Message)	08 0B 00 00 48 8D 15 ?? ?? ?? ?? 48 8D 4C 24 20 E8
+P	48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 30 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 33 FF 48 BE ?? ?? ?? ?? 00 00 00 80
+A	0x1243a50	src/mod/game_bridge.cpp
+V	S	void __cdecl NotifyEnterLeglessState(class StringId64)	1D ?? ?? ?? ?? 4C 8D 0D ?? ?? ?? ?? 41 B8 24 00 00 00 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8
+V	S	void __cdecl AiEncounterKnowledge::NotifyDeadBodyDiscovered(void)	1D 4C 8D 0D ?? ?? ?? ?? 41 B8 46 04 00 00 48 8D 15 ?? ?? ?? ?? 48 8B CF E8
+V	S	void __cdecl NotifyExitLeglessState(class StringId64)	2D 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8
+V	S	void __cdecl ScentGenerator::Reset(void)	2E 48 8D 15 ?? ?? ?? ?? 48 8B CF E8
+V	S	void __cdecl ProcessBackpack::SetIsVisible(bool)	1D 4C 8D 0D ?? ?? ?? ?? 41 B8 01 01 00 00 48 8D 15 ?? ?? ?? ?? 48 8B CE E8
+V	S	void __cdecl VehicleDeathHintMgr::Register(class VehicleDeathHint *)	05 ?? ?? ?? ?? 4C 8D 0D ?? ?? ?? ?? 41 B8 1C 00 00 00 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8
+P	40 55 56 48 83 EC 38 33 ED 90 48 87 29
+A	0x2b049e0	src/mod/game_bridge.cpp
+V	S	void __cdecl DialogManager::RequestDialog(class StringId64,const class FactDictionary &,const class ConversationHandle &,struct VoxCallbackContext *,unsigned char)	8D 2D
+V	S	void __cdecl DialogManager::DetermineValidSpeakers(class ConversationHandle &,const struct DC::VoxRemapOptions &,const class FactDictionary &)	8B 15
+V	S	void __cdecl DialogManager::DetermineValidSpeakers(class ConversationHandle &,const struct DC::VoxRemapOptions &,const class FactDictionary &)	25
+V	S	void __cdecl DialogManager::RequestDialog(class StringId64,int,const class StringId64 [],const class FactDictionary *,const class ConversationHandle &,struct VoxCallbackContext *,unsigned char)	E8 ?? ?? ?? ?? 48 8D 0D
+V	S	const class FactDictionary *__cdecl DialogManager::GetNextSpeakerContext(const struct DC::FactKeySpec &,const class FactDictionary *)	DB 48 8D 2D
+V	S	const class FactDictionary *__cdecl DialogManager::GetNextSpeakerContext(const struct DC::FactKeySpec &,const class FactDictionary *)	FE 48 8D 2D
+U	24 30 49 8B 38 48 8D 05 ?? ?? ?? ?? 48 63 EA 48 8B F1 48 8B 1C E8 48 85	8
+U	E8 ?? ?? ?? ?? 48 8B 15 ?? ?? ?? ?? 49 8B CE E8 ?? ?? ?? ?? 48 83 7B 18	8
+A	0x313fb0	src/mod/game_bridge.cpp
+V	S	int __cdecl VoxRequestQueue::CountExistingRequests(class StringId64,enum VoxRequestQueue::Type,const class NdGameObject *,__int64)	C9 E8
+V	S	struct RequestedDialog *__cdecl VoxRequestQueue::AllocRequest<struct RequestedDialog>(void)	E8 ?? ?? ?? ?? 33 D2 8D 4A 0E E8 ?? ?? ?? ?? 49 8B D7 33 C9 E8
+V	S	struct RequestedDialog *__cdecl VoxRequestQueue::AllocRequest<struct RequestedDialog>(void)	F8 33 D2 8D 4A 0E E8 ?? ?? ?? ?? 49 8B D7 B9 01 00 00 00 E8
+V	S	struct RequestedDialog *__cdecl VoxRequestQueue::AllocRequest<struct RequestedDialog>(void)	E9 ?? ?? ?? ?? 33 D2 8D 4A 0E E8 ?? ?? ?? ?? 49 8B D7 33 C9 E8
+V	S	struct RequestedDialog *__cdecl VoxRequestQueue::AllocRequest<struct RequestedDialog>(void)	E8 ?? ?? ?? ?? 33 D2 8D 4A 0E E8 ?? ?? ?? ?? 49 8B D7 B9 01 00 00 00 E8
+V	S	void __cdecl VoxRequestQueue::ProcessAllRequests(void)	C9 E8
+P	48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC 50 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F2 48 63 D9
+A	0x331a80	src/mod/game_bridge.cpp
+S	struct RequestedVox *__cdecl VoxRequestQueue::AllocRequest<struct RequestedVox>(void)
+P	48 89 5C 24 ?? 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 4C 8B F2
+A	0x1200770	src/mod/game_bridge.cpp
+S	GameSave::RememberCheckpoint
+V	S	GameSave::ActivateContinueAndRememberCheckpoint	C5 48 8B D3 49 8B CE E8
+V	S	no-trapdoor	C6 E8
+V	S	no-trapdoor	C0 E8
+P	48 89 5C 24 ?? 55 56 57 41 54 41 55 41 56 41 57 48 81 EC ?? ?? ?? ?? C5 F8 29 B4 24 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 4D 8B E9 4D 63 F0
+A	0x105f4e0	src/mod/game_bridge.cpp
+S	bool __cdecl GameRestartCheckpoint(bool,bool)
+V	N	4c0556ed2c4f3dc9	E8
+V	S	void __cdecl Menu2::RootGame::EventHandlerMessageBox(class Event &)	1E 00 00 33 D2 33 C9 E8
+V	S	void __cdecl Menu2::RootGame::EventHandlerMessageBox(class Event &)	09 33 D2 33 C9 E8
+V	S	void __cdecl Menu2::RootGame::EventHandlerMessageBox(class Event &)	D2 B1 01 E8
+V	S	void __cdecl Menu2::RootGame::EventHandlerMessageBox(class Event &)	C8 E8 ?? ?? ?? ?? 33 D2 33 C9 E8
+P	48 89 7C 24 ?? 55 41 56 41 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 0F B6 FA
+A	0x105f8f0	src/mod/game_bridge.cpp
+S	bool __cdecl GameRestartEncounter(bool,bool)
+V	N	fdf92f8b813d922a	E8
+V	S	void __cdecl Menu2::RootGame::EventHandlerMessageBox(class Event &)	0B 33 D2 33 C9 E8
+V	S	void __cdecl Menu2::RootGame::EventHandlerMessageBox(class Event &)	05 ?? ?? ?? ?? 01 33 D2 33 C9 E8
+P	48 89 5C 24 ?? 55 57 41 56 48 81 EC ?? ?? ?? ?? 0F B6 E9
+A	0x1d4a120	src/mod/game_bridge.cpp
+V	N	0aa93d5f0398b3db	07 E8
+V	S	void __cdecl BehaviorInfectedMeleeApproach::Start(void)	CB E8
+V	S	void __cdecl AiFullBodyScriptController::HookFadeOutLayer(void)	0E 41 B8 FF FF FF FF 48 8B CF E8
+V	S	void __cdecl AiFullBodyScriptController::HookFadeOutLayer(void)	04 00 00 00 41 B8 FF FF FF FF 48 8B CF E8
+V	S	void __cdecl AiFullBodyScriptController::HookFadeOutLayer(void)	03 00 00 00 41 B8 FF FF FF FF 48 8B CF E8
+V	S	bool __cdecl AiPerformanceController::ExecuteNextPerformanceStage(void)	10 48 8B CE E8
+P	40 53 55 57 48 83 EC 40 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 63 DA
+A	0x1d51060	src/mod/game_bridge.cpp
+V	N	0aa93d5f0398b3db	05 E8
+V	S	void __cdecl DogPanicSkill::OnEnter(class Npc *,const unsigned __int64)	FF E8
+V	S	void __cdecl AvoidVehicleSkill::OnEnter(class Npc *,const unsigned __int64)	CB E8
+V	S	void __cdecl AdvanceSkill::OnExit(class Npc *)	FF FF 48 8B CF E8
+V	S	void __cdecl SearchSkill::OnExit(class Npc *)	FF FF 48 8B CF E8
+V	S	void __cdecl CombatSkill::OnExit(class Npc *)	FF FF 48 8B CB E8
+P	40 53 55 57 48 83 EC 30 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 63 DA
+A	0x133ec60	src/mod/game_bridge.cpp
+S	Process::SetUserId
+V	N	60906e61f3e0c8c1	CF E8
+V	S	class Err __cdecl ParticleMultiSpawner::Init(const class ProcessSpawnInfo &)	CE E8
+V	S	class Err __cdecl Npc::PostInit(const class ProcessSpawnInfo &)	00 00 00 48 8B CE E8
+V	S	class Err __cdecl Player::Init(const class ProcessSpawnInfo &)	44 8B C7 48 8B D0 49 8B CE E8
+V	S	class Err __cdecl Player::Init(const class ProcessSpawnInfo &)	C7 49 8B CE E8
+V	S	class Err __cdecl Npc::Init(const class ProcessSpawnInfo &)	30 05 00 00 49 8B CE E8
+P	40 53 56 57 41 56 48 83 EC 48 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 89 6C 24 ??
+A	0x8215e0	src/mod/game_bridge.cpp
+S	void __cdecl CameraControlStrafe::UpdateCameraAssist(const class Player *,int,const struct CameraInstanceInfo &,struct CameraJoypad &,const struct DC::CameraStrafeSettings *,float &)
+P	48 8B C4 48 89 58 20 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? C5 F8 29 70 B8 C5 F8 29 78 A8 C5 78 29 40 98 C5 78 29 48 88 C5 78 29 90 ?? ?? ?? ?? C5 78 29 98 ?? ?? ?? ?? C5 78 29 A0 ?? ?? ?? ?? C5 78 29 A8 ?? ?? ?? ?? C5 78 29 B0 ?? ?? ?? ?? C5 78 29 B8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 4C 89 4D ??
+A	0xed9bf0	src/mod/game_bridge.cpp
+P	40 53 56 57 41 56 48 81 EC ?? ?? ?? ?? C5 F8 29 7C 24 ??
+U	C5 F8 28 DE 48 8B CB E8 ?? ?? ?? ??	8
+A	0xed9770	src/mod/game_bridge.cpp
+V	N	21e4843960a799bb	C8 E8
+V	N	21e4843960a799bb	D0 48 8B CF E8
+V	N	47e3834dff49efab	C8 E8
+V	N	e3da8bd4500a274a	C8 E8
+V	N	cc38936d206e2a4a	C8 E8
+V	S	void __cdecl Player::PreUpdateCameraAnimation(void)	D5 48 8B C8 E8
+P	48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 48 8B F2 48 8D B9 ?? ?? ?? ?? 48 8B E9
+A	0xedb730	src/mod/game_bridge.cpp
+V	S	ProcessExplosion::Active::Update	2F 48 8B C8 E8
+P	48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 33 DB 48 8D B9 ?? ?? ?? ??
+A	0xec4790	src/mod/game_bridge.cpp
+P	40 56 B8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ?? 48 33 C4
+T	S	bool __cdecl PlayerMeleeController::TryAttack(const class SMath::Vector &,const class SMath::Vector &,const class SMath::Scalar &,struct MeleeCommandRequest *,class StringId64,class ProcessMeleeAction *,bool &,bool,const struct DC::MeleeAttackList *,bool,struct MeleeMoveUniqueId)	16
+A	0xec4780	src/mod/game_bridge.cpp
+P	48 8B 89 ?? ?? ?? ?? 48 8B 01 48 FF 60 10 CC CC 40 56
+T	S	struct PlayerStealthTargetResults __cdecl PlayerMeleeController::ComputeStealthTargetResults(class Npc *,class TTimeDelta<__int64,1288490188800>,bool) const	-17
+A	0xda5c30	src/mod/game_bridge.cpp
+V	N	be9f0208699b26fc	00 E8
+V	S	void __cdecl PostRenderUpdateAfterHavokStep(unsigned __int64)	CB E8
+V	S	void __cdecl CameraControlStrafe::KickAimTargetPointJob(const class SMath::Point &,const class SMath::Vector &)	01 00 00 E8
+V	S	bool __cdecl CameraControlZoom::IsEquivalentTo(const struct CameraStartInfo &) const	00 E8
+V	S	void __cdecl NetGameManager::KickVisibilityJob(void)	41 8B CF E8
+V	S	struct ZoomCameraSettingsInfo __cdecl GetZoomCameraSettingsId(enum ICameraControlZoom::EOffsetType,class TypedProcessHandle<class ProcessWeaponBase const >,int,enum Player::GunSide,const class FactDictionary *)	2A 8B CE E8
+P	48 83 EC 18 48 63 C1 48 8D 0D ?? ?? ?? ?? 48 03 C0 C5 F8 10 04 C1 C4 E1 F9 7E C0 C5 F8 11 04 24 48 85 C0 74 24
+A	0x412bc10	src/mod/game_bridge.cpp
+U	00 48 89 74 24 30 48 8D 35 ?? ?? ?? ?? 0F	9
+U	89 74 24 48 48 8D 35 ?? ?? ?? ?? 8B	7
+A	0x412bdcc	src/mod/game_bridge.cpp
+U	53 48 83 EC 20 44 8B 0D ?? ?? ?? ?? 33 DB 45 85 C9 0F 84 91 00 00 00	8
+C	S	void __cdecl GameFramePostRenderUpdate(unsigned __int64)	4D 00 E8 ?? ?? ?? ?? E8	44 8B 0D
+A	0x1589350	src/mod/game_bridge.cpp
+S	Joypad::GetDisabledButtonsForCommand
+V	S	Joypad::IsHoldButtonCommandHeld	70 E8
+V	S	Joypad::IsButtonCommandActiveInternal	CF E8
+P	40 53 56 57 41 56 41 57 48 83 EC 40 33 F6
+A	0x126cc80	src/mod/game_bridge.cpp
+V	N	34d248ced66068c2	01 E8
+V	N	e05b8aa018651150	F9 8D 4A 13 E8
+V	N	e05b8aa018651150	F9 8D 4A 13 E8 ?? ?? ?? ?? 33 D2 48 8B D8 8D 4A 13 E8
+V	N	e05b8aa018651150	D2 8D 4A 13 E8
+V	N	e05b8aa018651150	D2 8D 4A 13 E8 ?? ?? ?? ?? 33 D2 48 8B D8 8D 4A 13 E8
+V	N	a5ddcaefa9349fd7	10 E8
+P	8B C1 48 8D 0D ?? ?? ?? ?? 48 8B 04 C1 C3 CC CC 44 8B C9
+A	0xc5a3b0	src/mod/game_bridge.cpp
+P	48 89 5C 24 ?? 55 56 57 48 83 EC 60 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B 69 08
+M	A	0xc5c060	20 5B E9	48 8D 05	67
+A	0x1a4d870	src/mod/game_bridge.cpp
+V	S	void __cdecl ParticleManager::Init(void)	21 06 00 48 8B C8 E8
+V	S	ToggleWireframe	38 48 8B C8 E8
+V	S	BlockmeshMgr::Init	08 48 8B C8 E8
+P	4C 8D 42 08 33 C0 4D 85 C0 48 0F 44 D0 48 8D 81 ?? ?? ?? ?? 49 89 10 49 89 50 08 48 8B 48 08 49 89 40 08 49 89 08 48 89 51 10 49 8B 40 08 48 89 50 08 C3 CC CC CC CC CC CC CC CC CC CC CC CC CC 48 89 5C 24 ?? 4C 8B 49 08
+A	0x1a4e210	src/mod/game_bridge.cpp
+P	48 8B 4A 08 48 8B 42 10 48 89 41 10 48 8B 42 08 48 8B 4A 10 48 89 41 08 33 C0 48 89 42 10 48 89 42 08 C3 CC CC CC CC CC CC CC CC CC CC CC CC CC 48 8B C4
+U	38 48 8B C8 E8 ?? ?? ?? ?? 48 8B 4B	5
+U	4A 06 E8 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 48 8B C8 48 83 C4 28 E9 ?? ?? ?? ??	22
+U	21 06 00 48 8B C8 E8 ?? ?? ?? ?? 48	7
+A	0xa83f30	src/mod/game_bridge.cpp
+S	void __cdecl NearbyEdgeMgr::NotifyFeatureDbLogout(const class FeatureDb *)
+P	48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 30 48 8B FA 48 8B D9 83 7A 08 00
+A	0x1c129d0	src/mod/game_bridge.cpp
+V	S	void __cdecl PlayerWaterController::KickAsyncWaterQueries(void)	D9 E8
+V	S	class Err __cdecl PlayerArrowPullController::Init(const struct SubsystemSpawnInfo &)	00 E8 ?? ?? ?? ?? 48 8B CE E8
+V	S	class Err __cdecl PlayerArrowPullController::Init(const struct SubsystemSpawnInfo &)	C0 E8 ?? ?? ?? ?? 48 8B CE E8
+V	S	class Err __cdecl PlayerDoorController::Init(const struct SubsystemSpawnInfo &)	00 E8 ?? ?? ?? ?? 48 8B CE E8
+V	S	class Err __cdecl PlayerDoorController::Init(const struct SubsystemSpawnInfo &)	C0 E8 ?? ?? ?? ?? 48 8B CE E8
+V	S	void __cdecl PlayerMountHorseAnimAction::InstancePrepare(const struct DC::AnimState *,struct FadeToStateParams *)	41 E8
+U	00 00 48 89 4C 24 50 E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B D8 48	8
+U	00 00 00 89 44 24 50 E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 4C 8B E8 48	8
+A	0x1b6f4d0	src/mod/game_bridge.cpp
+S	void __cdecl GameTaskGraphMgr::Reset(int,bool,bool) const
+V	S	bool __cdecl GameTaskGraphMgr::Update(void)	60 01 00 00 48 8B CE E8
+V	S	void __cdecl GameTaskSubnode::Play(class StringId64,int,class TTimeFrame<__int64,1288490188800>,bool,bool,bool (__cdecl *)(void)) const	01 00 00 E8
+V	S	pSubnode	51 02 E8
+V	S	Cinematics Menu	02 E8
+V	S	Menu2::RootGame::GoBackToMainMenu	02 48 8D 0D ?? ?? ?? ?? E8
+P	48 8B C4 48 89 58 10 48 89 68 18 48 89 70 20 57 41 54 41 55 41 56 41 57 48 83 EC 70 41 0F B6 D9
+A	0xad61e0	src/mod/game_bridge.cpp
+S	Player::Active::Update
+V	S	void __cdecl Player::WaterfallDeath::Update(void)	CF E8
+V	S	void __cdecl Player::GunMove::Update(void)	14 00 00 49 8B CE E8
+V	S	void __cdecl Player::GunMove::Update(void)	11 00 00 49 8B CE E8
+V	S	void __cdecl Player::GrappleNpc::Update(void)	CF E8
+V	S	void __cdecl Player::DebugFly::KickGroundProbe(void)	CF E8
+V	S	void __cdecl Player::Evade::Update(void)	49 8B CE E8
+P	48 89 5C 24 ?? 48 89 74 24 ?? 48 89 7C 24 ?? 55 41 54 41 55 41 56 41 57 B8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 2B E0 C5 F8 29 B4 24 ?? ?? ?? ?? C5 F8 29 BC 24 ?? ?? ?? ?? C5 78 29 84 24 ?? ?? ?? ?? C5 78 29 8C 24 ?? ?? ?? ?? C5 78 29 94 24 ?? ?? ?? ?? C5 78 29 9C 24 ?? ?? ?? ?? C5 78 29 A4 24 ?? ?? ?? ?? C5 78 29 AC 24 ?? ?? ?? ?? 48 8D AC 24 ?? ?? ?? ??
+A	0x15b6c90	src/mod/game_bridge.cpp
+V	N	8796c612e25cccdf	C8 E8
+V	S	ListenModeMgr::Enable	08 48 8B C8 E8
+P	4C 63 91 ?? ?? ?? ?? 4C 8D 99 ?? ?? ?? ?? 45 33 C0 83 FA 09
+A	0x15b6d70	src/mod/game_bridge.cpp
+V	N	f1e127ab5c0eed46	C8 E8
+V	S	ListenModeMgr::Disable	08 48 8B C8 E8
+P	48 81 C1 ?? ?? ?? ?? E9 ?? ?? ?? ?? CC CC CC CC C7 81 ?? ?? ?? ?? 00 00 00 00
+A	0x88fbf0	src/mod/game_bridge.cpp
+S	ProcessPickup::PickedUp::Enter
+V	S	pick-up-artifact	CB E8
+P	48 89 5C 24 ?? 57 48 83 EC 60 48 8B 59 08 48 8B F9 C5 F8 29 74 24 ??
+A	0xc6e800	src/mod/game_bridge.cpp
+V	N	4b3b7a68d7bdc8e0	00 E8
+V	S	void __cdecl TestShotgunTargetting(class Player &)	32 00 00 E8
+V	S	void __cdecl PlayerAimController::KickJobs(void)	32 00 00 E8
+P	48 89 5C 24 ?? 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B FA 48 8B D9 48 8D 54 24 ?? E8 ?? ?? ?? ?? 48 8B 03 8B 88 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8B C8 E8 ?? ?? ?? ?? C5 FA 10 44 24 ?? C5 FA 10 5C 24 ?? 4C 8D 44 24 ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? C5 FA 11 44 24 ?? E8 ?? ?? ?? ?? C4 E2 79 18 4C 24 ?? C4 E2 79 18 44 24 ?? C5 F0 15 D0
+A	0xc6f020	src/mod/game_bridge.cpp
+V	N	42413e1c037969a8	32 00 00 E8
+P	48 89 5C 24 ?? 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B FA 48 8B D9 48 8D 54 24 ?? E8 ?? ?? ?? ?? 48 8B 03 8B 88 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8B C8 E8 ?? ?? ?? ?? C5 FA 10 44 24 ?? C5 FA 10 5C 24 ?? 4C 8D 44 24 ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? C5 FA 11 44 24 ?? E8 ?? ?? ?? ?? C4 E2 79 18 4C 24 ?? C4 E2 79 18 44 24 ?? C4 E2 79 18 5C 24 ??
+A	0x3921e0	src/mod/game_bridge.cpp
+V	N	bae8fe3d08c4935b	D7 48 8D 4D A0 E8
+V	N	486ef783643ed48b	D3 48 8D 4D 80 E8
+V	N	a21fbf5a5b5e9f6f	00 49 8B D6 48 8D 4D 80 E8
+V	N	596386e491277601	D0 48 8D 4D 80 E8
+V	S	void __cdecl Horse::DoKillNpcRiders(void)	D6 48 8D 4D 00 E8
+V	S	void __cdecl Horse::DoKillNpcRiders(void)	D7 48 8D 4D 00 E8
+P	48 89 5C 24 ?? 55 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B EA 48 8B D9 48 8B 41 08
+A	0x392070	src/mod/game_bridge.cpp
+V	N	ef67a020e082322b	D7 48 8D 4C 24 70 E8
+V	S	void __cdecl Player::HandleAttackEvent(class Event &,struct AttackInfo *)	D0 48 8B CB E8
+P	48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 81 EC ?? ?? ?? ?? 48 8B 59 08
+A	0xb7af30	src/mod/game_bridge.cpp
+S	void __cdecl Player::HandleAttackEvent(class Event &,struct AttackInfo *)
+P	48 89 5C 24 ?? 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? B8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 2B E0 C5 F8 29 B4 24 ?? ?? ?? ?? C5 F8 29 BC 24 ?? ?? ?? ?? C5 78 29 84 24 ?? ?? ?? ?? C5 78 29 8C 24 ?? ?? ?? ?? C5 78 29 94 24 ?? ?? ?? ?? C5 78 29 9C 24 ?? ?? ?? ?? C5 78 29 A4 24 ?? ?? ?? ?? C5 78 29 AC 24 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 4D 8B F8
+A	0x133d360	src/mod/game_bridge.cpp
+V	N	2107f18090e53cd9	E8 ?? ?? ?? ?? E8
+V	N	d6b05fdf77a3b53c	D9 E8
+V	N	59cd44a36b249b9a	D9 E8
+V	N	e935d32822e25565	D9 E8
+V	N	22613063d465d6d6	D9 E8
+V	S	void __cdecl PlayerDriveController::RequestVehicleCamera(void)	F1 E8
+P	48 83 EC 38 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? B9 0C 00 00 00 E8 ?? ?? ?? ?? 84 C0 74 19 48 8D 54 24 ?? B9 0C 00 00 00
+A	0xb8d9a0	src/mod/game_bridge.cpp
+S	void __cdecl FastGrenadeController::Release(void)
+P	48 8B C4 48 89 58 10 48 89 70 18 57 48 81 EC ?? ?? ?? ?? C5 F8 29 70 E8 C5 F8 29 78 D8 C5 78 29 40 C8 C5 78 29 48 B8 C5 78 29 50 A8 C5 78 29 58 98 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ??
+A	0xd1e150	src/mod/game_bridge.cpp
+V	S	void __cdecl PlayerThrowObjectController::ThrowAction::KickHandSmashProbe(const class SMath::Point &,const class SMath::Point &)	D3 48 8B CE E8
+P	48 8B C4 48 89 58 18 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? C5 F8 29 70 B8 C5 F8 29 78 A8 C5 78 29 40 98 C5 78 29 48 88 C5 78 29 90 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 48 8B F2
+A	0x156b280	src/mod/game_bridge.cpp
+V	S	void __cdecl AmbientShadowsManager::AddAmbientOccludersList(struct AmbientShadowsOccluderList *,class StringId64)	0D ?? ?? ?? ?? E8
+V	S	void __cdecl AmbientShadowsManager::AddVolumeAmbientOccludersList(struct AmbientShadowsVolumeOccluderList *,class StringId64)	0D ?? ?? ?? ?? E8
+V	N	cc30c51aac805159	D7 48 8D 0D ?? ?? ?? ?? E8
+V	S	void __cdecl MotionMatchingManager::OnSymbolImported(class StringId64,class StringId64,class StringId64,const void *,const void *,class Memory::Context)	0D ?? ?? ?? ?? E8
+V	N	d62112b3ebc9d7f2	0D ?? ?? ?? ?? E8
+V	N	aa4cf831cc6edddb	0D ?? ?? ?? ?? E8
+P	4C 8B DC 49 89 4B 08 49 89 53 10 4D 89 43 18 4D 89 4B 20 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 49 8D 7B 10 E8 ?? ?? ?? ?? 48 89 7C 24 ?? 48 8D 54 24 ?? 4C 8B CB 48 C7 44 24 ?? 00 00 00 00 41 B8 ?? ?? ?? ?? 48 8B 08 48 83 C9 01 E8 ?? ?? ?? ?? BA 01 00 00 00 8D 4A 02
+A	0x1240c70	src/mod/game_bridge.cpp
+V	S	void __cdecl CinematicTransitionProcess::Active::Update(void)	0D ?? ?? ?? ?? E8
+V	S	void __cdecl Level::DebugDisplayTotalDependentProcessNodes(void)	0D ?? ?? ?? ?? E8
+V	S	void __cdecl VibrationManager::ForEachActiveVibration<class VibrationMsgConActive::<lambda_b31a30b3c7ec55bd043193ba57314f71>>(class VibrationMsgConActive::<lambda_b31a30b3c7ec55bd043193ba57314f71> &&)	0D ?? ?? ?? ?? E8
+V	S	void __cdecl Gui2::WidgetManager::PrintStrikeThroughMemory(void)	00 48 8D 0D ?? ?? ?? ?? E8
+V	S	void __cdecl Gui2::WidgetManager::PrintStrikeThroughMemory(void)	D7 48 8D 0D ?? ?? ?? ?? E8
+V	N	1dfcafba849ca908	D0 48 8D 0D ?? ?? ?? ?? E8
+P	48 89 4C 24 ?? 48 89 54 24 ?? 4C 89 44 24 ?? 4C 89 4C 24 ?? 48 83 EC 38 48 85 C9
+A	0x824c860	src/mod/game_bridge.cpp
+U	B8 80 0A 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 33 D2 41 B8 80 1F 00	8
+U	00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8	16
+C	S	NdFrameState::KickInputDevices	F8 48 8D 15	4C 8D 3D
+A	0x631c70	src/mod/game_bridge.cpp
+N	07cfbc514a8afa92	npc-disable-character-collider
+P	40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 68 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 30 C5 F8 11 44 24 50 48 89 44 24 60 C7 44 24 20 01 00 00 00 48 8D 4C 24 30 C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 30 E8 ?? ?? ?? ?? 48 85 C0 74 0C 48 8B 10 48 8B C8 FF 92 48 18 00 00
+A	0x62d110	src/mod/game_bridge.cpp
+N	c277f3732d93d545	npc-alive?
+P	40 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? BB 01 00 00 00 89 5C 24 ?? 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 33 D2 8D 4B 0F
+A	0xd4bb40	src/mod/game_bridge.cpp
+N	f4d7341575f5ac87	kill-entity
+P	40 53 48 83 EC 30 C6 44 24 ?? 00 48 8B D9
+A	0xc9cc10	src/mod/game_bridge.cpp
+N	961bedb48796b66e	player-ignore-object-collision
+P	40 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B D8 E8 ?? ?? ?? ??
+A	0x645800	src/mod/game_bridge.cpp
+N	38bd666e07718e05	npc-set-ignore-for-pathfinding
+P	40 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 FF 74 30
+A	0x6351a0	src/mod/game_bridge.cpp
+N	15e7a829bc8d3ea1	npc-flock-set-ignore-player-region-blocking
+P	40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B 10 48 8B C8 FF 92 ?? ?? ?? ?? 48 8B F8 48 8D 4C 24 ?? 48 85 C0 75 11 48 8D 15 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 89 3B EB 15 8B 15 ?? ?? ?? ?? E8 ?? ?? ?? ?? 88 47 50
+A	0x644620	src/mod/game_bridge.cpp
+N	0aa93d5f0398b3db	npc-set-demeanor
+S	FORCE 
+P	40 53 55 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F1 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 8B 15 ?? ?? ?? ??
+A	0x64bb40	src/mod/game_bridge.cpp
+N	1d5b83aad50e6a13	npc-weapon-up
+P	40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 68 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 30 C5 F8 11 44 24 50 48 89 44 24 60 C7 44 24 20 01 00 00 00 48 8D 4C 24 30 C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 30 E8 ?? ?? ?? ?? 48 85 C0 74 1E 48 8B 88 C8 1B 00 00 48 8B 11 FF 52 48 48 85 C0 74 0C 48 8B 10 48 8B C8 FF 92 78 01 00 00
+A	0x632e20	src/mod/game_bridge.cpp
+N	810903b9b3ed8ea9	npc-enable-character-collider
+P	40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 68 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 30 C5 F8 11 44 24 50 48 89 44 24 60 C7 44 24 20 01 00 00 00 48 8D 4C 24 30 C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 30 E8 ?? ?? ?? ?? 48 85 C0 74 0C 48 8B 10 48 8B C8 FF 92 40 18 00 00
+A	0x647210	src/mod/game_bridge.cpp
+N	fc10e714467859e1	npc-set-script-mode
+S	npc-set-script-mode %s/%s
+P	40 53 55 56 57 41 56 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F1 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0
+A	0x63f0e0	src/mod/game_bridge.cpp
+N	b16e0ace0aae6778	npc-move-to
+P	40 55 53 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 45 ?? C5 F8 11 45 ?? 48 89 45 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4D ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4D ?? E8 ?? ?? ?? ?? 48 8B D8 33 C0 89 45 ?? 89 45 ?? 48 89 45 ?? 48 89 45 ?? 66 89 45 ?? 88 45 ?? 48 89 45 ?? 48 89 45 ?? 48 89 45 ?? 48 89 45 ?? C5 F8 57 C0 C5 FC 11 45 ?? 66 89 45 ?? 88 45 ??
+A	0x646740	src/mod/game_bridge.cpp
+N	69ababedaf973170	npc-set-movement-speed-scale
+P	40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 C0 74 2B
+A	0x648b60	src/mod/game_bridge.cpp
+N	aa6ee231cc8b9edf	npc-stop
+S	struct ScriptValue __cdecl DcNpcStop(int,struct ScriptValue *,unsigned __int64)
+P	40 53 56 57 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 0F 84 ?? ?? ?? ??
+A	0x63e7f0	src/mod/game_bridge.cpp
+N	30aff8bce6bc9d2a	npc-move-in-direction
+P	48 8B C4 55 53 56 57 41 54 41 56 41 57 48 8D A8 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? C5 F8 29 70 B8 C5 F8 29 78 A8 C5 78 29 40 98 C5 78 29 48 88 C5 78 29 90 ?? ?? ?? ?? C5 78 29 98 ?? ?? ?? ?? C5 78 29 A0 ?? ?? ?? ?? C5 78 29 A8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 48 8B F1
+A	0x427500	src/mod/game_bridge.cpp
+N	4c0556ed2c4f3dc9	task-restart-from-continue
+P	40 53 48 83 EC 20 48 8B D9 B2 01 33 C9
+A	0x41a060	src/mod/game_bridge.cpp
+N	96edcf1b49634255	pause-game-clock
+P	40 53 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ??
+A	0x427b40	src/mod/game_bridge.cpp
+N	34d248ced66068c2	unpause-game-clock
+P	40 53 48 83 EC 20 33 D2 48 8B D9 8D 4A 01 E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B C3
+A	0x3603768	src/mod/game_bridge.cpp
+V	N	9269932d5129edf1	0D 48 8B 05
+V	S	void __cdecl ReloadFavoritesMenu(bool,bool)	8B 05
+V	S	void __cdecl ReloadQuickMenu(bool,bool)	8B 05
+V	S	void __cdecl DMENU::Menu::DeferDeleteAllItems(bool)	8B 0D
+V	S	void __cdecl ReloadDevMenu(bool,bool)	8B 05
+V	N	5ed1a1498a133ab6	3C 48 8B 05
+U	C8 7A 02 74 4C 48 8B 05 ?? ?? ?? ?? 80 78 63 00 75 3F 3B FB 73 3D E8 ??	8
+U	C8 7A 02 74 17 48 8B 05 ?? ?? ?? ?? 80 78 63 00 75 0A B8 06 00 00 00 3B	8
+A	0x4a5a30	src/mod/game_bridge.cpp
+S	class Npc *__cdecl NpcManager::FindNpcByUserId(class StringId64,const unsigned int) const
+V	N	c277f3732d93d545	C8 E8
+V	N	52c8cf04dc3ded24	C8 E8
+V	N	15b6a2e5f77638d4	8B 54 24 40 48 8B C8 E8
+V	S	bool __cdecl ScriptSkill::WaitForFriend::Eval(void)	C8 E8
+V	N	e41c6f13ed295683	8B C8 E8
+V	S	[%s]%s%s%s	00 48 8B C8 E8
+P	48 89 5C 24 ?? 48 89 74 24 ?? 48 89 7C 24 ?? 55 41 54 41 55 41 56 41 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 45 8B F0
+A	0x122d520	src/mod/game_bridge.cpp
+V	S	void __cdecl ClearMaterialConflictTable(void)	E8
+V	S	class DMENU::Menu *__cdecl NdDevMenuAppend_Process(class DMENU::Menu *,enum NdDevMenuPlatform)	C9 E8
+V	S	void __cdecl DebugSelection::Shutdown(void)	C9 E8
+V	S	void __cdecl NavTesterMakeDebugMenu(class DMENU::Menu *)	C9 E8
+V	S	void __cdecl ProfileCtrl::Initialize(void)	C9 E8
+V	S	void __cdecl ScriptDebug::Init(void)	C9 E8
+P	32 C0 C3 CC CC CC CC CC CC CC CC CC CC CC CC CC 0F B6 05 ?? ?? ?? ?? C3 CC CC CC CC CC CC CC CC 80 79 32 00
+A	0x1353df0	src/mod/game_bridge.cpp
+V	N	52f23340f9061dd3	E8
+V	N	26fad3e3eb3818c9	10 E8
+V	N	e4ae7c3adbfb277c	07 E8
+V	N	7152c8293ce56470	07 E8
+V	N	d7c6011ef338bc38	07 E8
+V	N	411891857bfd03c6	07 E8
+U	83 09 F5 B8 54 22 19 E8 ?? ?? ?? ?? 48 8B D8 48 85 C0 0F 84 C1 01 00 00	8
+U	?? ?? ?? 48 8B 48 18 E8 ?? ?? ?? ?? 8B 80 CC 00 00 00 48 83 C4 28 C3	8
+A	0xd45850	src/mod/game_bridge.cpp
+N	283f3c887253c19e	get-spawner
+P	40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 89 03
+A	0x1c3f180	src/mod/game_bridge.cpp
+V	N	822d8a195cd5d5e0	77 E8
+V	N	283f3c887253c19e	77 E8
+V	N	e2cf217fbb25905c	77 E8
+V	N	f604fc190d0176dc	77 E8
+V	N	8248a1195cecc4ad	77 E8
+V	N	56d7b2194448b0d8	77 E8
+P	40 53 48 83 EC 20 33 C0 4C 89 01 44 8B 44 24 ??
+A	0x3ff7d0	src/mod/game_bridge.cpp
+S	symbol (name of npc)
+V	N	e54dbb8e4c5644d7	15 ?? ?? ?? ?? 48 8D 4C 24 30 E8
+V	N	b0948840d701619f	15 ?? ?? ?? ?? 48 8D 4C 24 30 E8
+V	N	94b60fe678044344	15 ?? ?? ?? ?? 48 8D 4C 24 30 E8
+V	N	07cfbc514a8afa92	15 ?? ?? ?? ?? 48 8D 4C 24 30 E8
+V	N	810903b9b3ed8ea9	15 ?? ?? ?? ?? 48 8D 4C 24 30 E8
+V	N	a213cb0a5873c270	15 ?? ?? ?? ?? 48 8D 4C 24 30 E8
+P	40 57 41 56 48 83 EC 38 48 8B 05 ?? ?? ?? ?? 48 33 C4
+A	0x1afd810	src/mod/game_bridge.cpp
+V	N	a2fd056a52c8035a	3B 48 8B CB E8
+V	N	a2fd056a52c8035a	2E 48 8B CB E8
+V	N	6d280494aac9d336	15 48 8B C8 E8
+V	N	6d6fdd62ff8f5398	15 48 8B C8 E8
+V	N	6c5305e62272e99d	15 48 8B C8 E8
+V	N	47c85a686397b2d5	1E 48 8B C8 E8
+P	48 8B 81 ?? ?? ?? ?? C3 CC CC CC CC CC CC CC CC 8B 81 ?? ?? ?? ?? 48 0F BA E0 08
+A	0x1484610	src/mod/game_bridge.cpp
+V	N	a2fd056a52c8035a	D1 E8
+V	N	faddba1e0f72620f	D1 E8
+V	S	void __cdecl NetGrenade::UpdatePosition(void)	D1 48 8B C8 E8
+V	S	void __cdecl NavCharacter::HandleTriggeredEffect(const class EffectAnimInfo *)	D1 48 8B C8 E8
+V	S	Barrel::Init	D1 48 8B C8 E8
+P	48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 41 56 41 57 48 83 EC 20 49 8B E9 45 0F B6 F0
+A	0x147ecd0	src/mod/game_bridge.cpp
+V	N	a2fd056a52c8035a	FF E8
+V	N	faddba1e0f72620f	FF E8
+V	S	void __cdecl NetGrenade::UpdatePosition(void)	FF 48 8B C8 E8
+V	S	void __cdecl NavCharacter::HandleTriggeredEffect(const class EffectAnimInfo *)	FF 48 8B C8 E8
+V	S	NdAttachableObject::Init	C0 33 D2 49 8B CC E8
+V	S	NdAttachableObject::Init	C0 41 8B D5 49 8B CC E8
+P	48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 41 0F B6 E8
+A	0x1e1d050	src/mod/game_bridge.cpp
+V	S	void __cdecl NpcArmor::OnPropDestroyed(class Character *,const struct AttackInfo *,int,bool)	30 E8
+V	S	void __cdecl Npc::OnDeath(void)	00 8B D7 49 8B CE E8
+V	S	ProcessRagdoll::Init	5B 8B D3 49 8B CD E8
+V	S	ProcessRagdoll::Init	1C E8
+P	85 D2 78 1B 3B 91 ?? ?? ?? ?? 73 13 8B C2 48 8D 14 80
+A	0x1e1d2d0	src/mod/game_bridge.cpp
+V	N	a0e142c48376d3d4	D0 48 8B CF E8
+V	N	af9009e4c9505bee	CD E8
+V	N	1ea17a8f03c52bad	CD E8
+V	N	504fd613091a6c7b	CF E8
+V	N	824b44f8d155115c	CF E8
+V	N	494e1b8657aaee52	D0 48 8B CB E8
+P	85 D2 78 4A 3B 91 ?? ?? ?? ?? 73 42 8B C2 48 8D 14 80
+A	0x1448c10	src/mod/game_bridge.cpp
+V	N	e05b8aa018651150	00 02 00 00 E8
+V	N	e05b8aa018651150	10 02 00 00 E8
+V	N	6ba5105daabb89a2	00 E8
+V	N	d901d4328975f0ec	00 E8
+V	N	73642e29cf1410a3	00 E8
+V	N	05d54725e8c318d6	00 00 E8
+P	48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 54 41 55 41 56 41 57 48 83 EC 50 49 8B E9
+A	0xc9e260	src/mod/game_bridge.cpp
+N	1281100cb3da9c8d	player-is-prone?
+P	48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 8B F8 32 C0
+A	0xc9df90	src/mod/game_bridge.cpp
+N	16d9697b1141bf52	player-is-crouched?
+P	48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 48 8B F9 E8 ?? ?? ?? ?? 32 DB
+A	0xc9dec0	src/mod/game_bridge.cpp
+N	23ebb81e8bcb84fa	player-is-aiming?
+P	40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 17 48 8B C8
+A	0xb92990	src/mod/game_bridge.cpp
+N	f11f102e3cffa7ca	player-is-firing?
+P	40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 25 E8 ?? ?? ?? ??
+D	f11f102e3cffa7ca	40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 25 E8 ?? ?? ?? ??
+A	0x407a70	src/mod/game_bridge.cpp
+N	4b3b7a68d7bdc8e0	camera-get-dir-through-reticle
+P	40 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 84 24 ?? ?? ?? ?? 89 44 24 ??
+A	0xc9b110	src/mod/game_bridge.cpp
+N	12acd7dd24cac77b	player-get-aimed-grenade
+P	48 89 5C 24 ?? 57 48 83 EC 30 48 8B D9 E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 74 4D
+A	0xc8f1d0	src/mod/game_bridge.cpp
+N	b8b7f31298010eec	get-player-weapon-id
+P	40 53 48 83 EC 30 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 32
+A	0xc9c070	src/mod/game_bridge.cpp
+N	cd391ad0a744d02d	player-get-target
+P	40 53 48 83 EC 30 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 4B
+A	0xd4d170	src/mod/game_bridge.cpp
+N	4a67aaf6fd7d37b2	load-level
+P	40 53 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 84 24 ?? ?? ?? ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? C5 F9 EF C0
+A	0xd48660	src/mod/game_bridge.cpp
+N	c7021bac96915809	is-level-loaded?
+A	0x3603798	src/mod/game_bridge.cpp
+V	S	void __cdecl BlockmeshMgr::OnLevelLoaded(class Level *)	48 48 8B 0D
+V	S	void __cdecl BlockmeshMgr::OnLevelLoaded(class Level *)	01 00 00 48 8B 0D
+V	S	void __cdecl DataLoading::Initialize(const class DataLoading::Config &)	16 48 8B CB E8 ?? ?? ?? ?? 48 89 1D
+V	S	  %-*s	0D
+V	S	LevelUtil::CacheFilenames	E8 ?? ?? ?? ?? 48 8B 0D
+V	S	LevelUtil::CacheFilenames	A0 48 8B 0D
+U	8B 10 49 8B D8 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 89 06 48 8B CE 4C	8
+U	B7 FA 4C 8B F1 48 8B 0D ?? ?? ?? ?? 49 8B D0 49 8B F0 E8 ?? ?? ?? ?? 45	8
+A	0x28f2010	src/mod/game_bridge.cpp
+S	StringCache::Cache
+V	S	void __cdecl BlockmeshMgr::OnLevelLoaded(class Level *)	48 48 8B 0D ?? ?? ?? ?? E8
+V	S	void __cdecl BlockmeshMgr::OnLevelLoaded(class Level *)	00 48 8B 0D ?? ?? ?? ?? E8
+V	S	LevelUtil::CacheFilenames	0D ?? ?? ?? ?? E8
+V	S	LevelDefCollection::AllocateLevelDef	0D ?? ?? ?? ?? E8
+V	S	LevelDefCollection::Load	50 48 85 C0 74 26 48 8D 95 80 08 00 00 48 8B 0D ?? ?? ?? ?? E8
+V	S	LevelDefCollection::Load	08 48 85 C0 74 26 48 8D 95 80 08 00 00 48 8B 0D ?? ?? ?? ?? E8
+P	40 53 56 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F1 45 33 C0
+A	0x1aaee20	src/mod/game_bridge.cpp
+V	S	void __cdecl ParticleRtManager::GameFrameUpdateBeforeParticles(void)	F8 48 8D 4D 80 E8
+P	40 53 48 83 EC 20 33 C0 4C 89 01 66 83 FA 02
+A	0x1aedf40	src/mod/game_bridge.cpp
+V	N	4a67aaf6fd7d37b2	0D ?? ?? ?? ?? E8
+V	S	void __cdecl ParticleRtManager::GameFrameUpdateBeforeParticles(void)	D0 48 8B 0D ?? ?? ?? ?? E8
+V	S	void __cdecl MaterialReload::ReloadMaterial(bool,const char *,const class ListArray<char const *> &,const class ListArray<char const *> &)	0D ?? ?? ?? ?? E8
+V	S	bool __cdecl NdiNetInit(bool)	22 41 B0 01 48 8B D0 48 8B 0D ?? ?? ?? ?? E8
+V	S	void __cdecl LevelStreamingMgr::Update(float,bool)	00 48 8B 0D ?? ?? ?? ?? E8
+V	S	void __cdecl GameInitInternal(unsigned __int64)	90 01 00 00 E8 ?? ?? ?? ?? 80 48 22 02 41 B0 01 48 8B D0 48 8B 0D ?? ?? ?? ?? E8
+P	48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 30 41 0F B6 D8 48 8B FA 48 8B F1 48 8D A9 50 01 00 00 48 89 6C 24 40 48 8D 05 ?? ?? ?? ?? 48 89 44 24 20 41 B9 19 07 00 00
+A	0x1af1270	src/mod/game_bridge.cpp
+V	N	3edc9521f1f28f35	0D ?? ?? ?? ?? E8
+V	S	void __cdecl NetGameManager::RemoveMaterialRemapActor(class StringId64,class StringId64)	0D ?? ?? ?? ?? E8
+V	S	void __cdecl ParticleRtManager::GameFrameUpdateBeforeParticles(void)	24 48 8B 0D ?? ?? ?? ?? E8
+V	S	void __cdecl ParticleRtManager::GameFrameUpdate(void)	8B 0D ?? ?? ?? ?? E8
+V	S	bool __cdecl NdiNetInit(bool)	C8 45 33 C0 48 8B 0D ?? ?? ?? ?? E8
+V	S	bool __cdecl NdiNetInit(bool)	58 45 33 C0 48 8B 0D ?? ?? ?? ?? E8
+P	48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC 30 41 0F B6 F8
+A	0xd3ba00	src/mod/game_bridge.cpp
+N	123b57c00ef4b676	entity-exists?
+A	0x411a510	src/mod/game_bridge.cpp
+V	S	bool __cdecl GetGlobalPlayerLocation(int,class BoundFrame *)	0D
+V	S	player_spawn	C9 48 8D 05
+U	?? ?? ?? 33 FF 48 8D 35 ?? ?? ?? ?? 90 F6 43 24 02 74 1F 48 8B CB E8 ??	8
+U	48 83 EC 18 48 63 C1 48 8D 0D ?? ?? ?? ?? 48 03 C0 C5 F8 10 04 C1 C4 E1 F9 7E C0 C5 F8 11 04 24 48 85 C0 74 24 8B 4C 24 08 85 C9 74 1C 48	10
+A	0xdbb470	src/mod/game_bridge.cpp
+V	N	4ec8b52901b0963e	C8 E8
+V	N	f86a9e68803b692f	C8 E8
+P	0F B6 44 24 ?? 88 44 24 ?? 48 89 91 ?? ?? ?? ?? E9 ?? ?? ?? ?? CC
+A	0x63c270	src/mod/game_bridge.cpp
+N	98b2a533221334c5	npc-is-in-scripted-anim?
+A	0x636280	src/mod/game_bridge.cpp
+N	0df38e76917653ba	npc-get-entered-ap-type
+P	40 53 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B C8 48 85 C0 74 28
+A	0x1dda660	src/mod/game_bridge.cpp
+V	S	void __cdecl PlayerInvestigateController::Start(void)	55 A0 E8
+V	S	void __cdecl PlayerInvestigateController::Update(void)	94 24 30 01 00 00 E8
+V	S	Player::Active::Update	08 00 00 48 8B CB E8
+P	48 89 5C 24 ?? 55 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B F9 48 8D 05 ?? ?? ?? ??
+A	0x187b110	src/mod/game_bridge.cpp
+N	2107f18090e53cd9	simple-gesture
+P	40 55 53 56 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 45 ?? C5 F8 11 45 ?? 48 89 45 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4D ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4D ?? E8 ?? ?? ?? ?? 48 8B D8 44 8B 05 ?? ?? ?? ??
+A	0x156f870	src/mod/game_bridge.cpp
+V	N	d2839eff773be315	F7 E8
+V	N	0112193b7c493f11	F7 E8
+V	N	6e9cb3bbe83e104f	F7 E8
+V	N	fb28a7ce248e1556	F7 E8
+V	N	2ba5f3266e84b635	B0 E8
+V	N	2107f18090e53cd9	A0 E8
+P	48 89 5C 24 ?? 48 89 74 24 ?? 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? C5 F8 10 02
+A	0xd61110	src/mod/game_bridge.cpp
+N	6faafb399f34c3d5	task-get-current
+P	40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? 89 44 24 ?? 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0
+A	0xd61380	src/mod/game_bridge.cpp
+N	f8a31fa21e5e31ee	task-get-current-world-id
+P	40 53 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? 89 44 24 ?? 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0
+A	0xd611a0	src/mod/game_bridge.cpp
+N	dd82a71997e6bb56	task-get-current-node-id
+P	40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? 33 DB 89 5C 24 ?? 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 33 D2 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 85 C0 75 13 48 8D 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? EB 10
+A	0xd612f0	src/mod/game_bridge.cpp
+N	e2cf217fbb25905c	task-get-current-symbol
+P	40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? 89 44 24 ?? 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 33 D2 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 85 C0 75 05
+A	0xd60f60	src/mod/game_bridge.cpp
+N	403834076bd14930	task-find
+P	40 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 4C 8B 44 24 ??
+A	0xd61500	src/mod/game_bridge.cpp
+N	19d4d171964e8b0e	task-play-debug!
+P	40 53 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 03 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ??
+A	0xc8ed20	src/mod/game_bridge.cpp
+N	be5007d211baacb9	get-player-slotted-pistol
+P	40 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 E8 ?? ?? ?? ?? 48 8B F8 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 44 8B C0 48 85 FF 74 46 48 8B 8F ?? ?? ?? ?? 48 85 C9 74 3A 48 8B 01 48 8D 54 24 ?? FF 50 50
+A	0xc8f870	src/mod/game_bridge.cpp
+N	dc7c8ceacbf8df49	give-player-weapon
+P	40 55 53 56 57 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 48 8B D9
+A	0xc9c980	src/mod/game_bridge.cpp
+N	26b8b92ec5b49a39	player-has-weapon?
+P	40 53 55 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? BD 01 00 00 00
+A	0xda8a80	src/mod/game_bridge.cpp
+V	N	4c872458288af08e	E8
+V	N	23ebb81e8bcb84fa	D9 E8
+V	N	81b919a539e9606f	D9 E8
+V	N	328a86b88849c61f	D9 E8
+V	N	f11f102e3cffa7ca	D9 E8
+V	N	f11f102e3cffa7ca	25 E8
+P	48 83 EC 38 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? E8 ?? ?? ?? ?? 84 C0 74 27
+A	0xc9da80	src/mod/game_bridge.cpp
+N	a4a93f52db5cf9b6	player-instant-draw-weapon-by-name
+P	40 53 57 48 81 EC ?? ?? ?? ?? C5 F8 29 B4 24 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? C5 F8 28 F0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 0F B6 F8
+A	0x133d6b0	src/mod/game_bridge.cpp
+V	N	a11991303e46500d	C8 E8
+V	N	a11991303e46500d	CF E8
+V	N	d7490ad05c52e60b	C8 E8
+V	S	void __cdecl PlayerItemController::HolsterWeapon(enum HolsterSpeedAnimOverlay,float,bool)	E8
+V	N	fcb8e52bc9bd0420	CB E8
+V	N	d3a5fd24c4e35a55	38 48 8B C8 E8
+P	48 8B 81 ?? ?? ?? ?? 48 85 C0 74 17 48 8B 00 48 85 C0
+A	0x133dd70	src/mod/game_bridge.cpp
+V	N	16d9697b1141bf52	D8 E8
+V	N	0a46e970cfaecb45	CB E8
+V	N	38cb3f33671a937d	15 48 8B D3 48 8B CF E8
+V	N	aef3d59f7e0ffaaf	C8 E8
+V	N	1fa3d3ffd034643a	C8 E8
+V	N	30c31ae6153f38be	C8 E8
+P	48 8B 81 ?? ?? ?? ?? 48 85 C0 74 14 48 8B 00 48 85 C0
+A	0x1afcad0	src/mod/game_bridge.cpp
+V	N	69ababedaf973170	2B 48 8B C8 E8
+V	N	91ec7988afdb044b	00 48 8B C8 E8
+V	N	1b4fd964d4cde69e	28 48 8B C8 E8
+V	S	void __cdecl AiHitController::FadeOutAnim(void)	F0 E8
+V	S	bool __cdecl SsAnimateController::HookFadeToState(const struct SsAnimateParams &,class StringId64,bool,class BoundFrame *,class StateChangeRequest::ID &)	E8
+V	S	void __cdecl NetSkill::OnEnter(class Npc *,const unsigned __int64)	E8 ?? ?? ?? ?? 48 8B CB E8
+P	48 8B 81 ?? ?? ?? ?? C3 CC CC CC CC CC CC CC CC 48 8B 81 ?? ?? ?? ?? C3 CC CC CC CC CC CC CC CC 48 8B 81 ?? ?? ?? ?? C3 CC CC CC CC CC CC CC CC 48 8B 81 ?? ?? ?? ?? 48 85 C0
+A	0x1440cd0	src/mod/game_bridge.cpp
+V	N	91ec7988afdb044b	9A 48 8B C8 E8
+V	S	void __cdecl AiRideHorseController::OnDismount(float,unsigned char)	15 ?? ?? ?? ?? 48 8B C8 E8
+V	N	7d9b7a88ea33f36b	30 48 8B C8 E8
+V	N	2dd51d2e92bb7c5a	30 48 8B C8 E8
+V	N	ed55e887c8e15c64	30 48 8B C8 E8
+V	N	60b2420787323f2a	9A 48 8B C8 E8
+P	48 85 D2 74 4A 44 8B 49 20 45 33 C0 45 85 C9 74 3E 4C 8B 51 28 66 66 66 0F 1F 84 00 00 00 00 00 41 8B C0 48 C1 E0 05 42 80 7C 10 14 00 74 06 4A 39 14 10 74 0A 41 FF C0 45 3B C1 73 12 EB E1 4A 8B 44 10 08 48 85 C0 74 06 83 78 08 02 74 02 33 C0 C3 CC CC CC CC CC CC CC CC CC CC CC CC CC CC 48 85 D2
+A	0x15fdc10	src/mod/game_bridge.cpp
+V	N	91ec7988afdb044b	30 48 8B C8 E8
+V	S	void __cdecl PlayerMeleeControl::MeleeSwimMove(class Locator)	F8 E8
+V	N	976cf540a0dd7d21	30 48 8B C8 E8
+V	N	976cf540a0dd7d21	38 48 8B C8 E8
+V	S	void __cdecl NetCharacterMeleeControl::MoveNoCollision(class Locator)	50 48 8B CF E8
+V	S	void __cdecl PlayerMeleeControl::MoveNoCollision(class Locator)	50 48 8B CD E8
+P	48 89 5C 24 ?? 57 48 83 EC 20 33 FF 48 8B DA 39 B9 ?? ?? ?? ?? 74 34 48 8B 81 ?? ?? ?? ?? 48 8B 08 E8 ?? ?? ?? ?? 48 85 C0 48 8D 48 60 48 0F 44 CF 48 85 C9 74 15 48 8B 41 08
+A	0x133b8c0	src/mod/game_bridge.cpp
+V	S	void __cdecl ProcessWeapon::SpawnProjectile(const class SpawnInfo &,class Process **)	CE E8
+V	S	void __cdecl EventQueue::DispatchEvents(void)	CE E8
+V	S	void __cdecl EventQueue::DispatchEvents(void)	CF E8
+V	S	void __cdecl NpcManager::NpcKnowledgeUpdateAsleep(void)	CB E8
+V	S	void __cdecl NpcManager::NpcKnowledgeUpdate(void)	BE 0A 00 00 49 8B D5 48 8B CB E8
+V	S	void __cdecl NpcManager::NpcKnowledgeUpdate(void)	E1 0A 00 00 49 8B D5 48 8B CB E8
+P	4C 8B C1 48 BA ?? ?? ?? ?? E7 B0 F4 4A B9 0C 00 00 00 E9 ?? ?? ?? ?? CC CC CC CC CC CC CC CC CC 40 53
+A	0x133c140	src/mod/game_bridge.cpp
+V	S	void __cdecl ProcessWeapon::SpawnProjectile(const class SpawnInfo &,class Process **)	F0 E8
+V	S	void __cdecl NpcManager::NpcKnowledgeUpdateAsleep(void)	8B CC E8
+V	S	void __cdecl NpcManager::NpcKnowledgeUpdate(void)	CE 0A 00 00 49 8B CD E8
+V	S	void __cdecl NpcManager::NpcKnowledgeUpdate(void)	E9 0A 00 00 49 8B CD E8
+V	S	void __cdecl ProcessPlayerAnimFollower::UpdateNpcApRef(void)	0D ?? ?? ?? ?? E8
+V	S	void __cdecl JumpLandingSearch::DoSearch(class Player &,const class SMath::Vector &,const class SMath::Point &,struct IPlayerJump::sEnvironmentData &)	0D ?? ?? ?? ?? E8
+P	45 33 C0 48 BA ?? ?? ?? ?? E7 B0 F4 4A 41 8D 48 0C
+A	0xc8ef60	src/mod/game_bridge.cpp
+N	0fed4ce7bc35e136	get-player-weapon-ammo-in-clip
+P	40 53 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 84 24 ?? ?? ?? ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? E8 ?? ?? ?? ??
+A	0xc8f270	src/mod/game_bridge.cpp
+N	5b35c67aa3aae062	get-player-weapon-total-ammo
+P	48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 8B F8 48 85 C0
+A	0xc9e3a0	src/mod/game_bridge.cpp
+N	c28bac47ad42959a	player-is-reloading?
+P	40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 2A 48 83 B8 ?? ?? ?? ?? 00
+A	0xc90b80	src/mod/game_bridge.cpp
+N	742cf91a1572c1a4	is-player-switching-weapon?
+P	48 89 5C 24 ?? 57 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 48
+A	0xc9df00	src/mod/game_bridge.cpp
+N	b4592cfe41edf611	player-is-aiming-throwable?
+P	40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 29 48 8B 88 ?? ?? ?? ?? 48 85 C9 74 1D 48 8B 01 FF 90 ?? ?? ?? ??
+A	0xc96ef0	src/mod/game_bridge.cpp
+N	cd1d4b419a6f2442	player-draw-weapon-by-name
+P	40 53 57 48 81 EC ?? ?? ?? ?? C5 F8 29 B4 24 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ??
+A	0xc900f0	src/mod/game_bridge.cpp
+N	2ba5f3266e84b635	holster-player-weapon
+P	40 55 53 56 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 45 ?? C5 F8 11 45 ?? 48 89 45 ?? C7 44 24 ?? 01 00 00 00 48 8D 4D ?? C5 F8 77 E8 ?? ?? ?? ?? 90 8B 15 ?? ?? ?? ??
+A	0xca1bb0	src/mod/game_bridge.cpp
+N	f2b1657f55e4c3d4	player-select-grenade
+P	40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 8B F8 E8 ?? ?? ?? ?? 48 85 C0 74 16
+A	0xca8a40	src/mod/game_bridge.cpp
+N	40ab98196be446a4	set-player-weapon-clip-ammo
+P	40 53 55 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 8B 15 ?? ?? ?? ??
+A	0xc885e0	src/mod/game_bridge.cpp
+N	4b46a36b2ea142f4	set-player-weapon-reserve-ammo
+P	40 53 55 56 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 8B E8
+A	0xca15f0	src/mod/game_bridge.cpp
+N	4c872458288af08e	player-reload
+P	48 89 74 24 ?? 57 48 83 EC 30 48 8B F1 E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 0F 84 ?? ?? ?? ??
+A	0xc987f0	src/mod/game_bridge.cpp
+N	a41a0503cd479855	player-fire-weapon-at-reticle
+P	48 89 6C 24 ?? 56 48 83 EC 50 48 8B F1
+A	0x1b1a020	src/mod/game_bridge.cpp
+P	48 89 5C 24 ?? 57 48 83 EC 30 48 8B D9 48 8D 4C 24 ??
+C	S	CameraControlSpline::GetDesiredValues	12 00 00 E8	24 20 E8
+C	N	114cd18a6b89d428	4D A7 E8	24 20 E8
+C	N	5f5bd5a58d9e9089	24 60 E8	24 20 E8
+C	S	void __cdecl PlayerRideHorseController::RequestCameraCut(void)	4D 17 E8	24 20 E8
+C	S	void __cdecl TestShotgunTargetting(class Player &)	20 01 00 00 E8	24 20 E8
+A	0x7faad0	src/mod/game_bridge.cpp
+V	N	b55b7daaaf78bdc1	C9 E8
+P	48 8B C4 48 89 58 20 57 48 81 EC ?? ?? ?? ?? C5 F8 29 70 E8 C5 F8 29 78 D8 C5 78 29 48 C8
+A	0x7fa650	src/mod/game_bridge.cpp
+V	N	39a471b57fd72222	C8 E8
+P	8B C1 48 8D 0C 40 48 03 C9 48 8D 05 ?? ?? ?? ?? C7 04 C8 00 00 00 00
+A	0x158f710	src/mod/game_bridge.cpp
+P	40 53 41 55 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 80 B9 ?? ?? ?? ?? 00
+K	0x4f0	0x4f4	0x528	0x23f8	0x2400	0x2408
+A	0xc31230	src/mod/game_bridge.cpp
+P	48 89 5C 24 ?? 55 56 57 48 83 EC 60 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 48 8B FA
+U	CF E8 ?? ?? ?? ?? 84 C0 0F 85 A4 00	2
+U	49 8B CE E8 ?? ?? ?? ?? 84 C0 75 56	4
+A	0x40fc87e	src/mod/game_bridge.cpp
+U	40 53 48 83 EC 40 48 8B D9 C6 44 24 50 00 48 8D 0D ?? ?? ?? ?? 48 8D 54 24 50 E8 ?? ?? ?? ?? C5 FA 10 05 ?? ?? ?? ?? 48 8D 44 24 58 C6 44 24 30 00 48 89 44 24	17
+U	C6 44 24 50 01 48 8D 15 ?? ?? ?? ?? C5 FA 11 44 24 20 E8 ?? ?? ?? ?? C5	8
+A	0x40fc880	src/mod/game_bridge.cpp
+U	50 01 48 8D 15 ?? ?? ?? ?? C5 FA 11 44 24 20 E8 ?? ?? ?? ?? C5 F8 10 03 C5 F8 11 05 ?? ?? ?? ?? 48 83 C4 40 5B C3	28
+U	45 80 74 0D C5 F8 10 05 ?? ?? ?? ??	8
+A	0xc34c80	src/mod/game_bridge.cpp
+P	48 89 5C 24 ?? 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B DA 48 8B F9 48 8B 91 ?? ?? ?? ?? 48 8D 8C 24 ?? ?? ?? ??
+U	8D 55 90 48 8B CF E8 ?? ?? ?? ?? 41	7
+U	D7 48 8B CF E8 ?? ?? ?? ?? C5 F8 28	5
+U	8B CF C4 62 19 B8 DA E8 ?? ?? ?? ??	8
+U	48 8B CF 44 0F B6 E0 E8 ?? ?? ?? ??	8
+A	0xdbef60	src/mod/game_bridge.cpp
+V	N	b941ab07584e994e	05 ?? ?? ?? ?? 48 8D 4C 24 30 E8
+V	S	void __cdecl GameInitInternal(unsigned __int64)	80 01 00 00 E8
+P	48 89 5C 24 ?? 55 56 57 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 4C 8B F1
+A	0xd54d00	src/mod/game_bridge.cpp
+N	a2fd056a52c8035a	set-all-meshes-visible
+P	40 53 56 57 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B D8 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 0F B6 F0 48 85 DB
+A	0xca1880	src/mod/game_bridge.cpp
+N	f86a9e68803b692f	player-request-set-look-id
+P	4C 8B DC 53 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 C5 F9 EF C0 33 C0 C4 C1 7C 11 43 B0 C4 C1 78 11 43 D0 49 89 43 E0 C7 44 24 ?? 01 00 00 00 49 8D 4B B0 C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ??
+A	0x632260	src/mod/game_bridge.cpp
+N	b0948840d701619f	npc-disable-perception
+P	40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 C0 74 0B 48 8B 88 ?? ?? ?? ?? 80 49 38 01
+A	0x633300	src/mod/game_bridge.cpp
+N	94b60fe678044344	npc-enable-perception
+P	40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 C0 74 0B 48 8B 88 ?? ?? ?? ?? 80 61 38 FE
+A	0x423490	src/mod/game_bridge.cpp
+N	7b2908c5ddd752c0	set-object-invisible-to-ai
+A	0x421ff0	src/mod/game_bridge.cpp
+N	79dde1a3eb679d5c	set-invisible-to-npcs
+P	40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B D8 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 DB 74 15
+A	0x63a8e0	src/mod/game_bridge.cpp
+N	8bacd2dad6166939	npc-holster-weapon
+S	npc-holster-weapon %s %d (blend: %0.3f %s)
+P	40 53 55 56 57 41 54 41 56 41 57 48 81 EC ?? ?? ?? ?? C5 F8 29 B4 24 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ??
+A	0x1bbe450	src/mod/game_bridge.cpp
+V	N	deb989991df44d83	CE E8
+V	N	cf359dfabcbcc000	50 48 8B CB E8
+V	N	b6ca87d68c94e16b	49 8B CE E8
+V	N	39a94b92dd5b0156	8B CC E8
+V	N	2678e5923a939ade	CE E8
+V	N	d9594c3415f31933	CE E8
+P	4C 8B DC 56 57 48 81 EC ?? ?? ?? ?? C4 C1 78 29 73 D8 C5 F8 29 7C 24 ??
+A	0x626710	src/mod/game_bridge.cpp
+N	b6ca87d68c94e16b	c-spawn-npc-with-look
+P	40 55 53 56 57 41 56 48 8D AC 24 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 45 ?? C5 F8 11 45 ?? 48 89 45 ?? C7 44 24 ?? 03 00 00 00
+A	0x422fb0	src/mod/game_bridge.cpp
+N	6a30d34882de51ac	set-object-faction
+P	40 53 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F0 48 85 C0 74 5A
+A	0x4230a0	src/mod/game_bridge.cpp
+N	cac2cb5a30fccf12	set-object-health
+S	DcSetObjectHealth
+P	40 53 55 56 57 41 56 48 81 EC ?? ?? ?? ?? C5 F8 29 74 24 ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 4C 8B F1 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 8B 15 ?? ?? ?? ??
+A	0x63ac80	src/mod/game_bridge.cpp
+N	28e0696e87c8add4	npc-in-combat?
+P	40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? BF 01 00 00 00 89 7C 24 ?? 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 48 C7 03 00 00 00 00
+A	0x63ddd0	src/mod/game_bridge.cpp
+N	1991ec40aa470114	npc-make-aware-of
+S	struct ScriptValue __cdecl DcNpcMakeAwareOf(int,struct ScriptValue *,unsigned __int64)
+P	40 55 53 56 57 41 56 41 57 48 81 EC ?? ?? ?? ?? 48 8D 6C 24 ?? 48 83 E5 E0
+A	0x63d300	src/mod/game_bridge.cpp
+N	fb4f99f31d16ac2b	npc-killed?
+P	40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 44 8B 05 ?? ?? ?? ??
+A	0x626240	src/mod/game_bridge.cpp
+N	39a94b92dd5b0156	c-spawn-npc
+P	40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 48 8B F1 C5 F9 EF C0 33 C0 C5 FC 11 45 ?? C5 F8 11 45 ?? 48 89 45 ?? C7 44 24 ?? 01 00 00 00
+A	0x40f7a0	src/mod/game_bridge.cpp
+N	cc3507e373ad5c86	get-object-health
+P	40 53 56 57 48 81 EC ?? ?? ?? ?? C5 F8 29 74 24 ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F1 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 C5 C8 57 F6 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 0F 84 ?? ?? ?? ?? 48 BA ?? ?? ?? ?? 55 92 7E 0D 48 8B 48 40 E8 ?? ?? ?? ?? 84 C0 74 22 48 8B CF E8 ?? ?? ?? ?? C5 C8 57 F6 C5 CA 2A F0 E9 ?? ?? ?? ?? 0F 1F 40 00 66 0F 1F 84 00 00 00 00 00 48 BA ?? ?? ?? ?? 95 C4 F3 B7 48 8B 4F 40 E8 ?? ?? ?? ?? 84 C0 74 15
+A	0x634350	src/mod/game_bridge.cpp
+N	3323a0bc67922d55	npc-fire-at-object
+P	40 53 55 56 57 41 56 41 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B F9
+A	0x6346a0	src/mod/game_bridge.cpp
+N	7331ff5f5881cb6a	npc-fire-weapon
+P	40 53 55 56 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B E8
+A	0x40f700	src/mod/game_bridge.cpp
+N	79bf6720c68dc400	get-object-faction
+P	40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 C0 74 14 0F B6 88 ?? ?? ?? ??
+A	0x6382c0	src/mod/game_bridge.cpp
+N	755ef9e2a0d3b40d	npc-get-script-mode
+P	40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 75 39
+A	0x635fe0	src/mod/game_bridge.cpp
+N	4cfc7949c4a67fb6	npc-get-current-behavior
+P	40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 33 DB
+A	0x636130	src/mod/game_bridge.cpp
+N	80a41e99038e5d2f	npc-get-demeanor
+P	40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 C0 74 13 8B 88 ?? ?? ?? ??
+A	0x133d550	src/mod/game_bridge.cpp
+V	S	enum ProcessBucket __cdecl ProcessMgr::GetProcessBucket(const class Process &) const	21 48 8B CB E8
+V	S	enum ProcessBucket __cdecl ProcessMgr::GetProcessBucket(const class Process &) const	10 48 8B CB E8
+P	48 8B 81 ?? ?? ?? ?? 48 85 C0 74 0E 48 8B 40 28 48 85 C0 74 05 48 8B 40 08 C3 33 C0 C3 CC CC CC 48 8B 81 ?? ?? ?? ?? 48 85 C0 74 0E 48 8B 40 40
+A	0x1447eb0	src/mod/game_bridge.cpp
+S	ProcessMgr::RequestChangeParentNextFrame
+P	48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 41 56 41 57 48 83 EC 40 4D 8B F8
+A	0x41ff10	src/mod/game_bridge.cpp
+N	96b944603039474c	set-all-character-weapons-visible
+P	40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 4C 8B E1 48 89 4C 24 ?? C5 F9 EF C0 33 C0 C5 FC 11 45 ?? C5 F8 11 45 ?? 48 89 85 ?? ?? ?? ??
+A	0x1696820	src/vm/vm_main.cpp
+V	S	void __cdecl WrinkleMgr::UpdateWrinkles(class FgInstance *,const struct FgAnimData *)	CD E8
+V	S	void __cdecl AnimMgr::KickEarlyDeferredAnimCmd(const struct FgAnimData *,unsigned int,unsigned int)	DA E8
+V	S	struct ClothBody::JobContext __cdecl ClothBody::BeginJobContext(bool,unsigned int)	F8 48 8B C8 E8
+V	S	void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)	E8 ?? ?? ?? ?? 48 8B CF E8
+V	S	void __cdecl PrepareInstanceForRendering(struct FgAnimData *,class FgInstance *,bool,class TransientLinearBlockAllocator &,class TransientLinearBlockAllocator &,const class FrameParams *)	48 E8
+V	S	spinea_mocap	F0 E8
+P	40 53 48 83 EC 20 33 D2 48 8B D9 8D 4A 11 E8 ?? ?? ?? ?? 48 2B 98 ?? ?? ?? ?? 48 B8 ?? ?? ?? ?? AA AA AA 2A 48 F7 EB 48 8B DA 48 C1 FB 07 48 8B C3 48 C1 E8 3F 48 03 D8 48 81 FB ?? ?? ?? ?? 77 44
+A	0x12d15f0	src/vm/vm_main.cpp
+V	S	void __cdecl DeformerBufferAllocator::SubMeshCollectVertexStreamsJob(unsigned __int64)	E8
+V	S	void __cdecl ParticleManagerSurfaceTypeCallback(const struct MeshProbe::FullCallbackObject *,union MeshRayCastJob::CallbackContext *,const struct MeshProbe::Probe &)	41 E8
+V	S	void __cdecl ParticleManagerSurfaceTypeCallback(const struct MeshProbe::FullCallbackObject *,union MeshRayCastJob::CallbackContext *,const struct MeshProbe::Probe &)	E8 ?? ?? ?? ?? E8
+V	S	void __cdecl ParticleManagerSurfaceTypeCallback(const struct MeshProbe::FullCallbackObject *,union MeshRayCastJob::CallbackContext *,const struct MeshProbe::Probe &)	30 E8
+V	S	void __cdecl FxMgr::FrameBegin(void)	CB E8 ?? ?? ?? ?? E8
+V	S	void __cdecl CreateSubLogInAction(struct TextPrintResults &,struct UnpackContext &,const char *,const char *)	E8 ?? ?? ?? ?? E8
+P	48 83 EC 28 E8 ?? ?? ?? ?? 48 85 C0 74 08 48 8B 00
+A	0x124b1f0	src/vm/vm_main.cpp
+V	S	void __cdecl HavokSyncRigidBodiesKick(unsigned int)	C2 E8
+V	S	bool __cdecl RailVehicleManagerImpl::WalkMoveAlongRails(class Process *,void *)	C2 E8
+V	S	void __cdecl HorseAvoidanceBase::DoEarlyNavProbes(void)	C2 E8
+V	S	void __cdecl BgJointWind::SpawnJob(const class FrameParams *,const class BgGeometry *,const class ExternalBitArray *,class ndjob::CounterHandle)	C2 E8
+V	S	void __cdecl Rope2::WaitAndGatherCompute(void)	C2 E8
+V	S	void __cdecl ParticleInternal::ParticleEngine::KickCopyForRenderStaticJob(void)	C2 48 8D 4B 20 E8
+P	48 89 5C 24 ?? 57 48 83 EC 30 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 48 C7 44 24 ?? ?? ?? ?? ??
+A	0x124b130	src/vm/vm_main.cpp
+V	S	void __cdecl HavokSyncRigidBodiesKick(unsigned int)	20 E8
+V	S	bool __cdecl RailVehicleManagerImpl::WalkMoveAlongRails(class Process *,void *)	20 E8
+V	S	void __cdecl HorseAvoidanceBase::DoEarlyNavProbes(void)	20 E8
+V	S	void __cdecl BgJointWind::SpawnJob(const class FrameParams *,const class BgGeometry *,const class ExternalBitArray *,class ndjob::CounterHandle)	20 E8
+V	S	void __cdecl Rope2::WaitAndGatherCompute(void)	20 E8
+V	S	void __cdecl ParticleInternal::ParticleEngine::KickCopyForRenderStaticJob(void)	E8 ?? ?? ?? ?? 48 8D 4B 20 E8
+P	48 83 EC 28 33 C0 90 48 87 01 E8 ?? ?? ?? ?? 90
+A	0x122a4f0	src/vm/vm_main.cpp
+V	N	64db608eefff5c72	30 E8
+V	S	void __cdecl SharedCBufferInfoMgr::Init(void)	00 E8
+V	N	1f011bc323314578	00 00 00 E8
+V	N	2ea509ad8f2bff3f	00 E8
+V	N	994d24f88c54ff6a	CE E8
+V	N	b67da040f96d31ec	00 E8
+U	48 8B C8 48 8D 55 40 E8 ?? ?? ?? ?? 4C 8B C3 48 8D 0D ?? ?? ?? ?? 48 8B	8
+U	?? ?? 41 B8 80 00 00 00 48 8D 55 40 48 8B C8 E8 ?? ?? ?? ?? 4C 8B C3 48 8D 0D ?? ?? ?? ?? 48 8B D0 E8 ?? ?? ?? ?? B9 D9	16
+A	0xdb9840	src/vm/vm_main.cpp
+S	void __cdecl Player::PostJointUpdate_Async(void)
+P	48 8B C4 48 89 58 10 48 89 70 18 48 89 78 20 55 41 54 41 55 41 56 41 57 48 81 EC ?? ?? ?? ?? C5 F8 29 70 C8 C5 F8 29 78 B8 C5 78 29 40 A8 C5 78 29 48 98 C5 78 29 50 88 C5 78 29 98 ?? ?? ?? ?? C5 78 29 A0 ?? ?? ?? ?? C5 78 29 A8 ?? ?? ?? ?? C5 78 29 B0 ?? ?? ?? ?? 48 8D A8 ?? ?? ?? ?? 48 83 E5 C0 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 48 8B F1 48 8B D1
+A	0xbd9100	src/vm/vm_main.cpp
+V	N	7ebf86a748b3e1f1	00 E8
+U	48 8B 89 60 2F 00 00 E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B F0 E8	8
+U	08 C6 87 B8 0A 00 00 00 48 8B 89 60 2F 00 00 E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 85 C0 74 07 C6 80 14 0D 00 00 00	16
+A	0x1698f20	src/vm/vm_main.cpp
+V	S	void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)	E8 ?? ?? ?? ?? C6 44 24 28 00 C6 44 24 20 01 4D 8B CE 4C 8B C3 8B D6 8B CD E8
+V	S	void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)	19 C6 44 24 28 00 C6 44 24 20 01 4D 8B CE 4C 8B C3 8B D6 8B CD E8
+V	S	void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)	41 8B CF E8
+V	S	void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)	00 4D 8B CE 4C 8B C3 8B D6 8B CD E8
+V	S	bool __cdecl AnimateObject(const class SMath::Transform &,const class ArtItemSkeleton *,const class ArtItemAnim *,float,class SMath::Transform *,struct ndanim::JointParams *,const float *,float *,enum AnimateFlags)	5C E8
+V	S	void __cdecl AnimateJoints(const class SMath::Transform &,const class ArtItemSkeleton *,const class ArtItemAnim *,float,const unsigned int *,unsigned int,class SMath::Transform *,struct ndanim::JointParams *,const float *,float *)	CB E8
+P	48 89 5C 24 ?? 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 70 4C 89 4C 24 ??
+A	0x1696c30	src/vm/vm_main.cpp
+V	S	struct ClothBody::JobContext __cdecl ClothBody::BeginJobContext(bool,unsigned int)	CB E8
+V	S	void __cdecl PrepareInstanceForRendering(struct FgAnimData *,class FgInstance *,bool,class TransientLinearBlockAllocator &,class TransientLinearBlockAllocator &,const class FrameParams *)	E8 ?? ?? ?? ?? 48 8B CE E8
+P	48 89 5C 24 ?? 57 48 83 EC 20 48 8B F9 48 83 79 78 00
+A	0x1376d40	src/vm/vm_main.cpp
+S	void __cdecl RopeSkinning::PrepareRopeSkinning(struct RopeSkinningData *)
+P	48 8B C4 48 89 58 10 48 89 70 18 48 89 78 20 55 41 54 41 55 41 56 41 57 48 81 EC ?? ?? ?? ?? C5 F8 29 70 C8 C5 F8 29 78 B8 C5 78 29 40 A8 C5 78 29 48 98 C5 78 29 50 88 C5 78 29 98 ?? ?? ?? ?? C5 78 29 A0 ?? ?? ?? ?? 48 8D A8 ?? ?? ?? ??
+A	0x1473ba0	src/vm/vm_main.cpp
+S	CameraFinalInfo::Set
+V	S	CameraManager::RunCameras	00 00 00 48 8D 8F 30 01 00 00 E8
+V	S	CameraManager::RunCameras	01 00 00 48 8D 8F 50 05 00 00 E8
+P	48 8B C4 48 89 58 18 48 89 68 20 56 57 41 56 48 81 EC ?? ?? ?? ?? C5 F8 10 02
+A	0x1474480	src/vm/vm_main.cpp
+P	48 89 5C 24 ?? 57 48 83 EC 30 48 8B D9 C5 F8 29 74 24 ?? 48 8B D1
+C	S	Bounce Light	5C 24 20 4C 8D 0D ?? ?? ?? ?? 4C 8D 05	28 CE E8
+C	S	Disabled wrinklemaps in the pixel shader	5C 24 20 4C 8D 0D ?? ?? ?? ?? 4C 8D 05	28 CE E8
+C	S	LOD Options	44 24 20 4C 8D 0D ?? ?? ?? ?? 4C 8D 05	28 CE E8
+C	S	Fx Master Enable	01 48 89 5C 24 28 48 8D 05 ?? ?? ?? ?? 48 89 44 24 20 4C 8D 0D ?? ?? ?? ?? 4C 8D 05	28 CE E8
+A	0x1474510	src/vm/vm_main.cpp
+V	S	Trying to set style to %d when only %d to %d is supported. Using style %d instead	5F E9
+P	48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 8B FA 48 8D 35 ?? ?? ?? ??
+A	0x147a190	src/vm/vm_main.cpp
+P	40 53 57 41 54 41 56 48 83 EC 28 48 8B F9
+C	S	Performance 4k30	E8 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 89 44 24 20 4C 8D 0D ?? ?? ?? ?? 4C 8D 05	C8 FF E8
+C	S	Alpha Blend	E8 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 89 44 24 20 4C 8D 0D ?? ?? ?? ?? 4C 8D 05	C8 FF E8
+C	S	Spores	E8 ?? ?? ?? ?? 48 89 5C 24 20 4C 8D 0D ?? ?? ?? ?? 4C 8D 05	C8 FF E8
+C	S	Texture Draw Options	E8 ?? ?? ?? ?? 48 89 5C 24 20 4C 8D 0D ?? ?? ?? ?? 4C 8D 05	C8 FF E8
+C	S	Visibility	5C 24 20 4C 8D 0D ?? ?? ?? ?? 4C 8D 05	C8 FF E8
+A	0x147ed80	src/vm/vm_main.cpp
+S	IDrawControl::HideMesh
+P	48 89 6C 24 ?? 57 48 83 EC 30 48 8B F9 48 89 74 24 ?? 41 8B F0 4C 89 74 24 ?? 45 0F B6 F1 8B EA 3B 51 14 72 7B 48 89 5C 24 ?? E8 ?? ?? ?? ?? 48 8B D8 48 85 C0 74 04 B1 01 FF D3 E8 ?? ?? ?? ?? 48 85 C0 74 02 FF D0 E8 ?? ?? ?? ?? 48 85 C0 74 02 FF D0 E8 ?? ?? ?? ?? 48 85 C0 74 2F 48 C7 44 24 ?? 00 00 00 00 4C 8D 0D ?? ?? ?? ?? 4C 8D 05 ?? ?? ?? ?? C7 44 24 ?? ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? FF D0 E8 ?? ?? ?? ?? CC 48 85 DB 74 04 33 C9 FF D3 48 8B 5C 24 ?? 83 FE FF 74 0B
+A	0x14846d0	src/vm/vm_main.cpp
+S	IDrawControl::ShowMesh
+P	48 89 6C 24 ?? 57 48 83 EC 30 48 8B F9 48 89 74 24 ?? 41 8B F0 4C 89 74 24 ?? 45 0F B6 F1 8B EA 3B 51 14 72 7B 48 89 5C 24 ?? E8 ?? ?? ?? ?? 48 8B D8 48 85 C0 74 04 B1 01 FF D3 E8 ?? ?? ?? ?? 48 85 C0 74 02 FF D0 E8 ?? ?? ?? ?? 48 85 C0 74 02 FF D0 E8 ?? ?? ?? ?? 48 85 C0 74 2F 48 C7 44 24 ?? 00 00 00 00 4C 8D 0D ?? ?? ?? ?? 4C 8D 05 ?? ?? ?? ?? C7 44 24 ?? ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? FF D0 E8 ?? ?? ?? ?? CC 48 85 DB 74 04 33 C9 FF D3 48 8B 5C 24 ?? 83 FE FF 74 0D
+A	0x92ae950	src/vm/vm_main.cpp
+V	S	CameraManager::Get	48 8D 05
+V	S	CameraManager::Init	1D
+U	48 83 EC 30 C5 F8 10 05 ?? ?? ?? ?? C4 E1 F9 7E C7 48 8B D9 C5 F8 11 44	8
+U	C8 48 8B 10 FF 92 D8 00 00 00 48 63 C8 48 8D 05 ?? ?? ?? ?? 48 C1 E1 04 48 03 C8 48 8B 01 48 85 C0 74 24 8B 49 08 85 C9	16
+A	0x1b6fb00	found by text in the mod, never a fixed address
+S	bool __cdecl GameTaskGraphMgr::Update(void)
+A	0xc5c060	helper
+V	S	PlayerProneInterface	4C 8D 0D
+A	0x2b5250	helper
+V	S	void __cdecl GameFramePreRenderUpdate(unsigned __int64)	20 48 89 45 00 45 33 C0 33 D2 48 8D 4D 00 E8 ?? ?? ?? ?? 0F B6 0D ?? ?? ?? ?? E8
+A	0x312910	helper
+V	S	RequestedDialog::DeepCopyFacts	D5 48 8B 4F 28 E8
+V	S	RequestedNextDialog::DeepCopyFacts	D5 48 8B 4F 30 E8
+V	S	struct RequestedVox *__cdecl VoxRequestQueue::AllocRequest<struct RequestedVox>(void)	48 48 8B CB E8
+V	S	void __cdecl FactManager::ClearAllFactsExcept(class FactDictionary *,const struct DC::SymbolArray *)	8B CD E8
+A	0x313dd0	helper
+V	S	const class FactDictionary *__cdecl DialogManager::GetNextSpeakerContext(const struct DC::FactKeySpec &,const class FactDictionary *)	48 8B CE E8
+V	S	void __cdecl DialogManager::RequestDialog(class StringId64,const class DialogManager::BaseSpeakerSelector &,const class FactDictionary *,struct VoxCallbackContext *,unsigned char)	00 49 8B CC E8
+V	S	void __cdecl DialogManager::RequestDialog(class StringId64,const class DialogManager::BaseSpeakerSelector &,const class FactDictionary *,struct VoxCallbackContext *,unsigned char)	49 8B CE E8
+V	S	struct RequestedDialog *__cdecl VoxRequestQueue::AllocRequest<struct RequestedDialog>(void)	49 8B C8 E8
+A	0x4ad5e0	helper
+V	S	void __cdecl NpcManager::PostRenderUpdateAfterHavokStep(void)	D3 48 8B CF E8
+A	0x503a70	helper
+V	A	0x4ad5e0	90 48 8B CB E8
+A	0x934ed0	helper
+V	N	e040d93882cdc83a	24 40 E8
+V	N	b6759c5775cf46b8	24 40 E8
+V	N	e6e872f674f00426	24 40 E8
+A	0x947720	helper
+V	S	NetGameManager::GetRespawnPointId	D4 49 8B CF E8
+A	0x986100	helper
+V	S	NetNpcSpawnSearcher::SetCriteria	4D 88 E8
+A	0xb062c0	helper
+V	S	__cdecl Player::Player(void)	89 4D 6F E8
+A	0xb8afc0	helper
+V	S	void __cdecl FastGrenadeController::Release(void)	8B CB E8
+A	0xb8e620	helper
+V	S	void __cdecl FastGrenadeController::Release(void)	F8 77 E8
+A	0xbe8110	helper
+V	S	void __cdecl Player::HandleAttackEvent(class Event &,struct AttackInfo *)	0E 49 8B D7 49 8B CE E8
+A	0xcb67f0	helper
+M	S	ReactionAnimController-	-	48 8D 05	0
+A	0xcb70f0	helper
+M	S	ReactionAnimController-	-	48 8D 05	14
+A	0xcb7130	helper
+M	S	ReactionAnimController-	-	48 8D 05	21
+A	0xcba3d0	helper
+M	S	ReactionAnimController-	-	48 8D 05	10
+A	0xcbad30	helper
+M	S	ReactionAnimController-	-	48 8D 05	20
+A	0xcbb2f0	helper
+M	S	ReactionAnimController-	-	48 8D 05	19
+A	0xd9b210	helper
+V	S	void __cdecl Player::Active::Update(void)	0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 49 8B CF E8
+A	0xda03f0	helper
+V	A	0x2b5250	48 48 8B C8 E8
+A	0xda42f0	helper
+V	S	void __cdecl Player::PostJointUpdate_Async(void)	CB E8 ?? ?? ?? ?? 48 8B CE E8
+V	S	void __cdecl Player::Active::UpdateFacts(class FactDictionary &)	16 49 8B CE E8
+A	0xebe240	helper
+V	A	0xec0c10	8B C8 E8
+A	0xec0c10	helper
+V	S	void __cdecl Player::CreateControllers(const struct PlayerSpawnInfo *,const class ProcessSpawnInfo &)	77 E8 ?? ?? ?? ?? E8
+A	0x110e220	helper
+V	N	32c781562acf9b13	EB 05 E8
+V	N	9a7021e77612f668	4D 18 E8
+A	0x1176a80	helper
+P	40 55 57 41 54 41 56 41 57 B8 10 13 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8D 6C 24 40 48 89 9D 08 13 00 00 48 89 B5 10 13 00 00 C5 F8 29 B5 C0 12 00 00 C5 F8 29 BD B0 12 00 00 C5 78 29 85 A0 12 00
+A	0x134eb00	helper
+V	N	5151f9f130dd6ae9	48 50 E8
+V	N	5151f9f130dd6ae9	4E 50 E8
+A	0x134ec30	helper
+V	S	void __cdecl SkelTable::GenerateSegmentMapping(struct SkelTable::RetargetEntry *,class Memory::Allocator *,const class ArtItemSkeleton *,const class ArtItemSkeleton *)	4D 50 E8
+V	S	void __cdecl SkelTable::GenerateSegmentMapping(struct SkelTable::RetargetEntry *,class Memory::Allocator *,const class ArtItemSkeleton *,const class ArtItemSkeleton *)	4F 50 E8
+A	0x134edd0	helper
+V	S	void __cdecl ConstructRetargetEntry(const class ArtItemSkeleton *,const class StringId64 *,const class ArtItemSkeleton *,struct SkelTable::RetargetEntry **)	4B 50 E8
+V	S	void __cdecl ConstructRetargetEntry(const class ArtItemSkeleton *,const class StringId64 *,const class ArtItemSkeleton *,struct SkelTable::RetargetEntry **)	4E 50 E8
+A	0x1397ee0	helper
+V	S	void __cdecl GameFramePostRenderUpdate(unsigned __int64)	CE E8 ?? ?? ?? ?? 48 8B C8 E8
+A	0x1440880	helper
+V	S	bool __cdecl AiHitController::TakeHitInternal(const struct HitDescription *,class ProcessMeleeAction *&,class Npc *&)	03 00 00 48 8B C8 E8
+V	S	babyTarget	F9 48 8B C8 E8
+V	S	void __cdecl ProcessBabyJointIk::IkLeg(class NdGameObject *,class NdGameObject *,int,class StringId64,class StringId64)	81 F9 48 8B C8 E8
+V	S	GetCameraAnimationChannel	4E 20 E8
+A	0x14408d0	helper
+V	N	7bcc0116d17e3e88	8B C8 E8
+V	N	801a7554595a5554	97 48 8B C8 E8
+V	S	Blend %f	8B C8 E8
+A	0x1440a30	helper
+V	S	void __cdecl NdProcessRagdoll::PrepareDeferredBasePoseJoints(void)	8B CE E8
+A	0x1440af0	helper
+V	S	ProcessBakedLightingTracker::Active::Update	8B CE E8
+V	S	class Err __cdecl Npc::Init(const class ProcessSpawnInfo &)	56 49 8B CE E8 ?? ?? ?? ?? 48 BA 59 D3 4B 06 0F 63 44 85 48 8B C8 E8
+V	S	bool __cdecl AiHitController::TakeHitInternal(const struct HitDescription *,class ProcessMeleeAction *&,class Npc *&)	76 48 8B 4C 24 78 E8
+V	N	f0b0b5bdab4caeb6	AF 49 8B CE E8
+A	0x1440b50	helper
+V	S	character is in a cinematic	8B CD E8
+V	S	void __cdecl NetCharacter::SetWeapons(struct NetWeaponSnapshot *)	9A 48 8B C8 E8
+A	0x1440c10	helper
+V	S	-targLElbow	95 48 8B C8 E8
+A	0x1440d30	helper
+V	N	2d687796f3475e91	60 48 8B C8 E8
+V	S	bool __cdecl AiPerformanceController::InitializePerformance(void)	D7 48 8B C8 E8
+V	S	float __cdecl Gesture::GetGestureYawDelta(const class Character *,const class AnimStateLayer *)	8B C8 E8
+V	S	void __cdecl PlayerInvestigateHandIkAction::UpdateProcedural(class Player &)	48 48 8B C8 E8
+A	0x1441620	helper
+V	S	class Err __cdecl Npc::Init(const class ProcessSpawnInfo &)	C3 48 BA 59 D3 4B 06 0F 63 44 85 48 8B C8 E8
+V	S	s-pickup-gesture-%d	D0 48 8B CB E8
+A	0x1441890	helper
+V	A	0x1af4a80	B8 01 00 00 48 85 C9 74 0C E8
+A	0x147ee80	helper
+V	S	-targLElbow	2C 48 85 FF 74 1A 48 8B CF E8 ?? ?? ?? ?? 45 33 C9 45 8D 41 FF 48 8B D3 48 8B C8 E8
+V	S	-targLElbow	CD E8 ?? ?? ?? ?? 45 33 C9 45 8D 41 FF 48 8B D3 48 8B C8 E8
+V	S	PlayerBase::SpawnHatWithIdFromMap	74 07 E8
+V	N	ae4c9d81a81efb7c	EB 05 E8
+A	0x147fe80	helper
+V	S	bool __cdecl NpcArmor::OnHealthDamage(class Character *,const struct AttackInfo *,float,float)	4D 08 E8
+V	S	void __cdecl NpcArmor::OnMeshDestroyed(class Character *,const struct AttackInfo *,int,bool,bool)	24 38 E8
+V	N	5aa46849218bf3d7	8B C8 E8
+A	0x1483220	helper
+V	A	0x147ecd0	00 48 8B CE E8
+A	0x14847d0	helper
+V	S	-targLElbow	4F 48 85 FF 74 1A 48 8B CF E8 ?? ?? ?? ?? 45 33 C9 45 8D 41 FF 48 8B D3 48 8B C8 E8
+V	S	-targLElbow	75 4F E8
+V	S	PlayerBase::SpawnHatWithIdFromMap	EB 05 E8
+V	N	ae4c9d81a81efb7c	74 07 E8
+A	0x14e9aa0	helper
+V	S	void __cdecl SkelTable::BuildRetargetEntries(class SkeletonId)	8B CE E8
+A	0x14e9ef0	helper
+V	A	0x14e9aa0	24 70 E8
+A	0x14ecb10	helper
+V	S	void __cdecl ConstructRetargetEntry(const class ArtItemSkeleton *,const class StringId64 *,const class ArtItemSkeleton *,struct SkelTable::RetargetEntry **)	8B CB E8
+A	0x14f1050	helper
+V	A	0x161f020	30 20 E8
+A	0x1536980	helper
+V	N	39a94b92dd5b0156	24 48 E8
+V	N	55ace68e21a385b4	24 40 E8
+V	N	b6ca87d68c94e16b	24 40 E8
+V	S	NetEventCharacterMove::Execute	D7 48 8D 8C 24 20 25 00 00 E8
+A	0x1536ba0	helper
+P	48 8B 41 30 48 85 C0 75 11 48 8B 41 70 48 85 C0 74 05 48 8B 40 30 C3 48 8B C2 C3 CC CC CC CC CC
+A	0x156ff30	helper
+V	S	void __cdecl TreasureScene::RegisterToFgDrawMgr(class StringId64)	70 48 8B CF E8
+A	0x1570610	helper
+V	S	void __cdecl Player::ChangeLookId(class StringId64,bool)	8E C0 01 00 00 E8
+V	S	struct FgAnimData *__cdecl AnimMgr::AllocateAnimData(unsigned int,class Process *)	8B CE E8
+A	0x1570970	helper
+V	S	babyTarget	01 48 8B C8 E8
+V	S	void __cdecl ProcessError3d::ProcessUpdate(void)	01 00 00 E8
+A	0x1570b70	helper
+V	S	void __cdecl JAFAnimRecorder::ShowFrame(int,struct RestoredAnimFromLogStructs &)	00 00 00 49 8B CC E8
+V	S	class Err __cdecl NdAttachableObject::Init(const class ProcessSpawnInfo &)	60 49 8B CC E8
+A	0x15f8600	helper
+V	A	0x1600e60	8B C8 E8
+A	0x15f9da0	helper
+V	A	0x15f8600	8B D8 E8
+A	0x15fdb70	helper
+V	S	void __cdecl PlayerAnimGroundMoveNoRotateUpdate::UpdatePostAnim(class Player &)	C8 E8 ?? ?? ?? ?? 48 8B C8 E8
+V	S	void __cdecl Player::PreUpdateCameraAnimation(void)	B6 F0 E8
+A	0x15fdbc0	helper
+V	S	void __cdecl SimpleNpc::UpdateRootLocator(void)	F0 48 8B C8 E8
+V	S	void __cdecl PlayerWeaponAnimControl::WeaponIKUpdateFade(void)	37 48 8B C8 E8
+V	S	void __cdecl PlayerWeaponAnimControl::WeaponIKUpdateFade(void)	01 49 8B CD E8
+V	S	class SMath::Point __cdecl NavCharacter::AdjustRootToNavSpace(const class SMath::Point &,const class SMath::Point &,float,float,bool)	C8 E8 ?? ?? ?? ?? 48 8B C8 E8
+A	0x15fdcb0	helper
+V	S	void __cdecl PlayerItemController::Holster::Update(void)	F7 49 8B CC E8
+A	0x15ff4b0	helper
+V	S	void __cdecl Npc::OnDeath(void)	00 48 8B CF E8
+V	S	class SMath::Vector __cdecl CameraControlFollow::GetTargetOffsetVector(class SMath::Vector,float,bool)	A0 48 8B C8 E8
+V	N	1ff3a32b22a1ffbd	20 E8 ?? ?? ?? ?? 48 8B CE E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8D 55 20 48 8B C8 E8
+V	S	void __cdecl PlayerAnimGroundMoveUpdateCollideApAdjust::UpdatePostAnim(class Player &)	8B D8 E8
+A	0x1600e60	helper
+V	S	NetCharacter::FrontEndHide	24 30 E8
+A	0x16011d0	helper
+V	S	void __cdecl PlayerAnimGroundMoveUpdateCollideApAdjust::UpdatePostAnim(class Player &)	8B CB E8
+V	S	void __cdecl PlayerAnimGroundMoveUpdateCollideApAdjustWithAntiFall::UpdatePostAnim(class Player &)	D0 48 8B CB E8
+V	S	void __cdecl PlayerAnimMoveSandSlideDeath::UpdatePostAnim(class Player &)	E8 ?? ?? ?? ?? 48 8B D7 48 8B C8 E8 ?? ?? ?? ?? 48 8D 55 60 48 8B C8 E8
+V	S	void __cdecl PlayerAnimMoveUpdateCollideApAdjustGroundOnlyCollision::UpdatePostAnim(class Player &)	E8 ?? ?? ?? ?? 48 8B D6 48 8B C8 E8 ?? ?? ?? ?? 48 8D 55 30 48 8B C8 E8
+A	0x1601240	helper
+V	S	class Err __cdecl Player::Init(const class ProcessSpawnInfo &)	00 00 48 8B D3 48 8B C8 E8
+A	0x1602370	helper
+V	S	Npc::EventHandler	C8 E8 ?? ?? ?? ?? 48 8B D3 48 8B C8 E8
+V	N	1ff3a32b22a1ffbd	0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B CE E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8D 55 20 48 8B C8 E8
+V	N	1ff3a32b22a1ffbd	49 8B CE E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8D 55 20 48 8B C8 E8
+A	0x1610f20	helper
+V	N	2d687796f3475e91	49 8B CE E8
+A	0x1612220	helper
+V	A	0x1601240	C7 48 8B 0C C8 E8
+A	0x161f020	helper
+V	A	0x14e9ef0	C5 48 8B D7 48 8B C8 E8
+A	0x16327f0	helper
+V	S	void __cdecl HandPlantIk::Init(class Character *,class JointSet *)	24 60 E8
+V	S	void __cdecl Player::ChangeLookId(class StringId64,bool)	8B CC E8
+V	S	class Err __cdecl Player::Init(const class ProcessSpawnInfo &)	6C 49 8B D6 48 8B CB E8
+A	0x1695780	helper
+V	S	void __cdecl DoDoubleRetargetingEntry(unsigned __int64)	8B 0B E8
+A	0x1695f30	helper
+V	S	class OrbisAnim::Status __cdecl EvaluateJointHierarchyCmds_Evaluate(struct OrbisAnim::SegmentContext *)	E8 ?? ?? ?? ?? 89 7C 24 20 44 8B CB 45 33 C0 48 8B D6 49 8B CE E8
+V	S	class OrbisAnim::Status __cdecl EvaluateJointHierarchyCmds_Evaluate(struct OrbisAnim::SegmentContext *)	44 24 20 44 8B 4D 3C 4C 8D 85 40 01 00 00 48 8B 55 68 49 8B CE E8
+A	0x18597e0	helper
+V	A	0x14ecb10	24 34 E8
+A	0x1af4a80	helper
+V	S	void __cdecl SchemaRespawner::SpawnNpc(void)	90 48 8D 4D 60 E8
+V	S	void __cdecl Npc::CommunicateAttacked(const class Character *)	99 48 8D 8D A0 01 00 00 E8
+V	S	void __cdecl Npc::CommunicateDeath(const struct AttackInfo *)	90 48 8D 8D 00 09 00 00 E8
+V	S	void __cdecl Npc::HandleAttackEvent(class Event &)	68 48 8D 8D 60 07 00 00 E8
+A	0x1bbdd20	helper
+V	N	cf359dfabcbcc000	8B C8 E8
+V	N	d9fade44129a75c4	10 49 8B CE E8
+V	N	ea4d63aed178b059	D0 48 8B C8 E8
+V	N	1fe47a77883e2772	D0 48 8B C8 E8
+A	0x1bbe000	helper
+V	S	void __cdecl AltMovementCharacterControlItem::Execute(unsigned int,class NavCharacter *,class ActionPack *,const class Locator &)	8B C8 E8
+V	S	SfxProcess::PostInit(): Region sound '%s' not found in sfx metadata!	8B CC E8
+V	S	SpawnerReplicationManager::SplineRecord::DistributeReplicantSpawners	73 01 00 00 E8
+A	0x1bbe290	helper
+V	S	void __cdecl JumpEdgeProbesTemplate<struct DriveableVehicleRating>::Open(class JumpEdgeProbesTemplate<struct DriveableVehicleRating>::IProbeRater *,unsigned int,unsigned short)	01 00 00 48 8B C8 E8
+V	S	NdGameObject::Init	95 00 00 00 E8
+A	0x1bbea30	helper
+V	S	NetPlayerTracker::GetSpawnLocator	33 48 8B C8 E8
+V	S	SHLDNVR	15 ?? ?? ?? ?? 48 8B CF E8
+A	0x1bbf940	helper
+V	S	%s: cannot wait for an async spawn request	01 48 8B CE E8
+V	S	SHLDNVR	D2 48 8B CF E8
+A	0x1bc5330	helper
+V	N	7104437b9abaae95	CE C5 F8 77 E8
+V	N	09927ac4fc0ff1a3	C0 48 8D 55 B0 48 8B CB E8
+V	N	677452a732f7c322	8B CE E8
+V	N	9154e267e2c7ebc3	8B CE E8
+A	0x1bc8bc0	helper
+V	N	bfb6e852c9baa004	8B C8 E8
+A	0x1bd3db0	helper
+V	S	DDict::Set	D0 49 8B CD E8
+A	0x1cdcf60	helper
+V	A	0xb062c0	8B D9 E8
+A	0x1ce32a0	helper
+P	48 8B C4 53 56 57 48 81 EC 70 05 00 00 C5 F8 29 70 D8 C5 78 29 48 A8 C5 78 29 50 98 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 10 05 00 00 80 B9 BC 09 00 00 00 49 8B F8 0F B6 F2 48 8B D9 0F 85
+A	0x1d4a950	helper
+V	S	bool __cdecl Npc::UpdateFactsNoLock(void)	55 00 49 8B CE E8
+A	0x2180700	helper
+V	S	void __cdecl InitJointToKeyFrameMap(class HashTable<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *,0,struct HashTableTraits<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *> > &,const class ArtItemSkeleton *,const class ArtItemAnim *,int)	8B CB E8
+V	S	bool __cdecl FeatherBlendTable::CreateChannelFactorsForSkel(const struct DC::FeatherBlend *,const class ArtItemSkeleton *,const struct OrbisAnim::ChannelFactor *const **,const unsigned int **)	38 49 8B 4E 50 E8
+V	S	bool __cdecl FeatherBlendTable::CreateChannelFactorsForSkel(const struct DC::FeatherBlend *,const class ArtItemSkeleton *,const struct OrbisAnim::ChannelFactor *const **,const unsigned int **)	8B CF E8
+V	S	void __cdecl ConstructAnimHierarchyForAnimation(const class ArtItemAnim *,const class ArtItemSkeleton *,class ArtItemSkeleton **)	40 48 8B CB E8
+A	0x21825d0	helper
+V	S	class OrbisAnim::Status __cdecl EvaluateJointHierarchyCmds_Evaluate(struct OrbisAnim::SegmentContext *)	E4 00 00 00 E8
+O	PlayerMeleeController+280
+F	S	PlayerMeleeController::TryAttack	48 8B 91 ?? ?? ?? ??	3	4
+F	S	void __cdecl PlayerMeleeController::DealFallDamage(void)	48 8B 81 ?? ?? ?? ??	3	4
+F	S	void __cdecl PlayerMeleeController::UpdateDogCamera(void)	49 8B 8F ?? ?? ?? ??	3	4
+F	S	const class Character *__cdecl PlayerMeleeController::GetCharacterToLookAtDuringStrafe(void)	48 8B 8E ?? ?? ?? ??	3	4
+F	S	void __cdecl PlayerMeleeController::BuildTargetPath(const class ProcessMeleeAction *,bool)	48 8B 8E ?? ?? ?? ??	3	4
+F	S	void __cdecl PlayerMeleeController::UpdateCameraLookAt(void)	6A 04 00 00 48 8B 8E ?? ?? ?? ??	7	4
+F	S	void __cdecl PlayerMeleeController::UpdatePathToTarget(bool)	48 8B 89 ?? ?? ?? ??	3	4
+F	S	struct PlayerStealthTargetResults __cdecl PlayerMeleeController::ComputeStealthTargetResults(class Npc *,class TTimeDelta<__int64,1288490188800>,bool) const	?? 48 8B D8 48 8B 8E ?? ?? ?? ??	7	4
+O	PlayerMeleeController+336
+G	S	PlayerMeleeController::TryAttack	4C 8B 81 ?? ?? ?? ??	3	4
+G	A	0xebe240	48 01 00 00 48 89 B7 ?? ?? ?? ??	7	4
+O	CommandBinding+48
+G	S	Joypad::GetDisabledButtonsForCommand	49 8B 56 ??	3	1
+O	LaunchCtl+8
+G	A	0xd1e150	4C 8B 6A ??	3	1
+O	PackageInfo+34
+F	S	anim-cargo-plane	80 48 ?? 02	2	1
+F	S	LoadRegistry::AddWantLoadInternal	F6 43 ?? 02	2	1
+F	S	rain-mp-stage	B0 00 00 00 BA 01 00 00 00 4C 8D 05 ?? ?? ?? ?? 48 8D 4C 24 20 E8 ?? ?? ?? ?? 41 B0 01 48 8B D0 80 48 ?? 11 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? BA 01 00 00 00 4C 8D 05	34	1
+F	S	particle-shrub	48 83 EC 58 BA 01 00 00 00 4C 8D 05 ?? ?? ?? ?? 48 8D 4C 24 20 E8 ?? ?? ?? ?? 41 B0 01 48 8B D0 80 60 ?? FE 80 48 22 06 48 C7 40 18 00 00 00 00 48 8B 0D ?? ?? ?? ?? E8	34	1
+F	S	LevelUtil::PauseLoadActorProcess::Init	0F B6 48 ??	3	1
+F	S	void __cdecl ParticleRtManager::GameFrameUpdateBeforeParticles(void)	80 48 ?? 02	2	1
+F	S	multi-weapon	0F B6 48 ??	3	1
+F	S	DriveableVehicle::SpawnFromJeepLevel	80 48 ?? 02	2	1
+O	Process+72
+F	N	9d157c927c1d5c8f	48 39 50 ??	3	1
+F	N	07fc5366228aa727	48 39 48 ??	3	1
+F	N	65f23bba4f449e25	48 39 48 ??	3	1
+F	N	ec7ed664bc8fff90	48 39 48 ??	3	1
+F	N	2743b73cde597f35	49 39 40 ??	3	1
+F	N	c7c0f3b24a504f24	48 39 48 ??	3	1
+F	N	90b970f6ce555e54	48 39 48 ??	3	1
+F	N	1b53b74620050540	48 39 45 ??	3	1
+O	Process+128
+F	S	void __cdecl Npc::ReleasePostPathCacheUnsafe(void)	8D 4A 10 E8 ?? ?? ?? ?? 48 8B 93 ?? ?? ?? ?? 48 8D 0D ??	11	4
+F	S	columnItemRefPrimKbm	48 8B 88 ?? ?? ?? ??	3	4
+F	S	ellipseProgress	48 8B 88 ?? ?? ?? ??	3	4
+F	S	Too many characters added, max %d	48 8B 87 ?? ?? ?? ??	3	4
+F	S	void __cdecl PoiCache::Init(class NdGameObject *)	48 8B 82 ?? ?? ?? ??	3	4
+F	N	22f8ae59a3b49686	48 8B 88 ?? ?? ?? ??	3	4
+F	N	854c10f4a46216c5	48 8B 80 ?? ?? ?? ??	3	4
+F	S	void __cdecl ArrowManager::AddRagdollReplaceListener(class Process *,class TypedProcessHandle<class Npc const >)	48 8B 87 ?? ?? ?? ??	3	4
+O	Process+148
+F	S	Melee Jump	39 86 ?? ?? ?? ??	2	4
+F	S	SimpleNpcManager::RequestNearPlayerEvent(): Out of requestor slots -- please increase NearPlayerEventRequests::kCapacity	39 81 ?? ?? ?? ??	2	4
+F	S	void __cdecl PlayerDriveController::RequestVehicleCamera(void)	8B 88 ?? ?? ?? ??	2	4
+F	S	OnSkinningMeshRayReady	39 83 ?? ?? ?? ??	2	4
+F	S	void __cdecl PlayerItemController::GrabWeaponPhysically(const struct DC::ItemActionInfo &,const float,const enum ArmIndex,const bool,const bool,const bool)	39 88 ?? ?? ?? ??	2	4
+F	S	void __cdecl Npc::ReleasePostPathCacheUnsafe(void)	30 4C 8D 0D ?? ?? ?? ?? 8B 93 ?? ?? ?? ?? 4C 8D 44 24	10	4
+F	S	columnItemRefPrimKbm	8B 80 ?? ?? ?? ??	2	4
+F	S	ellipseProgress	48 89 4D F0 8B 88 ?? ?? ?? ??	6	4
+O	Process+168
+F	S	void __cdecl ArrowManager::AddParentedArrow(class ProjectileArrow *,class StringId64)	48 8B 90 ?? ?? ?? ??	3	4
+F	S	void __cdecl Level::AttachProcess(class Process *) const	48 8B 82 ?? ?? ?? ??	3	4
+F	S	void __cdecl Level::DetachProcess(class Process *) const	4D 89 AF ?? ?? ?? ??	3	4
+F	S	failed to spawn ammo-pickup using %s for weapon:%s	10 01 00 00 48 8B 87 ?? ?? ?? ??	7	4
+F	S	bool __cdecl BodyManager::TryToStoreBody(class Npc *)	07 32 DB E9 ?? ?? ?? ?? 48 8B 87 ?? ?? ?? ?? 45 33 ED 48	11	4
+F	S	bool __cdecl BodyManager::TryToStoreBody(class ProcessRagdoll *)	07 32 DB E9 ?? ?? ?? ?? 48 8B 87 ?? ?? ?? ?? 45 33 F6 48	11	4
+F	S	-targLElbow	AC 06 00 00 49 8B 87 ?? ?? ?? ??	7	4
+F	S	void __cdecl Npc::DropRandomItems(void)	4D 8B AF ?? ?? ?? ??	3	4
+O	Process+272
+F	N	669db1170067ff33	48 89 8E ?? ?? ?? ??	3	4
+F	S	DDict::Set	48 8D 99 ?? ?? ?? ??	3	4
+F	A	0x1bd3db0	48 8D B9 ?? ?? ?? ??	3	4
+F	A	0x986100	77 E8 ?? ?? ?? ?? 33 C0 48 8D 8B ?? ?? ?? ?? 89 83 00 01	11	4
+F	A	0x1bc5330	48 8D 8B ?? ?? ?? ??	3	4
+F	A	0x1bc8bc0	49 8B B6 ?? ?? ?? ??	3	4
+O	Process+288
+F	N	8998f3f0622ae9a9	C4 C1 7A 11 B9 ?? ?? ?? ??	5	4
+F	S	DDict::Set	49 39 85 ?? ?? ?? ??	3	4
+F	A	0x1bc5330	39 93 ?? ?? ?? ??	2	4
+O	Process+304
+F	S	void __cdecl Npc::PostProcessUpdate(void)	C5 F8 10 83 ?? ?? ?? ??	4	4
+F	N	bab8e86613fcacde	41 80 A0 ?? ?? ?? ?? FD	3	4
+F	S	void __cdecl NavStateMachine::Reset(bool)	C4 C1 78 10 80 ?? ?? ?? ??	5	4
+F	S	void __cdecl NavStateMachine::InternalReset(const enum NavStateMachineBase::ResetType)	C5 F8 10 81 ?? ?? ?? ??	4	4
+F	S	void __cdecl ScriptedPathMove::KickPathFind(class Player &)	C5 FC 10 86 ?? ?? ?? ??	4	4
+F	S	bool __cdecl DogSearchSkill::ShouldClearDoor(const class Npc *,class Locator &) const	C5 F8 10 86 ?? ?? ?? ??	4	4
+F	S	void __cdecl PlayerBase::UpdatePostPathfinder(void)	C4 C1 7C 10 86 ?? ?? ?? ??	5	4
+F	S	bool __cdecl BuddyCombatSkill::HasClearPathToPlayer(class Npc *) const	C5 F8 10 B6 ?? ?? ?? ??	4	4
+O	Process+320
+F	N	c2c7bc537506ec19	A8 01 74 0F C4 C1 78 10 80 ?? ?? ?? ??	9	4
+F	S	bool __cdecl NavStateMachine::TryProcessResume(void)	C5 78 10 89 ?? ?? ?? ??	4	4
+F	S	const bool __cdecl NpcMeleeManager::FindLeapAttackAp(const class Npc *,const class ActionPackHandle,struct LeapAttackInfo *) const	C4 C1 78 10 AD ?? ?? ?? ??	5	4
+F	S	void __cdecl InvestigateSkill::OnEnter(class Npc *,const unsigned __int64)	C4 C1 78 10 9C 24 ?? ?? ?? ??	6	4
+F	S	void __cdecl NavStateMachine::BeginPathFind(void)	C5 F8 10 89 ?? ?? ?? ??	4	4
+F	S	bool __cdecl SneakSkill::SelectStealthKillNavLoc(const class Npc *,class NavLocation &,int &)	C5 F8 10 A6 ?? ?? ?? ??	4	4
+F	S	void __cdecl CharacterMotionMatchLocomotion::RequestAnims(void)	C4 C1 78 10 8E ?? ?? ?? ??	5	4
+F	S	void __cdecl Player::PostJointUpdate_Async(void)	C5 F8 10 86 ?? ?? ?? ??	4	4
+O	Process+432
+F	S	void __cdecl CinematicProcess::Relocate(__int64,unsigned __int64,unsigned __int64)	F0 01 00 00 48 8B 83 ?? ?? ?? ??	7	4
+F	S	class Err __cdecl Player::InitializeDrawControl(const class ProcessSpawnInfo &,const class ResolvedLook &)	FF 45 33 C0 48 8B 8B ?? ?? ?? ??	7	4
+F	S	void __cdecl CinematicProcess::OnPlayAnimation(class NdGameObject &,class StringId64,class AnimChain *,class StringId64,const class BoundFrame *)	0F 1F 40 00 49 8B 86 ?? ?? ?? ??	7	4
+F	S	void __cdecl CinematicProcess::PreSpawn(const class StringId64 [],int)	4C 39 B6 ?? ?? ?? ??	3	4
+F	S	void __cdecl NdGameObject::PostJointUpdate_Async(void)	48 83 BF ?? ?? ?? ?? 00	3	4
+F	S	void __cdecl CinematicProcess::AutoSpawnUnboundActors(void)	4C 39 A7 ?? ?? ?? ??	3	4
+F	S	glass-break-by-player	00 10 74 0C 49 8B 8F ?? ?? ?? ??	7	4
+F	S	void __cdecl Player::ChangeLookId(class StringId64,bool)	00 00 40 00 49 8B 8E ?? ?? ?? ??	7	4
+O	Process+440
+F	S	void __cdecl CinematicManager::OnPlayCinematic(class CinematicProcess *)	D8 00 00 00 48 39 83 ?? ?? ?? ??	7	4
+F	S	class Err __cdecl NdGameObject::InitNavBlocker(const class ProcessSpawnInfo &)	48 8B 86 ?? ?? ?? ??	3	4
+F	S	void __cdecl CinematicManager::OnCinematicPlaying(class CinematicProcess *,bool)	D0 00 00 00 48 39 83 ?? ?? ?? ??	7	4
+F	S	void __cdecl NdGameObject::PostJointUpdate_Async(void)	10 00 00 E8 ?? ?? ?? ?? 48 8B 8F ?? ?? ?? ?? C5 C0 57 FF	11	4
+F	S	void __cdecl Player::ChangeLookId(class StringId64,bool)	C0 01 00 00 49 8B 86 ?? ?? ?? ??	7	4
+F	A	0x1afcad0	48 8B 81 ?? ?? ?? ??	3	4
+O	Process+448
+F	S	void __cdecl CinematicProcess::ResetTweakedLights(void)	48 8D 91 ?? ?? ?? ??	3	4
+F	S	void __cdecl CinematicProcess::UpdateLights(void)	48 8D B9 ?? ?? ?? ??	3	4
+F	S	void __cdecl CinematicProcess::OnPostAnimUpdate(class NdGameObject &,class AnimChain *)	48 8D 99 ?? ?? ?? ??	3	4
+F	S	void __cdecl CinematicProcess::Relocate(__int64,unsigned __int64,unsigned __int64)	4C 8D B1 ?? ?? ?? ??	3	4
+F	S	void __cdecl CinematicProcess::CallUpdateScripts(void)	4C 8D A1 ?? ?? ?? ??	3	4
+F	S	void __cdecl CinematicProcess::Play(class TypedProcessHandle<class Process>,int,class StringId64,bool,class StringId64,float,float)	48 8D A9 ?? ?? ?? ??	3	4
+F	S	void __cdecl CinematicProcess::OnStopAnimation(class NdGameObject *)	48 8D 81 ?? ?? ?? ??	3	4
+F	S	void __cdecl CinematicProcess::FreeResources(enum CinematicProcess::FreeResourcesReason)	4C 8D A1 ?? ?? ?? ??	3	4
+O	Character+2128
+F	S	[Radio: %s]%s%s%s	48 8B 9F ?? ?? ?? ??	3	4
+F	A	0x503a70	88 05 00 00 48 8B 81 ?? ?? ?? ??	7	4
+F	A	0x1cdcf60	90 07 00 00 48 89 9F ?? ?? ?? ??	7	4
+O	Character+2492
+G	S	Character::Init	8B CC FF 90 80 00 00 00 88 87 ?? ?? ?? ?? 48 89 B7 C0	10	4
+G	A	0x1ce32a0	80 B9 ?? ?? ?? ?? 00	2	4
+O	Player+152
+G	A	0x133dd70	48 8B 81 ?? ?? ?? ??	3	4
+G	A	0x133d6b0	48 8B 81 ?? ?? ?? ??	3	4
+O	Player+11264
+F	S	class Err __cdecl Player::InitializeDrawControl(const class ProcessSpawnInfo &,const class ResolvedLook &)	48 8B 89 ?? ?? ?? ??	3	4
+F	S	player_spawn	48 8B 86 ?? ?? ?? ??	3	4
+F	S	NetCharacter::CheckAttackDamage	4D 8B BC 24 ?? ?? ?? ??	4	4
+F	S	void __cdecl Player::ChangeLookId(class StringId64,bool)	CD FF 50 28 49 8B 8E ?? ?? ?? ??	7	4
+F	S	class Err __cdecl Player::Init(const class ProcessSpawnInfo &)	20 51 00 00 49 83 BE ?? ?? ?? ?? 00	7	4
+O	Player+12128
+F	N	e2166c04cc549f95	48 8B 88 ?? ?? ?? ??	3	4
+F	N	68fd573298e35731	48 8B 88 ?? ?? ?? ??	3	4
+F	N	fd8ea3d6d8e4e262	48 8B 80 ?? ?? ?? ??	3	4
+F	N	4c872458288af08e	48 8B 88 ?? ?? ?? ??	3	4
+F	N	39af5aa3f0c04e39	48 8B 88 ?? ?? ?? ??	3	4
+F	N	ef6883fc990017ef	48 8B 88 ?? ?? ?? ??	3	4
+F	N	c28bac47ad42959a	48 83 B8 ?? ?? ?? ?? 00	3	4
+F	N	21b493fd16ff15b4	48 8B 88 ?? ?? ?? ??	3	4
+O	Player+12152
+F	N	78c451d158422d5b	48 8B 88 ?? ?? ?? ??	3	4
+F	N	c28bac47ad42959a	48 8B 88 ?? ?? ?? ??	3	4
+F	S	void __cdecl PlayerRideHorseController::CreateMountAction(class StringId64,const class BoundFrame &,float,float,float)	14 49 8B 86 18 01 00 00 48 8B 88 ?? ?? ?? ?? 48 8B 01 FF	11	4
+F	S	void __cdecl CameraControlZoom::UpdateDof(const class SMath::Point &,bool)	C5 F8 28 F0 48 8B 8E ?? ?? ?? ??	7	4
+F	S	CameraControlZoom::CameraStart	8B 64 24 60 49 8B 8C 24 ?? ?? ?? ??	8	4
+F	S	void __cdecl PlayerStealthController::SubsystemPreProcessUpdateMacro(void)	85 C0 74 11 49 8B 8E ?? ?? ?? ??	7	4
+F	S	__cdecl Player::Player(void)	70 2F 00 00 4C 89 A7 ?? ?? ?? ??	7	4
+F	S	void __cdecl Player::CreateControllers(const struct PlayerSpawnInfo *,const class ProcessSpawnInfo &)	?? ?? ?? ?? 49 89 86 70 2F 00 00 48 8B 08 4C 8B 41 08 49 8B D6 48 8B C8 41 FF D0 E8 ?? ?? ?? ?? 49 89 86 ?? ?? ?? ?? 48 8B 08 4C 8B 41 08 49 8B D6 48 8B C8 41 FF D0 E8 ?? ?? ??	35	4
+O	Player+12224
+F	N	a11991303e46500d	39 08 75 38 48 8B 8F ?? ?? ?? ??	7	4
+F	S	void __cdecl UpdateJumpLandingsMenuCallback(class DMENU::Component *)	48 8B 88 ?? ?? ?? ??	3	4
+F	N	0a46e970cfaecb45	48 8B 8B ?? ?? ?? ??	3	4
+F	S	void __cdecl HorseJumpController::KickJumpDetector(void)	48 8B 8E ?? ?? ?? ??	3	4
+F	S	void __cdecl UpdateJumpMenuCallback(class DMENU::Component *)	48 8B 88 ?? ?? ?? ??	3	4
+F	S	void __cdecl HorseJumpController::KickCliffDetector(void)	48 8B 8E ?? ?? ?? ??	3	4
+F	N	38cb3f33671a937d	48 8B 8F ?? ?? ?? ??	3	4
+F	S	void __cdecl HorseJumpController::Kick(void)	49 8B 8F ?? ?? ?? ??	3	4
+O	Player+12264
+F	S	__cdecl Player::Player(void)	E0 2F 00 00 4C 89 A7 ?? ?? ?? ??	7	4
+F	S	void __cdecl Player::CreateControllers(const struct PlayerSpawnInfo *,const class ProcessSpawnInfo &)	55 00 00 E8 ?? ?? ?? ?? 49 89 86 ?? ?? ?? ?? 48 8B 08 4C	11	4
+F	S	- FireAtTarget could not find target attach point %s on %s, falling back to target the object	0E 01 00 00 48 8B 8B ?? ?? ?? ??	7	4
+F	A	0xbe8110	6A 01 00 00 48 8B 8B ?? ?? ?? ??	7	4
+F	A	0xda03f0	8F 10 30 00 00 48 8B D3 48 8B 01 FF 50 20 48 8B 8F ?? ?? ?? ?? 48 8B D3 48 8B 01 FF 50	17	4
+O	Player+12552
+F	N	864037997e70b6f2	48 8B 88 ?? ?? ?? ??	3	4
+F	N	0446dc5fc2cdbaa6	48 8B 88 ?? ?? ?? ??	3	4
+F	N	0151cd77e16ece1a	48 8B 88 ?? ?? ?? ??	3	4
+F	N	a5c15c974bf9b201	48 8B 88 ?? ?? ?? ??	3	4
+F	N	6b8a7665ca7017b9	48 8B 88 ?? ?? ?? ??	3	4
+F	N	d62bff12eb66eaf4	48 8B 88 ?? ?? ?? ??	3	4
+F	N	a2d56f561fa1ad4d	48 8B 88 ?? ?? ?? ??	3	4
+F	N	2ca07fd39244554e	48 8B 88 ?? ?? ?? ??	3	4
+O	Player+19632
+F	N	2b13ac0314cbeb07	48 8D 88 ?? ?? ?? ??	3	4
+F	N	b893a2ff84d8a073	48 8D 88 ?? ?? ?? ??	3	4
+F	N	77752d13ffddce75	48 8D 88 ?? ?? ?? ??	3	4
+F	N	416e3613b3ee516b	48 8D 88 ?? ?? ?? ??	3	4
+F	N	fb54760998dbbbc1	48 8D 88 ?? ?? ?? ??	3	4
+F	N	d4dc096f1efde7b1	48 8D 8D ?? ?? ?? ??	3	4
+F	S	Attempted to pause time with no timeout length or joypad command, this would freeze the game!	48 8D 88 ?? ?? ?? ??	3	4
+F	N	fe577ee2c72e75a1	8D 54 24 30 48 8D 8B ?? ?? ?? ??	7	4
+O	Player+20672
+F	S	void __cdecl PlayerAnimMoveUpdate::UpdatePostAnim(class Player &)	48 8B 82 ?? ?? ?? ??	3	4
+F	N	43b11d5ab6d9d4bb	48 8B 89 ?? ?? ?? ??	3	4
+F	S	void __cdecl PlayerAnimDeathUpdate::UpdatePostAnim(class Player &)	48 8B 82 ?? ?? ?? ??	3	4
+F	S	void __cdecl PlayerSlideMoveUpdate::UpdatePlayerCollision(class Player &,const struct PlayerSlideMoveUpdate::CommonComputationalInfo &,const class SMath::Vector)	48 8B 8A ?? ?? ?? ??	3	4
+F	S	void __cdecl PlayerGroundLandingMoveUpdate::UpdatePostAnim(class Player &)	48 8B 82 ?? ?? ?? ??	3	4
+F	N	551a0ee16bd1cb6d	48 8B 90 ?? ?? ?? ??	3	4
+F	S	void __cdecl PlayerAnimLedgeDropMoveUpdate::UpdatePostAnim(class Player &)	48 8B 8A ?? ?? ?? ??	3	4
+F	S	void __cdecl PlayerAnimGroundMoveNoRotateUpdate::UpdatePostAnim(class Player &)	4C 8B 82 ?? ?? ?? ??	3	4
+O	Player+21040
+G	S	class Err __cdecl Player::Init(const class ProcessSpawnInfo &)	11 9E 50 48 00 00 33 FF 49 89 BE ?? ?? ?? ?? 66 41 89 BE	11	4
+O	Player+21752
+F	S	void __cdecl PlayerWeaponAnimControl::WeaponIKUpdateFade(void)	28 02 00 00 48 8B 8E ?? ?? ?? ??	7	4
+F	S	void __cdecl PlayerVegetationReact::Update(class Player &)	8B 7C 24 60 49 8B 97 ?? ?? ?? ??	7	4
+F	S	class Err __cdecl Player::Init(const class ProcessSpawnInfo &)	?? 48 8B F0 49 89 86 ?? ?? ?? ??	7	4
+F	A	0xcb70f0	48 8B 92 ?? ?? ?? ??	3	4
+F	A	0xcba3d0	48 8B 92 ?? ?? ?? ??	3	4
+O	Player+21796
+F	N	8a48214497b482ab	8B 83 ?? ?? ?? ??	2	4
+F	S	TrampleKillNpc	8B 89 ?? ?? ?? ??	2	4
+F	S	KnockdownDamageNpc	8B 89 ?? ?? ?? ??	2	4
+F	S	HandleShieldEvent	A7 02 00 00 8B 8B ?? ?? ?? ??	6	4
+F	S	UpdateHeartbeatSound	00 00 00 E8 ?? ?? ?? ?? 8B 8F ?? ?? ?? ?? 4C 8D 35 ??	10	4
+F	S	void __cdecl PlayerMeleeController::UpdateCameraLookAt(void)	48 63 98 ?? ?? ?? ??	3	4
+F	S	void __cdecl GameFramePostRenderUpdate(unsigned __int64)	91 00 00 00 41 8B 97 ?? ?? ?? ??	7	4
+F	S	class Err __cdecl Player::Init(const class ProcessSpawnInfo &)	A0 09 00 00 41 89 86 ?? ?? ?? ??	7	4
+O	Player+21800
+F	S	void __cdecl Player::OnLocationUpdated(void)	8B 83 ?? ?? ?? ??	2	4
+F	S	bool __cdecl GetPlayerLocation(class BoundFrame *)	8B 80 ?? ?? ?? ??	2	4
+F	N	f5e81e49cbb18ec0	8B 88 ?? ?? ?? ??	2	4
+F	N	81008128257d6fac	8B 88 ?? ?? ?? ??	2	4
+F	N	b0a4c085a3b8d40b	8B 88 ?? ?? ?? ??	2	4
+F	S	void __cdecl PlayerRideHorseController::KnockOffHorse(void)	8B 88 ?? ?? ?? ??	2	4
+F	S	void __cdecl PlayerRideHorseController::RequestCameraCut(void)	8B 90 ?? ?? ?? ??	2	4
+F	S	void __cdecl TestShotgunTargetting(class Player &)	44 8B BE ?? ?? ?? ??	3	4
+O	Npc+7096
+F	S	void __cdecl Npc::PostProcessUpdate(void)	48 8B BB ?? ?? ?? ??	3	4
+F	S	void __cdecl SplineNetworkSkill::OnExit(class Npc *)	48 8B 9F ?? ?? ?? ??	3	4
+F	S	void __cdecl Npc::UpdateBlockedAps(void)	48 8B 99 ?? ?? ?? ??	3	4
+F	S	void __cdecl Npc::KickNavigationAnalysis(bool)	48 8B B1 ?? ?? ?? ??	3	4
+F	S	void __cdecl SearchSkill::OnEnter(class Npc *,const unsigned __int64)	48 8B CF E8 ?? ?? ?? ?? 48 8B B7 ?? ?? ?? ?? E8 ?? ?? ??	11	4
+F	S	void __cdecl Npc::InitPathFindRequest(void)	48 8B B7 ?? ?? ?? ??	3	4
+F	S	bool __cdecl MovePerformance::CheckContactPerformanceContact(const class NavCharacter *,struct MovePerformance::Performance *,bool) const	48 8B 8B ?? ?? ?? ??	3	4
+F	S	void __cdecl Npc::UpdatePathSearch(void)	48 8B BE ?? ?? ?? ??	3	4
+O	Npc+7776
+F	S	Tank::Init	A0 23 00 00 49 8B 86 ?? ?? ?? ??	7	4
+F	A	0x1d4a950	44 3B 81 ?? ?? ?? ??	3	4
+F	A	0x1d51060	3B 99 ?? ?? ?? ??	2	4
+O	Npc+7784
+F	S	Set %s Demeanor [%s]	01 99 41 F7 F8 48 63 FA 48 83 BC FD ?? ?? ?? ?? 00 75 6C 8D 47	12	4
+F	A	0x1d4a950	48 8B 8C D1 ?? ?? ?? ??	4	4
+F	A	0x1d51060	48 83 BC D9 ?? ?? ?? ?? 00	4	4
+O	CinematicProcess+1384
+F	S	Cinematic '%s' is trying to set up an EMBEDDED transition movie, but it has no master AnimChain.	66 C7 81 ?? ?? ?? ?? 00 00	3	4
+F	S	void __cdecl CinematicManager::OnPlayCinematic(class CinematicProcess *)	80 BB ?? ?? ?? ?? 00	2	4
+F	S	void __cdecl CinematicProcess::CallUpdateScripts(void)	00 00 75 0E 80 BB ?? ?? ?? ?? 00	6	4
+F	S	void __cdecl CinematicManager::OnCinematicPlaying(class CinematicProcess *,bool)	0F B6 8B ?? ?? ?? ??	3	4
+F	S	void __cdecl CinematicProcess::OnStopAnimation(class NdGameObject *)	38 9F ?? ?? ?? ??	2	4
+F	S	void __cdecl CinematicProcess::FreeResources(enum CinematicProcess::FreeResourcesReason)	00 00 75 0E 40 38 B3 ?? ?? ?? ??	7	4
+F	S	void __cdecl CinematicProcess::PlayEndTransitionMovie(void)	85 F6 74 04 33 C9 FF D6 80 BF ?? ?? ?? ?? 00 75 7F 48 8B	10	4
+O	CinematicProcess+1432
+G	S	void __cdecl CinematicProcess::CallUpdateScripts(void)	?? 48 8B F8 80 BB ?? ?? ?? ?? 00	6	4
+G	S	void __cdecl CinematicManager::OnCinematicPlaying(class CinematicProcess *,bool)	38 83 ?? ?? ?? ??	2	4
+O	Level+72
+F	S	m_color	?? ?? ?? ?? C5 FA 10 4B 44 48 8B CF E8 ?? ?? ?? ?? 48 8B 0F 48 8D 15 ?? ?? ?? ?? E8 ?? ?? ?? ?? C5 FA 10 4B ?? 48 8B CF E8 ?? ?? ?? ?? 48 8B 0F 48 8D 15 ?? ?? ?? ?? E8 ??	36	1
+F	S	bool __cdecl RegisterLeapDbActionPack(class Level *,class FeatureDb *,int,unsigned int)	4C 8B 45 ??	3	1
+F	S	levelInfo	48 8B 5A ??	3	1
+F	S	bool __cdecl RegisterPerchDbActionPack(class Level *,class FeatureDb *,int,unsigned int)	4D 8B 47 ??	3	1
+F	S	m_pointArray	C7 00 00 00 48 8B 0F 48 8D 15 ?? ?? ?? ?? 49 8B 76 ?? 48 8B E8 E8 ?? ?? ?? ??	17	1
+F	S	bool __cdecl Level::RegisterActionPacks(float)	4C 8B 41 ??	3	1
+F	S	void __cdecl BlockmeshMgr::OnLevelLoaded(class Level *)	54 24 30 E8 ?? ?? ?? ?? 48 8B 56 ?? 48 8B 0D ??	11	1
+F	S	bool __cdecl RegisterCoverDbActionPack(class Level *,class FeatureDb *,int,unsigned int)	4C 8B 47 ??	3	1
+O	Level+80
+F	S	void __cdecl LevelMgr::OnLoadLevel(class Level *)	48 8B 5D ??	3	1
+F	S	void __cdecl LevelMgr::UnloadLevel(class Level *,const class WantLoadInfo *)	48 8B 5F ??	3	1
+F	S	m_color	?? ?? ?? E8 ?? ?? ?? ?? C5 FA 10 4B ?? 48 8B CF 48	12	1
+F	S	failed to spawn ammo-pickup using %s for weapon:%s	48 8B 48 ??	3	1
+F	S	void __cdecl BlockmeshMgr::OnLevelLoaded(class Level *)	48 8B 5E ??	3	1
+F	S	void __cdecl NavMesh::Login(class Level *)	49 8B 47 ??	3	1
+F	S	bool __cdecl BodyManager::TryToStoreBody(class Npc *)	48 8B 70 ??	3	1
+F	S	bool __cdecl BodyManager::TryToStoreBody(class ProcessRagdoll *)	48 8B 70 ??	3	1
+O	Level+256
+F	S	void __cdecl RepopulateForceRespawnerMenu(class DMENU::Menu *)	48 8B A8 ?? ?? ?? ??	3	4
+F	S	CinematicLoader::Done::Update	48 8B 88 ?? ?? ?? ??	3	4
+F	S	void __cdecl Level::OnLoaded(void)	48 89 5F 70 48 8B 87 ?? ?? ?? ??	7	4
+F	S	NetGameManager::ChooseStartSpawnerGroupIndex	4C 8B B8 ?? ?? ?? ??	3	4
+F	S	DriveableVehicle::SpawnFromJeepLevel	4D 8B AD ?? ?? ?? ??	3	4
+F	S	DriveableBoat::SpawnFromBoatLevel	4C 8B AF ?? ?? ?? ??	3	4
+F	S	NetGameManager::GetRespawnPointId	4C 8B 80 ?? ?? ?? ??	3	4
+O	LevelMgr+424
+F	S	void __cdecl LevelMgr::OnLoadLevel(class Level *)	8B 96 ?? ?? ?? ??	2	4
+F	S	void __cdecl LevelMgr::UnloadLevel(class Level *,const class WantLoadInfo *)	84 C0 74 19 48 8D 8D ?? ?? ?? ??	7	4
+F	S	void __cdecl LevelMgr::UpdateBgDrivenByFgVegetationNearby(float,unsigned int &)	B0 01 00 00 41 8B 8F ?? ?? ?? ??	7	4
+F	S	void __cdecl LevelMgr::Destroy(void)	?? ?? 48 8B 8B B0 01 00 00 48 85 C9 74 12 89 BB ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 89 BB	16	4
+F	S	void __cdecl LevelMgr::Update(float,bool)	00 4C 8B B3 B0 01 00 00 8B 8B ?? ?? ?? ?? 49 8D 0C CE	10	4
+O	LevelMgr+432
+F	S	void __cdecl LevelMgr::OnLoadLevel(class Level *)	48 8B 86 ?? ?? ?? ??	3	4
+F	S	void __cdecl LevelMgr::UpdateBgDrivenByFgVegetationNearby(float,unsigned int &)	49 8B B7 ?? ?? ?? ??	3	4
+F	S	void __cdecl LevelMgr::Destroy(void)	02 00 00 E8 ?? ?? ?? ?? 48 8B 8B ?? ?? ?? ?? 48 85 C9 74	11	4
+F	S	void __cdecl LevelMgr::Update(float,bool)	4C 8B B3 ?? ?? ?? ??	3	4
+O	FgAnimData+40
+G	A	0x16327f0	C5 FB 10 42 ??	4	1
+G	A	0x1176a80	8D 4F 18 E8 ?? ?? ?? ?? 48 8B 47 ?? 48 8B 40 68	11	1
+G	A	0x1176a80	8D 4F 18 E8 ?? ?? ?? ?? 48 8B 47 ?? 8B 48 44 89	11	1
+O	FgAnimData+160
+F	S	void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)	E0 03 33 D2 48 8B 8F ?? ?? ?? ??	7	4
+F	S	void __cdecl PerformAnimBlend(const struct AsyncUpdateJobData *,bool)	E0 03 33 D2 49 8B 8F ?? ?? ?? ??	7	4
+F	A	0x1570610	FC 10 40 60 C5 FC 11 83 ?? ?? ?? ??	8	4
+O	FgAnimData+232
+G	S	void __cdecl PrepareInstanceForRendering(struct FgAnimData *,class FgInstance *,bool,class TransientLinearBlockAllocator &,class TransientLinearBlockAllocator &,const class FrameParams *)	48 8B D8 E8 ?? ?? ?? ?? 49 8B 97 ?? ?? ?? ?? 4D 8B C6 48	11	4
+G	A	0x1570610	A8 00 00 00 48 89 83 ?? ?? ?? ??	7	4
+O	FgAnimData+464
+F	S	void __cdecl PerformAnimBlend(const struct AsyncUpdateJobData *,bool)	4D 8D 87 ?? ?? ?? ??	3	4
+F	S	void __cdecl PrepareInstanceForRendering(struct FgAnimData *,class FgInstance *,bool,class TransientLinearBlockAllocator &,class TransientLinearBlockAllocator &,const class FrameParams *)	C4 C1 7C 10 87 ?? ?? ?? ??	5	4
+F	A	0x1570b70	48 8D 91 ?? ?? ?? ??	3	4
+F	A	0x1570970	48 8D 91 ?? ?? ?? ??	3	4
+F	A	0x1570610	C5 F8 10 05 ?? ?? ?? ?? C5 F8 11 83 ?? ?? ?? ?? C5 F8 11 8B	12	4
+F	A	0x156ff30	C5 78 11 96 ?? ?? ?? ??	4	4
+O	ExecCtx+16
+F	S	void __cdecl AnimMgr::KickEarlyDeferredAnimCmd(const struct FgAnimData *,unsigned int,unsigned int)	49 8B 57 ??	3	1
+F	S	void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)	00 41 8B F7 48 8B 43 ??	7	1
+F	A	0x1696c30	48 8B 47 ??	3	1
+F	A	0x1698f20	00 00 33 DB 48 8B 47 ??	7	1
+O	ExecCtx+24
+G	A	0x1698f20	D7 83 E2 FE 48 8B 4F ??	7	1
+O	ExecCtx+80
+G	S	void __cdecl PrepareInstanceForRendering(struct FgAnimData *,class FgInstance *,bool,class TransientLinearBlockAllocator &,class TransientLinearBlockAllocator &,const class FrameParams *)	48 8B 4E ??	3	1
+O	ExecCtx+112
+F	S	cloth-upload	48 8B 75 ??	3	1
+F	S	void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)	48 03 53 ??	3	1
+F	S	void __cdecl JAFAnimRecorder::ShowFrame(int,struct RestoredAnimFromLogStructs &)	48 39 77 ??	3	1
+F	S	void __cdecl PrepareInstanceForRendering(struct FgAnimData *,class FgInstance *,bool,class TransientLinearBlockAllocator &,class TransientLinearBlockAllocator &,const class FrameParams *)	8B 64 24 38 49 8B 44 24 ??	8	1
+F	A	0x1696c30	48 8B 57 ??	3	1
+F	A	0x1698f20	48 03 4F ??	3	1
+O	ExecCtx+120
+F	S	cloth-upload	4C 8B 45 ??	3	1
+F	S	void __cdecl PrepareInstanceForRendering(struct FgAnimData *,class FgInstance *,bool,class TransientLinearBlockAllocator &,class TransientLinearBlockAllocator &,const class FrameParams *)	90 00 00 00 49 8B 44 24 ??	8	1
+F	A	0x1696c30	48 83 79 ?? 00	3	1
+F	A	0x1698f20	48 83 7F ?? 00	3	1
+O	ExecCtx+200
+F	S	void __cdecl AnimMgr::KickEarlyDeferredAnimCmd(const struct FgAnimData *,unsigned int,unsigned int)	45 23 97 ?? ?? ?? ??	3	4
+F	S	void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)	09 83 ?? ?? ?? ??	2	4
+F	A	0x1698f20	C6 08 74 0D 85 8F ?? ?? ?? ??	6	4
+O	Skeleton+68
+F	S	void __cdecl AnimExecutionContext::Init(const class ArtItemSkeleton *,const class SMath::Transform *,struct ndanim::JointParams *,class SMath::Transform *,const float *,float *,void *,class Memory::Allocator *const )	8B 70 ??	2	1
+F	S	void __cdecl InitJointToKeyFrameMap(class HashTable<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *,0,struct HashTableTraits<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *> > &,const class ArtItemSkeleton *,const class ArtItemAnim *,int)	?? ?? ?? 90 8B 45 ??	6	1
+F	A	0x1696c30	8B 48 ??	2	1
+O	Skeleton+80
+F	S	void __cdecl SkelTable::GenerateFloatChannelMapping(struct SkelTable::RetargetEntry *,class Memory::Allocator *,const class ArtItemSkeleton *,const class ArtItemSkeleton *)	C6 49 8B D6 48 8B 4D ??	7	1
+F	S	bool __cdecl DoOutOfDateAnimRetargeting(const struct AnimCmd_EvaluateClip *,const struct AnimExecutionContext *,const struct OrbisAnim::SegmentContext &,struct OrbisAnim::ProcessingGroupContext *,const class AnimCmdList *)	48 8B 58 ??	3	1
+F	S	void __cdecl SkelTable::GenerateSegmentMapping(struct SkelTable::RetargetEntry *,class Memory::Allocator *,const class ArtItemSkeleton *,const class ArtItemSkeleton *)	49 8B 47 ??	3	1
+F	S	void __cdecl AnimExecutionContext::Init(const class ArtItemSkeleton *,const class SMath::Transform *,struct ndanim::JointParams *,class SMath::Transform *,const float *,float *,void *,class Memory::Allocator *const )	48 8B 4D ??	3	1
+F	S	void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)	48 8B 49 ??	3	1
+F	S	void __cdecl InitJointToKeyFrameMap(class HashTable<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *,0,struct HashTableTraits<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *> > &,const class ArtItemSkeleton *,const class ArtItemAnim *,int)	89 44 24 4C 48 8B 4D ??	7	1
+F	S	bool __cdecl ComparePoses(const class ArtItemSkeleton *,const class ArtItemAnim *,float,const class ArtItemAnim *,float)	89 44 24 50 48 8B 4D ??	7	1
+F	S	void __cdecl RetargetPoseForSegment(const struct RetargetInput &,const class ArtItemSkeleton *,const class ArtItemSkeleton *,const struct SkelTable::RetargetEntry *,unsigned int,struct ndanim::AnimatedJointPose *)	49 8B 48 ??	3	1
+O	Skeleton+104
+F	S	void __cdecl InitJointToKeyFrameMap(class HashTable<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *,0,struct HashTableTraits<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *> > &,const class ArtItemSkeleton *,const class ArtItemAnim *,int)	F7 4D 03 F6 48 8B 45 ??	7	1
+F	S	void __cdecl ConstructRetargetEntry(const class ArtItemSkeleton *,const class StringId64 *,const class ArtItemSkeleton *,struct SkelTable::RetargetEntry **)	CB 48 03 C9 48 8B 46 ??	7	1
+F	A	0x14f1050	D9 89 41 34 48 8B 4E ??	7	1
+F	A	0x14e9ef0	48 03 57 ??	3	1
+O	Hierarchy+16
+F	S	bool __cdecl DoOutOfDateAnimRetargeting(const struct AnimCmd_EvaluateClip *,const struct AnimExecutionContext *,const struct OrbisAnim::SegmentContext &,struct OrbisAnim::ProcessingGroupContext *,const class AnimCmdList *)	0F B7 43 ??	3	1
+F	S	void __cdecl ConstructRetargetEntry(const class ArtItemSkeleton *,const class StringId64 *,const class ArtItemSkeleton *,struct SkelTable::RetargetEntry **)	4C 8B 6B 50 41 0F B7 45 ??	8	1
+F	A	0x134eb00	0F B7 41 ??	3	1
+F	A	0x134ec30	44 0F B7 54 0A ??	5	1
+F	A	0x1695780	00 49 8B 5E 50 48 8B CB E8 ?? ?? ?? ?? 8B F8 C1 E7 04 0F B7 53 14 0F B7 4B ?? 8D 1C 49 C1 E3 04 8D 0C 93 03 CF 48	25	1
+F	A	0x14e9ef0	4D 8B 68 50 41 0F B7 45 ??	8	1
+O	Hierarchy+22
+F	S	void __cdecl SkelTable::GenerateSegmentMapping(struct SkelTable::RetargetEntry *,class Memory::Allocator *,const class ArtItemSkeleton *,const class ArtItemSkeleton *)	44 0F B6 70 ??	4	1
+F	S	void __cdecl InitJointToKeyFrameMap(class HashTable<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *,0,struct HashTableTraits<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *> > &,const class ArtItemSkeleton *,const class ArtItemAnim *,int)	44 0F B6 51 ??	4	1
+F	S	void __cdecl RetargetPoseForSegment(const struct RetargetInput &,const class ArtItemSkeleton *,const class ArtItemSkeleton *,const struct SkelTable::RetargetEntry *,unsigned int,struct ndanim::AnimatedJointPose *)	0F B6 40 ??	3	1
+F	S	void __cdecl ConstructRetargetEntry(const class ArtItemSkeleton *,const class StringId64 *,const class ArtItemSkeleton *,struct SkelTable::RetargetEntry **)	41 0F B6 6D ??	4	1
+O	Hierarchy+40
+G	A	0x1695f30	29 01 00 00 8B 46 ??	6	1
+O	Hierarchy+44
+F	S	void __cdecl InitJointToKeyFrameMap(class HashTable<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *,0,struct HashTableTraits<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *> > &,const class ArtItemSkeleton *,const class ArtItemAnim *,int)	8B 51 ??	2	1
+F	S	void __cdecl ConstructRetargetEntry(const class ArtItemSkeleton *,const class StringId64 *,const class ArtItemSkeleton *,struct SkelTable::RetargetEntry **)	41 8B 4D ??	3	1
+F	A	0x2180700	41 8B 43 ??	3	1
+F	A	0x134edd0	41 8B 53 ??	3	1
+F	A	0x134ec30	3B C1 73 27 8B 53 ??	6	1
+F	A	0x18597e0	41 8B 4F ??	3	1
+F	A	0x21825d0	0F B6 41 16 3B E8 73 12 41 8B 41 ?? 8B D1 48 C1	11	1
+F	A	0x14e9ef0	D0 73 57 45 0F B6 5D 16 41 8B 4D ?? 49 03 CD 44	11	1
+O	Hierarchy+60
+G	A	0x134eb00	8B 41 ??	2	1
+O	DrawControl+8
+F	N	f812e7a827bb1233	48 8B 40 ??	3	1
+F	N	48732a106d540b9a	4C 8B 48 ??	3	1
+F	S	void __cdecl VoxController::SetVoxCharacterByMeshLookup(const class NdGameObject *)	49 8B 75 ??	3	1
+F	S	bool __cdecl PhysFx::ProcessHitImpulseParticle(const class SMath::Point &,const class SMath::Vector &,float)	48 8B 40 ??	3	1
+F	S	class Err __cdecl Player::InitializeDrawControl(const class ProcessSpawnInfo &,const class ResolvedLook &)	48 03 41 ??	3	1
+F	S	void __cdecl PrepareRoundRobinFgEnvUpdate(class FrameParams *)	48 8B 48 ??	3	1
+F	S	void __cdecl ArrowManager::NpcReplacedByRagdoll(const class Npc *,class ProcessRagdoll *)	48 03 50 ??	3	1
+F	N	b71977ad94c488fd	4C 03 56 ??	3	1
+O	DrawControl+20
+F	S	IDrawControl::Relink	39 59 ??	2	1
+F	S	void __cdecl VoxController::SetVoxCharacterByMeshLookup(const class NdGameObject *)	4C 63 60 ??	3	1
+F	S	void __cdecl ExtraMaterialDeprioritizer::DeregisterInstance(class NdGameObject *)	41 39 40 ??	3	1
+F	S	bool __cdecl PhysFx::ProcessHitImpulseParticle(const class SMath::Point &,const class SMath::Vector &,float)	83 78 ?? 00	2	1
+F	S	class Err __cdecl Player::InitializeDrawControl(const class ProcessSpawnInfo &,const class ResolvedLook &)	44 39 41 ??	3	1
+F	S	void __cdecl PrepareRoundRobinFgEnvUpdate(class FrameParams *)	83 78 ?? 00	2	1
+F	S	void __cdecl ArrowManager::NpcReplacedByRagdoll(const class Npc *,class ProcessRagdoll *)	39 78 ??	2	1
+F	N	b71977ad94c488fd	39 58 ??	2	1
+O	MeshEntry+24
+O	MeshEntry+900
+F	A	0x147fe80	47 84 94 18 ?? ?? ?? ??	4	4
+F	A	0x147ecd0	00 00 EB 06 20 9A ?? ?? ?? ??	6	4
+F	A	0x14847d0	00 00 EB 07 40 08 AA ?? ?? ?? ??	7	4
+F	A	0x147ee80	00 00 EB 06 20 82 ?? ?? ?? ??	6	4
+F	A	0x1484610	00 00 EB 07 40 08 B2 ?? ?? ?? ??	7	4
+F	A	0x1483220	0F B6 8A ?? ?? ?? ??	3	4
+O	MeshEntry+902
+F	A	0x147ecd0	84 ED 74 08 20 9A ?? ?? ?? ??	6	4
+F	A	0x14847d0	84 F6 74 09 40 08 AA ?? ?? ?? ??	7	4
+F	A	0x147ee80	84 F6 74 08 20 82 ?? ?? ?? ??	6	4
+F	A	0x1484610	84 F6 74 09 40 08 B2 ?? ?? ?? ??	7	4
+F	A	0x1483220	0F B6 82 ?? ?? ?? ??	3	4
+O	AnimControl+32
+F	S	bool __cdecl RepopulateSelectGestureMenu(class DMENU::ItemSubmenu &,enum DMENU::Message)	8B 78 ??	2	1
+F	S	bool __cdecl RepopulateSelectAnimLayersMenu(class DMENU::ItemSubmenu &,enum DMENU::Message)	44 8B 7D ??	3	1
+F	S	void __cdecl GestureController::PostAlignUpdate(void)	44 8B 60 ??	3	1
+F	S	glass-break-by-player	83 78 ?? 00	2	1
+F	A	0x1440cd0	44 8B 49 ??	3	1
+O	AnimControl+40
+F	A	0x1441620	48 8B 49 ??	3	1
+F	A	0x1441890	48 8B 47 ??	3	1
+F	A	0x1440880	4C 8B 51 ??	3	1
+F	A	0x14408d0	4C 8B 51 ??	3	1
+F	A	0x1440a30	4C 8B 51 ??	3	1
+F	A	0x1440b50	4C 8B 51 ??	3	1
+F	A	0x1440c10	4C 8B 51 ??	3	1
+F	A	0x1440d30	4C 8B 51 ??	3	1
+O	SsContext+896
+F	S	SsContext::GetScriptInstance	8B 99 ?? ?? ?? ??	2	4
+F	S	SsContext::GetContextFacts	8B 99 ?? ?? ?? ??	2	4
+F	S	SsContext::GetTrackInstance	8B 99 ?? ?? ?? ??	2	4
+F	S	SsContext::GetGroupInstance	8B 99 ?? ?? ?? ??	2	4
+F	S	SsContext::EndExec	39 B1 ?? ?? ?? ??	2	4
+F	S	SsContext::GetEvent	8B 99 ?? ?? ?? ??	2	4
+F	S	SsContext::BeginExec	83 B9 ?? ?? ?? ?? FF	2	4
+O	VoxController+80
+F	S	class TypedProcessHandle<class NdGameObject const > __cdecl VoxController::GetOwner(void) const	C5 F8 10 47 ??	4	1
+F	S	void __cdecl VoxController::ShutUp(float)	48 8B 43 ??	3	1
+F	S	void __cdecl VoxController::ShutUpMurmuration(float)	48 8B 43 ??	3	1
+F	S	void __cdecl VoxController::RequestPreRoll(class StringId64)	C5 F8 10 47 ??	4	1
+F	S	void __cdecl VoxController::VoxUpdate(const char *)	48 8B 4B ??	3	1
+F	S	void __cdecl VoxController::SetVoxCharacterByMeshLookup(const class NdGameObject *)	49 8B 5E ??	3	1
+F	S	void __cdecl VoxController::OnVoxStart(const struct VoxParams &,class ConversationHandle,const class FactDictionary *)	49 8B 7E ??	3	1
+O	VoxController+88
+F	S	void __cdecl VoxController::ShutUpMurmuration(float)	8B 4B ??	2	1
+F	S	void __cdecl VoxController::ShutUp(float)	8B 4B ??	2	1
+F	S	void __cdecl VoxController::VoxUpdate(const char *)	8B 53 ??	2	1
+F	S	void __cdecl VoxController::SetVoxCharacterByMeshLookup(const class NdGameObject *)	41 8B 46 ??	3	1
+F	S	void __cdecl VoxController::OnVoxStart(const struct VoxParams &,class ConversationHandle,const class FactDictionary *)	41 8B 46 ??	3	1
+O	CinematicManager+168
+F	S	void __cdecl CinematicManager::OnPlayCinematic(class CinematicProcess *)	00 48 89 44 24 30 8B 83 94 00 00 00 89 44 24 38 C5 F8 10 44 24 30 C5 F8 11 87 ?? ?? ?? ?? 48 8B 83 B8 01 00 00 48 89 87 D0 00	26	4
+F	S	void __cdecl CinematicManager::OnCinematicPlaying(class CinematicProcess *,bool)	00 48 89 44 24 30 8B 83 94 00 00 00 89 44 24 38 C5 F8 10 44 24 30 C5 F8 11 86 ?? ?? ?? ?? 48 8B 83 B8 01 00 00 48 89 86 D0 00	26	4
+F	S	__cdecl CinematicManager::CinematicManager(void)	88 00 00 00 48 89 BB ?? ?? ?? ??	7	4
+O	CinematicManager+176
+G	S	__cdecl CinematicManager::CinematicManager(void)	A8 00 00 00 89 BB ?? ?? ?? ??	6	4
+O	JoypadCtl+304
+F	S	ReactionAnimController-	89 06 33 FF 49 89 BE ?? ?? ?? ??	7	4
+F	A	0xcb7130	48 8B 99 ?? ?? ?? ??	3	4
+F	A	0xcb70f0	48 8B 83 ?? ?? ?? ??	3	4
+F	A	0xcba3d0	48 8B 83 ?? ?? ?? ??	3	4
+F	A	0xcb67f0	48 8B 89 ?? ?? ?? ??	3	4
+F	A	0xcbad30	48 8B 8F ?? ?? ?? ??	3	4
+F	A	0xcbb2f0	05 00 00 00 48 8B 8D ?? ?? ?? ??	7	4
+O	JoypadSub+428
+G	S	ReactionAnimController-	41 89 9D ?? ?? ?? ??	3	4
+O	NavState+248
+G	N	38bd666e07718e05	C5 F8 11 82 ?? ?? ?? ??	4	4
+O	NavIgnore+224
+G	N	961bedb48796b66e	C5 F8 11 81 ?? ?? ?? ??	4	4
+O	GameTaskGraphMgr+224
+F	S	void __cdecl GameTaskGraphMgr::AddLoadSubnode(const class GameTaskSubnode *) const	48 8D 8B ?? ?? ?? ??	3	4
+F	S	void __cdecl GameTaskGraphMgr::AddActiveSubnode(const class GameTaskSubnode *) const	48 8B D3 E8 ?? ?? ?? ?? 48 8D 8F ?? ?? ?? ?? 48 8B D3 E8	11	4
+F	S	void __cdecl GameTaskGraphMgr::RemoveActiveSubnode(const class GameTaskSubnode *) const	08 48 89 01 4C 8D 87 ?? ?? ?? ??	7	4
+F	S	void __cdecl GameTaskGraphMgr::AddWantLoads(class FixedArray<class WantLoadInfo,1500> &,bool)	4C 8D 87 ?? ?? ?? ??	3	4
+F	S	void __cdecl GameTaskGraphMgr::Initialize(void)	8D 56 10 E8 ?? ?? ?? ?? 48 8D 8F ?? ?? ?? ?? 41 8D 56 10	11	4
+O	HandleNode+8
+F	S	Melee Jump	48 8B 76 ??	3	1
+F	S	SimpleNpcManager::RequestNearPlayerEvent(): Out of requestor slots -- please increase NearPlayerEventRequests::kCapacity	48 8B 49 ??	3	1
+F	S	OnSkinningMeshRayReady	48 8B 5B ??	3	1
+F	S	void __cdecl PlayerItemController::GrabWeaponPhysically(const struct DC::ItemActionInfo &,const float,const enum ArmIndex,const bool,const bool,const bool)	48 8B 40 ??	3	1
+F	S	void __cdecl `anonymous-namespace'::CastToGround::Callback(const struct MeshProbe::CallbackObject *,union MeshRayCastJob::CallbackContext *,const struct MeshProbe::Probe &)	4D 8B 40 ??	3	1
+F	S	bool __cdecl Infected::ApplyForcedSenseStimulus(class TypedProcessHandle<class NdGameObject const >,const class SMath::Point &,int)	48 8B 5B ??	3	1
+F	S	void __cdecl NpcBuildPathJob(unsigned __int64)	48 8B 40 ??	3	1
+F	S	anim-overlay-%s-vehicle-%s	48 8B 49 ??	3	1
+O	Player::Active+8
+F	S	void __cdecl Player::Active::Enter(void)	00 48 8B E9 ?? ?? ?? ??	7	1
+F	S	void __cdecl Player::Active::UpdateFacts(class FactDictionary &)	4C 8B 71 ??	3	1
+F	S	void __cdecl Player::Active::Update(void)	4C 8B 79 ??	3	1
+O	AttackInfo+8
+F	S	struct DC::AttackInfo *__cdecl CreateDcAttackInfo(const struct AttackInfo *)	48 8B 5E ??	3	1
+F	S	void __cdecl SendNetEventPlayerHealth(class Player *,const struct AttackInfo *)	48 8B 46 ??	3	1
+F	S	player-hit	49 8B 47 ??	3	1
+F	S	int __cdecl Gore_GetRegions(struct GoreSpawnInfo (&)[16],unsigned int,const struct AttackInfo *,class Character *,class ScreenSpaceTextPrinter *,bool)	48 8B 48 ??	3	1
+F	S	void __cdecl Npc::RespondToAttack(const struct AttackInfo &,class GameArmorDamageResults *,bool,bool)	89 44 24 48 49 8B 4E ??	7	1
+F	S	void __cdecl Player::HandleAttackEvent(class Event &,struct AttackInfo *)	49 8B 40 ??	3	1
+O	AttackInfo+16
+F	S	struct DC::AttackInfo *__cdecl CreateDcAttackInfo(const struct AttackInfo *)	85 DB 74 55 8B 46 ??	6	1
+F	S	void __cdecl SendNetEventPlayerHealth(class Player *,const struct AttackInfo *)	B0 00 00 00 8B 4E ??	6	1
+F	S	player-hit	41 8B 4F ??	3	1
+F	S	int __cdecl Gore_GetRegions(struct GoreSpawnInfo (&)[16],unsigned int,const struct AttackInfo *,class Character *,class ScreenSpaceTextPrinter *,bool)	8B 40 ??	2	1
+F	S	void __cdecl Npc::RespondToAttack(const struct AttackInfo &,class GameArmorDamageResults *,bool,bool)	85 C9 74 1A 41 8B 56 ??	7	1
+F	S	void __cdecl Player::HandleAttackEvent(class Event &,struct AttackInfo *)	41 8B 48 ??	3	1
+O	AttackInfo+24
+F	S	void __cdecl NpcArmor::OnPropDamaged(class Character *,const struct AttackInfo *,int,bool)	41 83 7E ?? 02	3	1
+F	S	void __cdecl NpcArmor::OnMeshDamaged(class Character *,const struct AttackInfo *,int,bool)	83 7D ?? 02	2	1
+F	S	void __cdecl NpcArmor::OnMeshDestroyed(class Character *,const struct AttackInfo *,int,bool,bool)	83 7D ?? 01	2	1
+F	S	struct DC::AttackInfo *__cdecl CreateDcAttackInfo(const struct AttackInfo *)	00 00 75 3D 4C 8D 76 ??	7	1
+F	S	void __cdecl SendNetEventPlayerHealth(class Player *,const struct AttackInfo *)	83 7E ?? 01	2	1
+F	S	void __cdecl NpcArmor::OnPropDestroyed(class Character *,const struct AttackInfo *,int,bool)	41 83 7E ?? 02	3	1
+F	S	bool __cdecl NpcArmor::OnHealthDamage(class Character *,const struct AttackInfo *,float,float)	41 20 57 DB 41 83 7D ?? 02	7	1
+F	S	player-hit	84 C0 74 31 41 83 7F ?? 02	7	1
+O	ListenerMgr+4724072
+G	A	0x1a4d870	48 8D 81 ?? ?? ?? ??	3	4
+O	EntitySpawner+48
+G	A	0x1536ba0	48 8B 40 ??	3	1
+O	EntitySpawner+88
+F	S	RegisteredSpawnLocs::Register	48 8B 59 ??	3	1
+F	S	void __cdecl SendNetEventSyncNpcSpawn(const class EntitySpawner *,const struct NpcSpawnInfo &,class Npc *,int)	48 8B 46 ??	3	1
+F	S	void __cdecl AiPostMgr::RegisterSpawner(class EntitySpawner &,class StringId64)	8D 4D 40 E8 ?? ?? ?? ?? 49 8B 47 ?? 48 89 45 70	11	1
+F	S	void __cdecl RegisterDoorTaps(const class EntitySpawner &)	48 8B 46 ??	3	1
+F	S	DriveableBoat::SpawnFromBoatLevel	9B E8 5E CD 48 39 47 ??	7	1
+F	S	class ActionPack *__cdecl RegisterActionPackSpawner(const class EntitySpawner *,class StringId64,class BoundFrame *)	49 8B 45 ??	3	1
+O	EntitySpawner+96
+F	S	NetEventSpawnEntity::Execute	48 8B 40 ??	3	1
+F	N	daa5ec228ab3958d	85 C0 74 29 48 8B 40 ??	7	1
+F	N	b48be4ad2eb79df9	48 8B 48 ??	3	1
+F	A	0x1bbe450	4C 8B 40 ??	3	1
+O	EntitySpawner+104
+F	N	daa5ec228ab3958d	8B 49 ??	2	1
+F	N	b48be4ad2eb79df9	8B 40 ??	2	1
+F	A	0x1bbe000	8B 49 ??	2	1
+F	A	0x1bbe290	8B 50 ??	2	1
+F	A	0x1bbea30	8B 50 ??	2	1
+F	A	0x1bbdd20	8B 50 ??	2	1
+F	A	0x110e220	8B 53 ??	2	1
+F	A	0x1bbf940	44 8B 4B ??	3	1
+O	EntitySpawner+112
+F	S	SHLDNVR	48 39 5F ??	3	1
+F	S	DriveableVehicle::SpawnFromJeepLevel	48 8B 5F ??	3	1
+F	S	DriveableBoat::SpawnFromBoatLevel	5F C6 FB ED 48 39 47 ??	7	1
+F	A	0x947720	48 39 45 ??	3	1
+F	A	0x1536980	48 8B 52 ??	3	1
+F	A	0x110e220	48 8B 43 ??	3	1
+F	A	0x1bbf940	48 83 7B ?? 00	3	1
+F	A	0x934ed0	48 8B 55 ??	3	1
+O	EntitySpawner+120
+G	S	class TypedProcessHandle<class Process> __cdecl TrySpawnPlayerAtContinue(int,const struct DC::Continue &,const class Locator *,const class Locator *,const struct GameSave::PlayerCheckpoint *)	49 8B 55 ??	3	1
+O	EntitySpawner+128
+F	S	NetEventSpawnEntity::Execute	F6 80 ?? ?? ?? ?? 08	2	4
+F	N	e623d5cff729d113	0F B6 88 ?? ?? ?? ??	3	4
+F	S	SHLDNVR	?? ?? ?? E9 ?? ?? ?? ?? F6 87 ?? ?? ?? ?? 02 74 0C 48 8D	10	4
+F	S	AnimalPerchProcess::SpawnAnimal	F6 80 ?? ?? ?? ?? 08	2	4
+F	S	too many source levels in animal-perch '%s'	F6 80 ?? ?? ?? ?? 08	2	4
+O	EntitySpawner+136
+F	S	void __cdecl NpcManager::RegisterExploreLookAtPoint(const class EntitySpawner &)	48 83 BF ?? ?? ?? ?? 00	3	4
+F	S	void __cdecl AiHardPointManager::RegisterHardPoint(class EntitySpawner &)	48 83 BA ?? ?? ?? ?? 00	3	4
+F	N	ddc5add95df7bfb2	4C 8B A8 ?? ?? ?? ??	3	4
+F	N	961175dd1fd6e384	48 8B 83 ?? ?? ?? ??	3	4
+F	S	void __cdecl RegisterDoorTaps(const class EntitySpawner &)	4C 8B B3 ?? ?? ?? ??	3	4
+F	S	class ActionPack *__cdecl RegisterActionPackSpawner(const class EntitySpawner *,class StringId64,class BoundFrame *)	4C 8B BE ?? ?? ?? ??	3	4
+F	N	9a7021e77612f668	01 00 00 E8 ?? ?? ?? ?? 48 8B 83 ?? ?? ?? ?? 48 89 44 24	11	4
+O	SpawnerTable+8
+F	S	void __cdecl RepopulateForceRespawnerMenu(class DMENU::Menu *)	48 8B 5D ??	3	1
+F	S	void __cdecl Level::OnLoaded(void)	48 8B 70 ??	3	1
+F	S	NetGameManager::ChooseStartSpawnerGroupIndex	4D 8B 77 ??	3	1
+F	S	DriveableVehicle::SpawnFromJeepLevel	33 C9 FF D3 49 8B 45 ??	7	1
+F	S	DriveableBoat::SpawnFromBoatLevel	4C 8B 75 08 49 8B 45 ??	7	1
+F	S	NetGameManager::GetRespawnPointId	49 8B 50 ??	3	1
+O	SpawnerTable+16
+F	S	void __cdecl RepopulateForceRespawnerMenu(class DMENU::Menu *)	48 63 45 ??	3	1
+F	S	void __cdecl Level::OnLoaded(void)	48 63 40 ??	3	1
+F	S	NetGameManager::ChooseStartSpawnerGroupIndex	49 63 47 ??	3	1
+F	S	DriveableVehicle::SpawnFromJeepLevel	41 8B 5D ??	3	1
+F	S	DriveableBoat::SpawnFromBoatLevel	41 8B 7D ??	3	1
+F	S	NetGameManager::GetRespawnPointId	49 63 40 ??	3	1
+O	Joypad+332
+G	S	void __cdecl Joypad::Init(unsigned int,unsigned int,int)	88 9D ?? ?? ?? ??	2	4
+G	A	0x1397ee0	80 BB ?? ?? ?? ?? 02	2	4
+O	CamPick+224
+G	A	0xc5a3b0	48 8B BE ?? ?? ?? ??	3	4
+O	ListNode+16
+G	A	0x1a4e210	48 8B 4A 08 48 8B 42 ??	7	1
+O	EdgeList+8
+G	S	void __cdecl NearbyEdgeMgr::NotifyFeatureDbLogout(const class FeatureDb *)	49 03 40 ??	3	1
+O	PickupState+8
+G	S	ProcessPickup::PickedUp::Enter	48 8B 59 ??	3	1
+O	Facts+16
+F	S	struct RequestedDialog *__cdecl VoxRequestQueue::AllocRequest<struct RequestedDialog>(void)	49 39 4F ??	3	1
+F	A	0x313dd0	48 8B 5B ??	3	1
+F	A	0x312910	48 39 56 ??	3	1
+F	A	0x313fb0	8B 56 ??	2	1
+O	Facts+32
+G	A	0x313dd0	48 8D 79 ??	3	1
+G	A	0x313fb0	48 8D 7A ??	3	1
+O	FactEntry+8
+G	A	0x313fb0	C4 C1 78 10 42 ??	5	1
+O	CamInfo+16
+G	S	CameraFinalInfo::Set	C5 F8 10 6A ??	4	1
+O	LayerEntry+8
+F	A	0x1441890	48 8B 4C 02 ??	4	1
+F	A	0x1440880	4A 8B 44 10 ??	4	1
+F	A	0x14408d0	4A 8B 44 10 ??	4	1
+F	A	0x1440b50	4A 8B 44 10 ??	4	1
+F	A	0x1440a30	4A 8B 44 10 ??	4	1
+F	A	0x1440d30	4A 8B 44 10 ??	4	1
+F	A	0x1440c10	4A 8B 44 10 ??	4	1
+F	A	0x1440af0	4A 8B 44 10 ??	4	1
+O	LayerEntry+20
+F	A	0x1441620	80 7C 08 ?? 00	3	1
+F	A	0x1440880	42 80 7C 10 ?? 00	4	1
+F	A	0x14408d0	42 80 7C 10 ?? 00	4	1
+F	A	0x1440c10	42 80 7C 10 ?? 00	4	1
+F	A	0x1440cd0	42 80 7C 10 ?? 00	4	1
+F	A	0x1440af0	42 80 7C 10 ?? 00	4	1
+F	A	0x1440a30	42 80 7C 10 ?? 00	4	1
+F	A	0x1440b50	42 80 7C 10 ?? 00	4	1
+O	AnimLayer+8
+F	S	Blend %f	83 78 ?? 02	2	1
+F	N	801a7554595a5554	8B 50 ??	2	1
+F	N	7bcc0116d17e3e88	44 8B 48 ??	3	1
+F	S	GetCameraAnimationChannel	8B 40 ??	2	1
+F	S	ProcessCharClothBg::Init	8B 48 ??	2	1
+F	A	0x1440cd0	83 78 ?? 02	2	1
+O	AnimLayer+1592
+F	N	17f70b6feac1bdcd	49 8B 87 ?? ?? ?? ??	3	4
+F	A	0x16011d0	48 8B 81 ?? ?? ?? ??	3	4
+F	A	0x1602370	48 8B 81 ?? ?? ?? ??	3	4
+F	A	0x15fdb70	48 8B 81 ?? ?? ?? ??	3	4
+F	A	0x15fdbc0	48 8B 81 ?? ?? ?? ??	3	4
+F	A	0x15fdcb0	48 8B 81 ?? ?? ?? ??	3	4
+F	A	0x15fdc10	48 8B 81 ?? ?? ?? ??	3	4
+F	A	0x15ff4b0	48 8B 81 ?? ?? ?? ??	3	4
+O	AnimLayer+1600
+F	N	17f70b6feac1bdcd	8B 88 ?? ?? ?? ??	2	4
+F	S	void __cdecl ProcessPlayerGrappleT1::UpdateNpcApRef(void)	48 89 45 38 8B 87 ?? ?? ?? ??	6	4
+F	A	0x16011d0	83 B9 ?? ?? ?? ?? 00	2	4
+F	A	0x1602370	83 B9 ?? ?? ?? ?? 00	2	4
+F	A	0x15fdbc0	39 99 ?? ?? ?? ??	2	4
+F	A	0x15fdb70	39 99 ?? ?? ?? ??	2	4
+F	A	0x15fdcb0	39 B9 ?? ?? ?? ??	2	4
+F	A	0x15fdc10	39 B9 ?? ?? ?? ??	2	4
+O	AnimTrack+18
+F	N	17f70b6feac1bdcd	66 44 3B 6F ??	4	1
+F	A	0x1610f20	66 83 79 ?? 00	3	1
+F	A	0x1612220	0F B7 71 ??	3	1
+F	A	0xda42f0	66 39 5A ??	3	1
+O	AnimState+104
+G	A	0x15f9da0	48 8B 41 ??	3	1
+O	StateMachine+16
+G	A	0x133dd70	48 8B 40 ??	3	1
+G	A	0x133d6b0	48 8B 40 ??	3	1
+O	StateInfo+24
+G	A	0x133d6b0	48 8B 48 ??	3	1
+G	A	0x133dd70	48 39 50 ??	3	1
+O	Clock+248
+F	S	Rail::SpawnVehicleIfNecessary	C5 FA 10 80 ?? ?? ?? ??	4	4
+F	S	void __cdecl SoundCoverMgr::PostKnowledgeUpdate(void)	C5 FA 10 88 ?? ?? ?? ??	4	4
+F	S	void __cdecl NavJobScheduler::PostRenderUpdate(void)	C5 FA 10 88 ?? ?? ?? ??	4	4
+F	S	void __cdecl WaterProbeManager::KickJob(void)	C5 FA 10 88 ?? ?? ?? ??	4	4
+F	S	void __cdecl GameToRenderFrameJobs(unsigned __int64)	C5 C8 57 F6 C5 FA 10 80 ?? ?? ?? ??	8	4
+F	S	void __cdecl LevelMgr::UpdateBgDrivenByFgVegetationNearby(float,unsigned int &)	C5 FA 10 90 ?? ?? ?? ??	4	4
+F	S	ICollCastJob::Open	C5 FA 10 88 ?? ?? ?? ??	4	4
+F	S	void __cdecl UpdatePipeline(class ProcessUpdate::Manager &,enum ProcessBucket,class ProcessUpdate::Pipeline &,class ndjob::CounterHandle)	C5 FA 10 88 ?? ?? ?? ??	4	4
+O	GameState+99
+F	N	9269932d5129edf1	80 78 ?? 00	2	1
+F	N	5ed1a1498a133ab6	80 78 ?? 00	2	1
+F	S	LevelUtil::PauseLoadActorProcess::Init	44 38 71 ??	3	1
+F	S	AudioManager::RunMainJob	44 38 70 ??	3	1
+F	S	void __cdecl CaptionManager::PreRenderUpdate(void)	44 38 60 ??	3	1
+F	S	NO FOCUS	44 38 79 ??	3	1
+F	S	void __cdecl GameFramePostRenderUpdate(unsigned __int64)	0F B6 70 ??	3	1
+F	S	void __cdecl CinematicManager::DebugDraw(class WindowContext *)	44 38 70 ??	3	1
+O	CameraManager+304
+G	S	void __cdecl CameraManager::RunCameras(const class SceneWindow *)	48 8B CF E8 ?? ?? ?? ?? 48 8D 8F ?? ?? ?? ?? 0F B6 54 24	11	4
+O	CameraManager+320
+H	CameraManager+304	CamFinal+16
+O	CameraManager+352
+H	CameraManager+304	CamFinal+48
+O	ItemReloadVt+72
+G	N	c28bac47ad42959a	FF 50 ??	2	1
+G	A	0xd9b210	89 78 2F 00 00 48 8B 01 FF 50 ?? 84 C0 74 46	10	1
+O	KickCloneJumpProbes:vt+656
+G	S	void __cdecl KickPlayerJumpProbes(void)	48 8B 8B C0 2F 00 00 48 8B 01 FF 90 ?? ?? ?? ??	12	4
+O	ProcessVt+40
+F	N	33b9ce97d85f0f3c	FF 52 ??	2	1
+F	S	%s: data logged out	FF 50 ??	2	1
+F	N	e6b39d907f8f0ba4	FF 52 ??	2	1
+F	N	a1945291c3e18bad	FF 52 ??	2	1
+F	N	fee6cfa1bd20e4f6	FF 52 ??	2	1
+F	N	5ba22dddd95b35d4	FF 50 ??	2	1
+F	N	4d234a33e9755a32	FF 50 ??	2	1
+F	N	a87b2101182c787e	FF 52 ??	2	1
+O	process handle+8
+F	S	Melee Jump	8B 42 ??	2	1
+F	S	SimpleNpcManager::RequestNearPlayerEvent(): Out of requestor slots -- please increase NearPlayerEventRequests::kCapacity	8B 42 ??	2	1
+F	S	OnSkinningMeshRayReady	8B 42 ??	2	1
+F	S	void __cdecl PlayerItemController::GrabWeaponPhysically(const struct DC::ItemActionInfo &,const float,const enum ArmIndex,const bool,const bool,const bool)	8B 4A ??	2	1
+F	S	void __cdecl `anonymous-namespace'::CastToGround::Callback(const struct MeshProbe::CallbackObject *,union MeshRayCastJob::CallbackContext *,const struct MeshProbe::Probe &)	8B 42 ??	2	1
+F	S	bool __cdecl Infected::ApplyForcedSenseStimulus(class TypedProcessHandle<class NdGameObject const >,const class SMath::Point &,int)	8B 42 ??	2	1
+F	S	void __cdecl NpcBuildPathJob(unsigned __int64)	8B 4F ??	2	1
+F	S	void __cdecl CameraManager::AddPostCameraUpdateProcess(class TypedProcessHandle<class Process>)	8B 5A ??	2	1
+O	Player table+2928
+F	N	ce12598d27a05049	FF 92 ?? ?? ?? ??	2	4
+F	N	1281100cb3da9c8d	FF 90 ?? ?? ?? ??	2	4
+F	S	void __cdecl GunMoveController::PostCameraUpdate(void)	FF 90 ?? ?? ?? ??	2	4
+F	S	void __cdecl PlayerWeaponAnimControl::UpdateHolsterIk(void)	8E 18 01 00 00 48 8B 01 FF 90 ?? ?? ?? ?? 84 C0 0F 85	10	4
+F	S	PlayerHealController::HealAction::Start	FF 92 ?? ?? ?? ??	2	4
+F	S	void __cdecl PlayerBackpackAnimCtrl::DoBackpackAnim(void)	8F 18 01 00 00 48 8B 01 FF 90 ?? ?? ?? ?? 44 0F B6 F0	10	4
+F	S	class SMath::Point __cdecl Player::ComputeBuddyCoverSharePredictedWs(const bool) const	10 08 48 8B 03 48 8B CB FF 90 ?? ?? ?? ?? 44 0F B6 E8	10	4
+F	S	player-hit	24 18 01 00 00 48 8B 01 FF 90 ?? ?? ?? ?? 84 C0 75 15	10	4
+O	Player table+5232
+G	N	16d9697b1141bf52	FF 92 ?? ?? ?? ??	2	4
+F	S	void __cdecl Player::Evade::Update(void)	75 5A 48 8B 06 48 8B CE FF 90 ?? ?? ?? ?? 84 C0 74 2A	10	4
+O	FaceCtl+280
+G	A	0xc31230	48 8B 89 ?? ?? ?? ??	3	4
+O	ThrowCtl+280
+F	S	void __cdecl FastGrenadeController::Release(void)	F9 6F B4 24 A0 00 00 00 48 8B 83 ?? ?? ?? ?? 8B 90 28 55	11	4
+F	A	0xb8afc0	48 8B 8B ?? ?? ?? ??	3	4
+F	A	0xb8e620	48 8D 55 B0 48 8B 8E ?? ?? ?? ??	7	4
+O	EdgeMgr+240
+G	S	void __cdecl NearbyEdgeMgr::NotifyFeatureDbLogout(const class FeatureDb *)	4C 8B 83 ?? ?? ?? ??	3	4
+O	GroupMgr+136
+G	A	0x15b6d70	48 81 C1 ?? ?? ?? ??	3	4
+O	Rope+16
+G	S	void __cdecl RopeSkinning::PrepareRopeSkinning(struct RopeSkinningData *)	48 8D 59 ??	3	1
+O	Rope+176
+H	Rope+16	RopeData+160
+O	Rope+224
+G	S	void __cdecl RopeSkinning::PrepareRopeSkinning(struct RopeSkinningData *)	41 89 85 ?? ?? ?? ??	3	4
+O	Rope+240
+G	S	void __cdecl RopeSkinning::PrepareRopeSkinning(struct RopeSkinningData *)	4D 89 A5 ?? ?? ?? ??	3	4
+G	S	void __cdecl RopeSkinning::PrepareRopeSkinning(struct RopeSkinningData *)	48 89 45 20 49 89 85 ?? ?? ?? ??	7	4
+O	RopeData+160
+G	S	void __cdecl RopeSkinning::PrepareRopeSkinning(struct RopeSkinningData *)	C5 F0 5C 83 ?? ?? ?? ??	4	4
+O	CamFinal+16
+G	S	CameraFinalInfo::Set	C5 F8 11 41 ??	4	1
+O	CamFinal+48
+G	S	CameraFinalInfo::Set	41 78 2E DD C5 7A 11 5B ??	8	1
+O	Joypad slots+1312
+F	N	8bfa3c6b2b153c73	48 05 ?? ?? ?? ??	2	4
+F	N	6ac37dd8360913b3	48 8D 88 ?? ?? ?? ??	3	4
+F	N	c49094421ca683f2	48 8D 88 ?? ?? ?? ??	3	4
+F	N	94ab9f04219dbe40	48 05 ?? ?? ?? ??	2	4
+F	N	cf5ad5e2145d02c2	48 05 ?? ?? ?? ??	2	4
+F	N	75d2e57967c8a835	48 05 ?? ?? ?? ??	2	4
+F	N	b7372fb907b044af	48 05 ?? ?? ?? ??	2	4
+F	N	2768f807004dac28	48 05 ?? ?? ?? ??	2	4
+O	Joypad slot size+9584
+F	N	8bfa3c6b2b153c73	48 69 CB ?? ?? ?? ??	3	4
+F	N	6ac37dd8360913b3	48 69 D7 ?? ?? ?? ??	3	4
+F	N	c49094421ca683f2	48 69 D7 ?? ?? ?? ??	3	4
+F	N	94ab9f04219dbe40	48 69 CF ?? ?? ?? ??	3	4
+F	N	cf5ad5e2145d02c2	48 69 CE ?? ?? ?? ??	3	4
+F	N	75d2e57967c8a835	48 69 CF ?? ?? ?? ??	3	4
+F	N	b7372fb907b044af	48 69 CE ?? ?? ?? ??	3	4
+F	N	2768f807004dac28	48 69 CF ?? ?? ?? ??	3	4
+O	Npc table+4520
+F	N	08435311740db382	4C 8B 91 ?? ?? ?? ??	3	4
+F	N	cf359dfabcbcc000	4C 8B 91 ?? ?? ?? ??	3	4
+F	S	class Err __cdecl Npc::PostInit(const class ProcessSpawnInfo &)	95 20 06 00 00 48 8B CE FF 90 ?? ?? ?? ?? 4C 89 AD 90	10	4
+F	S	bool __cdecl LeadSkill::Eval(class Npc *)	44 D8 48 8B 07 48 8B CF FF 90 ?? ?? ?? ?? 84 C0 75 1C	10	4
+O	Component+1
+F	S	void __cdecl RailVehicleManagerImpl::PreProcessUpdate(void)	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+F	S	void __cdecl GestureTargetManager::TickSlot(int)	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+F	N	03a302d630e44647	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+F	N	3e2c7bb6f127e835	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+F	N	0f2f61e62edd091f	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+F	N	64fabca43fb34d03	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+O	Component+6
+F	N	0ba8f78afe46ef2d	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+F	N	370b2a1161b085ef	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+F	N	57ee1b92ffef3c3d	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+F	N	c7021bac96915809	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+F	S	void __cdecl NdActorViewer::OnResetActors(void)	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+F	N	83c1cef7e313bcea	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+O	Component+16
+F	S	void __cdecl Npc::ReleasePostPathCacheUnsafe(void)	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+F	N	a4ddff8f43b250fd	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+F	N	a5ddcaefa9349fd7	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+F	N	0f0d71c8a28db7df	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+F	S	void __cdecl ExploreSkill::OnExit(class Npc *)	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+F	N	52c8cf04dc3ded24	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+O	Component+19
+F	S	class Err __cdecl Human::PostInit(const class ProcessSpawnInfo &)	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+F	N	e05b8aa018651150	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+F	N	65f23bba4f449e25	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+F	N	78f7ee826873bf60	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+F	N	2085e5dc1b161355	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+F	N	eea2f54ff3583262	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
+R	player state	0x824c860	0xc9dec0	0xc9df90	0xc9e260	Player+19632	Process+272	Process+288
+R	second player	0x126cc80	0x133ec60	0x1589350	0x15b6c90	0x15b6d70	0x1a4d870	0x1a4e210	0x1c129d0	0x411a510	0x412bc10	0x412bdcc	0x8215e0	0xa83f30	0xad61e0	0xc5a3b0	0xda5c30	0xdbef60	0xec4780	0xec4790	0xed9770	0xed9bf0	0xedb730	CamPick+224	CommandBinding+48	Component+1	EdgeList+8	EdgeMgr+240	HandleNode+8	JoypadCtl+304	JoypadSub+428	ListNode+16	ListenerMgr+4724072	Player+12264	Player+12552	Player+19632	Player+21796	Player+21800	Player::Active+8	PlayerMeleeController+280	PlayerMeleeController+336	Process+128	Process+148	Process+272	Process+288	Process+72	process handle+8
+R	partner movement and aim	0x133b8c0	0x133c140	0x133d6b0	0x133dd70	0x1440cd0	0x158f710	0x15fdc10	0x1afcad0	0x1b1a020	0x407a70	0x40fc87e	0x40fc880	0x411a510	0x7fa650	0x7faad0	0xad61e0	0xc31230	0xc34c80	0xc6e800	0xc6f020	0xc8f1d0	0xc8f870	0xc9b110	0xc9c980	0xc9da80	0xd48660	AnimControl+32	AnimControl+40	AnimLayer+8	FaceCtl+280	HandleNode+8	Joypad slot size+9584	Joypad slots+1312	Joypad+332	KickCloneJumpProbes:vt+656	LayerEntry+20	LayerEntry+8	Player table+2928	Player table+5232	Player+12224	Player+19632	Player+21800	Process+128	Process+148	Process+272	Process+288	process handle+8
+R	partner look	0x147ecd0	0x1484610	0x1aaee20	0x1aedf40	0x1afd810	0x1e1d050	0x1e1d2d0	0x28f2010	0x3603788	0x3603798	0x411a510	0x824c860	0xca1880	0xd48660	0xd54d00	0xdbb470	AttackInfo+16	DrawControl+20	DrawControl+8	HandleNode+8	MeshEntry+900	MeshEntry+902	PackageInfo+34	Player+11264	Player+19632	Player+21040	Process+128	Process+148	Process+272	Process+288	process handle+8	MeshEntry+24
+R	partner weapon	0x411a510	0xc8f1d0	0xc8f870	0xc9b110	0xc9c980	0xc9da80	0xd48660	Component+19	HandleNode+8	Process+148	process handle+8
+R	combat	0x133d360	0x133d6b0	0x392070	0x3921e0	0x407a70	0x411a510	0xb7af30	0xb92990	0xc885e0	0xc8ef60	0xc8f1d0	0xc8f270	0xc8f870	0xc900f0	0xc90b80	0xc96ef0	0xc987f0	0xc9b110	0xc9c070	0xc9c980	0xc9dec0	0xc9df00	0xc9e3a0	0xca15f0	0xca1bb0	0xca8a40	0xd48660	AttackInfo+16	AttackInfo+24	AttackInfo+8	HandleNode+8	Player+19632	Player+21800	Process+148	Process+72	process handle+8
+R	throwing	0xb8d9a0	0xd1e150	FaceCtl+280	LaunchCtl+8	Player+21800	Process+72
+R	gestures	0x133d6b0	0x156f870	0x1dda660	0x411a510	HandleNode+8	Player+21752	Process+128	Process+148	process handle+8
+R	enemies	0x40f7a0	0x4230a0	0x4a5a30	0x626240	0x62d110	0x63ac80	0x63d300	0x63ddd0	Component+6	EntitySpawner+104	EntitySpawner+48	Level+256	Level+80	LevelMgr+424	LevelMgr+432	ProcessVt+40	SpawnerTable+16	SpawnerTable+8
+R	hide story companion	0x1448c10	0x147ecd0	0x1484610	0x1afd810	0x1e1d050	0x1e1d2d0	0x411a510	0x421ff0	0x423490	0x4a5a30	0x631c70	0x632260	0x632e20	0x633300	0x63a8e0	0x647210	0xc9cc10	0xd54d00	Component+16	HandleNode+8	Player+11264	Process+148	Process+272	Process+288	ProcessVt+40	process handle+8
+R	puppet mode	0x1bbe450	0x40f7a0	0x422fb0	0x423490	0x4a5a30	0x626710	0x62d110	0x631c70	0x632260	0x632e20	0x634350	0x6346a0	0x6351a0	0x63e7f0	0x63f0e0	0x644620	0x645800	0x646740	0x647210	0x648b60	0x64bb40	0xb3c330	0xc9cc10	0xd45850	0xd4bb40	0xd54d00	Character+2492	EntitySpawner+104	EntitySpawner+120	EntitySpawner+128	EntitySpawner+48	HandleNode+8	Level+256	Level+80	LevelMgr+424	LevelMgr+432	NavIgnore+224	NavState+248	Npc+7096	Player+20672	Process+148	Process+272	Process+288	ProcessVt+40	SpawnerTable+16	SpawnerTable+8
+R	checkpoints and restart	0x105f4e0	0x105f8f0	0x1200770	0x1b6f4d0	0x3603768	0x427500	Clock+248	GameState+99
+R	story section	0x636280	0x63c270	0xd4bb40	0xd60f60	0xd61110	0xd611a0	0xd612f0	0xd61380	0xd61500
+R	pickups	0x88fbf0	0xd3ba00	0xd4bb40	PickupState+8
+R	dialog and script calls	0x1240c70	0x12432f0	0x1243a50	0x156b280	0x160f950	0x1d4a120	0x1d51060	0x1d91f80	0x2b049e0	0x313fb0	0x316c50	0x3172a0	0x331a80	FactEntry+8	Facts+16	Facts+32	HandleNode+8	Process+148	SsContext+896	VoxController+80	VoxController+88
+R	first-person view	0x122a4f0	0x124b130	0x124b1f0	0x12d15f0	0x1376d40	0x1473ba0	0x1474480	0x1474510	0x147a190	0x147ed80	0x14846d0	0x1696820	0x1696c30	0x1698f20	0x411a510	0x92ae950	0xbd9100	0xdb9840	AnimControl+32	AnimControl+40	AnimLayer+1592	AnimLayer+1600	AnimLayer+8	AnimState+104	AnimTrack+18	CamInfo+16	CameraManager+304	CameraManager+320	CameraManager+352	DrawControl+20	DrawControl+8	ExecCtx+112	ExecCtx+120	ExecCtx+16	ExecCtx+200	ExecCtx+24	ExecCtx+80	FgAnimData+160	FgAnimData+232	FgAnimData+40	FgAnimData+464	HandleNode+8	Hierarchy+16	Hierarchy+22	Hierarchy+40	Hierarchy+44	Hierarchy+60	ItemReloadVt+72	LayerEntry+20	LayerEntry+8	MeshEntry+900	MeshEntry+902	Player+12128	Player+12152	Player+152	Process+148	Process+304	Process+320	Process+432	Process+440	Process+448	Skeleton+104	Skeleton+68	Skeleton+80	StateInfo+24	StateMachine+16	process handle+8
+R	rifle sling	0x12d15f0	0x1376d40	FgAnimData+464	Rope+176	Rope+224	Rope+240
+R	developer commands	0x122d520	0x133d550	0x1353df0	0x1447eb0	0x187b110	0x1af1270	0x1c3f180	0x36a8658	0x3ff7d0	0x40f700	0x41a060	0x41ff10	0x427b40	0x635fe0	0x636130	0x6382c0	0x9363e60	0x9363e70	0xc8ed20	0xd4d170	0xda8a80

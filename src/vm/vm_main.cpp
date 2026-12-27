@@ -57,6 +57,7 @@
 #include "core/viewmodel.h"
 #include "mod/code_patch.h"
 #include "mod/log.h"
+#include "version/game_version.h"
 
 using coop::Log;
 namespace vm = coop::vm;
@@ -65,7 +66,7 @@ namespace {
 
 uintptr_t g_base = 0, g_imageEnd = 0;
 std::wstring g_dir, g_stem;   // folder of the DLL, and its file path without ".dll"
-uintptr_t Rva(uintptr_t r) { return g_base + r; }
+uintptr_t Rva(uintptr_t r) { return coop::GameAddress(static_cast<uint32_t>(r)); }
 
 template <class T> bool ReadMem(uintptr_t a, T& out) {
     SIZE_T got = 0;
@@ -1126,6 +1127,7 @@ void PollCommands() {
 
 DWORD WINAPI Main(void*) {
     Log("TLOU2Viewmodel loaded (exe base %p)", reinterpret_cast<void*>(g_base));
+    if (std::string missing; !coop::FindGameAddresses(&missing)) { Log("This game version is not supported, nothing is changed. Missing: %s", missing.c_str()); return 0; }
     InstallChained(kPostJoint, kPostJointExpect, sizeof(kPostJointExpect), reinterpret_cast<void*>(&HookedPostJoint),
                    reinterpret_cast<void**>(&g_postJointOrig), "Player::PostJointUpdate_Async");
     InstallChained(kEvalSegs, kEvalSegsExpect, sizeof(kEvalSegsExpect), reinterpret_cast<void*>(&HookedEvalSegs),

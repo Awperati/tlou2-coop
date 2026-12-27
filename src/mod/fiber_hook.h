@@ -79,7 +79,7 @@ bool CamAssistHookInstall(uintptr_t target);
 // loses (0x1589350) know only one player.
 struct MeleeAddresses {
     uintptr_t movePose, findInMove, playerInMove;               // hooked; (move, player), (move)
-    uintptr_t meleeKick, playerAt, kicked, kickedCount;         // hooked; (index); list of {node, id}, its count
+    uintptr_t meleeStart, meleeKick, playerAt, kicked, kickedCount;   // (controller), run before the hooked one; hooked; (index); list of {node, id}, its count
     uintptr_t takenAway, component;                             // hooked; (index, 0)
 };
 bool MeleeHooksInstall(const MeleeAddresses& a);
@@ -108,6 +108,7 @@ bool ThrowHooksInstall(uintptr_t release, uintptr_t launch);
 uint32_t PlayerThrows(int index);
 void ThrowHookHits(uint32_t& release, uint32_t& launch);   // raw hook calls (any player), research
 // Reload-proof trampoline memory: the same slot for the same hooked address in every instance.
+bool HookMemoryReady();   // memory for the hooks within 2 GB of the exe
 uint8_t* TrampolineSlot(uintptr_t target);
 size_t TrampolineSlotsUsed();
 bool RestartEncounterHookInstall(uintptr_t target);

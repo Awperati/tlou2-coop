@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(tlou2_coop LANGUAGES CXX)
+project(tlou2_coop LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -18,6 +18,21 @@ add_library(coop_core STATIC
 target_include_directories(coop_core PUBLIC src)
 target_link_libraries(coop_core PUBLIC ws2_32)
 
+# Finds the game's functions and data in the running version. The rules are built into the DLL, so they always fit it.
+set(GAME_VERSION_DATA ${CMAKE_BINARY_DIR}/version_data.cpp)
+add_custom_command(OUTPUT ${GAME_VERSION_DATA}
+    COMMAND ${CMAKE_COMMAND} -DOUT=${GAME_VERSION_DATA} -DDIR=${CMAKE_SOURCE_DIR}/src/version -P ${CMAKE_SOURCE_DIR}/cmake/embed_rules.cmake
+    DEPENDS ${CMAKE_SOURCE_DIR}/src/version/rules.txt ${CMAKE_SOURCE_DIR}/src/version/table.txt ${CMAKE_SOURCE_DIR}/cmake/embed_rules.cmake)
+add_library(game_version STATIC src/version/game_version.cpp src/version/resolver.cpp ${GAME_VERSION_DATA})
+target_include_directories(game_version PUBLIC src)
+target_link_libraries(game_version PRIVATE game_hook)
+target_compile_definitions(game_version PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN)
+
+# Hooks a function without knowing its first bytes. Zydis (MIT) decodes the instructions.
+add_library(game_hook STATIC src/hook/hook.cpp third_party/zydis/Zydis.c)
+target_include_directories(game_hook PUBLIC src PRIVATE third_party/zydis)
+target_compile_definitions(game_hook PRIVATE ZYDIS_STATIC_BUILD ZYCORE_STATIC_BUILD)
+
 # coop.dll: the co-op runtime, hot-reloaded by the loader.
 add_library(coop_mod SHARED
     src/mod/dllmain.cpp
@@ -33,7 +48,7 @@ add_library(coop_mod SHARED
 set_target_properties(coop_mod PROPERTIES OUTPUT_NAME "coop")
 target_link_options(coop_mod PRIVATE /MAP)
 target_compile_definitions(coop_mod PRIVATE UNICODE _UNICODE NOMINMAX)
-target_link_libraries(coop_mod PRIVATE coop_core ole32 user32 gdi32 sapi urlmon wininet)
+target_link_libraries(coop_mod PRIVATE coop_core game_version game_hook ole32 user32 gdi32 sapi urlmon wininet)
 
 # version.dll: proxy the game loads from its folder; loads coop.dll.
 add_library(coop_loader SHARED
@@ -56,6 +71,7 @@ target_compile_definitions(fp_launcher PRIVATE UNICODE _UNICODE NOMINMAX)
 add_library(tlou2_vm SHARED src/vm/vm_main.cpp src/mod/log.cpp)
 set_target_properties(tlou2_vm PROPERTIES OUTPUT_NAME "TLOU2Viewmodel")
 target_include_directories(tlou2_vm PRIVATE src)
+target_link_libraries(tlou2_vm PRIVATE game_version)
 target_compile_definitions(tlou2_vm PRIVATE UNICODE _UNICODE NOMINMAX)
 add_executable(coop_launcher src/launcher/launcher.cpp)
 target_compile_definitions(coop_launcher PRIVATE UNICODE _UNICODE NOMINMAX)
@@ -74,6 +90,11 @@ target_include_directories(coop_patch_race PRIVATE src)
 target_compile_definitions(coop_patch_race PRIVATE NOMINMAX)
 add_test(NAME patch_race COMMAND coop_patch_race safe 100)
 set_tests_properties(patch_race PROPERTIES TIMEOUT 120)
+
+# The address finder refuses a program that is not the game.
+add_executable(version_test tests/version_test.cpp src/mod/log.cpp)
+target_link_libraries(version_test PRIVATE game_version)
+add_test(NAME version_test COMMAND version_test)
 
 # Two-process LAN smoke test without the game: host + client on loopback.
 add_executable(coop_relay tools/relay_main.cpp)
