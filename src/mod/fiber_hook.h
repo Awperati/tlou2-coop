@@ -116,7 +116,7 @@ bool LevelListenerHooksInstall(uintptr_t add, uintptr_t remove);
 bool EdgeLogoutHookInstall(uintptr_t target, uintptr_t ownerOf);
 bool LoadRequestHookInstall(uintptr_t target, void (*onRequest)(unsigned mode));   // game load requests (sub_141B6F4D0)   // NearbyEdgeMgr::NotifyFeatureDbLogout guard
 bool CommandGroupHooksInstall(uintptr_t push, uintptr_t pop);
-// GetPlayer() returns this player on the calling thread until reset with 0.
+// GetPlayer() returns this player on the calling fiber until reset with 0.
 void SetPlayerOverride(uintptr_t player);
 // Player 1's facing, written around her Player::Active::Update each frame (yaw in radians).
 void SetCloneFacing(bool on, float yaw, uint32_t rotOffset);

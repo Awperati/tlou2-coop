@@ -51,6 +51,15 @@ bool OnGameFiber() {
     return fd > 0x10000;
 }
 
+// The running fiber (a plain thread: its TEB). The game's jobs wait inside engine calls and go on in another thread:
+// 3 of 4 player updates did. So what belongs to a job is kept by fiber, never in a thread_local. Not inlined: the
+// compiler would keep the first thread's TEB over a call.
+__declspec(noinline) uintptr_t RunningFiber() {
+    auto teb = NtCurrentTeb();
+    auto fd = reinterpret_cast<uintptr_t>(reinterpret_cast<NT_TIB*>(teb)->FiberData);
+    return fd > 0x10000 ? fd : reinterpret_cast<uintptr_t>(teb);
+}
+
 // Stack headroom of the calling fiber: rsp minus the reserved stack bottom
 // (TEB DeallocationStack, offset 0x1478 on x64, swapped per fiber by Windows).
 size_t StackHeadroom() {
@@ -96,12 +105,13 @@ void Drain(int site) {   // site: 0 GetPlayer, 1 task update, 2 script native
     g_draining = false;
 }
 
-// GetPlayer() override for this thread: script natives that act on "the player" (give-player-weapon
+// GetPlayer() override for one fiber: script natives that act on "the player" (give-player-weapon
 // and friends) call GetPlayer(); pointing it at player 1 for one call makes them act on the clone.
-thread_local uintptr_t t_playerOverride = 0;
+// One is enough: only queued work sets it, and Drain runs one piece at a time.
+std::atomic<uintptr_t> g_overrideFiber{0}, g_overridePlayer{0};
 // Same behaviour as the game's GetPlayer() at rva 0xDA8A80.
 extern "C" uintptr_t HookedGetPlayer() {
-    if (t_playerOverride) return t_playerOverride;
+    if (uintptr_t f = g_overrideFiber.load(); f && f == RunningFiber()) return g_overridePlayer.load();
     ++g_inside;
     if (g_pending && OnGameFiber()) Drain(0);
     uintptr_t result = 0;
@@ -693,8 +703,13 @@ std::atomic<bool> g_cloneStickOn{false};
 std::atomic<float> g_cloneStickX{0}, g_cloneStickZ{0};
 std::atomic<bool> g_cloneAimHeld{false};   // combat sync: her NdPlayerJoypad aim bytes (SetCloneAimHeld)
 } // namespace
-// The player whose Player::Active::Update is running on this thread (-1 outside one).
-thread_local int t_updatingPlayer = -1;
+// The fiber that runs each player's Player::Active::Update right now, and the player this fiber updates (-1 = none).
+std::atomic<uintptr_t> g_updatingOn[4];
+int UpdatingPlayer() {
+    uintptr_t f = RunningFiber();
+    for (int i = 0; i < 4; ++i) if (g_updatingOn[i].load() == f) return i;
+    return -1;
+}
 namespace {
 // Clone facing, written right after player 1's own update every frame (2026-10-19): writes from
 // our tick landed between frames and the engine turned her back each frame (jitter, user 09:22).
@@ -745,12 +760,15 @@ uint64_t HookedActiveUpdate(uint64_t self) {
     }
     int idx = -1;
     if (pl) { __try { idx = *reinterpret_cast<int*>(pl + 21800); } __except (EXCEPTION_EXECUTE_HANDLER) {} }
-    int prev = t_updatingPlayer;
-    t_updatingPlayer = idx;
+    const int prev = UpdatingPlayer();
+    const bool known = idx >= 0 && idx < 4;
+    if (prev >= 0) g_updatingOn[prev] = 0;
+    if (known) g_updatingOn[idx] = RunningFiber();
     // Only after her update: writing before it too stopped her stick input (engine world 0, 09:36).
     uint64_t r = reinterpret_cast<ActFn>(g_actTramp)(self);
     if (idx == 1 && g_faceOn.load()) WriteCloneFacing(pl);   // after: what is drawn this frame
-    t_updatingPlayer = prev;
+    if (known) g_updatingOn[idx] = 0;
+    if (prev >= 0) g_updatingOn[prev] = RunningFiber();
     return r;
 }
 } // namespace
@@ -1029,7 +1047,7 @@ bool EdgeLogoutHookInstall(uintptr_t target, uintptr_t ownerOf) {
 // update pushes (sub_1415B6C90) or pops (sub_1415B6D70) groups on it each frame, refcounted. A
 // second player's pops drove a count below zero and the game asserted in GroupStack::Pop (Y
 // button crash, 2026-10-18 07:50). The groups drive player 0's button prompts, so player 1's
-// pushes and pops are skipped. Player 1 is told by t_updatingPlayer (Player::Active::Update hook).
+// pushes and pops are skipped. Player 1 is told by UpdatingPlayer (Player::Active::Update hook).
 namespace {
 using GroupFn = uint64_t (*)(uint64_t mgr, uint64_t group, uint64_t a3, uint64_t a4);
 uint8_t* g_pushTramp = nullptr; uint8_t* g_popTramp = nullptr;
@@ -1037,11 +1055,11 @@ uint8_t g_pushSaved[hook::kPatch], g_popSaved[hook::kPatch];
 uintptr_t g_pushTarget = 0, g_popTarget = 0;
 std::atomic<uint32_t> g_groupSkips{0};
 uint64_t HookedGroupPush(uint64_t mgr, uint64_t group, uint64_t a3, uint64_t a4) {
-    if (t_updatingPlayer > 0) { ++g_groupSkips; return 0; }
+    if (UpdatingPlayer() > 0) { ++g_groupSkips; return 0; }
     return reinterpret_cast<GroupFn>(g_pushTramp)(mgr, group, a3, a4);
 }
 uint64_t HookedGroupPop(uint64_t mgr, uint64_t group, uint64_t a3, uint64_t a4) {
-    if (t_updatingPlayer > 0) { ++g_groupSkips; return 0; }
+    if (UpdatingPlayer() > 0) { ++g_groupSkips; return 0; }
     return reinterpret_cast<GroupFn>(g_popTramp)(mgr, group, a3, a4);
 }
 } // namespace
@@ -1197,7 +1215,7 @@ void AttackCounts(uint32_t out[4]) { for (int i = 0; i < 4; ++i) out[i] = g_atkC
 // Own throws (core/weaponsync.h): FastGrenadeController::Release (sub_140B8D9A0; ctl+280 = the player; it sends
 // grenade-player-aim/arc/blindfire-thrown) and the throw-object launch (sub_140D1E150, called from
 // PlayerThrowObjectController::ThrowAction; it emits the thrown ProjectileProcess). Each counts a throw for the
-// player whose update runs it (t_updatingPlayer), or else the controller's player: objects are launched after that update
+// player whose update runs it (UpdatingPlayer), or else the controller's player: objects are launched after that update
 // (PostCharacterBucket). One throw that passes through both within 300 ms counts once.
 namespace {
 using ReleaseFn = uint64_t (*)(uint64_t ctl, float a2);   // its second argument comes in xmm1
@@ -1222,13 +1240,14 @@ int PlayerIndexAt(uint64_t at) {
     return PlayerIndexOfProc(pl, nullptr);
 }
 uint64_t HookedRelease(uint64_t ctl, float a2) {
-    int idx = t_updatingPlayer;
+    int idx = UpdatingPlayer();
     if (idx < 0) idx = PlayerIndexAt(ctl + 280);
     CountThrow(idx, 0);
     return reinterpret_cast<ReleaseFn>(g_relTramp)(ctl, a2);
 }
 uint64_t HookedLaunch(uint64_t self, uint64_t a2) {
-    CountThrow(t_updatingPlayer >= 0 ? t_updatingPlayer : PlayerIndexAt(a2 + 8), 1);   // a2 = the controller, +8 its player
+    int idx = UpdatingPlayer();
+    CountThrow(idx >= 0 ? idx : PlayerIndexAt(a2 + 8), 1);   // a2 = the controller, +8 its player
     return reinterpret_cast<LaunchFn>(g_lchTramp)(self, a2);
 }
 } // namespace
@@ -1336,10 +1355,11 @@ uint64_t HookedRawCopy(uint64_t slot, uint64_t raw, uint64_t idx) {
             for (int off : {0x0C, 0x1C}) std::memcpy(buf + off, &ry, 4);
             // Button masks: +0x518 pressed this frame, +0x520 released, +0x528 held (sub_140399320).
             // Only the allowlisted bits the other PC holds (SetCloneRawButtons); edges from the last copy.
-            static thread_local uint64_t prevHeld = 0;
+            static std::atomic<uint64_t> s_held{0};   // one for all threads: her copy runs on another one nearly every frame
             // Bit 63 is set on every live pad (padbits log, 10:52); keep the base pad's value.
             uint64_t base = 0; std::memcpy(&base, buf + 0x528, 8);
             uint64_t held = (on ? g_rawHeld.load() : 0) | (base & 0x8000000000000000ull);
+            const uint64_t prevHeld = s_held.exchange(held);
             uint64_t pressed = held & ~prevHeld, released = prevHeld & ~held;
             std::memset(buf + 0x518, 0, 0x20);
             std::memcpy(buf + 0x518, &pressed, 8); std::memcpy(buf + 0x520, &released, 8); std::memcpy(buf + 0x528, &held, 8);
@@ -1348,7 +1368,6 @@ uint64_t HookedRawCopy(uint64_t slot, uint64_t raw, uint64_t idx) {
             // without this the host's triggers reached the clone.
             float lt = (held & 0x200) ? 1.f : 0.f, rt = (held & 0x2000) ? 1.f : 0.f;
             std::memcpy(buf + 0x4F0, &lt, 4); std::memcpy(buf + 0x4F4, &rt, 4);
-            prevHeld = held;
             ++g_rawHits;
             return reinterpret_cast<RawCopyFn>(g_rawTramp)(slot, reinterpret_cast<uint64_t>(buf), idx);
         }
@@ -1370,7 +1389,11 @@ bool RawCopyHookInstall(uintptr_t target) {
 void SetCloneRawStick(bool on, float x, float y) { g_rawX = x; g_rawY = y; g_rawOn = on; }
 void SetCloneRawRightStick(float x, float y) { g_rawRX = x; g_rawRY = y; }
 void SetCloneRawButtons(uint64_t held) { g_rawHeld = held; }
-void SetPlayerOverride(uintptr_t player) { t_playerOverride = player; }
+void SetPlayerOverride(uintptr_t player) {
+    g_overrideFiber = 0;
+    g_overridePlayer = player;
+    if (player) g_overrideFiber = RunningFiber();
+}
 void SetCloneFacing(bool on, float yaw, uint32_t rotOffset) { g_faceYaw = yaw; g_faceRotOff = rotOffset; g_faceOn = on; }
 uint32_t CloneRawHits() { return g_rawHits.load(); }
 
@@ -1498,7 +1521,7 @@ std::atomic<float> g_faceX{0}, g_faceZ{1};
 std::atomic<uint32_t> g_faceCalls1{0}, g_faceCallsOther{0};
 std::pair<std::atomic<uintptr_t>, std::atomic<uintptr_t>> g_faceSeen[4];
 std::atomic<uint32_t> g_faceNested{0};
-thread_local bool t_faceForcing = false;
+std::atomic<uintptr_t> g_faceForcing{0};   // the fiber whose update of her has the global set
 // Player updates run on parallel job threads: while her update has the global set, player 0's
 // controller on another thread read it too and turned toward her target (13:36, PC B: its own body
 // went -3.10 -> -0.18 with the force on). So the two updates take turns. Bounded spin (2 ms) so a
@@ -1527,8 +1550,8 @@ bool FaceLockAcquire() {
         if ((t.QuadPart - t0.QuadPart) * 1000 > f.QuadPart * 2) { ++g_faceSpinMiss; return false; }
     }
 }
-thread_local uint8_t t_faceOldFlag = 0;
-thread_local float t_faceOldDir[4] = {};
+uint8_t g_faceOldFlag = 0;      // used only by that fiber
+float g_faceOldDir[4] = {};
 using Fwd2 = uint64_t (*)(uint64_t, uint64_t);
 uint64_t HookedFaceCtl(uint64_t ctl, uint64_t req) {
     uintptr_t pl = 0;
@@ -1539,14 +1562,14 @@ uint64_t HookedFaceCtl(uint64_t ctl, uint64_t req) {
         ++g_faceCallsOther;
         // Another player's controller running while hers has the force set (nested): give it the
         // game's own values (12:5x: PC B's own player stopped turning with the force on).
-        if (t_faceForcing) {
+        if (g_faceForcing.load() == RunningFiber()) {
             ++g_faceNested;
             auto* flag = reinterpret_cast<uint8_t*>(g_faceFlag); auto* dir = reinterpret_cast<float*>(g_faceDir);
             uint8_t mine = *flag; float myDir[4]; std::memcpy(myDir, dir, sizeof(myDir));
-            *flag = t_faceOldFlag; std::memcpy(dir, t_faceOldDir, sizeof(t_faceOldDir));
-            t_faceForcing = false;
+            *flag = g_faceOldFlag; std::memcpy(dir, g_faceOldDir, sizeof(g_faceOldDir));
+            g_faceForcing = 0;
             uint64_t r = reinterpret_cast<Fwd2>(g_faceTramp)(ctl, req);
-            t_faceForcing = true;
+            g_faceForcing = RunningFiber();
             *flag = mine; std::memcpy(dir, myDir, sizeof(myDir));
             return r;
         }
@@ -1573,10 +1596,10 @@ uint64_t HookedFaceCtl(uint64_t ctl, uint64_t req) {
     auto* dir = reinterpret_cast<float*>(g_faceDir);
     bool locked = FaceLockAcquire();
     uint8_t oldFlag = *flag; float oldDir[4]; std::memcpy(oldDir, dir, sizeof(oldDir));
-    t_faceOldFlag = oldFlag; std::memcpy(t_faceOldDir, oldDir, sizeof(oldDir));
+    g_faceOldFlag = oldFlag; std::memcpy(g_faceOldDir, oldDir, sizeof(oldDir));
     float d[4] = {g_faceX.load(), 0.f, g_faceZ.load(), 0.f};
     std::memcpy(dir, d, sizeof(d)); *flag = 1;
-    t_faceForcing = true;
+    g_faceForcing = RunningFiber();
     static uint8_t s_pl[kDiffPl], s_ctl[kDiffCtl], s_pl2[kDiffPl], s_ctl2[kDiffCtl];
     uintptr_t dPl = g_otherPl.load(), dCtl = g_otherCtl.load();
     bool diff = g_faceDiffReq.load() > 0 && dPl && dCtl;
@@ -1586,7 +1609,7 @@ uint64_t HookedFaceCtl(uint64_t ctl, uint64_t req) {
         __try { std::memcpy(s_pl2, reinterpret_cast<void*>(dPl), kDiffPl); std::memcpy(s_ctl2, reinterpret_cast<void*>(dCtl), kDiffCtl); } __except (EXCEPTION_EXECUTE_HANDLER) { diff = false; }
         if (diff) { --g_faceDiffReq; DiffLog("player 0", s_pl, s_pl2, kDiffPl); DiffLog("player 0 controller", s_ctl, s_ctl2, kDiffCtl); }
     }
-    t_faceForcing = false;
+    g_faceForcing = 0;
     *flag = oldFlag; std::memcpy(dir, oldDir, sizeof(oldDir));
     if (locked) g_faceLock.store(false, std::memory_order_release);
     return r;
