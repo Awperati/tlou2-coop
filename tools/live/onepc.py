@@ -486,6 +486,11 @@ def hands(lines):
     return [(int(m[1], 16), int(m[2]), 'reloading' in m[3]) for m in found if m]
 
 
+def put_away(held, start):
+    """Where in hands() she first has no weapon, from start on. The game can draw it again 0.3 s later."""
+    return next((i for i in range(start, len(held)) if not held[i][0]), None)
+
+
 def network_id(name):
     """How the mod names an enemy on the network: FNV-1a of its spawner name."""
     h = 0xcbf29ce484222325
@@ -696,11 +701,11 @@ def weapon(s):
     if any(h[0] != gun for h in seen()[held:]):
         raise Fail('she put the weapon away while the partner held it')
     s.not_yet(out, ' weapon=none')
+    held = len(seen())
     s.said(out, ' weapon=none', 20)
-    s.until('she puts it away', lambda: seen()[-1][0] == 0, 5)
-    away = len(seen())
+    s.until('she puts it away', lambda: put_away(seen(), held) is not None, 5)
     s.sleep(5)
-    after = [h[0] for h in seen()[away - 1:]]
+    after = [h[0] for h in seen()[put_away(seen(), held):]]
     again = sum(1 for x, y in zip(after, after[1:]) if not x and y)
     if again:     # the game does that itself while enemies are near
         s.note(f'the game drew it again {again} times in 5 s')

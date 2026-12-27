@@ -34,6 +34,7 @@
 #include "mod/main_thread.h"
 #include "mod/input_inject.h"
 #include "mod/overlay.h"
+#include "version/game_version.h"
 
 using namespace coop;
 
@@ -214,6 +215,16 @@ void CoopMain() {
 
     // Let the engine finish booting before scanning memory.
     for (int i = 0; i < (g_reloaded ? 0 : 100) && g_run; ++i) Sleep(100);
+    // Before the first hook and any change in the game: is everything the mod needs there?
+    if (std::string missing; !FindGameAddresses(&missing) || (!HookMemoryReady() && (missing = "no free memory near the exe for the hooks", true))) {
+        Log("This game version is not supported, the mod does nothing. Missing: %s", missing.c_str());
+        OverlaySetInGame(true);
+        OverlayNotify(L"TLOU2 Co-op: this game version is not supported. The mod is off.", 15000);
+        while (g_run) Sleep(100);
+        OverlayStop();
+        LogClose();
+        return;
+    }
     GameBridge bridge;
     bridge.SetVariantMeshIds(variantIds);   // look variant meshes mirrored from the other PC (hood etc.)
     bridge.Init(offsets);
@@ -863,9 +874,8 @@ void CoopMain() {
                         // Dearchiver mount list (head at rva 0x36A8658), as the game's own dump (sub_141271220)
                         // prints it: node+0 next, +64 file handle id, +184 char* mount point, +256 u16 order.
                         // Archive name: sub_14220DA60(*rva 0x383ED70, fh) -> entry; name at +104 (inline or pointer).
-                        uintptr_t base = reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr));
                         SIZE_T got = 0; uintptr_t node = 0;
-                        ReadProcessMemory(GetCurrentProcess(), reinterpret_cast<void*>(base + 0x36A8658), &node, 8, &got);
+                        ReadProcessMemory(GetCurrentProcess(), reinterpret_cast<void*>(GameAddress(0x36A8658)), &node, 8, &got);
                         int n = 0;
                         for (; node && n < 200; ++n) {
                             uint8_t m[272] = {};
@@ -880,10 +890,10 @@ void CoopMain() {
                         // GameLoading's mounted archives (game-loading.cpp): count at rva 0x9363E60, 16-byte
                         // entries at rva 0x9363E70 = {mount object*, flags}; object+8 = inline archive path.
                         uint64_t cnt = 0;
-                        ReadProcessMemory(GetCurrentProcess(), reinterpret_cast<void*>(base + 0x9363E60), &cnt, 8, &got);
+                        ReadProcessMemory(GetCurrentProcess(), reinterpret_cast<void*>(GameAddress(0x9363E60)), &cnt, 8, &got);
                         for (uint64_t k = 0; k < cnt && k < 100; ++k) {
                             uintptr_t obj = 0;
-                            ReadProcessMemory(GetCurrentProcess(), reinterpret_cast<void*>(base + 0x9363E70 + 16 * k), &obj, 8, &got);
+                            ReadProcessMemory(GetCurrentProcess(), reinterpret_cast<void*>(GameAddress(0x9363E70) + 16 * k), &obj, 8, &got);
                             char path[200] = {};
                             if (obj) ReadProcessMemory(GetCurrentProcess(), reinterpret_cast<void*>(obj + 8), path, 199, &got);
                             const char* tail = std::strstr(path, "main/");
@@ -895,9 +905,8 @@ void CoopMain() {
                         // WantLoadInfo: +8 sid, +32 u16 type, +34 flags. Read-only.
                         std::string nm = Trim(line.substr(9));
                         uint64_t sid = 0xcbf29ce484222325ull; for (unsigned char ch : nm) { sid ^= ch; sid *= 0x100000001b3ull; }
-                        uintptr_t base = reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr));
                         uintptr_t reg = 0; SIZE_T got = 0;
-                        ReadProcessMemory(GetCurrentProcess(), reinterpret_cast<void*>(base + 0x3603788), &reg, 8, &got);
+                        ReadProcessMemory(GetCurrentProcess(), reinterpret_cast<void*>(GameAddress(0x3603788)), &reg, 8, &got);
                         int hits = 0;
                         for (int li = 0; li < 2 && reg; ++li) {
                             uintptr_t lst = reg + (li == 0 ? 168 : 0);

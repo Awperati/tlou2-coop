@@ -1,0 +1,2645 @@
+{
+ "0x36a8658": {
+  "section": ".data",
+  "used_in": "src/mod/dllmain.cpp",
+  "rules": {
+   "use": {
+    "pattern": "E8 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 48 85 DB 74 74",
+    "disp_offset": 8
+   }
+  },
+  "10407": "0x36ab458",
+  "1.4": "0x36b24d8",
+  "1.6": "0x36b34d8"
+ },
+ "0x9363e60": {
+  "section": ".data",
+  "used_in": "src/mod/dllmain.cpp",
+  "rules": {
+   "via": {
+    "function": "GameLoading::MountCoreArchiveSync",
+    "kind": "text",
+    "bytes_before_reference": "8B 0D"
+   },
+   "use": {
+    "pattern": "00 00 00 74 2C 48 8B 15 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 8B 0D ?? ??",
+    "disp_offset": 8
+   }
+  },
+  "10407": "0x9364060",
+  "1.4": "0x936b140",
+  "1.6": "0x936c140"
+ },
+ "0x9363e70": {
+  "section": ".data",
+  "used_in": "src/mod/dllmain.cpp",
+  "rules": {
+   "via": {
+    "function": "GameLoading::MountCoreArchiveSync",
+    "kind": "text",
+    "bytes_before_reference": "8B 0D ?? ?? ?? ?? 4C 8D 05"
+   },
+   "use": {
+    "pattern": "15 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 C1 E2 04 48",
+    "disp_offset": 8
+   }
+  },
+  "10407": "0x9364070",
+  "1.4": "0x936b150",
+  "1.6": "0x936c150"
+ },
+ "0x3603788": {
+  "section": ".data",
+  "used_in": "src/mod/dllmain.cpp",
+  "rules": {
+   "via": {
+    "function": "load-level",
+    "kind": "name",
+    "bytes_before_reference": "8B 0D"
+   },
+   "use": {
+    "pattern": "06 48 89 58 18 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 83 C4 50 5B C3",
+    "disp_offset": 8
+   }
+  },
+  "10407": "0x3606588",
+  "1.4": "0x360d588",
+  "1.6": "0x360e588"
+ },
+ "0x160f950": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "pattern": "40 53 55 56 57 41 54 41 56 41 57 48 83 EC 40 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 4D 8B F1"
+  },
+  "10407": "0x160faf0",
+  "1.4": "0x16126b0",
+  "1.6": "0x1613510"
+ },
+ "0x1d91f80": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "terminate",
+    "kind": "name",
+    "bytes_before_reference": "0D ?? ?? ?? ?? E8"
+   },
+   "pattern": "48 83 EC 38 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? B9 05 00 00 00"
+  },
+  "10407": "0x1d92100",
+  "1.4": "0x1d96970",
+  "1.6": "0x1d98340"
+ },
+ "0xb3c330": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "pattern": "4C 8B DC 55 57 41 56 41 57 49 8D 6B A9 48 81 EC ?? ?? ?? ?? 4C 8B 7D ?? 4D 8B F0 48 8B FA 48 85 D2 0F 84 ?? ?? ?? ?? 44 8B 0D ?? ?? ?? ?? 48 8B 42 40 45 8B C1 49 C1 E8 06 41 83 E1 3F 49 89 5B 20 33 DB C4 A2 B3 F7 44 C0 28 A8 01 0F 84 ?? ?? ?? ?? 48 8B 41 08 49 89 73 D8 8B F3 48 85 C0 74 21 8B 49 10 85 C9 74 1A 48 8B 40 08 48 85 C0 74 11 39 88 ?? ?? ?? ?? 75 09 90 48 8B F0 C6 40 32 01 90 48 8B 06"
+  },
+  "10407": "0xb3c590",
+  "1.4": "0xb3f2c0",
+  "1.6": "0xb3f690"
+ },
+ "0x316c50": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "text": "void __cdecl DialogManager::RequestDialog(class StringId64,int,const class StringId64 [],const class FactDictionary *,const class ConversationHandle &,struct VoxCallbackContext *,unsigned char)",
+   "via": {
+    "function": "request-dialog",
+    "kind": "name",
+    "bytes_before_reference": "C8 E8"
+   },
+   "pattern": "48 89 5C 24 ?? 48 89 74 24 ?? 48 89 7C 24 ?? 55 41 54 41 55 41 56 41 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 4D 8B E9 45 8B F0"
+  },
+  "10407": "0x316e60",
+  "1.4": "0x319a00",
+  "1.6": "0x319b10"
+ },
+ "0x3172a0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "text": "struct RequestedDialog *__cdecl VoxRequestQueue::AllocRequest<struct RequestedDialog>(void)",
+   "via": {
+    "function": "void __cdecl DialogManager::RequestDialog(class StringId64,const class FactDictionary &,const class ConversationHandle &,struct VoxCallbackContext *,unsigned char)",
+    "kind": "text",
+    "bytes_before_reference": "CF E8"
+   },
+   "pattern": "48 89 5C 24 ?? 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? C5 F8 29 B4 24 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 4D 8B E1"
+  },
+  "10407": "0x3174b0",
+  "1.4": "0x31a050",
+  "1.6": "0x31a160"
+ },
+ "0x12432f0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "void __cdecl NotifyEnterLeglessState(class StringId64)",
+    "kind": "text",
+    "bytes_before_reference": "D9 4C 8D 0D ?? ?? ?? ?? 41 B8 24 00 00 00 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8"
+   },
+   "pattern": "48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 30 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 33 FF 48 BE ?? ?? ?? ?? 00 00 00 80"
+  },
+  "10407": "0x1243550",
+  "1.4": "0x1246400",
+  "1.6": "0x1246fd0"
+ },
+ "0x1243a50": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "void __cdecl NotifyEnterLeglessState(class StringId64)",
+    "kind": "text",
+    "bytes_before_reference": "1D ?? ?? ?? ?? 4C 8D 0D ?? ?? ?? ?? 41 B8 24 00 00 00 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8"
+   },
+   "pattern": "40 55 56 48 83 EC 38 33 ED 90 48 87 29"
+  },
+  "10407": "0x1243cb0",
+  "1.4": "0x1246b60",
+  "1.6": "0x1247730"
+ },
+ "0x2b049e0": {
+  "section": ".rdata",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "void __cdecl DialogManager::RequestDialog(class StringId64,const class FactDictionary &,const class ConversationHandle &,struct VoxCallbackContext *,unsigned char)",
+    "kind": "text",
+    "bytes_before_reference": "8D 2D"
+   },
+   "use": {
+    "pattern": "24 30 49 8B 38 48 8D 05 ?? ?? ?? ?? 48 63 EA 48 8B F1 48 8B 1C E8 48 85",
+    "disp_offset": 8
+   }
+  },
+  "10407": "0x2b049e0",
+  "1.4": "0x2b099e0",
+  "1.6": "0x2b0aa40"
+ },
+ "0x313fb0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "int __cdecl VoxRequestQueue::CountExistingRequests(class StringId64,enum VoxRequestQueue::Type,const class NdGameObject *,__int64)",
+    "kind": "text",
+    "bytes_before_reference": "C9 E8"
+   },
+   "pattern": "48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC 50 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F2 48 63 D9"
+  },
+  "10407": "0x3141c0",
+  "1.4": "0x316d60",
+  "1.6": "0x316e70"
+ },
+ "0x331a80": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "text": "struct RequestedVox *__cdecl VoxRequestQueue::AllocRequest<struct RequestedVox>(void)",
+   "pattern": "48 89 5C 24 ?? 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 4C 8B F2"
+  },
+  "10407": "0x331c90",
+  "1.4": "0x334830",
+  "1.6": "0x334940"
+ },
+ "0x1200770": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "text": "GameSave::RememberCheckpoint",
+   "via": {
+    "function": "GameSave::ActivateContinueAndRememberCheckpoint",
+    "kind": "text",
+    "bytes_before_reference": "C5 48 8B D3 49 8B CE E8"
+   }
+  },
+  "10407": "0x12009d0",
+  "1.4": "0x1203880",
+  "1.6": "0x1204260"
+ },
+ "0x105f4e0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "text": "bool __cdecl GameRestartCheckpoint(bool,bool)",
+   "via": {
+    "function": "task-restart-from-continue",
+    "kind": "name",
+    "bytes_before_reference": "E8"
+   },
+   "pattern": "48 89 7C 24 ?? 55 41 56 41 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 0F B6 FA"
+  },
+  "10407": "0x105f740",
+  "1.4": "0x1062600",
+  "1.6": "0x1062e10"
+ },
+ "0x105f8f0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "text": "bool __cdecl GameRestartEncounter(bool,bool)",
+   "via": {
+    "function": "task-restart-encounter",
+    "kind": "name",
+    "bytes_before_reference": "E8"
+   },
+   "pattern": "48 89 5C 24 ?? 55 57 41 56 48 81 EC ?? ?? ?? ?? 0F B6 E9"
+  },
+  "10407": "0x105fb50",
+  "1.4": "0x1062a10",
+  "1.6": "0x1063220"
+ },
+ "0x1d4a120": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "npc-set-demeanor",
+    "kind": "name",
+    "bytes_before_reference": "07 E8"
+   },
+   "pattern": "40 53 55 57 48 83 EC 40 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 63 DA"
+  },
+  "10407": "0x1d4a2a0",
+  "1.4": "0x1d4eb10",
+  "1.6": "0x1d504e0"
+ },
+ "0x1d51060": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "npc-set-demeanor",
+    "kind": "name",
+    "bytes_before_reference": "05 E8"
+   },
+   "pattern": "40 53 55 57 48 83 EC 30 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 63 DA"
+  },
+  "10407": "0x1d511e0",
+  "1.4": "0x1d55a50",
+  "1.6": "0x1d57420"
+ },
+ "0x133ec60": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "text": "Process::SetUserId",
+   "via": {
+    "function": "c1c8e0f3616e9060",
+    "kind": "name",
+    "bytes_before_reference": "CF E8"
+   },
+   "pattern": "40 53 56 57 41 56 48 83 EC 48 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 89 6C 24 ??"
+  },
+  "10407": "0x133eec0",
+  "1.4": "0x13416a0",
+  "1.6": "0x1342320"
+ },
+ "0x8215e0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "text": "void __cdecl CameraControlStrafe::UpdateCameraAssist(const class Player *,int,const struct CameraInstanceInfo &,struct CameraJoypad &,const struct DC::CameraStrafeSettings *,float &)",
+   "pattern": "48 8B C4 48 89 58 20 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? C5 F8 29 70 B8 C5 F8 29 78 A8 C5 78 29 40 98 C5 78 29 48 88 C5 78 29 90 ?? ?? ?? ?? C5 78 29 98 ?? ?? ?? ?? C5 78 29 A0 ?? ?? ?? ?? C5 78 29 A8 ?? ?? ?? ?? C5 78 29 B0 ?? ?? ?? ?? C5 78 29 B8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 4C 89 4D ??"
+  },
+  "10407": "0x821840",
+  "1.4": "0x824570",
+  "1.6": "0x824940"
+ },
+ "0xed9bf0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "pattern": "40 53 56 57 41 56 48 81 EC ?? ?? ?? ?? C5 F8 29 7C 24 ??"
+  },
+  "10407": "0xed9e50",
+  "1.4": "0xedcc00",
+  "1.6": "0xedd010"
+ },
+ "0xed9770": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "bb99a7603984e421",
+    "kind": "name",
+    "bytes_before_reference": "C8 E8"
+   },
+   "pattern": "48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 48 8B F2 48 8D B9 ?? ?? ?? ?? 48 8B E9"
+  },
+  "10407": "0xed99d0",
+  "1.4": "0xedc780",
+  "1.6": "0xedcb90"
+ },
+ "0xedb730": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "ProcessExplosion::Active::Update",
+    "kind": "text",
+    "bytes_before_reference": "2F 48 8B C8 E8"
+   },
+   "pattern": "48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 33 DB 48 8D B9 ?? ?? ?? ??"
+  },
+  "10407": "0xedb990",
+  "1.4": "0xede740",
+  "1.6": "0xedeb50"
+ },
+ "0xec4790": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "pattern": "40 56 B8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ?? 48 33 C4"
+  },
+  "10407": "0xec49f0",
+  "1.4": "0xec77a0",
+  "1.6": "0xec7bb0"
+ },
+ "0xec4780": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "pattern": "48 8B 89 ?? ?? ?? ?? 48 8B 01 48 FF 60 10 CC CC 40 56"
+  },
+  "10407": "0xec49e0",
+  "1.4": "0xec7790",
+  "1.6": "0xec7ba0"
+ },
+ "0xda5c30": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "fc269b6908029fbe",
+    "kind": "name",
+    "bytes_before_reference": "00 E8"
+   },
+   "pattern": "48 83 EC 18 48 63 C1 48 8D 0D ?? ?? ?? ?? 48 03 C0 C5 F8 10 04 C1 C4 E1 F9 7E C0 C5 F8 11 04 24 48 85 C0 74 24"
+  },
+  "10407": "0xda5e90",
+  "1.4": "0xda8c40",
+  "1.6": "0xda9050"
+ },
+ "0x412bc10": {
+  "section": ".data",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {},
+  "10407": "0x0",
+  "1.4": "0x0",
+  "1.6": "0x0"
+ },
+ "0x412bdcc": {
+  "section": ".data",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "use": {
+    "pattern": "53 48 83 EC 20 44 8B 0D ?? ?? ?? ?? 33 DB 45 85 C9 0F 84 91 00 00 00",
+    "disp_offset": 8
+   }
+  },
+  "10407": "0x412c02c",
+  "1.4": "0x413303c",
+  "1.6": "0x413406c"
+ },
+ "0x1589350": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "text": "Joypad::GetDisabledButtonsForCommand",
+   "via": {
+    "function": "Joypad::IsHoldButtonCommandHeld",
+    "kind": "text",
+    "bytes_before_reference": "70 E8"
+   },
+   "pattern": "40 53 56 57 41 56 41 57 48 83 EC 40 33 F6"
+  },
+  "10407": "0x15894f0",
+  "1.4": "0x158c0c0",
+  "1.6": "0x158cfb0"
+ },
+ "0x126cc80": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "unpause-game-clock",
+    "kind": "name",
+    "bytes_before_reference": "01 E8"
+   },
+   "pattern": "8B C1 48 8D 0D ?? ?? ?? ?? 48 8B 04 C1 C3 CC CC 44 8B C9"
+  },
+  "10407": "0x126cee0",
+  "1.4": "0x126fd90",
+  "1.6": "0x1270a80"
+ },
+ "0xc5a3b0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "pattern": "48 89 5C 24 ?? 55 56 57 48 83 EC 60 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B 69 08"
+  },
+  "10407": "0xc5a610",
+  "1.4": "0xc5d3b0",
+  "1.6": "0xc5d7c0"
+ },
+ "0x1a4d870": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "void __cdecl ParticleManager::Init(void)",
+    "kind": "text",
+    "bytes_before_reference": "21 06 00 48 8B C8 E8"
+   },
+   "pattern": "4C 8D 42 08 33 C0 4D 85 C0 48 0F 44 D0 48 8D 81 ?? ?? ?? ?? 49 89 10 49 89 50 08 48 8B 48 08 49 89 40 08 49 89 08 48 89 51 10 49 8B 40 08 48 89 50 08 C3 CC CC CC CC CC CC CC CC CC CC CC CC CC 48 89 5C 24 ?? 4C 8B 49 08"
+  },
+  "10407": "0x1a4d9f0",
+  "1.4": "0x1a52140",
+  "1.6": "0x1a52c90"
+ },
+ "0x1a4e210": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "pattern": "48 8B 4A 08 48 8B 42 10 48 89 41 10 48 8B 42 08 48 8B 4A 10 48 89 41 08 33 C0 48 89 42 10 48 89 42 08 C3 CC CC CC CC CC CC CC CC CC CC CC CC CC 48 8B C4"
+  },
+  "10407": "0x1a4e390",
+  "1.4": "0x1a52ae0",
+  "1.6": "0x1a53630"
+ },
+ "0xa83f30": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "text": "void __cdecl NearbyEdgeMgr::NotifyFeatureDbLogout(const class FeatureDb *)",
+   "pattern": "48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 30 48 8B FA 48 8B D9 83 7A 08 00"
+  },
+  "10407": "0xa84190",
+  "1.4": "0xa86ec0",
+  "1.6": "0xa87290"
+ },
+ "0x1c129d0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "void __cdecl PlayerWaterController::KickAsyncWaterQueries(void)",
+    "kind": "text",
+    "bytes_before_reference": "D9 E8"
+   },
+   "use": {
+    "pattern": "00 00 48 89 4C 24 50 E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B D8 48",
+    "disp_offset": 8
+   }
+  },
+  "10407": "0x1c12b50",
+  "1.4": "0x1c17430",
+  "1.6": "0x1c18d20"
+ },
+ "0x1b6f4d0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "text": "void __cdecl GameTaskGraphMgr::Reset(int,bool,bool) const",
+   "via": {
+    "function": "bool __cdecl GameTaskGraphMgr::Update(void)",
+    "kind": "text",
+    "bytes_before_reference": "60 01 00 00 48 8B CE E8"
+   },
+   "pattern": "48 8B C4 48 89 58 10 48 89 68 18 48 89 70 20 57 41 54 41 55 41 56 41 57 48 83 EC 70 41 0F B6 D9"
+  },
+  "10407": "0x1b6f650",
+  "1.4": "0x1b73f70",
+  "1.6": "0x1b74bc0"
+ },
+ "0xad61e0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "text": "Player::Active::Update",
+   "via": {
+    "function": "void __cdecl Player::WaterfallDeath::Update(void)",
+    "kind": "text",
+    "bytes_before_reference": "CF E8"
+   },
+   "pattern": "48 89 5C 24 ?? 48 89 74 24 ?? 48 89 7C 24 ?? 55 41 54 41 55 41 56 41 57 B8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 2B E0 C5 F8 29 B4 24 ?? ?? ?? ?? C5 F8 29 BC 24 ?? ?? ?? ?? C5 78 29 84 24 ?? ?? ?? ?? C5 78 29 8C 24 ?? ?? ?? ?? C5 78 29 94 24 ?? ?? ?? ?? C5 78 29 9C 24 ?? ?? ?? ?? C5 78 29 A4 24 ?? ?? ?? ?? C5 78 29 AC 24 ?? ?? ?? ?? 48 8D AC 24 ?? ?? ?? ??"
+  },
+  "10407": "0xad6440",
+  "1.4": "0xad9170",
+  "1.6": "0xad9540"
+ },
+ "0x15b6c90": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "dfcc5ce212c69687",
+    "kind": "name",
+    "bytes_before_reference": "C8 E8"
+   },
+   "pattern": "4C 63 91 ?? ?? ?? ?? 4C 8D 99 ?? ?? ?? ?? 45 33 C0 83 FA 09"
+  },
+  "10407": "0x15b6e30",
+  "1.4": "0x15b99f0",
+  "1.6": "0x15ba850"
+ },
+ "0x15b6d70": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "46ed0e5cab27e1f1",
+    "kind": "name",
+    "bytes_before_reference": "C8 E8"
+   },
+   "pattern": "48 81 C1 ?? ?? ?? ?? E9 ?? ?? ?? ?? CC CC CC CC C7 81 ?? ?? ?? ?? 00 00 00 00"
+  },
+  "10407": "0x15b6f10",
+  "1.4": "0x15b9ad0",
+  "1.6": "0x15ba930"
+ },
+ "0x88fbf0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "text": "ProcessPickup::PickedUp::Enter",
+   "via": {
+    "function": "pick-up-artifact",
+    "kind": "text",
+    "bytes_before_reference": "CB E8"
+   },
+   "pattern": "48 89 5C 24 ?? 57 48 83 EC 60 48 8B 59 08 48 8B F9 C5 F8 29 74 24 ??"
+  },
+  "10407": "0x88fe50",
+  "1.4": "0x892b80",
+  "1.6": "0x892f50"
+ },
+ "0xc6e800": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "camera-get-dir-through-reticle",
+    "kind": "name",
+    "bytes_before_reference": "00 E8"
+   },
+   "pattern": "48 89 5C 24 ?? 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B FA 48 8B D9 48 8D 54 24 ?? E8 ?? ?? ?? ?? 48 8B 03 8B 88 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8B C8 E8 ?? ?? ?? ?? C5 FA 10 44 24 ?? C5 FA 10 5C 24 ?? 4C 8D 44 24 ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? C5 FA 11 44 24 ?? E8 ?? ?? ?? ?? C4 E2 79 18 4C 24 ?? C4 E2 79 18 44 24 ?? C5 F0 15 D0"
+  },
+  "10407": "0xc6ea60",
+  "1.4": "0xc71810",
+  "1.6": "0xc71c20"
+ },
+ "0xc6f020": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "a86979031c3e4142",
+    "kind": "name",
+    "bytes_before_reference": "32 00 00 E8"
+   },
+   "pattern": "48 89 5C 24 ?? 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B FA 48 8B D9 48 8D 54 24 ?? E8 ?? ?? ?? ?? 48 8B 03 8B 88 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8B C8 E8 ?? ?? ?? ?? C5 FA 10 44 24 ?? C5 FA 10 5C 24 ?? 4C 8D 44 24 ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? C5 FA 11 44 24 ?? E8 ?? ?? ?? ?? C4 E2 79 18 4C 24 ?? C4 E2 79 18 44 24 ?? C4 E2 79 18 5C 24 ??"
+  },
+  "10407": "0xc6f280",
+  "1.4": "0xc72030",
+  "1.6": "0xc72440"
+ },
+ "0x3921e0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "npc-take-damage-from-position",
+    "kind": "name",
+    "bytes_before_reference": "D7 48 8D 4D A0 E8"
+   },
+   "pattern": "48 89 5C 24 ?? 55 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B EA 48 8B D9 48 8B 41 08"
+  },
+  "10407": "0x392440",
+  "1.4": "0x395160",
+  "1.6": "0x395360"
+ },
+ "0x392070": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "2b3282e020a067ef",
+    "kind": "name",
+    "bytes_before_reference": "D7 48 8D 4C 24 70 E8"
+   },
+   "pattern": "48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 81 EC ?? ?? ?? ?? 48 8B 59 08"
+  },
+  "10407": "0x3922d0",
+  "1.4": "0x394ff0",
+  "1.6": "0x3951f0"
+ },
+ "0xb7af30": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "text": "void __cdecl Player::HandleAttackEvent(class Event &,struct AttackInfo *)",
+   "pattern": "48 89 5C 24 ?? 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? B8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 2B E0 C5 F8 29 B4 24 ?? ?? ?? ?? C5 F8 29 BC 24 ?? ?? ?? ?? C5 78 29 84 24 ?? ?? ?? ?? C5 78 29 8C 24 ?? ?? ?? ?? C5 78 29 94 24 ?? ?? ?? ?? C5 78 29 9C 24 ?? ?? ?? ?? C5 78 29 A4 24 ?? ?? ?? ?? C5 78 29 AC 24 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 4D 8B F8"
+  },
+  "10407": "0xb7b190",
+  "1.4": "0xb7dec0",
+  "1.6": "0xb7e290"
+ },
+ "0x133d360": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "simple-gesture",
+    "kind": "name",
+    "bytes_before_reference": "E8 ?? ?? ?? ?? E8"
+   },
+   "pattern": "48 83 EC 38 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? B9 0C 00 00 00 E8 ?? ?? ?? ?? 84 C0 74 19 48 8D 54 24 ?? B9 0C 00 00 00"
+  },
+  "10407": "0x133d5c0",
+  "1.4": "0x133fda0",
+  "1.6": "0x1340a20"
+ },
+ "0xb8d9a0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "text": "void __cdecl FastGrenadeController::Release(void)",
+   "pattern": "48 8B C4 48 89 58 10 48 89 70 18 57 48 81 EC ?? ?? ?? ?? C5 F8 29 70 E8 C5 F8 29 78 D8 C5 78 29 40 C8 C5 78 29 48 B8 C5 78 29 50 A8 C5 78 29 58 98 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ??"
+  },
+  "10407": "0xb8dc00",
+  "1.4": "0xb90930",
+  "1.6": "0xb90d00"
+ },
+ "0xd1e150": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "void __cdecl PlayerThrowObjectController::ThrowAction::KickHandSmashProbe(const class SMath::Point &,const class SMath::Point &)",
+    "kind": "text",
+    "bytes_before_reference": "D3 48 8B CE E8"
+   },
+   "pattern": "48 8B C4 48 89 58 18 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? C5 F8 29 70 B8 C5 F8 29 78 A8 C5 78 29 40 98 C5 78 29 48 88 C5 78 29 90 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 48 8B F2"
+  },
+  "10407": "0xd1e3b0",
+  "1.4": "0xd21160",
+  "1.6": "0xd21570"
+ },
+ "0x156b280": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "void __cdecl AmbientShadowsManager::AddAmbientOccludersList(struct AmbientShadowsOccluderList *,class StringId64)",
+    "kind": "text",
+    "bytes_before_reference": "0D ?? ?? ?? ?? E8"
+   },
+   "pattern": "4C 8B DC 49 89 4B 08 49 89 53 10 4D 89 43 18 4D 89 4B 20 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 49 8D 7B 10 E8 ?? ?? ?? ?? 48 89 7C 24 ?? 48 8D 54 24 ?? 4C 8B CB 48 C7 44 24 ?? 00 00 00 00 41 B8 ?? ?? ?? ?? 48 8B 08 48 83 C9 01 E8 ?? ?? ?? ?? BA 01 00 00 00 8D 4A 02"
+  },
+  "10407": "0x156b420",
+  "1.4": "0x156dff0",
+  "1.6": "0x156eee0"
+ },
+ "0x1240c70": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "void __cdecl CinematicTransitionProcess::Active::Update(void)",
+    "kind": "text",
+    "bytes_before_reference": "0D ?? ?? ?? ?? E8"
+   },
+   "pattern": "48 89 4C 24 ?? 48 89 54 24 ?? 4C 89 44 24 ?? 4C 89 4C 24 ?? 48 83 EC 38 48 85 C9"
+  },
+  "10407": "0x1240ed0",
+  "1.4": "0x1243d80",
+  "1.6": "0x1244950"
+ },
+ "0x824c860": {
+  "section": ".data",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "use": {
+    "pattern": "B8 80 0A 00 00 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 33 D2 41 B8 80 1F 00",
+    "disp_offset": 8
+   }
+  },
+  "10407": "0x824c860",
+  "1.4": "0x8253860",
+  "1.6": "0x8254860"
+ },
+ "0x631c70": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x07cfbc514a8afa92",
+    "name": "npc-disable-character-collider"
+   },
+   "pattern": "40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 68 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 30 C5 F8 11 44 24 50 48 89 44 24 60 C7 44 24 20 01 00 00 00 48 8D 4C 24 30 C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 30 E8 ?? ?? ?? ?? 48 85 C0 74 0C 48 8B 10 48 8B C8 FF 92 48 18 00 00"
+  },
+  "10407": "0x631ed0",
+  "1.4": "0x634c00",
+  "1.6": "0x634fd0"
+ },
+ "0x62d110": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xc277f3732d93d545",
+    "name": "npc-alive?"
+   },
+   "pattern": "40 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? BB 01 00 00 00 89 5C 24 ?? 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 33 D2 8D 4B 0F"
+  },
+  "10407": "0x62d370",
+  "1.4": "0x6300a0",
+  "1.6": "0x630470"
+ },
+ "0xd4bb40": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xf4d7341575f5ac87",
+    "name": "kill-entity"
+   },
+   "pattern": "40 53 48 83 EC 30 C6 44 24 ?? 00 48 8B D9"
+  },
+  "10407": "0xd4bda0",
+  "1.4": "0xd4eb50",
+  "1.6": "0xd4ef60"
+ },
+ "0xc9cc10": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x961bedb48796b66e",
+    "name": "player-ignore-object-collision"
+   },
+   "pattern": "40 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B D8 E8 ?? ?? ?? ??"
+  },
+  "10407": "0xc9ce70",
+  "1.4": "0xc9fc20",
+  "1.6": "0xca0030"
+ },
+ "0x645800": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x38bd666e07718e05",
+    "name": "npc-set-ignore-for-pathfinding"
+   },
+   "pattern": "40 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 FF 74 30"
+  },
+  "10407": "0x645a60",
+  "1.4": "0x648790",
+  "1.6": "0x648b60"
+ },
+ "0x6351a0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x15e7a829bc8d3ea1",
+    "name": "npc-flock-set-ignore-player-region-blocking"
+   },
+   "pattern": "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B 10 48 8B C8 FF 92 ?? ?? ?? ?? 48 8B F8 48 8D 4C 24 ?? 48 85 C0 75 11 48 8D 15 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 89 3B EB 15 8B 15 ?? ?? ?? ?? E8 ?? ?? ?? ?? 88 47 50"
+  },
+  "10407": "0x635400",
+  "1.4": "0x638130",
+  "1.6": "0x638500"
+ },
+ "0x644620": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x0aa93d5f0398b3db",
+    "name": "npc-set-demeanor"
+   },
+   "text": "FORCE ",
+   "pattern": "40 53 55 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F1 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 8B 15 ?? ?? ?? ??"
+  },
+  "10407": "0x644880",
+  "1.4": "0x6475b0",
+  "1.6": "0x647980"
+ },
+ "0x64bb40": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x1d5b83aad50e6a13",
+    "name": "npc-weapon-up"
+   },
+   "pattern": "40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 68 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 30 C5 F8 11 44 24 50 48 89 44 24 60 C7 44 24 20 01 00 00 00 48 8D 4C 24 30 C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 30 E8 ?? ?? ?? ?? 48 85 C0 74 1E 48 8B 88 C8 1B 00 00 48 8B 11 FF 52 48 48 85 C0 74 0C 48 8B 10 48 8B C8 FF 92 78 01 00 00"
+  },
+  "10407": "0x64bda0",
+  "1.4": "0x64ead0",
+  "1.6": "0x64eea0"
+ },
+ "0x632e20": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x810903b9b3ed8ea9",
+    "name": "npc-enable-character-collider"
+   },
+   "pattern": "40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 68 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 30 C5 F8 11 44 24 50 48 89 44 24 60 C7 44 24 20 01 00 00 00 48 8D 4C 24 30 C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 30 E8 ?? ?? ?? ?? 48 85 C0 74 0C 48 8B 10 48 8B C8 FF 92 40 18 00 00"
+  },
+  "10407": "0x633080",
+  "1.4": "0x635db0",
+  "1.6": "0x636180"
+ },
+ "0x647210": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xfc10e714467859e1",
+    "name": "npc-set-script-mode"
+   },
+   "text": "npc-set-script-mode %s/%s",
+   "pattern": "40 53 55 56 57 41 56 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F1 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0"
+  },
+  "10407": "0x647470",
+  "1.4": "0x64a1a0",
+  "1.6": "0x64a570"
+ },
+ "0x63f0e0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xb16e0ace0aae6778",
+    "name": "npc-move-to"
+   },
+   "pattern": "40 55 53 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 45 ?? C5 F8 11 45 ?? 48 89 45 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4D ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4D ?? E8 ?? ?? ?? ?? 48 8B D8 33 C0 89 45 ?? 89 45 ?? 48 89 45 ?? 48 89 45 ?? 66 89 45 ?? 88 45 ?? 48 89 45 ?? 48 89 45 ?? 48 89 45 ?? 48 89 45 ?? C5 F8 57 C0 C5 FC 11 45 ?? 66 89 45 ?? 88 45 ??"
+  },
+  "10407": "0x63f340",
+  "1.4": "0x642070",
+  "1.6": "0x642440"
+ },
+ "0x646740": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x69ababedaf973170",
+    "name": "npc-set-movement-speed-scale"
+   },
+   "pattern": "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 C0 74 2B"
+  },
+  "10407": "0x6469a0",
+  "1.4": "0x6496d0",
+  "1.6": "0x649aa0"
+ },
+ "0x648b60": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xaa6ee231cc8b9edf",
+    "name": "npc-stop"
+   },
+   "text": "struct ScriptValue __cdecl DcNpcStop(int,struct ScriptValue *,unsigned __int64)",
+   "pattern": "40 53 56 57 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 0F 84 ?? ?? ?? ??"
+  },
+  "10407": "0x648dc0",
+  "1.4": "0x64baf0",
+  "1.6": "0x64bec0"
+ },
+ "0x63e7f0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x30aff8bce6bc9d2a",
+    "name": "npc-move-in-direction"
+   },
+   "pattern": "48 8B C4 55 53 56 57 41 54 41 56 41 57 48 8D A8 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? C5 F8 29 70 B8 C5 F8 29 78 A8 C5 78 29 40 98 C5 78 29 48 88 C5 78 29 90 ?? ?? ?? ?? C5 78 29 98 ?? ?? ?? ?? C5 78 29 A0 ?? ?? ?? ?? C5 78 29 A8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 48 8B F1"
+  },
+  "10407": "0x63ea50",
+  "1.4": "0x641780",
+  "1.6": "0x641b50"
+ },
+ "0x427500": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x4c0556ed2c4f3dc9",
+    "name": "task-restart-from-continue"
+   },
+   "pattern": "40 53 48 83 EC 20 48 8B D9 B2 01 33 C9"
+  },
+  "10407": "0x427760",
+  "1.4": "0x42a470",
+  "1.6": "0x42a840"
+ },
+ "0x41a060": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x96edcf1b49634255",
+    "name": "pause-game-clock"
+   },
+   "pattern": "40 53 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ??"
+  },
+  "10407": "0x41a2c0",
+  "1.4": "0x41cfd0",
+  "1.6": "0x41d390"
+ },
+ "0x427b40": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x34d248ced66068c2",
+    "name": "unpause-game-clock"
+   },
+   "pattern": "40 53 48 83 EC 20 33 D2 48 8B D9 8D 4A 01 E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B C3"
+  },
+  "10407": "0x427da0",
+  "1.4": "0x42aab0",
+  "1.6": "0x42ae80"
+ },
+ "0x3603768": {
+  "section": ".data",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "game-paused?",
+    "kind": "name",
+    "bytes_before_reference": "0D 48 8B 05"
+   },
+   "use": {
+    "pattern": "C8 7A 02 74 4C 48 8B 05 ?? ?? ?? ?? 80 78 63 00 75 3F 3B FB 73 3D E8 ??",
+    "disp_offset": 8
+   }
+  },
+  "10407": "0x3606568",
+  "1.4": "0x360d568",
+  "1.6": "0x360e568"
+ },
+ "0x4a5a30": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "text": "class Npc *__cdecl NpcManager::FindNpcByUserId(class StringId64,const unsigned int) const",
+   "via": {
+    "function": "npc-alive?",
+    "kind": "name",
+    "bytes_before_reference": "C8 E8"
+   },
+   "pattern": "48 89 5C 24 ?? 48 89 74 24 ?? 48 89 7C 24 ?? 55 41 54 41 55 41 56 41 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 45 8B F0"
+  },
+  "10407": "0x4a5c90",
+  "1.4": "0x4a89c0",
+  "1.6": "0x4a8d90"
+ },
+ "0x122d520": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "void __cdecl ClearMaterialConflictTable(void)",
+    "kind": "text",
+    "bytes_before_reference": "E8"
+   },
+   "pattern": "32 C0 C3 CC CC CC CC CC CC CC CC CC CC CC CC CC 0F B6 05 ?? ?? ?? ?? C3 CC CC CC CC CC CC CC CC 80 79 32 00"
+  },
+  "10407": "0x122d780",
+  "1.4": "0x1230630",
+  "1.6": "0x1231220"
+ },
+ "0x1353df0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "c91838ebe3d3fa26",
+    "kind": "name",
+    "bytes_before_reference": "10 E8"
+   },
+   "use": {
+    "pattern": "83 09 F5 B8 54 22 19 E8 ?? ?? ?? ?? 48 8B D8 48 85 C0 0F 84 C1 01 00 00",
+    "disp_offset": 8
+   }
+  },
+  "10407": "0x1354010",
+  "1.4": "0x1356810",
+  "1.6": "0x1357750"
+ },
+ "0xd45850": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x283f3c887253c19e",
+    "name": "get-spawner"
+   },
+   "pattern": "40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 89 03"
+  },
+  "10407": "0xd45ab0",
+  "1.4": "0xd48860",
+  "1.6": "0xd48c70"
+ },
+ "0x1c3f180": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "say",
+    "kind": "name",
+    "bytes_before_reference": "77 E8"
+   },
+   "pattern": "40 53 48 83 EC 20 33 C0 4C 89 01 44 8B 44 24 ??"
+  },
+  "10407": "0x1c3f300",
+  "1.4": "0x1c43be0",
+  "1.6": "0x1c454d0"
+ },
+ "0x3ff7d0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "text": "symbol (name of npc)",
+   "via": {
+    "function": "npc-get-archetype-id",
+    "kind": "name",
+    "bytes_before_reference": "15 ?? ?? ?? ?? 48 8D 4C 24 30 E8"
+   },
+   "pattern": "40 57 41 56 48 83 EC 38 48 8B 05 ?? ?? ?? ?? 48 33 C4"
+  },
+  "10407": "0x3ffa30",
+  "1.4": "0x402740",
+  "1.6": "0x402a60"
+ },
+ "0x1afd810": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "set-all-meshes-visible",
+    "kind": "name",
+    "bytes_before_reference": "3B 48 8B CB E8"
+   },
+   "pattern": "48 8B 81 ?? ?? ?? ?? C3 CC CC CC CC CC CC CC CC 8B 81 ?? ?? ?? ?? 48 0F BA E0 08"
+  },
+  "10407": "0x1afd990",
+  "1.4": "0x1b02180",
+  "1.6": "0x1b02d10"
+ },
+ "0x1484610": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "set-all-meshes-visible",
+    "kind": "name",
+    "bytes_before_reference": "D1 E8"
+   },
+   "pattern": "48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 41 56 41 57 48 83 EC 20 49 8B E9 45 0F B6 F0"
+  },
+  "10407": "0x14847a0",
+  "1.4": "0x14872d0",
+  "1.6": "0x14881c0"
+ },
+ "0x147ecd0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "set-all-meshes-visible",
+    "kind": "name",
+    "bytes_before_reference": "FF E8"
+   },
+   "pattern": "48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 41 0F B6 E8"
+  },
+  "10407": "0x147ee60",
+  "1.4": "0x1481990",
+  "1.6": "0x1482880"
+ },
+ "0x1e1d050": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "void __cdecl NpcArmor::OnPropDestroyed(class Character *,const struct AttackInfo *,int,bool)",
+    "kind": "text",
+    "bytes_before_reference": "30 E8"
+   },
+   "pattern": "85 D2 78 1B 3B 91 ?? ?? ?? ?? 73 13 8B C2 48 8D 14 80"
+  },
+  "10407": "0x1e1d1d0",
+  "1.4": "0x1e21a40",
+  "1.6": "0x1e23420"
+ },
+ "0x1e1d2d0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "d4d37683c442e1a0",
+    "kind": "name",
+    "bytes_before_reference": "D0 48 8B CF E8"
+   },
+   "pattern": "85 D2 78 4A 3B 91 ?? ?? ?? ?? 73 42 8B C2 48 8D 14 80"
+  },
+  "10407": "0x1e1d450",
+  "1.4": "0x1e21cc0",
+  "1.6": "0x1e236a0"
+ },
+ "0x1448c10": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "kill-all-attachables",
+    "kind": "name",
+    "bytes_before_reference": "00 02 00 00 E8"
+   },
+   "pattern": "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 54 41 55 41 56 41 57 48 83 EC 50 49 8B E9"
+  },
+  "10407": "0x1448d20",
+  "1.4": "0x144b820",
+  "1.6": "0x144c710"
+ },
+ "0xc9e260": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x1281100cb3da9c8d",
+    "name": "player-is-prone?"
+   },
+   "pattern": "48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 8B F8 32 C0"
+  },
+  "10407": "0xc9e4c0",
+  "1.4": "0xca1270",
+  "1.6": "0xca1680"
+ },
+ "0xc9df90": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x16d9697b1141bf52",
+    "name": "player-is-crouched?"
+   },
+   "pattern": "48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 48 8B F9 E8 ?? ?? ?? ?? 32 DB"
+  },
+  "10407": "0xc9e1f0",
+  "1.4": "0xca0fa0",
+  "1.6": "0xca13b0"
+ },
+ "0xc9dec0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x23ebb81e8bcb84fa",
+    "name": "player-is-aiming?"
+   },
+   "pattern": "40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 17 48 8B C8"
+  },
+  "10407": "0xc9e120",
+  "1.4": "0xca0ed0",
+  "1.6": "0xca12e0"
+ },
+ "0xb92990": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xf11f102e3cffa7ca",
+    "name": "player-is-firing?"
+   },
+   "pattern": "40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 25 E8 ?? ?? ?? ??"
+  },
+  "10407": "0xb92bf0",
+  "1.4": "0xb95920",
+  "1.6": "0xb95cf0"
+ },
+ "0x407a70": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x4b3b7a68d7bdc8e0",
+    "name": "camera-get-dir-through-reticle"
+   },
+   "pattern": "40 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 84 24 ?? ?? ?? ?? 89 44 24 ??"
+  },
+  "10407": "0x407cd0",
+  "1.4": "0x40a9e0",
+  "1.6": "0x40ad00"
+ },
+ "0xc9b110": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x12acd7dd24cac77b",
+    "name": "player-get-aimed-grenade"
+   },
+   "pattern": "48 89 5C 24 ?? 57 48 83 EC 30 48 8B D9 E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 74 4D"
+  },
+  "10407": "0xc9b370",
+  "1.4": "0xc9e120",
+  "1.6": "0xc9e530"
+ },
+ "0xc8f1d0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xb8b7f31298010eec",
+    "name": "get-player-weapon-id"
+   },
+   "pattern": "40 53 48 83 EC 30 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 32"
+  },
+  "10407": "0xc8f430",
+  "1.4": "0xc921e0",
+  "1.6": "0xc925f0"
+ },
+ "0xc9c070": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xcd391ad0a744d02d",
+    "name": "player-get-target"
+   },
+   "pattern": "40 53 48 83 EC 30 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 4B"
+  },
+  "10407": "0xc9c2d0",
+  "1.4": "0xc9f080",
+  "1.6": "0xc9f490"
+ },
+ "0xd4d170": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x4a67aaf6fd7d37b2",
+    "name": "load-level"
+   },
+   "pattern": "40 53 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 84 24 ?? ?? ?? ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? C5 F9 EF C0"
+  },
+  "10407": "0xd4d3d0",
+  "1.4": "0xd50180",
+  "1.6": "0xd50590"
+ },
+ "0xd48660": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xc7021bac96915809",
+    "name": "is-level-loaded?"
+   }
+  },
+  "10407": "0xd488c0",
+  "1.4": "0xd4b670",
+  "1.6": "0xd4ba80"
+ },
+ "0x3603798": {
+  "section": ".data",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "void __cdecl BlockmeshMgr::OnLevelLoaded(class Level *)",
+    "kind": "text",
+    "bytes_before_reference": "48 48 8B 0D"
+   },
+   "use": {
+    "pattern": "8B 10 49 8B D8 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 89 06 48 8B CE 4C",
+    "disp_offset": 8
+   }
+  },
+  "10407": "0x3606598",
+  "1.4": "0x360d598",
+  "1.6": "0x360e598"
+ },
+ "0x28f2010": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "text": "StringCache::Cache",
+   "via": {
+    "function": "void __cdecl BlockmeshMgr::OnLevelLoaded(class Level *)",
+    "kind": "text",
+    "bytes_before_reference": "48 48 8B 0D ?? ?? ?? ?? E8"
+   },
+   "pattern": "40 53 56 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F1 45 33 C0"
+  },
+  "10407": "0x28f21a0",
+  "1.4": "0x28f6d90",
+  "1.6": "0x28f87a0"
+ },
+ "0x1aaee20": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "void __cdecl ParticleRtManager::GameFrameUpdateBeforeParticles(void)",
+    "kind": "text",
+    "bytes_before_reference": "F8 48 8D 4D 80 E8"
+   },
+   "pattern": "40 53 48 83 EC 20 33 C0 4C 89 01 66 83 FA 02"
+  },
+  "10407": "0x1aaefa0",
+  "1.4": "0x1ab36f0",
+  "1.6": "0x1ab4270"
+ },
+ "0x1aedf40": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "load-level",
+    "kind": "name",
+    "bytes_before_reference": "0D ?? ?? ?? ?? E8"
+   },
+   "pattern": "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 30 41 0F B6 D8 48 8B FA 48 8B F1 48 8D A9 50 01 00 00 48 89 6C 24 40 48 8D 05 ?? ?? ?? ?? 48 89 44 24 20 41 B9 19 07 00 00"
+  },
+  "10407": "0x1aee0c0",
+  "1.4": "0x1af28b0",
+  "1.6": "0x1af3430"
+ },
+ "0x1af1270": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "358ff2f12195dc3e",
+    "kind": "name",
+    "bytes_before_reference": "0D ?? ?? ?? ?? E8"
+   },
+   "pattern": "48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC 30 41 0F B6 F8"
+  },
+  "10407": "0x1af13f0",
+  "1.4": "0x1af5be0",
+  "1.6": "0x1af6770"
+ },
+ "0xd3ba00": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x123b57c00ef4b676",
+    "name": "entity-exists?"
+   }
+  },
+  "10407": "0xd3bc60",
+  "1.4": "0xd3ea10",
+  "1.6": "0xd3ee20"
+ },
+ "0x411a510": {
+  "section": ".data",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "bool __cdecl GetGlobalPlayerLocation(int,class BoundFrame *)",
+    "kind": "text",
+    "bytes_before_reference": "0D"
+   },
+   "use": {
+    "pattern": "?? ?? ?? 33 FF 48 8D 35 ?? ?? ?? ?? 90 F6 43 24 02 74 1F 48 8B CB E8 ??",
+    "disp_offset": 8
+   }
+  },
+  "10407": "0x411a770",
+  "1.4": "0x4121780",
+  "1.6": "0x41227b0"
+ },
+ "0xdbb470": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "player-swap-look-id",
+    "kind": "name",
+    "bytes_before_reference": "C8 E8"
+   },
+   "pattern": "0F B6 44 24 ?? 88 44 24 ?? 48 89 91 ?? ?? ?? ?? E9 ?? ?? ?? ?? CC"
+  },
+  "10407": "0xdbb6d0",
+  "1.4": "0xdbe480",
+  "1.6": "0xdbe890"
+ },
+ "0x63c270": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x98b2a533221334c5",
+    "name": "npc-is-in-scripted-anim?"
+   }
+  },
+  "10407": "0x63c4d0",
+  "1.4": "0x63f200",
+  "1.6": "0x63f5d0"
+ },
+ "0x636280": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x0df38e76917653ba",
+    "name": "npc-get-entered-ap-type"
+   },
+   "pattern": "40 53 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B C8 48 85 C0 74 28"
+  },
+  "10407": "0x6364e0",
+  "1.4": "0x639210",
+  "1.6": "0x6395e0"
+ },
+ "0x1dda660": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "void __cdecl PlayerInvestigateController::Start(void)",
+    "kind": "text",
+    "bytes_before_reference": "55 A0 E8"
+   },
+   "pattern": "48 89 5C 24 ?? 55 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B F9 48 8D 05 ?? ?? ?? ??"
+  },
+  "10407": "0x1dda7e0",
+  "1.4": "0x1ddf050",
+  "1.6": "0x1de0a20"
+ },
+ "0x187b110": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x2107f18090e53cd9",
+    "name": "simple-gesture"
+   },
+   "pattern": "40 55 53 56 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 45 ?? C5 F8 11 45 ?? 48 89 45 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4D ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4D ?? E8 ?? ?? ?? ?? 48 8B D8 44 8B 05 ?? ?? ?? ??"
+  },
+  "10407": "0x187b290",
+  "1.4": "0x187ef20",
+  "1.6": "0x187fe00"
+ },
+ "0x156f870": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "npc-disable-drop-pickup-on-death",
+    "kind": "name",
+    "bytes_before_reference": "F7 E8"
+   },
+   "pattern": "48 89 5C 24 ?? 48 89 74 24 ?? 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? C5 F8 10 02"
+  },
+  "10407": "0x156fa10",
+  "1.4": "0x15725e0",
+  "1.6": "0x15734d0"
+ },
+ "0xd61110": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x6faafb399f34c3d5",
+    "name": "task-get-current"
+   },
+   "pattern": "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? 89 44 24 ?? 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0"
+  },
+  "10407": "0xd61370",
+  "1.4": "0xd64120",
+  "1.6": "0xd64530"
+ },
+ "0xd61380": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xf8a31fa21e5e31ee",
+    "name": "task-get-current-world-id"
+   },
+   "pattern": "40 53 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? 89 44 24 ?? 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0"
+  },
+  "10407": "0xd615e0",
+  "1.4": "0xd64390",
+  "1.6": "0xd647a0"
+ },
+ "0xd611a0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xdd82a71997e6bb56",
+    "name": "task-get-current-node-id"
+   },
+   "pattern": "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? 33 DB 89 5C 24 ?? 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 33 D2 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 85 C0 75 13 48 8D 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? EB 10"
+  },
+  "10407": "0xd61400",
+  "1.4": "0xd641b0",
+  "1.6": "0xd645c0"
+ },
+ "0xd612f0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xe2cf217fbb25905c",
+    "name": "task-get-current-symbol"
+   },
+   "pattern": "40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? 89 44 24 ?? 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 33 D2 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 85 C0 75 05"
+  },
+  "10407": "0xd61550",
+  "1.4": "0xd64300",
+  "1.6": "0xd64710"
+ },
+ "0xd60f60": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x403834076bd14930",
+    "name": "task-find"
+   },
+   "pattern": "40 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 4C 8B 44 24 ??"
+  },
+  "10407": "0xd611c0",
+  "1.4": "0xd63f70",
+  "1.6": "0xd64380"
+ },
+ "0xd61500": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x19d4d171964e8b0e",
+    "name": "task-play-debug!"
+   },
+   "pattern": "40 53 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 03 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ??"
+  },
+  "10407": "0xd61760",
+  "1.4": "0xd64510",
+  "1.6": "0xd64920"
+ },
+ "0xc8ed20": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xbe5007d211baacb9",
+    "name": "get-player-slotted-pistol"
+   },
+   "pattern": "40 53 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 E8 ?? ?? ?? ?? 48 8B F8 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 44 8B C0 48 85 FF 74 46 48 8B 8F ?? ?? ?? ?? 48 85 C9 74 3A 48 8B 01 48 8D 54 24 ?? FF 50 50"
+  },
+  "10407": "0xc8ef80",
+  "1.4": "0xc91d30",
+  "1.6": "0xc92140"
+ },
+ "0xc8f870": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xdc7c8ceacbf8df49",
+    "name": "give-player-weapon"
+   },
+   "pattern": "40 55 53 56 57 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 48 8B D9"
+  },
+  "10407": "0xc8fad0",
+  "1.4": "0xc92880",
+  "1.6": "0xc92c90"
+ },
+ "0xc9c980": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x26b8b92ec5b49a39",
+    "name": "player-has-weapon?"
+   },
+   "pattern": "40 53 55 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? BD 01 00 00 00"
+  },
+  "10407": "0xc9cbe0",
+  "1.4": "0xc9f990",
+  "1.6": "0xc9fda0"
+ },
+ "0xda8a80": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "player-reload",
+    "kind": "name",
+    "bytes_before_reference": "E8"
+   },
+   "pattern": "48 83 EC 38 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? E8 ?? ?? ?? ?? 84 C0 74 27"
+  },
+  "10407": "0xda8ce0",
+  "1.4": "0xdaba90",
+  "1.6": "0xdabea0"
+ },
+ "0xc9da80": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xa4a93f52db5cf9b6",
+    "name": "player-instant-draw-weapon-by-name"
+   },
+   "pattern": "40 53 57 48 81 EC ?? ?? ?? ?? C5 F8 29 B4 24 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? C5 F8 28 F0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 0F B6 F8"
+  },
+  "10407": "0xc9dce0",
+  "1.4": "0xca0a90",
+  "1.6": "0xca0ea0"
+ },
+ "0x133d6b0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "get-player-jump-or-fall-top-pos-y",
+    "kind": "name",
+    "bytes_before_reference": "C8 E8"
+   },
+   "pattern": "48 8B 81 ?? ?? ?? ?? 48 85 C0 74 17 48 8B 00 48 85 C0"
+  },
+  "10407": "0x133d910",
+  "1.4": "0x13400f0",
+  "1.6": "0x1340d70"
+ },
+ "0x133dd70": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "player-is-crouched?",
+    "kind": "name",
+    "bytes_before_reference": "D8 E8"
+   },
+   "pattern": "48 8B 81 ?? ?? ?? ?? 48 85 C0 74 14 48 8B 00 48 85 C0"
+  },
+  "10407": "0x133dfd0",
+  "1.4": "0x13407b0",
+  "1.6": "0x1341430"
+ },
+ "0x1afcad0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "npc-set-movement-speed-scale",
+    "kind": "name",
+    "bytes_before_reference": "2B 48 8B C8 E8"
+   },
+   "pattern": "48 8B 81 ?? ?? ?? ?? C3 CC CC CC CC CC CC CC CC 48 8B 81 ?? ?? ?? ?? C3 CC CC CC CC CC CC CC CC 48 8B 81 ?? ?? ?? ?? C3 CC CC CC CC CC CC CC CC 48 8B 81 ?? ?? ?? ?? 48 85 C0"
+  },
+  "10407": "0x1afcc50",
+  "1.4": "0x1b01440",
+  "1.6": "0x1b01fd0"
+ },
+ "0x1440cd0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "player-is-landing-from-fall?",
+    "kind": "name",
+    "bytes_before_reference": "9A 48 8B C8 E8"
+   },
+   "pattern": "48 85 D2 74 4A 44 8B 49 20 45 33 C0 45 85 C9 74 3E 4C 8B 51 28 66 66 66 0F 1F 84 00 00 00 00 00 41 8B C0 48 C1 E0 05 42 80 7C 10 14 00 74 06 4A 39 14 10 74 0A 41 FF C0 45 3B C1 73 12 EB E1 4A 8B 44 10 08 48 85 C0 74 06 83 78 08 02 74 02 33 C0 C3 CC CC CC CC CC CC CC CC CC CC CC CC CC CC 48 85 D2"
+  },
+  "10407": "0x1440de0",
+  "1.4": "0x14438e0",
+  "1.6": "0x14447d0"
+ },
+ "0x15fdc10": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "player-is-landing-from-fall?",
+    "kind": "name",
+    "bytes_before_reference": "30 48 8B C8 E8"
+   },
+   "pattern": "48 89 5C 24 ?? 57 48 83 EC 20 33 FF 48 8B DA 39 B9 ?? ?? ?? ?? 74 34 48 8B 81 ?? ?? ?? ?? 48 8B 08 E8 ?? ?? ?? ?? 48 85 C0 48 8D 48 60 48 0F 44 CF 48 85 C9 74 15 48 8B 41 08"
+  },
+  "10407": "0x15fddb0",
+  "1.4": "0x1600970",
+  "1.6": "0x16017d0"
+ },
+ "0x133b8c0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "void __cdecl ProcessWeapon::SpawnProjectile(const class SpawnInfo &,class Process **)",
+    "kind": "text",
+    "bytes_before_reference": "CE E8"
+   },
+   "pattern": "4C 8B C1 48 BA ?? ?? ?? ?? E7 B0 F4 4A B9 0C 00 00 00 E9 ?? ?? ?? ?? CC CC CC CC CC CC CC CC CC 40 53"
+  },
+  "10407": "0x133bb20",
+  "1.4": "0x133e300",
+  "1.6": "0x133ef80"
+ },
+ "0x133c140": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "void __cdecl ProcessWeapon::SpawnProjectile(const class SpawnInfo &,class Process **)",
+    "kind": "text",
+    "bytes_before_reference": "F0 E8"
+   },
+   "pattern": "45 33 C0 48 BA ?? ?? ?? ?? E7 B0 F4 4A 41 8D 48 0C"
+  },
+  "10407": "0x133c3a0",
+  "1.4": "0x133eb80",
+  "1.6": "0x133f800"
+ },
+ "0xc8ef60": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x0fed4ce7bc35e136",
+    "name": "get-player-weapon-ammo-in-clip"
+   },
+   "pattern": "40 53 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 84 24 ?? ?? ?? ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? E8 ?? ?? ?? ??"
+  },
+  "10407": "0xc8f1c0",
+  "1.4": "0xc91f70",
+  "1.6": "0xc92380"
+ },
+ "0xc8f270": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x5b35c67aa3aae062",
+    "name": "get-player-weapon-total-ammo"
+   },
+   "pattern": "48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 8B F8 48 85 C0"
+  },
+  "10407": "0xc8f4d0",
+  "1.4": "0xc92280",
+  "1.6": "0xc92690"
+ },
+ "0xc9e3a0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xc28bac47ad42959a",
+    "name": "player-is-reloading?"
+   },
+   "pattern": "40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 2A 48 83 B8 ?? ?? ?? ?? 00"
+  },
+  "10407": "0xc9e600",
+  "1.4": "0xca13b0",
+  "1.6": "0xca17c0"
+ },
+ "0xc90b80": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x742cf91a1572c1a4",
+    "name": "is-player-switching-weapon?"
+   },
+   "pattern": "48 89 5C 24 ?? 57 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 48"
+  },
+  "10407": "0xc90de0",
+  "1.4": "0xc93b90",
+  "1.6": "0xc93fa0"
+ },
+ "0xc9df00": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xb4592cfe41edf611",
+    "name": "player-is-aiming-throwable?"
+   },
+   "pattern": "40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 29 48 8B 88 ?? ?? ?? ?? 48 85 C9 74 1D 48 8B 01 FF 90 ?? ?? ?? ??"
+  },
+  "10407": "0xc9e160",
+  "1.4": "0xca0f10",
+  "1.6": "0xca1320"
+ },
+ "0xc96ef0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xcd1d4b419a6f2442",
+    "name": "player-draw-weapon-by-name"
+   },
+   "pattern": "40 53 57 48 81 EC ?? ?? ?? ?? C5 F8 29 B4 24 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ??"
+  },
+  "10407": "0xc97150",
+  "1.4": "0xc99f00",
+  "1.6": "0xc9a310"
+ },
+ "0xc900f0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x2ba5f3266e84b635",
+    "name": "holster-player-weapon"
+   },
+   "pattern": "40 55 53 56 57 48 8D 6C 24 ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 45 ?? C5 F8 11 45 ?? 48 89 45 ?? C7 44 24 ?? 01 00 00 00 48 8D 4D ?? C5 F8 77 E8 ?? ?? ?? ?? 90 8B 15 ?? ?? ?? ??"
+  },
+  "10407": "0xc90350",
+  "1.4": "0xc93100",
+  "1.6": "0xc93510"
+ },
+ "0xca1bb0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xf2b1657f55e4c3d4",
+    "name": "player-select-grenade"
+   },
+   "pattern": "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 8B F8 E8 ?? ?? ?? ?? 48 85 C0 74 16"
+  },
+  "10407": "0xca1e10",
+  "1.4": "0xca4bc0",
+  "1.6": "0xca4fd0"
+ },
+ "0xca8a40": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x40ab98196be446a4",
+    "name": "set-player-weapon-clip-ammo"
+   },
+   "pattern": "40 53 55 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 8B 15 ?? ?? ?? ??"
+  },
+  "10407": "0xca8ca0",
+  "1.4": "0xcaba50",
+  "1.6": "0xcabe60"
+ },
+ "0xc885e0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x4b46a36b2ea142f4",
+    "name": "set-player-weapon-reserve-ammo"
+   },
+   "pattern": "40 53 55 56 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 8B E8"
+  },
+  "10407": "0xc88840",
+  "1.4": "0xc8b5f0",
+  "1.6": "0xc8ba00"
+ },
+ "0xca15f0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x4c872458288af08e",
+    "name": "player-reload"
+   },
+   "pattern": "48 89 74 24 ?? 57 48 83 EC 30 48 8B F1 E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 0F 84 ?? ?? ?? ??"
+  },
+  "10407": "0xca1850",
+  "1.4": "0xca4600",
+  "1.6": "0xca4a10"
+ },
+ "0xc987f0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xa41a0503cd479855",
+    "name": "player-fire-weapon-at-reticle"
+   },
+   "pattern": "48 89 6C 24 ?? 56 48 83 EC 50 48 8B F1"
+  },
+  "10407": "0xc98a50",
+  "1.4": "0xc9b800",
+  "1.6": "0xc9bc10"
+ },
+ "0x1b1a020": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "pattern": "48 89 5C 24 ?? 57 48 83 EC 30 48 8B D9 48 8D 4C 24 ??"
+  },
+  "10407": "0x1b1a1a0",
+  "1.4": "0x1b1e990",
+  "1.6": "0x1b1f520"
+ },
+ "0x7faad0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "camera-aim-override-direction",
+    "kind": "name",
+    "bytes_before_reference": "C9 E8"
+   },
+   "pattern": "48 8B C4 48 89 58 20 57 48 81 EC ?? ?? ?? ?? C5 F8 29 70 E8 C5 F8 29 78 D8 C5 78 29 48 C8"
+  },
+  "10407": "0x7fad30",
+  "1.4": "0x7fda60",
+  "1.6": "0x7fde30"
+ },
+ "0x7fa650": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "2222d77fb571a439",
+    "kind": "name",
+    "bytes_before_reference": "C8 E8"
+   },
+   "pattern": "8B C1 48 8D 0C 40 48 03 C9 48 8D 05 ?? ?? ?? ?? C7 04 C8 00 00 00 00"
+  },
+  "10407": "0x7fa8b0",
+  "1.4": "0x7fd5e0",
+  "1.6": "0x7fd9b0"
+ },
+ "0x158f710": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "pattern": "40 53 41 55 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 80 B9 ?? ?? ?? ?? 00"
+  },
+  "10407": "0x158f8b0",
+  "1.4": "0x1592470",
+  "1.6": "0x1593350"
+ },
+ "0xc31230": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "pattern": "48 89 5C 24 ?? 55 56 57 48 83 EC 60 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 48 8B FA"
+  },
+  "10407": "0xc31490",
+  "1.4": "0xc34230",
+  "1.6": "0xc34640"
+ },
+ "0x40fc87e": {
+  "section": ".data",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "use": {
+    "pattern": "40 53 48 83 EC 40 48 8B D9 C6 44 24 50 00 48 8D 0D ?? ?? ?? ?? 48 8D 54 24 50 E8 ?? ?? ?? ?? C5 FA 10 05 ?? ?? ?? ?? 48 8D 44 24 58 C6 44 24 30 00 48 89 44 24",
+    "disp_offset": 17
+   }
+  },
+  "10407": "0x40fcade",
+  "1.4": "0x4103aee",
+  "1.6": "0x4104b1e"
+ },
+ "0x40fc880": {
+  "section": ".data",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "use": {
+    "pattern": "50 01 48 8D 15 ?? ?? ?? ?? C5 FA 11 44 24 20 E8 ?? ?? ?? ?? C5 F8 10 03 C5 F8 11 05 ?? ?? ?? ?? 48 83 C4 40 5B C3",
+    "disp_offset": 28
+   }
+  },
+  "10407": "0x40fcae0",
+  "1.4": "0x4103af0",
+  "1.6": "0x4104b20"
+ },
+ "0xc34c80": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "pattern": "48 89 5C 24 ?? 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B DA 48 8B F9 48 8B 91 ?? ?? ?? ?? 48 8D 8C 24 ?? ?? ?? ??"
+  },
+  "10407": "0xc34ee0",
+  "1.4": "0xc37c80",
+  "1.6": "0xc38090"
+ },
+ "0xdbef60": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "spawn-player",
+    "kind": "name",
+    "bytes_before_reference": "05 ?? ?? ?? ?? 48 8D 4C 24 30 E8"
+   },
+   "pattern": "48 89 5C 24 ?? 55 56 57 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 4C 8B F1"
+  },
+  "10407": "0xdbf1c0",
+  "1.4": "0xdc1f70",
+  "1.6": "0xdc2380"
+ },
+ "0xd54d00": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xa2fd056a52c8035a",
+    "name": "set-all-meshes-visible"
+   },
+   "pattern": "40 53 56 57 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B D8 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 0F B6 F0 48 85 DB"
+  },
+  "10407": "0xd54f60",
+  "1.4": "0xd57d10",
+  "1.6": "0xd58120"
+ },
+ "0xca1880": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xf86a9e68803b692f",
+    "name": "player-request-set-look-id"
+   },
+   "pattern": "4C 8B DC 53 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B D9 C5 F9 EF C0 33 C0 C4 C1 7C 11 43 B0 C4 C1 78 11 43 D0 49 89 43 E0 C7 44 24 ?? 01 00 00 00 49 8D 4B B0 C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 48 8D 54 24 ??"
+  },
+  "10407": "0xca1ae0",
+  "1.4": "0xca4890",
+  "1.6": "0xca4ca0"
+ },
+ "0x632260": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xb0948840d701619f",
+    "name": "npc-disable-perception"
+   },
+   "pattern": "40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 C0 74 0B 48 8B 88 ?? ?? ?? ?? 80 49 38 01"
+  },
+  "10407": "0x6324c0",
+  "1.4": "0x6351f0",
+  "1.6": "0x6355c0"
+ },
+ "0x633300": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x94b60fe678044344",
+    "name": "npc-enable-perception"
+   },
+   "pattern": "40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 C0 74 0B 48 8B 88 ?? ?? ?? ?? 80 61 38 FE"
+  },
+  "10407": "0x633560",
+  "1.4": "0x636290",
+  "1.6": "0x636660"
+ },
+ "0x423490": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x7b2908c5ddd752c0",
+    "name": "set-object-invisible-to-ai"
+   }
+  },
+  "10407": "0x4236f0",
+  "1.4": "0x426400",
+  "1.6": "0x4267c0"
+ },
+ "0x421ff0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x79dde1a3eb679d5c",
+    "name": "set-invisible-to-npcs"
+   },
+   "pattern": "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B D8 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 DB 74 15"
+  },
+  "10407": "0x422250",
+  "1.4": "0x424f60",
+  "1.6": "0x425320"
+ },
+ "0x63a8e0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x8bacd2dad6166939",
+    "name": "npc-holster-weapon"
+   },
+   "text": "npc-holster-weapon %s %d (blend: %0.3f %s)",
+   "pattern": "40 53 55 56 57 41 54 41 56 41 57 48 81 EC ?? ?? ?? ?? C5 F8 29 B4 24 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ??"
+  },
+  "10407": "0x63ab40",
+  "1.4": "0x63d870",
+  "1.6": "0x63dc40"
+ },
+ "0x1bbe450": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "get-object-position",
+    "kind": "name",
+    "bytes_before_reference": "CE E8"
+   },
+   "pattern": "4C 8B DC 56 57 48 81 EC ?? ?? ?? ?? C4 C1 78 29 73 D8 C5 F8 29 7C 24 ??"
+  },
+  "10407": "0x1bbe5d0",
+  "1.4": "0x1bc2eb0",
+  "1.6": "0x1bc3990"
+ },
+ "0x626710": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xb6ca87d68c94e16b",
+    "name": "c-spawn-npc-with-look"
+   },
+   "pattern": "40 55 53 56 57 41 56 48 8D AC 24 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 45 ?? C5 F8 11 45 ?? 48 89 45 ?? C7 44 24 ?? 03 00 00 00"
+  },
+  "10407": "0x626970",
+  "1.4": "0x6296a0",
+  "1.6": "0x629a70"
+ },
+ "0x422fb0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x6a30d34882de51ac",
+    "name": "set-object-faction"
+   },
+   "pattern": "40 53 56 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F0 48 85 C0 74 5A"
+  },
+  "10407": "0x423210",
+  "1.4": "0x425f20",
+  "1.6": "0x4262e0"
+ },
+ "0x4230a0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xcac2cb5a30fccf12",
+    "name": "set-object-health"
+   },
+   "text": "DcSetObjectHealth",
+   "pattern": "40 53 55 56 57 41 56 48 81 EC ?? ?? ?? ?? C5 F8 29 74 24 ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 4C 8B F1 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 8B 15 ?? ?? ?? ??"
+  },
+  "10407": "0x423300",
+  "1.4": "0x426010",
+  "1.6": "0x4263d0"
+ },
+ "0x63ac80": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x28e0696e87c8add4",
+    "name": "npc-in-combat?"
+   },
+   "pattern": "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? BF 01 00 00 00 89 7C 24 ?? 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 48 C7 03 00 00 00 00"
+  },
+  "10407": "0x63aee0",
+  "1.4": "0x63dc10",
+  "1.6": "0x63dfe0"
+ },
+ "0x63ddd0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x1991ec40aa470114",
+    "name": "npc-make-aware-of"
+   },
+   "text": "struct ScriptValue __cdecl DcNpcMakeAwareOf(int,struct ScriptValue *,unsigned __int64)",
+   "pattern": "40 55 53 56 57 41 56 41 57 48 81 EC ?? ?? ?? ?? 48 8D 6C 24 ?? 48 83 E5 E0"
+  },
+  "10407": "0x63e030",
+  "1.4": "0x640d60",
+  "1.6": "0x641130"
+ },
+ "0x63d300": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xfb4f99f31d16ac2b",
+    "name": "npc-killed?"
+   },
+   "pattern": "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 44 8B 05 ?? ?? ?? ??"
+  },
+  "10407": "0x63d560",
+  "1.4": "0x640290",
+  "1.6": "0x640660"
+ },
+ "0x626240": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x39a94b92dd5b0156",
+    "name": "c-spawn-npc"
+   },
+   "pattern": "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 48 8B F1 C5 F9 EF C0 33 C0 C5 FC 11 45 ?? C5 F8 11 45 ?? 48 89 45 ?? C7 44 24 ?? 01 00 00 00"
+  },
+  "10407": "0x6264a0",
+  "1.4": "0x6291d0",
+  "1.6": "0x6295a0"
+ },
+ "0x40f7a0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0xcc3507e373ad5c86",
+    "name": "get-object-health"
+   },
+   "pattern": "40 53 56 57 48 81 EC ?? ?? ?? ?? C5 F8 29 74 24 ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F1 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 C5 C8 57 F6 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 0F 84 ?? ?? ?? ?? 48 BA ?? ?? ?? ?? 55 92 7E 0D 48 8B 48 40 E8 ?? ?? ?? ?? 84 C0 74 22 48 8B CF E8 ?? ?? ?? ?? C5 C8 57 F6 C5 CA 2A F0 E9 ?? ?? ?? ?? 0F 1F 40 00 66 0F 1F 84 00 00 00 00 00 48 BA ?? ?? ?? ?? 95 C4 F3 B7 48 8B 4F 40 E8 ?? ?? ?? ?? 84 C0 74 15"
+  },
+  "10407": "0x40fa00",
+  "1.4": "0x412710",
+  "1.6": "0x412ad0"
+ },
+ "0x634350": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x3323a0bc67922d55",
+    "name": "npc-fire-at-object"
+   },
+   "pattern": "40 53 55 56 57 41 56 41 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B F9"
+  },
+  "10407": "0x6345b0",
+  "1.4": "0x6372e0",
+  "1.6": "0x6376b0"
+ },
+ "0x6346a0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x7331ff5f5881cb6a",
+    "name": "npc-fire-weapon"
+   },
+   "pattern": "40 53 55 56 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? ?? 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B E8"
+  },
+  "10407": "0x634900",
+  "1.4": "0x637630",
+  "1.6": "0x637a00"
+ },
+ "0x40f700": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x79bf6720c68dc400",
+    "name": "get-object-faction"
+   },
+   "pattern": "40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 44 8B 05 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 C0 74 14 0F B6 88 ?? ?? ?? ??"
+  },
+  "10407": "0x40f960",
+  "1.4": "0x412670",
+  "1.6": "0x412a30"
+ },
+ "0x6382c0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x755ef9e2a0d3b40d",
+    "name": "npc-get-script-mode"
+   },
+   "pattern": "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 75 39"
+  },
+  "10407": "0x638520",
+  "1.4": "0x63b250",
+  "1.6": "0x63b620"
+ },
+ "0x635fe0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x4cfc7949c4a67fb6",
+    "name": "npc-get-current-behavior"
+   },
+   "pattern": "40 53 57 48 83 EC 78 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B F9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 33 DB"
+  },
+  "10407": "0x636240",
+  "1.4": "0x638f70",
+  "1.6": "0x639340"
+ },
+ "0x636130": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x80a41e99038e5d2f",
+    "name": "npc-get-demeanor"
+   },
+   "pattern": "40 53 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 C5 F9 EF C0 33 C0 C5 FC 11 44 24 ?? C5 F8 11 44 24 ?? 48 89 44 24 ?? C7 44 24 ?? 01 00 00 00 48 8D 4C 24 ?? C5 F8 77 E8 ?? ?? ?? ?? 90 45 33 C0 8B 15 ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 48 85 C0 74 13 8B 88 ?? ?? ?? ??"
+  },
+  "10407": "0x636390",
+  "1.4": "0x6390c0",
+  "1.6": "0x639490"
+ },
+ "0x133d550": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "via": {
+    "function": "enum ProcessBucket __cdecl ProcessMgr::GetProcessBucket(const class Process &) const",
+    "kind": "text",
+    "bytes_before_reference": "21 48 8B CB E8"
+   },
+   "pattern": "48 8B 81 ?? ?? ?? ?? 48 85 C0 74 0E 48 8B 40 28 48 85 C0 74 05 48 8B 40 08 C3 33 C0 C3 CC CC CC 48 8B 81 ?? ?? ?? ?? 48 85 C0 74 0E 48 8B 40 40"
+  },
+  "10407": "0x133d7b0",
+  "1.4": "0x133ff90",
+  "1.6": "0x1340c10"
+ },
+ "0x1447eb0": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "text": "ProcessMgr::RequestChangeParentNextFrame",
+   "pattern": "48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 41 56 41 57 48 83 EC 40 4D 8B F8"
+  },
+  "10407": "0x1447fc0",
+  "1.4": "0x144aac0",
+  "1.6": "0x144b9b0"
+ },
+ "0x41ff10": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "name": {
+    "fnv1a64": "0x96b944603039474c",
+    "name": "set-all-character-weapons-visible"
+   },
+   "pattern": "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 4C 8B E1 48 89 4C 24 ?? C5 F9 EF C0 33 C0 C5 FC 11 45 ?? C5 F8 11 45 ?? 48 89 85 ?? ?? ?? ??"
+  },
+  "10407": "0x420170",
+  "1.4": "0x422e80",
+  "1.6": "0x423240"
+ },
+ "0x1696820": {
+  "section": ".text",
+  "used_in": "src/vm/vm_main.cpp",
+  "rules": {
+   "via": {
+    "function": "void __cdecl WrinkleMgr::UpdateWrinkles(class FgInstance *,const struct FgAnimData *)",
+    "kind": "text",
+    "bytes_before_reference": "CD E8"
+   },
+   "pattern": "40 53 48 83 EC 20 33 D2 48 8B D9 8D 4A 11 E8 ?? ?? ?? ?? 48 2B 98 ?? ?? ?? ?? 48 B8 ?? ?? ?? ?? AA AA AA 2A 48 F7 EB 48 8B DA 48 C1 FB 07 48 8B C3 48 C1 E8 3F 48 03 D8 48 81 FB ?? ?? ?? ?? 77 44"
+  },
+  "10407": "0x16969a0",
+  "1.4": "0x1699600",
+  "1.6": "0x169a4c0"
+ },
+ "0x12d15f0": {
+  "section": ".text",
+  "used_in": "src/vm/vm_main.cpp",
+  "rules": {
+   "via": {
+    "function": "void __cdecl DeformerBufferAllocator::SubMeshCollectVertexStreamsJob(unsigned __int64)",
+    "kind": "text",
+    "bytes_before_reference": "E8"
+   },
+   "pattern": "48 83 EC 28 E8 ?? ?? ?? ?? 48 85 C0 74 08 48 8B 00"
+  },
+  "10407": "0x12d1850",
+  "1.4": "0x12d4a30",
+  "1.6": "0x12d5660"
+ },
+ "0x124b1f0": {
+  "section": ".text",
+  "used_in": "src/vm/vm_main.cpp",
+  "rules": {
+   "via": {
+    "function": "void __cdecl HavokSyncRigidBodiesKick(unsigned int)",
+    "kind": "text",
+    "bytes_before_reference": "C2 E8"
+   },
+   "pattern": "48 89 5C 24 ?? 57 48 83 EC 30 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 8B D9 48 C7 44 24 ?? ?? ?? ?? ??"
+  },
+  "10407": "0x124b450",
+  "1.4": "0x124e300",
+  "1.6": "0x124eff0"
+ },
+ "0x124b130": {
+  "section": ".text",
+  "used_in": "src/vm/vm_main.cpp",
+  "rules": {
+   "via": {
+    "function": "void __cdecl HavokSyncRigidBodiesKick(unsigned int)",
+    "kind": "text",
+    "bytes_before_reference": "20 E8"
+   },
+   "pattern": "48 83 EC 28 33 C0 90 48 87 01 E8 ?? ?? ?? ?? 90"
+  },
+  "10407": "0x124b390",
+  "1.4": "0x124e240",
+  "1.6": "0x124ef30"
+ },
+ "0x122a4f0": {
+  "section": ".text",
+  "used_in": "src/vm/vm_main.cpp",
+  "rules": {
+   "via": {
+    "function": "format",
+    "kind": "name",
+    "bytes_before_reference": "30 E8"
+   },
+   "use": {
+    "pattern": "48 8B C8 48 8D 55 40 E8 ?? ?? ?? ?? 4C 8B C3 48 8D 0D ?? ?? ?? ?? 48 8B",
+    "disp_offset": 8
+   }
+  },
+  "10407": "0x122a750",
+  "1.4": "0x122d600",
+  "1.6": "0x122e1f0"
+ },
+ "0xdb9840": {
+  "section": ".text",
+  "used_in": "src/vm/vm_main.cpp",
+  "rules": {
+   "text": "void __cdecl Player::PostJointUpdate_Async(void)",
+   "pattern": "48 8B C4 48 89 58 10 48 89 70 18 48 89 78 20 55 41 54 41 55 41 56 41 57 48 81 EC ?? ?? ?? ?? C5 F8 29 70 C8 C5 F8 29 78 B8 C5 78 29 40 A8 C5 78 29 48 98 C5 78 29 50 88 C5 78 29 98 ?? ?? ?? ?? C5 78 29 A0 ?? ?? ?? ?? C5 78 29 A8 ?? ?? ?? ?? C5 78 29 B0 ?? ?? ?? ?? 48 8D A8 ?? ?? ?? ?? 48 83 E5 C0 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 48 8B F1 48 8B D1"
+  },
+  "10407": "0xdb9aa0",
+  "1.4": "0xdbc850",
+  "1.6": "0xdbcc60"
+ },
+ "0xbd9100": {
+  "section": ".text",
+  "used_in": "src/vm/vm_main.cpp",
+  "rules": {
+   "via": {
+    "function": "f1e1b348a786bf7e",
+    "kind": "name",
+    "bytes_before_reference": "00 E8"
+   },
+   "use": {
+    "pattern": "48 8B 89 60 2F 00 00 E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B F0 E8",
+    "disp_offset": 8
+   }
+  },
+  "10407": "0xbd9360",
+  "1.4": "0xbdc100",
+  "1.6": "0xbdc4a0"
+ },
+ "0x1698f20": {
+  "section": ".text",
+  "used_in": "src/vm/vm_main.cpp",
+  "rules": {
+   "via": {
+    "function": "void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)",
+    "kind": "text",
+    "bytes_before_reference": "E8 ?? ?? ?? ?? C6 44 24 28 00 C6 44 24 20 01 4D 8B CE 4C 8B C3 8B D6 8B CD E8"
+   },
+   "pattern": "48 89 5C 24 ?? 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 70 4C 89 4C 24 ??"
+  },
+  "10407": "0x16990a0",
+  "1.4": "0x169bd00",
+  "1.6": "0x169cbc0"
+ },
+ "0x1696c30": {
+  "section": ".text",
+  "used_in": "src/vm/vm_main.cpp",
+  "rules": {
+   "via": {
+    "function": "struct ClothBody::JobContext __cdecl ClothBody::BeginJobContext(bool,unsigned int)",
+    "kind": "text",
+    "bytes_before_reference": "CB E8"
+   },
+   "pattern": "48 89 5C 24 ?? 57 48 83 EC 20 48 8B F9 48 83 79 78 00"
+  },
+  "10407": "0x1696db0",
+  "1.4": "0x1699a10",
+  "1.6": "0x169a8d0"
+ },
+ "0x1376d40": {
+  "section": ".text",
+  "used_in": "src/vm/vm_main.cpp",
+  "rules": {
+   "text": "void __cdecl RopeSkinning::PrepareRopeSkinning(struct RopeSkinningData *)",
+   "pattern": "48 8B C4 48 89 58 10 48 89 70 18 48 89 78 20 55 41 54 41 55 41 56 41 57 48 81 EC ?? ?? ?? ?? C5 F8 29 70 C8 C5 F8 29 78 B8 C5 78 29 40 A8 C5 78 29 48 98 C5 78 29 50 88 C5 78 29 98 ?? ?? ?? ?? C5 78 29 A0 ?? ?? ?? ?? 48 8D A8 ?? ?? ?? ??"
+  },
+  "10407": "0x1376f60",
+  "1.4": "0x1379840",
+  "1.6": "0x137a780"
+ },
+ "0x1473ba0": {
+  "section": ".text",
+  "used_in": "src/vm/vm_main.cpp",
+  "rules": {
+   "text": "CameraFinalInfo::Set",
+   "via": {
+    "function": "CameraManager::RunCameras",
+    "kind": "text",
+    "bytes_before_reference": "00 00 00 48 8D 8F 30 01 00 00 E8"
+   },
+   "pattern": "48 8B C4 48 89 58 18 48 89 68 20 56 57 41 56 48 81 EC ?? ?? ?? ?? C5 F8 10 02"
+  },
+  "10407": "0x1473d30",
+  "1.4": "0x1476860",
+  "1.6": "0x1477750"
+ },
+ "0x1474480": {
+  "section": ".text",
+  "used_in": "src/vm/vm_main.cpp",
+  "rules": {
+   "pattern": "48 89 5C 24 ?? 57 48 83 EC 30 48 8B D9 C5 F8 29 74 24 ?? 48 8B D1"
+  },
+  "10407": "0x1474610",
+  "1.4": "0x1477140",
+  "1.6": "0x1478030"
+ },
+ "0x1474510": {
+  "section": ".text",
+  "used_in": "src/vm/vm_main.cpp",
+  "rules": {
+   "via": {
+    "function": "Trying to set style to %d when only %d to %d is supported. Using style %d instead",
+    "kind": "text",
+    "bytes_before_reference": "5F E9"
+   },
+   "pattern": "48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 8B FA 48 8D 35 ?? ?? ?? ??"
+  },
+  "10407": "0x14746a0",
+  "1.4": "0x14771d0",
+  "1.6": "0x14780c0"
+ },
+ "0x147a190": {
+  "section": ".text",
+  "used_in": "src/vm/vm_main.cpp",
+  "rules": {
+   "pattern": "40 53 57 41 54 41 56 48 83 EC 28 48 8B F9"
+  },
+  "10407": "0x147a320",
+  "1.4": "0x147ce50",
+  "1.6": "0x147dd40"
+ },
+ "0x147ed80": {
+  "section": ".text",
+  "used_in": "src/vm/vm_main.cpp",
+  "rules": {
+   "text": "IDrawControl::HideMesh",
+   "pattern": "48 89 6C 24 ?? 57 48 83 EC 30 48 8B F9 48 89 74 24 ?? 41 8B F0 4C 89 74 24 ?? 45 0F B6 F1 8B EA 3B 51 14 72 7B 48 89 5C 24 ?? E8 ?? ?? ?? ?? 48 8B D8 48 85 C0 74 04 B1 01 FF D3 E8 ?? ?? ?? ?? 48 85 C0 74 02 FF D0 E8 ?? ?? ?? ?? 48 85 C0 74 02 FF D0 E8 ?? ?? ?? ?? 48 85 C0 74 2F 48 C7 44 24 ?? 00 00 00 00 4C 8D 0D ?? ?? ?? ?? 4C 8D 05 ?? ?? ?? ?? C7 44 24 ?? ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? FF D0 E8 ?? ?? ?? ?? CC 48 85 DB 74 04 33 C9 FF D3 48 8B 5C 24 ?? 83 FE FF 74 0B"
+  },
+  "10407": "0x147ef10",
+  "1.4": "0x1481a40",
+  "1.6": "0x1482930"
+ },
+ "0x14846d0": {
+  "section": ".text",
+  "used_in": "src/vm/vm_main.cpp",
+  "rules": {
+   "text": "IDrawControl::ShowMesh",
+   "pattern": "48 89 6C 24 ?? 57 48 83 EC 30 48 8B F9 48 89 74 24 ?? 41 8B F0 4C 89 74 24 ?? 45 0F B6 F1 8B EA 3B 51 14 72 7B 48 89 5C 24 ?? E8 ?? ?? ?? ?? 48 8B D8 48 85 C0 74 04 B1 01 FF D3 E8 ?? ?? ?? ?? 48 85 C0 74 02 FF D0 E8 ?? ?? ?? ?? 48 85 C0 74 02 FF D0 E8 ?? ?? ?? ?? 48 85 C0 74 2F 48 C7 44 24 ?? 00 00 00 00 4C 8D 0D ?? ?? ?? ?? 4C 8D 05 ?? ?? ?? ?? C7 44 24 ?? ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? FF D0 E8 ?? ?? ?? ?? CC 48 85 DB 74 04 33 C9 FF D3 48 8B 5C 24 ?? 83 FE FF 74 0D"
+  },
+  "10407": "0x1484860",
+  "1.4": "0x1487390",
+  "1.6": "0x1488280"
+ },
+ "0x92ae950": {
+  "section": ".data",
+  "used_in": "src/vm/vm_main.cpp",
+  "rules": {
+   "via": {
+    "function": "CameraManager::Get",
+    "kind": "text",
+    "bytes_before_reference": "48 8D 05"
+   },
+   "use": {
+    "pattern": "48 83 EC 30 C5 F8 10 05 ?? ?? ?? ?? C4 E1 F9 7E C7 48 8B D9 C5 F8 11 44",
+    "disp_offset": 8
+   }
+  },
+  "10407": "0x92aeb50",
+  "1.4": "0x92b5c10",
+  "1.6": "0x92b6c10"
+ }
+}

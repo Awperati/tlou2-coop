@@ -1,0 +1,6246 @@
+{
+ "helpers": {
+  "0x2b5250": [
+   [
+    "V",
+    "S",
+    "void __cdecl GameFramePreRenderUpdate(unsigned __int64)",
+    "20 48 89 45 00 45 33 C0 33 D2 48 8D 4D 00 E8 ?? ?? ?? ?? 0F B6 0D ?? ?? ?? ?? E8"
+   ]
+  ],
+  "0x312910": [
+   [
+    "V",
+    "S",
+    "RequestedDialog::DeepCopyFacts",
+    "D5 48 8B 4F 28 E8"
+   ],
+   [
+    "V",
+    "S",
+    "RequestedNextDialog::DeepCopyFacts",
+    "D5 48 8B 4F 30 E8"
+   ],
+   [
+    "V",
+    "S",
+    "struct RequestedVox *__cdecl VoxRequestQueue::AllocRequest<struct RequestedVox>(void)",
+    "48 48 8B CB E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl FactManager::ClearAllFactsExcept(class FactDictionary *,const struct DC::SymbolArray *)",
+    "8B CD E8"
+   ]
+  ],
+  "0x313dd0": [
+   [
+    "V",
+    "S",
+    "const class FactDictionary *__cdecl DialogManager::GetNextSpeakerContext(const struct DC::FactKeySpec &,const class FactDictionary *)",
+    "48 8B CE E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl DialogManager::RequestDialog(class StringId64,const class DialogManager::BaseSpeakerSelector &,const class FactDictionary *,struct VoxCallbackContext *,unsigned char)",
+    "00 49 8B CC E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl DialogManager::RequestDialog(class StringId64,const class DialogManager::BaseSpeakerSelector &,const class FactDictionary *,struct VoxCallbackContext *,unsigned char)",
+    "49 8B CE E8"
+   ],
+   [
+    "V",
+    "S",
+    "struct RequestedDialog *__cdecl VoxRequestQueue::AllocRequest<struct RequestedDialog>(void)",
+    "49 8B C8 E8"
+   ]
+  ],
+  "0x4ad5e0": [
+   [
+    "V",
+    "S",
+    "void __cdecl NpcManager::PostRenderUpdateAfterHavokStep(void)",
+    "D3 48 8B CF E8"
+   ]
+  ],
+  "0x503a70": [
+   [
+    "V",
+    "A",
+    "0x4ad5e0",
+    "90 48 8B CB E8"
+   ]
+  ],
+  "0x934ed0": [
+   [
+    "V",
+    "N",
+    "e040d93882cdc83a",
+    "24 40 E8"
+   ],
+   [
+    "V",
+    "N",
+    "b6759c5775cf46b8",
+    "24 40 E8"
+   ],
+   [
+    "V",
+    "N",
+    "e6e872f674f00426",
+    "24 40 E8"
+   ]
+  ],
+  "0x947720": [
+   [
+    "V",
+    "S",
+    "NetGameManager::GetRespawnPointId",
+    "D4 49 8B CF E8"
+   ]
+  ],
+  "0x986100": [
+   [
+    "V",
+    "S",
+    "NetNpcSpawnSearcher::SetCriteria",
+    "4D 88 E8"
+   ]
+  ],
+  "0xb062c0": [
+   [
+    "V",
+    "S",
+    "__cdecl Player::Player(void)",
+    "89 4D 6F E8"
+   ]
+  ],
+  "0xb8afc0": [
+   [
+    "V",
+    "S",
+    "void __cdecl FastGrenadeController::Release(void)",
+    "8B CB E8"
+   ]
+  ],
+  "0xb8e620": [
+   [
+    "V",
+    "S",
+    "void __cdecl FastGrenadeController::Release(void)",
+    "F8 77 E8"
+   ]
+  ],
+  "0xbe8110": [
+   [
+    "V",
+    "S",
+    "void __cdecl Player::HandleAttackEvent(class Event &,struct AttackInfo *)",
+    "0E 49 8B D7 49 8B CE E8"
+   ]
+  ],
+  "0xcb67f0": [
+   [
+    "M",
+    "S",
+    "ReactionAnimController-",
+    "-",
+    "48 8D 05",
+    "0"
+   ]
+  ],
+  "0xcb70f0": [
+   [
+    "M",
+    "S",
+    "ReactionAnimController-",
+    "-",
+    "48 8D 05",
+    "14"
+   ]
+  ],
+  "0xcb7130": [
+   [
+    "M",
+    "S",
+    "ReactionAnimController-",
+    "-",
+    "48 8D 05",
+    "21"
+   ]
+  ],
+  "0xcba3d0": [
+   [
+    "M",
+    "S",
+    "ReactionAnimController-",
+    "-",
+    "48 8D 05",
+    "10"
+   ]
+  ],
+  "0xcbad30": [
+   [
+    "M",
+    "S",
+    "ReactionAnimController-",
+    "-",
+    "48 8D 05",
+    "20"
+   ]
+  ],
+  "0xcbb2f0": [
+   [
+    "M",
+    "S",
+    "ReactionAnimController-",
+    "-",
+    "48 8D 05",
+    "19"
+   ]
+  ],
+  "0xd9b210": [
+   [
+    "V",
+    "S",
+    "void __cdecl Player::Active::Update(void)",
+    "0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 49 8B CF E8"
+   ]
+  ],
+  "0xda03f0": [
+   [
+    "V",
+    "A",
+    "0x2b5250",
+    "48 48 8B C8 E8"
+   ]
+  ],
+  "0xda42f0": [
+   [
+    "V",
+    "S",
+    "void __cdecl Player::PostJointUpdate_Async(void)",
+    "CB E8 ?? ?? ?? ?? 48 8B CE E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl Player::Active::UpdateFacts(class FactDictionary &)",
+    "16 49 8B CE E8"
+   ]
+  ],
+  "0xebe240": [
+   [
+    "V",
+    "A",
+    "0xec0c10",
+    "8B C8 E8"
+   ]
+  ],
+  "0xec0c10": [
+   [
+    "V",
+    "S",
+    "void __cdecl Player::CreateControllers(const struct PlayerSpawnInfo *,const class ProcessSpawnInfo &)",
+    "77 E8 ?? ?? ?? ?? E8"
+   ]
+  ],
+  "0x110e220": [
+   [
+    "V",
+    "N",
+    "32c781562acf9b13",
+    "EB 05 E8"
+   ],
+   [
+    "V",
+    "N",
+    "9a7021e77612f668",
+    "4D 18 E8"
+   ]
+  ],
+  "0x1176a80": [
+   [
+    "P",
+    "40 55 57 41 54 41 56 41 57 B8 10 13 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8D 6C 24 40 48 89 9D 08 13 00 00 48 89 B5 10 13 00 00 C5 F8 29 B5 C0 12 00 00 C5 F8 29 BD B0 12 00 00 C5 78 29 85 A0 12 00"
+   ]
+  ],
+  "0x134eb00": [
+   [
+    "V",
+    "N",
+    "5151f9f130dd6ae9",
+    "48 50 E8"
+   ],
+   [
+    "V",
+    "N",
+    "5151f9f130dd6ae9",
+    "4E 50 E8"
+   ]
+  ],
+  "0x134ec30": [
+   [
+    "V",
+    "S",
+    "void __cdecl SkelTable::GenerateSegmentMapping(struct SkelTable::RetargetEntry *,class Memory::Allocator *,const class ArtItemSkeleton *,const class ArtItemSkeleton *)",
+    "4D 50 E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl SkelTable::GenerateSegmentMapping(struct SkelTable::RetargetEntry *,class Memory::Allocator *,const class ArtItemSkeleton *,const class ArtItemSkeleton *)",
+    "4F 50 E8"
+   ]
+  ],
+  "0x134edd0": [
+   [
+    "V",
+    "S",
+    "void __cdecl ConstructRetargetEntry(const class ArtItemSkeleton *,const class StringId64 *,const class ArtItemSkeleton *,struct SkelTable::RetargetEntry **)",
+    "4B 50 E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl ConstructRetargetEntry(const class ArtItemSkeleton *,const class StringId64 *,const class ArtItemSkeleton *,struct SkelTable::RetargetEntry **)",
+    "4E 50 E8"
+   ]
+  ],
+  "0x1397ee0": [
+   [
+    "V",
+    "S",
+    "void __cdecl GameFramePostRenderUpdate(unsigned __int64)",
+    "CE E8 ?? ?? ?? ?? 48 8B C8 E8"
+   ]
+  ],
+  "0x1440880": [
+   [
+    "V",
+    "S",
+    "bool __cdecl AiHitController::TakeHitInternal(const struct HitDescription *,class ProcessMeleeAction *&,class Npc *&)",
+    "03 00 00 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "babyTarget",
+    "F9 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl ProcessBabyJointIk::IkLeg(class NdGameObject *,class NdGameObject *,int,class StringId64,class StringId64)",
+    "81 F9 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "GetCameraAnimationChannel",
+    "4E 20 E8"
+   ]
+  ],
+  "0x14408d0": [
+   [
+    "V",
+    "N",
+    "7bcc0116d17e3e88",
+    "8B C8 E8"
+   ],
+   [
+    "V",
+    "N",
+    "801a7554595a5554",
+    "97 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "Blend %f",
+    "8B C8 E8"
+   ]
+  ],
+  "0x1440a30": [
+   [
+    "V",
+    "S",
+    "void __cdecl NdProcessRagdoll::PrepareDeferredBasePoseJoints(void)",
+    "8B CE E8"
+   ]
+  ],
+  "0x1440af0": [
+   [
+    "V",
+    "S",
+    "ProcessBakedLightingTracker::Active::Update",
+    "8B CE E8"
+   ],
+   [
+    "V",
+    "S",
+    "class Err __cdecl Npc::Init(const class ProcessSpawnInfo &)",
+    "56 49 8B CE E8 ?? ?? ?? ?? 48 BA 59 D3 4B 06 0F 63 44 85 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "bool __cdecl AiHitController::TakeHitInternal(const struct HitDescription *,class ProcessMeleeAction *&,class Npc *&)",
+    "76 48 8B 4C 24 78 E8"
+   ],
+   [
+    "V",
+    "N",
+    "f0b0b5bdab4caeb6",
+    "AF 49 8B CE E8"
+   ]
+  ],
+  "0x1440b50": [
+   [
+    "V",
+    "S",
+    "character is in a cinematic",
+    "8B CD E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl NetCharacter::SetWeapons(struct NetWeaponSnapshot *)",
+    "9A 48 8B C8 E8"
+   ]
+  ],
+  "0x1440c10": [
+   [
+    "V",
+    "S",
+    "-targLElbow",
+    "95 48 8B C8 E8"
+   ]
+  ],
+  "0x1440d30": [
+   [
+    "V",
+    "N",
+    "2d687796f3475e91",
+    "60 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "bool __cdecl AiPerformanceController::InitializePerformance(void)",
+    "D7 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "float __cdecl Gesture::GetGestureYawDelta(const class Character *,const class AnimStateLayer *)",
+    "8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl PlayerInvestigateHandIkAction::UpdateProcedural(class Player &)",
+    "48 48 8B C8 E8"
+   ]
+  ],
+  "0x1441620": [
+   [
+    "V",
+    "S",
+    "class Err __cdecl Npc::Init(const class ProcessSpawnInfo &)",
+    "C3 48 BA 59 D3 4B 06 0F 63 44 85 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "s-pickup-gesture-%d",
+    "D0 48 8B CB E8"
+   ]
+  ],
+  "0x1441890": [
+   [
+    "V",
+    "A",
+    "0x1af4a80",
+    "B8 01 00 00 48 85 C9 74 0C E8"
+   ]
+  ],
+  "0x147ecd0": [
+   [
+    "V",
+    "N",
+    "faddba1e0f72620f",
+    "FF FF E8"
+   ],
+   [
+    "V",
+    "N",
+    "a2fd056a52c8035a",
+    "FF FF E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl NetGrenade::UpdatePosition(void)",
+    "FF 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "NdGameObject::Init",
+    "D2 49 8B CC E8"
+   ]
+  ],
+  "0x147ee80": [
+   [
+    "V",
+    "S",
+    "-targLElbow",
+    "2C 48 85 FF 74 1A 48 8B CF E8 ?? ?? ?? ?? 45 33 C9 45 8D 41 FF 48 8B D3 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "-targLElbow",
+    "CD E8 ?? ?? ?? ?? 45 33 C9 45 8D 41 FF 48 8B D3 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "PlayerBase::SpawnHatWithIdFromMap",
+    "74 07 E8"
+   ],
+   [
+    "V",
+    "N",
+    "ae4c9d81a81efb7c",
+    "EB 05 E8"
+   ]
+  ],
+  "0x147fe80": [
+   [
+    "V",
+    "S",
+    "bool __cdecl NpcArmor::OnHealthDamage(class Character *,const struct AttackInfo *,float,float)",
+    "4D 08 E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl NpcArmor::OnMeshDestroyed(class Character *,const struct AttackInfo *,int,bool,bool)",
+    "24 38 E8"
+   ],
+   [
+    "V",
+    "N",
+    "5aa46849218bf3d7",
+    "8B C8 E8"
+   ]
+  ],
+  "0x1483220": [
+   [
+    "V",
+    "A",
+    "0x147ecd0",
+    "00 48 8B CE E8"
+   ]
+  ],
+  "0x14847d0": [
+   [
+    "V",
+    "S",
+    "-targLElbow",
+    "4F 48 85 FF 74 1A 48 8B CF E8 ?? ?? ?? ?? 45 33 C9 45 8D 41 FF 48 8B D3 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "-targLElbow",
+    "75 4F E8"
+   ],
+   [
+    "V",
+    "S",
+    "PlayerBase::SpawnHatWithIdFromMap",
+    "EB 05 E8"
+   ],
+   [
+    "V",
+    "N",
+    "ae4c9d81a81efb7c",
+    "74 07 E8"
+   ]
+  ],
+  "0x14e9aa0": [
+   [
+    "V",
+    "S",
+    "void __cdecl SkelTable::BuildRetargetEntries(class SkeletonId)",
+    "8B CE E8"
+   ]
+  ],
+  "0x14e9ef0": [
+   [
+    "V",
+    "A",
+    "0x14e9aa0",
+    "24 70 E8"
+   ]
+  ],
+  "0x14ecb10": [
+   [
+    "V",
+    "S",
+    "void __cdecl ConstructRetargetEntry(const class ArtItemSkeleton *,const class StringId64 *,const class ArtItemSkeleton *,struct SkelTable::RetargetEntry **)",
+    "8B CB E8"
+   ]
+  ],
+  "0x14f1050": [
+   [
+    "V",
+    "A",
+    "0x161f020",
+    "30 20 E8"
+   ]
+  ],
+  "0x1536980": [
+   [
+    "V",
+    "N",
+    "39a94b92dd5b0156",
+    "24 48 E8"
+   ],
+   [
+    "V",
+    "N",
+    "55ace68e21a385b4",
+    "24 40 E8"
+   ],
+   [
+    "V",
+    "N",
+    "b6ca87d68c94e16b",
+    "24 40 E8"
+   ],
+   [
+    "V",
+    "S",
+    "NetEventCharacterMove::Execute",
+    "D7 48 8D 8C 24 20 25 00 00 E8"
+   ]
+  ],
+  "0x1536ba0": [
+   [
+    "P",
+    "48 8B 41 30 48 85 C0 75 11 48 8B 41 70 48 85 C0 74 05 48 8B 40 30 C3 48 8B C2 C3 CC CC CC CC CC"
+   ]
+  ],
+  "0x156ff30": [
+   [
+    "V",
+    "S",
+    "void __cdecl TreasureScene::RegisterToFgDrawMgr(class StringId64)",
+    "70 48 8B CF E8"
+   ]
+  ],
+  "0x1570610": [
+   [
+    "V",
+    "S",
+    "void __cdecl Player::ChangeLookId(class StringId64,bool)",
+    "8E C0 01 00 00 E8"
+   ],
+   [
+    "V",
+    "S",
+    "struct FgAnimData *__cdecl AnimMgr::AllocateAnimData(unsigned int,class Process *)",
+    "8B CE E8"
+   ]
+  ],
+  "0x1570970": [
+   [
+    "V",
+    "S",
+    "babyTarget",
+    "01 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl ProcessError3d::ProcessUpdate(void)",
+    "01 00 00 E8"
+   ]
+  ],
+  "0x1570b70": [
+   [
+    "V",
+    "S",
+    "void __cdecl JAFAnimRecorder::ShowFrame(int,struct RestoredAnimFromLogStructs &)",
+    "00 00 00 49 8B CC E8"
+   ],
+   [
+    "V",
+    "S",
+    "class Err __cdecl NdAttachableObject::Init(const class ProcessSpawnInfo &)",
+    "60 49 8B CC E8"
+   ]
+  ],
+  "0x15f8600": [
+   [
+    "V",
+    "A",
+    "0x1600e60",
+    "8B C8 E8"
+   ]
+  ],
+  "0x15f9da0": [
+   [
+    "V",
+    "A",
+    "0x15f8600",
+    "8B D8 E8"
+   ]
+  ],
+  "0x15fdb70": [
+   [
+    "V",
+    "S",
+    "void __cdecl PlayerAnimGroundMoveNoRotateUpdate::UpdatePostAnim(class Player &)",
+    "C8 E8 ?? ?? ?? ?? 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl Player::PreUpdateCameraAnimation(void)",
+    "B6 F0 E8"
+   ]
+  ],
+  "0x15fdbc0": [
+   [
+    "V",
+    "S",
+    "void __cdecl SimpleNpc::UpdateRootLocator(void)",
+    "F0 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl PlayerWeaponAnimControl::WeaponIKUpdateFade(void)",
+    "37 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl PlayerWeaponAnimControl::WeaponIKUpdateFade(void)",
+    "01 49 8B CD E8"
+   ],
+   [
+    "V",
+    "S",
+    "class SMath::Point __cdecl NavCharacter::AdjustRootToNavSpace(const class SMath::Point &,const class SMath::Point &,float,float,bool)",
+    "C8 E8 ?? ?? ?? ?? 48 8B C8 E8"
+   ]
+  ],
+  "0x15fdcb0": [
+   [
+    "V",
+    "S",
+    "void __cdecl PlayerItemController::Holster::Update(void)",
+    "F7 49 8B CC E8"
+   ]
+  ],
+  "0x15ff4b0": [
+   [
+    "V",
+    "S",
+    "void __cdecl Npc::OnDeath(void)",
+    "00 48 8B CF E8"
+   ],
+   [
+    "V",
+    "S",
+    "class SMath::Vector __cdecl CameraControlFollow::GetTargetOffsetVector(class SMath::Vector,float,bool)",
+    "A0 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "N",
+    "1ff3a32b22a1ffbd",
+    "20 E8 ?? ?? ?? ?? 48 8B CE E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8D 55 20 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl PlayerAnimGroundMoveUpdateCollideApAdjust::UpdatePostAnim(class Player &)",
+    "8B D8 E8"
+   ]
+  ],
+  "0x1600e60": [
+   [
+    "V",
+    "S",
+    "NetCharacter::FrontEndHide",
+    "24 30 E8"
+   ]
+  ],
+  "0x16011d0": [
+   [
+    "V",
+    "S",
+    "void __cdecl PlayerAnimGroundMoveUpdateCollideApAdjust::UpdatePostAnim(class Player &)",
+    "8B CB E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl PlayerAnimGroundMoveUpdateCollideApAdjustWithAntiFall::UpdatePostAnim(class Player &)",
+    "D0 48 8B CB E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl PlayerAnimMoveSandSlideDeath::UpdatePostAnim(class Player &)",
+    "E8 ?? ?? ?? ?? 48 8B D7 48 8B C8 E8 ?? ?? ?? ?? 48 8D 55 60 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl PlayerAnimMoveUpdateCollideApAdjustGroundOnlyCollision::UpdatePostAnim(class Player &)",
+    "E8 ?? ?? ?? ?? 48 8B D6 48 8B C8 E8 ?? ?? ?? ?? 48 8D 55 30 48 8B C8 E8"
+   ]
+  ],
+  "0x1601240": [
+   [
+    "V",
+    "S",
+    "class Err __cdecl Player::Init(const class ProcessSpawnInfo &)",
+    "00 00 48 8B D3 48 8B C8 E8"
+   ]
+  ],
+  "0x1602370": [
+   [
+    "V",
+    "S",
+    "Npc::EventHandler",
+    "C8 E8 ?? ?? ?? ?? 48 8B D3 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "N",
+    "1ff3a32b22a1ffbd",
+    "0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B CE E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8D 55 20 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "N",
+    "1ff3a32b22a1ffbd",
+    "49 8B CE E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8D 55 20 48 8B C8 E8"
+   ]
+  ],
+  "0x1610f20": [
+   [
+    "V",
+    "N",
+    "2d687796f3475e91",
+    "49 8B CE E8"
+   ]
+  ],
+  "0x1612220": [
+   [
+    "V",
+    "A",
+    "0x1601240",
+    "C7 48 8B 0C C8 E8"
+   ]
+  ],
+  "0x161f020": [
+   [
+    "V",
+    "A",
+    "0x14e9ef0",
+    "C5 48 8B D7 48 8B C8 E8"
+   ]
+  ],
+  "0x16327f0": [
+   [
+    "V",
+    "S",
+    "void __cdecl HandPlantIk::Init(class Character *,class JointSet *)",
+    "24 60 E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl Player::ChangeLookId(class StringId64,bool)",
+    "8B CC E8"
+   ],
+   [
+    "V",
+    "S",
+    "class Err __cdecl Player::Init(const class ProcessSpawnInfo &)",
+    "6C 49 8B D6 48 8B CB E8"
+   ]
+  ],
+  "0x1695780": [
+   [
+    "V",
+    "S",
+    "void __cdecl DoDoubleRetargetingEntry(unsigned __int64)",
+    "8B 0B E8"
+   ]
+  ],
+  "0x1695f30": [
+   [
+    "V",
+    "S",
+    "class OrbisAnim::Status __cdecl EvaluateJointHierarchyCmds_Evaluate(struct OrbisAnim::SegmentContext *)",
+    "E8 ?? ?? ?? ?? 89 7C 24 20 44 8B CB 45 33 C0 48 8B D6 49 8B CE E8"
+   ],
+   [
+    "V",
+    "S",
+    "class OrbisAnim::Status __cdecl EvaluateJointHierarchyCmds_Evaluate(struct OrbisAnim::SegmentContext *)",
+    "44 24 20 44 8B 4D 3C 4C 8D 85 40 01 00 00 48 8B 55 68 49 8B CE E8"
+   ]
+  ],
+  "0x18597e0": [
+   [
+    "V",
+    "A",
+    "0x14ecb10",
+    "24 34 E8"
+   ]
+  ],
+  "0x1af4a80": [
+   [
+    "V",
+    "S",
+    "void __cdecl SchemaRespawner::SpawnNpc(void)",
+    "90 48 8D 4D 60 E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl Npc::CommunicateAttacked(const class Character *)",
+    "99 48 8D 8D A0 01 00 00 E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl Npc::CommunicateDeath(const struct AttackInfo *)",
+    "90 48 8D 8D 00 09 00 00 E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl Npc::HandleAttackEvent(class Event &)",
+    "68 48 8D 8D 60 07 00 00 E8"
+   ]
+  ],
+  "0x1bbdd20": [
+   [
+    "V",
+    "N",
+    "cf359dfabcbcc000",
+    "8B C8 E8"
+   ],
+   [
+    "V",
+    "N",
+    "d9fade44129a75c4",
+    "10 49 8B CE E8"
+   ],
+   [
+    "V",
+    "N",
+    "ea4d63aed178b059",
+    "D0 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "N",
+    "1fe47a77883e2772",
+    "D0 48 8B C8 E8"
+   ]
+  ],
+  "0x1bbe000": [
+   [
+    "V",
+    "S",
+    "void __cdecl AltMovementCharacterControlItem::Execute(unsigned int,class NavCharacter *,class ActionPack *,const class Locator &)",
+    "8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "SfxProcess::PostInit(): Region sound '%s' not found in sfx metadata!",
+    "8B CC E8"
+   ],
+   [
+    "V",
+    "S",
+    "SpawnerReplicationManager::SplineRecord::DistributeReplicantSpawners",
+    "73 01 00 00 E8"
+   ]
+  ],
+  "0x1bbe290": [
+   [
+    "V",
+    "S",
+    "void __cdecl JumpEdgeProbesTemplate<struct DriveableVehicleRating>::Open(class JumpEdgeProbesTemplate<struct DriveableVehicleRating>::IProbeRater *,unsigned int,unsigned short)",
+    "01 00 00 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "NdGameObject::Init",
+    "95 00 00 00 E8"
+   ]
+  ],
+  "0x1bbea30": [
+   [
+    "V",
+    "S",
+    "NetPlayerTracker::GetSpawnLocator",
+    "33 48 8B C8 E8"
+   ],
+   [
+    "V",
+    "S",
+    "SHLDNVR",
+    "15 ?? ?? ?? ?? 48 8B CF E8"
+   ]
+  ],
+  "0x1bbf940": [
+   [
+    "V",
+    "S",
+    "%s: cannot wait for an async spawn request",
+    "01 48 8B CE E8"
+   ],
+   [
+    "V",
+    "S",
+    "SHLDNVR",
+    "D2 48 8B CF E8"
+   ]
+  ],
+  "0x1bc5330": [
+   [
+    "V",
+    "N",
+    "7104437b9abaae95",
+    "CE C5 F8 77 E8"
+   ],
+   [
+    "V",
+    "N",
+    "09927ac4fc0ff1a3",
+    "C0 48 8D 55 B0 48 8B CB E8"
+   ],
+   [
+    "V",
+    "N",
+    "677452a732f7c322",
+    "8B CE E8"
+   ],
+   [
+    "V",
+    "N",
+    "9154e267e2c7ebc3",
+    "8B CE E8"
+   ]
+  ],
+  "0x1bc8bc0": [
+   [
+    "V",
+    "N",
+    "bfb6e852c9baa004",
+    "8B C8 E8"
+   ]
+  ],
+  "0x1bd3db0": [
+   [
+    "V",
+    "S",
+    "DDict::Set",
+    "D0 49 8B CD E8"
+   ]
+  ],
+  "0x1cdcf60": [
+   [
+    "V",
+    "A",
+    "0xb062c0",
+    "8B D9 E8"
+   ]
+  ],
+  "0x1ce32a0": [
+   [
+    "P",
+    "48 8B C4 53 56 57 48 81 EC 70 05 00 00 C5 F8 29 70 D8 C5 78 29 48 A8 C5 78 29 50 98 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 10 05 00 00 80 B9 BC 09 00 00 00 49 8B F8 0F B6 F2 48 8B D9 0F 85"
+   ]
+  ],
+  "0x1d4a950": [
+   [
+    "V",
+    "S",
+    "bool __cdecl Npc::UpdateFactsNoLock(void)",
+    "55 00 49 8B CE E8"
+   ]
+  ],
+  "0x2180700": [
+   [
+    "V",
+    "S",
+    "void __cdecl InitJointToKeyFrameMap(class HashTable<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *,0,struct HashTableTraits<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *> > &,const class ArtItemSkeleton *,const class ArtItemAnim *,int)",
+    "8B CB E8"
+   ],
+   [
+    "V",
+    "S",
+    "bool __cdecl FeatherBlendTable::CreateChannelFactorsForSkel(const struct DC::FeatherBlend *,const class ArtItemSkeleton *,const struct OrbisAnim::ChannelFactor *const **,const unsigned int **)",
+    "38 49 8B 4E 50 E8"
+   ],
+   [
+    "V",
+    "S",
+    "bool __cdecl FeatherBlendTable::CreateChannelFactorsForSkel(const struct DC::FeatherBlend *,const class ArtItemSkeleton *,const struct OrbisAnim::ChannelFactor *const **,const unsigned int **)",
+    "8B CF E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl ConstructAnimHierarchyForAnimation(const class ArtItemAnim *,const class ArtItemSkeleton *,class ArtItemSkeleton **)",
+    "40 48 8B CB E8"
+   ]
+  ],
+  "0x21825d0": [
+   [
+    "V",
+    "S",
+    "class OrbisAnim::Status __cdecl EvaluateJointHierarchyCmds_Evaluate(struct OrbisAnim::SegmentContext *)",
+    "E4 00 00 00 E8"
+   ]
+  ]
+ },
+ "positions": {
+  "PlayerMeleeController+280": [
+   [
+    "F",
+    "S",
+    "PlayerMeleeController::TryAttack",
+    "48 8B 91 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerMeleeController::DealFallDamage(void)",
+    "48 8B 81 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerMeleeController::UpdateDogCamera(void)",
+    "49 8B 8F ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "const class Character *__cdecl PlayerMeleeController::GetCharacterToLookAtDuringStrafe(void)",
+    "48 8B 8E ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerMeleeController::BuildTargetPath(const class ProcessMeleeAction *,bool)",
+    "48 8B 8E ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerMeleeController::UpdateCameraLookAt(void)",
+    "6A 04 00 00 48 8B 8E ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerMeleeController::UpdatePathToTarget(bool)",
+    "48 8B 89 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "struct PlayerStealthTargetResults __cdecl PlayerMeleeController::ComputeStealthTargetResults(class Npc *,class TTimeDelta<__int64,1288490188800>,bool) const",
+    "?? 48 8B D8 48 8B 8E ?? ?? ?? ??",
+    "7",
+    "4"
+   ]
+  ],
+  "PlayerMeleeController+336": [
+   [
+    "F",
+    "S",
+    "PlayerMeleeController::TryAttack",
+    "4C 8B 81 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0xebe240",
+    "48 01 00 00 48 89 B7 ?? ?? ?? ??",
+    "7",
+    "4"
+   ]
+  ],
+  "CommandBinding+48": [
+   [
+    "F",
+    "S",
+    "Joypad::GetDisabledButtonsForCommand",
+    "49 8B 56 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "LaunchCtl+8": [
+   [
+    "F",
+    "A",
+    "0xd1e150",
+    "4C 8B 6A ??",
+    "3",
+    "1"
+   ]
+  ],
+  "PackageInfo+34": [
+   [
+    "F",
+    "S",
+    "anim-cargo-plane",
+    "80 48 ?? 02",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "LoadRegistry::AddWantLoadInternal",
+    "F6 43 ?? 02",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "rain-mp-stage",
+    "B0 00 00 00 BA 01 00 00 00 4C 8D 05 ?? ?? ?? ?? 48 8D 4C 24 20 E8 ?? ?? ?? ?? 41 B0 01 48 8B D0 80 48 ?? 11 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? BA 01 00 00 00 4C 8D 05",
+    "34",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "particle-shrub",
+    "48 83 EC 58 BA 01 00 00 00 4C 8D 05 ?? ?? ?? ?? 48 8D 4C 24 20 E8 ?? ?? ?? ?? 41 B0 01 48 8B D0 80 60 ?? FE 80 48 22 06 48 C7 40 18 00 00 00 00 48 8B 0D ?? ?? ?? ?? E8",
+    "34",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "LevelUtil::PauseLoadActorProcess::Init",
+    "0F B6 48 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl ParticleRtManager::GameFrameUpdateBeforeParticles(void)",
+    "80 48 ?? 02",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "multi-weapon",
+    "0F B6 48 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "DriveableVehicle::SpawnFromJeepLevel",
+    "80 48 ?? 02",
+    "2",
+    "1"
+   ]
+  ],
+  "Process+72": [
+   [
+    "F",
+    "N",
+    "9d157c927c1d5c8f",
+    "48 39 50 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "07fc5366228aa727",
+    "48 39 48 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "65f23bba4f449e25",
+    "48 39 48 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "ec7ed664bc8fff90",
+    "48 39 48 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "2743b73cde597f35",
+    "49 39 40 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "c7c0f3b24a504f24",
+    "48 39 48 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "90b970f6ce555e54",
+    "48 39 48 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "1b53b74620050540",
+    "48 39 45 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "Process+128": [
+   [
+    "F",
+    "S",
+    "void __cdecl Npc::ReleasePostPathCacheUnsafe(void)",
+    "8D 4A 10 E8 ?? ?? ?? ?? 48 8B 93 ?? ?? ?? ?? 48 8D 0D ??",
+    "11",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "columnItemRefPrimKbm",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "ellipseProgress",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "Too many characters added, max %d",
+    "48 8B 87 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PoiCache::Init(class NdGameObject *)",
+    "48 8B 82 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "22f8ae59a3b49686",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "854c10f4a46216c5",
+    "48 8B 80 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl ArrowManager::AddRagdollReplaceListener(class Process *,class TypedProcessHandle<class Npc const >)",
+    "48 8B 87 ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "Process+148": [
+   [
+    "F",
+    "S",
+    "Melee Jump",
+    "39 86 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "SimpleNpcManager::RequestNearPlayerEvent(): Out of requestor slots -- please increase NearPlayerEventRequests::kCapacity",
+    "39 81 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerDriveController::RequestVehicleCamera(void)",
+    "8B 88 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "OnSkinningMeshRayReady",
+    "39 83 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerItemController::GrabWeaponPhysically(const struct DC::ItemActionInfo &,const float,const enum ArmIndex,const bool,const bool,const bool)",
+    "39 88 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Npc::ReleasePostPathCacheUnsafe(void)",
+    "30 4C 8D 0D ?? ?? ?? ?? 8B 93 ?? ?? ?? ?? 4C 8D 44 24",
+    "10",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "columnItemRefPrimKbm",
+    "8B 80 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "ellipseProgress",
+    "48 89 4D F0 8B 88 ?? ?? ?? ??",
+    "6",
+    "4"
+   ]
+  ],
+  "Process+168": [
+   [
+    "F",
+    "S",
+    "void __cdecl ArrowManager::AddParentedArrow(class ProjectileArrow *,class StringId64)",
+    "48 8B 90 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Level::AttachProcess(class Process *) const",
+    "48 8B 82 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Level::DetachProcess(class Process *) const",
+    "4D 89 AF ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "failed to spawn ammo-pickup using %s for weapon:%s",
+    "10 01 00 00 48 8B 87 ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl BodyManager::TryToStoreBody(class Npc *)",
+    "07 32 DB E9 ?? ?? ?? ?? 48 8B 87 ?? ?? ?? ?? 45 33 ED 48",
+    "11",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl BodyManager::TryToStoreBody(class ProcessRagdoll *)",
+    "07 32 DB E9 ?? ?? ?? ?? 48 8B 87 ?? ?? ?? ?? 45 33 F6 48",
+    "11",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "-targLElbow",
+    "AC 06 00 00 49 8B 87 ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Npc::DropRandomItems(void)",
+    "4D 8B AF ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "Process+272": [
+   [
+    "F",
+    "N",
+    "669db1170067ff33",
+    "48 89 8E ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "DDict::Set",
+    "48 8D 99 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1bd3db0",
+    "48 8D B9 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x986100",
+    "77 E8 ?? ?? ?? ?? 33 C0 48 8D 8B ?? ?? ?? ?? 89 83 00 01",
+    "11",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1bc5330",
+    "48 8D 8B ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1bc8bc0",
+    "49 8B B6 ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "Process+288": [
+   [
+    "F",
+    "N",
+    "8998f3f0622ae9a9",
+    "C4 C1 7A 11 B9 ?? ?? ?? ??",
+    "5",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "DDict::Set",
+    "49 39 85 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1bc5330",
+    "39 93 ?? ?? ?? ??",
+    "2",
+    "4"
+   ]
+  ],
+  "Process+304": [
+   [
+    "F",
+    "S",
+    "void __cdecl Npc::PostProcessUpdate(void)",
+    "C5 F8 10 83 ?? ?? ?? ??",
+    "4",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "bab8e86613fcacde",
+    "41 80 A0 ?? ?? ?? ?? FD",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl NavStateMachine::Reset(bool)",
+    "C4 C1 78 10 80 ?? ?? ?? ??",
+    "5",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl NavStateMachine::InternalReset(const enum NavStateMachineBase::ResetType)",
+    "C5 F8 10 81 ?? ?? ?? ??",
+    "4",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl ScriptedPathMove::KickPathFind(class Player &)",
+    "C5 FC 10 86 ?? ?? ?? ??",
+    "4",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl DogSearchSkill::ShouldClearDoor(const class Npc *,class Locator &) const",
+    "C5 F8 10 86 ?? ?? ?? ??",
+    "4",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerBase::UpdatePostPathfinder(void)",
+    "C4 C1 7C 10 86 ?? ?? ?? ??",
+    "5",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl BuddyCombatSkill::HasClearPathToPlayer(class Npc *) const",
+    "C5 F8 10 B6 ?? ?? ?? ??",
+    "4",
+    "4"
+   ]
+  ],
+  "Process+320": [
+   [
+    "F",
+    "N",
+    "c2c7bc537506ec19",
+    "A8 01 74 0F C4 C1 78 10 80 ?? ?? ?? ??",
+    "9",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl NavStateMachine::TryProcessResume(void)",
+    "C5 78 10 89 ?? ?? ?? ??",
+    "4",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "const bool __cdecl NpcMeleeManager::FindLeapAttackAp(const class Npc *,const class ActionPackHandle,struct LeapAttackInfo *) const",
+    "C4 C1 78 10 AD ?? ?? ?? ??",
+    "5",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl InvestigateSkill::OnEnter(class Npc *,const unsigned __int64)",
+    "C4 C1 78 10 9C 24 ?? ?? ?? ??",
+    "6",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl NavStateMachine::BeginPathFind(void)",
+    "C5 F8 10 89 ?? ?? ?? ??",
+    "4",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl SneakSkill::SelectStealthKillNavLoc(const class Npc *,class NavLocation &,int &)",
+    "C5 F8 10 A6 ?? ?? ?? ??",
+    "4",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CharacterMotionMatchLocomotion::RequestAnims(void)",
+    "C4 C1 78 10 8E ?? ?? ?? ??",
+    "5",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Player::PostJointUpdate_Async(void)",
+    "C5 F8 10 86 ?? ?? ?? ??",
+    "4",
+    "4"
+   ]
+  ],
+  "Process+432": [
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicProcess::Relocate(__int64,unsigned __int64,unsigned __int64)",
+    "F0 01 00 00 48 8B 83 ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "class Err __cdecl Player::InitializeDrawControl(const class ProcessSpawnInfo &,const class ResolvedLook &)",
+    "FF 45 33 C0 48 8B 8B ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicProcess::OnPlayAnimation(class NdGameObject &,class StringId64,class AnimChain *,class StringId64,const class BoundFrame *)",
+    "0F 1F 40 00 49 8B 86 ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicProcess::PreSpawn(const class StringId64 [],int)",
+    "4C 39 B6 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl NdGameObject::PostJointUpdate_Async(void)",
+    "48 83 BF ?? ?? ?? ?? 00",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicProcess::AutoSpawnUnboundActors(void)",
+    "4C 39 A7 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "glass-break-by-player",
+    "00 10 74 0C 49 8B 8F ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Player::ChangeLookId(class StringId64,bool)",
+    "00 00 40 00 49 8B 8E ?? ?? ?? ??",
+    "7",
+    "4"
+   ]
+  ],
+  "Process+440": [
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicManager::OnPlayCinematic(class CinematicProcess *)",
+    "D8 00 00 00 48 39 83 ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "class Err __cdecl NdGameObject::InitNavBlocker(const class ProcessSpawnInfo &)",
+    "48 8B 86 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicManager::OnCinematicPlaying(class CinematicProcess *,bool)",
+    "D0 00 00 00 48 39 83 ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl NdGameObject::PostJointUpdate_Async(void)",
+    "10 00 00 E8 ?? ?? ?? ?? 48 8B 8F ?? ?? ?? ?? C5 C0 57 FF",
+    "11",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Player::ChangeLookId(class StringId64,bool)",
+    "C0 01 00 00 49 8B 86 ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1afcad0",
+    "48 8B 81 ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "Process+448": [
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicProcess::ResetTweakedLights(void)",
+    "48 8D 91 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicProcess::UpdateLights(void)",
+    "48 8D B9 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicProcess::OnPostAnimUpdate(class NdGameObject &,class AnimChain *)",
+    "48 8D 99 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicProcess::Relocate(__int64,unsigned __int64,unsigned __int64)",
+    "4C 8D B1 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicProcess::CallUpdateScripts(void)",
+    "4C 8D A1 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicProcess::Play(class TypedProcessHandle<class Process>,int,class StringId64,bool,class StringId64,float,float)",
+    "48 8D A9 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicProcess::OnStopAnimation(class NdGameObject *)",
+    "48 8D 81 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicProcess::FreeResources(enum CinematicProcess::FreeResourcesReason)",
+    "4C 8D A1 ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "Character+2128": [
+   [
+    "F",
+    "S",
+    "[Radio: %s]%s%s%s",
+    "48 8B 9F ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x503a70",
+    "88 05 00 00 48 8B 81 ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1cdcf60",
+    "90 07 00 00 48 89 9F ?? ?? ?? ??",
+    "7",
+    "4"
+   ]
+  ],
+  "Character+2492": [
+   [
+    "F",
+    "S",
+    "Character::Init",
+    "8B CC FF 90 80 00 00 00 88 87 ?? ?? ?? ?? 48 89 B7 C0",
+    "10",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1ce32a0",
+    "80 B9 ?? ?? ?? ?? 00",
+    "2",
+    "4"
+   ]
+  ],
+  "Player+152": [
+   [
+    "F",
+    "A",
+    "0x133dd70",
+    "48 8B 81 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x133d6b0",
+    "48 8B 81 ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "Player+11264": [
+   [
+    "F",
+    "S",
+    "class Err __cdecl Player::InitializeDrawControl(const class ProcessSpawnInfo &,const class ResolvedLook &)",
+    "48 8B 89 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "player_spawn",
+    "48 8B 86 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "NetCharacter::CheckAttackDamage",
+    "4D 8B BC 24 ?? ?? ?? ??",
+    "4",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Player::ChangeLookId(class StringId64,bool)",
+    "CD FF 50 28 49 8B 8E ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "class Err __cdecl Player::Init(const class ProcessSpawnInfo &)",
+    "20 51 00 00 49 83 BE ?? ?? ?? ?? 00",
+    "7",
+    "4"
+   ]
+  ],
+  "Player+12128": [
+   [
+    "F",
+    "N",
+    "e2166c04cc549f95",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "68fd573298e35731",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "fd8ea3d6d8e4e262",
+    "48 8B 80 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "4c872458288af08e",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "39af5aa3f0c04e39",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "ef6883fc990017ef",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "c28bac47ad42959a",
+    "48 83 B8 ?? ?? ?? ?? 00",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "21b493fd16ff15b4",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "Player+12152": [
+   [
+    "F",
+    "N",
+    "78c451d158422d5b",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "c28bac47ad42959a",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerRideHorseController::CreateMountAction(class StringId64,const class BoundFrame &,float,float,float)",
+    "14 49 8B 86 18 01 00 00 48 8B 88 ?? ?? ?? ?? 48 8B 01 FF",
+    "11",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CameraControlZoom::UpdateDof(const class SMath::Point &,bool)",
+    "C5 F8 28 F0 48 8B 8E ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "CameraControlZoom::CameraStart",
+    "8B 64 24 60 49 8B 8C 24 ?? ?? ?? ??",
+    "8",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerStealthController::SubsystemPreProcessUpdateMacro(void)",
+    "85 C0 74 11 49 8B 8E ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "__cdecl Player::Player(void)",
+    "70 2F 00 00 4C 89 A7 ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Player::CreateControllers(const struct PlayerSpawnInfo *,const class ProcessSpawnInfo &)",
+    "?? ?? ?? ?? 49 89 86 70 2F 00 00 48 8B 08 4C 8B 41 08 49 8B D6 48 8B C8 41 FF D0 E8 ?? ?? ?? ?? 49 89 86 ?? ?? ?? ?? 48 8B 08 4C 8B 41 08 49 8B D6 48 8B C8 41 FF D0 E8 ?? ?? ??",
+    "35",
+    "4"
+   ]
+  ],
+  "Player+12224": [
+   [
+    "F",
+    "N",
+    "a11991303e46500d",
+    "39 08 75 38 48 8B 8F ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl UpdateJumpLandingsMenuCallback(class DMENU::Component *)",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "0a46e970cfaecb45",
+    "48 8B 8B ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl HorseJumpController::KickJumpDetector(void)",
+    "48 8B 8E ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl UpdateJumpMenuCallback(class DMENU::Component *)",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl HorseJumpController::KickCliffDetector(void)",
+    "48 8B 8E ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "38cb3f33671a937d",
+    "48 8B 8F ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl HorseJumpController::Kick(void)",
+    "49 8B 8F ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "Player+12264": [
+   [
+    "F",
+    "S",
+    "__cdecl Player::Player(void)",
+    "E0 2F 00 00 4C 89 A7 ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Player::CreateControllers(const struct PlayerSpawnInfo *,const class ProcessSpawnInfo &)",
+    "55 00 00 E8 ?? ?? ?? ?? 49 89 86 ?? ?? ?? ?? 48 8B 08 4C",
+    "11",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "- FireAtTarget could not find target attach point %s on %s, falling back to target the object",
+    "0E 01 00 00 48 8B 8B ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0xbe8110",
+    "6A 01 00 00 48 8B 8B ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0xda03f0",
+    "8F 10 30 00 00 48 8B D3 48 8B 01 FF 50 20 48 8B 8F ?? ?? ?? ?? 48 8B D3 48 8B 01 FF 50",
+    "17",
+    "4"
+   ]
+  ],
+  "Player+12552": [
+   [
+    "F",
+    "N",
+    "864037997e70b6f2",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "0446dc5fc2cdbaa6",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "0151cd77e16ece1a",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "a5c15c974bf9b201",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "6b8a7665ca7017b9",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "d62bff12eb66eaf4",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "a2d56f561fa1ad4d",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "2ca07fd39244554e",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "Player+19632": [
+   [
+    "F",
+    "N",
+    "2b13ac0314cbeb07",
+    "48 8D 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "b893a2ff84d8a073",
+    "48 8D 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "77752d13ffddce75",
+    "48 8D 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "416e3613b3ee516b",
+    "48 8D 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "fb54760998dbbbc1",
+    "48 8D 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "d4dc096f1efde7b1",
+    "48 8D 8D ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "Attempted to pause time with no timeout length or joypad command, this would freeze the game!",
+    "48 8D 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "fe577ee2c72e75a1",
+    "8D 54 24 30 48 8D 8B ?? ?? ?? ??",
+    "7",
+    "4"
+   ]
+  ],
+  "Player+20672": [
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerAnimMoveUpdate::UpdatePostAnim(class Player &)",
+    "48 8B 82 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "43b11d5ab6d9d4bb",
+    "48 8B 89 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerAnimDeathUpdate::UpdatePostAnim(class Player &)",
+    "48 8B 82 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerSlideMoveUpdate::UpdatePlayerCollision(class Player &,const struct PlayerSlideMoveUpdate::CommonComputationalInfo &,const class SMath::Vector)",
+    "48 8B 8A ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerGroundLandingMoveUpdate::UpdatePostAnim(class Player &)",
+    "48 8B 82 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "551a0ee16bd1cb6d",
+    "48 8B 90 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerAnimLedgeDropMoveUpdate::UpdatePostAnim(class Player &)",
+    "48 8B 8A ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerAnimGroundMoveNoRotateUpdate::UpdatePostAnim(class Player &)",
+    "4C 8B 82 ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "Player+21040": [
+   [
+    "F",
+    "S",
+    "class Err __cdecl Player::Init(const class ProcessSpawnInfo &)",
+    "11 9E 50 48 00 00 33 FF 49 89 BE ?? ?? ?? ?? 66 41 89 BE",
+    "11",
+    "4"
+   ]
+  ],
+  "Player+21752": [
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerWeaponAnimControl::WeaponIKUpdateFade(void)",
+    "28 02 00 00 48 8B 8E ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerVegetationReact::Update(class Player &)",
+    "8B 7C 24 60 49 8B 97 ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "class Err __cdecl Player::Init(const class ProcessSpawnInfo &)",
+    "?? 48 8B F0 49 89 86 ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0xcb70f0",
+    "48 8B 92 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0xcba3d0",
+    "48 8B 92 ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "Player+21796": [
+   [
+    "F",
+    "N",
+    "8a48214497b482ab",
+    "8B 83 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "TrampleKillNpc",
+    "8B 89 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "KnockdownDamageNpc",
+    "8B 89 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "HandleShieldEvent",
+    "A7 02 00 00 8B 8B ?? ?? ?? ??",
+    "6",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "UpdateHeartbeatSound",
+    "00 00 00 E8 ?? ?? ?? ?? 8B 8F ?? ?? ?? ?? 4C 8D 35 ??",
+    "10",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerMeleeController::UpdateCameraLookAt(void)",
+    "48 63 98 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl GameFramePostRenderUpdate(unsigned __int64)",
+    "91 00 00 00 41 8B 97 ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "class Err __cdecl Player::Init(const class ProcessSpawnInfo &)",
+    "A0 09 00 00 41 89 86 ?? ?? ?? ??",
+    "7",
+    "4"
+   ]
+  ],
+  "Player+21800": [
+   [
+    "F",
+    "S",
+    "void __cdecl Player::OnLocationUpdated(void)",
+    "8B 83 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl GetPlayerLocation(class BoundFrame *)",
+    "8B 80 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "f5e81e49cbb18ec0",
+    "8B 88 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "81008128257d6fac",
+    "8B 88 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "b0a4c085a3b8d40b",
+    "8B 88 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerRideHorseController::KnockOffHorse(void)",
+    "8B 88 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerRideHorseController::RequestCameraCut(void)",
+    "8B 90 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl TestShotgunTargetting(class Player &)",
+    "44 8B BE ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "Npc+7096": [
+   [
+    "F",
+    "S",
+    "void __cdecl Npc::PostProcessUpdate(void)",
+    "48 8B BB ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl SplineNetworkSkill::OnExit(class Npc *)",
+    "48 8B 9F ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Npc::UpdateBlockedAps(void)",
+    "48 8B 99 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Npc::KickNavigationAnalysis(bool)",
+    "48 8B B1 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl SearchSkill::OnEnter(class Npc *,const unsigned __int64)",
+    "48 8B CF E8 ?? ?? ?? ?? 48 8B B7 ?? ?? ?? ?? E8 ?? ?? ??",
+    "11",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Npc::InitPathFindRequest(void)",
+    "48 8B B7 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl MovePerformance::CheckContactPerformanceContact(const class NavCharacter *,struct MovePerformance::Performance *,bool) const",
+    "48 8B 8B ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Npc::UpdatePathSearch(void)",
+    "48 8B BE ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "Npc+7776": [
+   [
+    "F",
+    "S",
+    "Tank::Init",
+    "A0 23 00 00 49 8B 86 ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1d4a950",
+    "44 3B 81 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1d51060",
+    "3B 99 ?? ?? ?? ??",
+    "2",
+    "4"
+   ]
+  ],
+  "Npc+7784": [
+   [
+    "F",
+    "S",
+    "Set %s Demeanor [%s]",
+    "01 99 41 F7 F8 48 63 FA 48 83 BC FD ?? ?? ?? ?? 00 75 6C 8D 47",
+    "12",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1d4a950",
+    "48 8B 8C D1 ?? ?? ?? ??",
+    "4",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1d51060",
+    "48 83 BC D9 ?? ?? ?? ?? 00",
+    "4",
+    "4"
+   ]
+  ],
+  "CinematicProcess+1384": [
+   [
+    "F",
+    "S",
+    "Cinematic '%s' is trying to set up an EMBEDDED transition movie, but it has no master AnimChain.",
+    "66 C7 81 ?? ?? ?? ?? 00 00",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicManager::OnPlayCinematic(class CinematicProcess *)",
+    "80 BB ?? ?? ?? ?? 00",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicProcess::CallUpdateScripts(void)",
+    "00 00 75 0E 80 BB ?? ?? ?? ?? 00",
+    "6",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicManager::OnCinematicPlaying(class CinematicProcess *,bool)",
+    "0F B6 8B ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicProcess::OnStopAnimation(class NdGameObject *)",
+    "38 9F ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicProcess::FreeResources(enum CinematicProcess::FreeResourcesReason)",
+    "00 00 75 0E 40 38 B3 ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicProcess::PlayEndTransitionMovie(void)",
+    "85 F6 74 04 33 C9 FF D6 80 BF ?? ?? ?? ?? 00 75 7F 48 8B",
+    "10",
+    "4"
+   ]
+  ],
+  "CinematicProcess+1432": [
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicProcess::CallUpdateScripts(void)",
+    "?? 48 8B F8 80 BB ?? ?? ?? ?? 00",
+    "6",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicManager::OnCinematicPlaying(class CinematicProcess *,bool)",
+    "38 83 ?? ?? ?? ??",
+    "2",
+    "4"
+   ]
+  ],
+  "Level+72": [
+   [
+    "F",
+    "S",
+    "m_color",
+    "?? ?? ?? ?? C5 FA 10 4B 44 48 8B CF E8 ?? ?? ?? ?? 48 8B 0F 48 8D 15 ?? ?? ?? ?? E8 ?? ?? ?? ?? C5 FA 10 4B ?? 48 8B CF E8 ?? ?? ?? ?? 48 8B 0F 48 8D 15 ?? ?? ?? ?? E8 ??",
+    "36",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl RegisterLeapDbActionPack(class Level *,class FeatureDb *,int,unsigned int)",
+    "4C 8B 45 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "levelInfo",
+    "48 8B 5A ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl RegisterPerchDbActionPack(class Level *,class FeatureDb *,int,unsigned int)",
+    "4D 8B 47 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "m_pointArray",
+    "C7 00 00 00 48 8B 0F 48 8D 15 ?? ?? ?? ?? 49 8B 76 ?? 48 8B E8 E8 ?? ?? ?? ??",
+    "17",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl Level::RegisterActionPacks(float)",
+    "4C 8B 41 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl BlockmeshMgr::OnLevelLoaded(class Level *)",
+    "54 24 30 E8 ?? ?? ?? ?? 48 8B 56 ?? 48 8B 0D ??",
+    "11",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl RegisterCoverDbActionPack(class Level *,class FeatureDb *,int,unsigned int)",
+    "4C 8B 47 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "Level+80": [
+   [
+    "F",
+    "S",
+    "void __cdecl LevelMgr::OnLoadLevel(class Level *)",
+    "48 8B 5D ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl LevelMgr::UnloadLevel(class Level *,const class WantLoadInfo *)",
+    "48 8B 5F ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "m_color",
+    "?? ?? ?? E8 ?? ?? ?? ?? C5 FA 10 4B ?? 48 8B CF 48",
+    "12",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "failed to spawn ammo-pickup using %s for weapon:%s",
+    "48 8B 48 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl BlockmeshMgr::OnLevelLoaded(class Level *)",
+    "48 8B 5E ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl NavMesh::Login(class Level *)",
+    "49 8B 47 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl BodyManager::TryToStoreBody(class Npc *)",
+    "48 8B 70 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl BodyManager::TryToStoreBody(class ProcessRagdoll *)",
+    "48 8B 70 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "Level+256": [
+   [
+    "F",
+    "S",
+    "void __cdecl RepopulateForceRespawnerMenu(class DMENU::Menu *)",
+    "48 8B A8 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "CinematicLoader::Done::Update",
+    "48 8B 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Level::OnLoaded(void)",
+    "48 89 5F 70 48 8B 87 ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "NetGameManager::ChooseStartSpawnerGroupIndex",
+    "4C 8B B8 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "DriveableVehicle::SpawnFromJeepLevel",
+    "4D 8B AD ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "DriveableBoat::SpawnFromBoatLevel",
+    "4C 8B AF ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "NetGameManager::GetRespawnPointId",
+    "4C 8B 80 ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "LevelMgr+424": [
+   [
+    "F",
+    "S",
+    "void __cdecl LevelMgr::OnLoadLevel(class Level *)",
+    "8B 96 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl LevelMgr::UnloadLevel(class Level *,const class WantLoadInfo *)",
+    "84 C0 74 19 48 8D 8D ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl LevelMgr::UpdateBgDrivenByFgVegetationNearby(float,unsigned int &)",
+    "B0 01 00 00 41 8B 8F ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl LevelMgr::Destroy(void)",
+    "?? ?? 48 8B 8B B0 01 00 00 48 85 C9 74 12 89 BB ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 89 BB",
+    "16",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl LevelMgr::Update(float,bool)",
+    "00 4C 8B B3 B0 01 00 00 8B 8B ?? ?? ?? ?? 49 8D 0C CE",
+    "10",
+    "4"
+   ]
+  ],
+  "LevelMgr+432": [
+   [
+    "F",
+    "S",
+    "void __cdecl LevelMgr::OnLoadLevel(class Level *)",
+    "48 8B 86 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl LevelMgr::UpdateBgDrivenByFgVegetationNearby(float,unsigned int &)",
+    "49 8B B7 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl LevelMgr::Destroy(void)",
+    "02 00 00 E8 ?? ?? ?? ?? 48 8B 8B ?? ?? ?? ?? 48 85 C9 74",
+    "11",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl LevelMgr::Update(float,bool)",
+    "4C 8B B3 ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "FgAnimData+40": [
+   [
+    "F",
+    "A",
+    "0x16327f0",
+    "C5 FB 10 42 ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1176a80",
+    "8D 4F 18 E8 ?? ?? ?? ?? 48 8B 47 ?? 48 8B 40 68",
+    "11",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1176a80",
+    "8D 4F 18 E8 ?? ?? ?? ?? 48 8B 47 ?? 8B 48 44 89",
+    "11",
+    "1"
+   ]
+  ],
+  "FgAnimData+160": [
+   [
+    "F",
+    "S",
+    "void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)",
+    "E0 03 33 D2 48 8B 8F ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PerformAnimBlend(const struct AsyncUpdateJobData *,bool)",
+    "E0 03 33 D2 49 8B 8F ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1570610",
+    "FC 10 40 60 C5 FC 11 83 ?? ?? ?? ??",
+    "8",
+    "4"
+   ]
+  ],
+  "FgAnimData+232": [
+   [
+    "F",
+    "S",
+    "void __cdecl PrepareInstanceForRendering(struct FgAnimData *,class FgInstance *,bool,class TransientLinearBlockAllocator &,class TransientLinearBlockAllocator &,const class FrameParams *)",
+    "48 8B D8 E8 ?? ?? ?? ?? 49 8B 97 ?? ?? ?? ?? 4D 8B C6 48",
+    "11",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1570610",
+    "A8 00 00 00 48 89 83 ?? ?? ?? ??",
+    "7",
+    "4"
+   ]
+  ],
+  "FgAnimData+464": [
+   [
+    "F",
+    "S",
+    "void __cdecl PerformAnimBlend(const struct AsyncUpdateJobData *,bool)",
+    "4D 8D 87 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PrepareInstanceForRendering(struct FgAnimData *,class FgInstance *,bool,class TransientLinearBlockAllocator &,class TransientLinearBlockAllocator &,const class FrameParams *)",
+    "C4 C1 7C 10 87 ?? ?? ?? ??",
+    "5",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1570b70",
+    "48 8D 91 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1570970",
+    "48 8D 91 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1570610",
+    "C5 F8 10 05 ?? ?? ?? ?? C5 F8 11 83 ?? ?? ?? ?? C5 F8 11 8B",
+    "12",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x156ff30",
+    "C5 78 11 96 ?? ?? ?? ??",
+    "4",
+    "4"
+   ]
+  ],
+  "ExecCtx+16": [
+   [
+    "F",
+    "S",
+    "void __cdecl AnimMgr::KickEarlyDeferredAnimCmd(const struct FgAnimData *,unsigned int,unsigned int)",
+    "49 8B 57 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)",
+    "00 41 8B F7 48 8B 43 ??",
+    "7",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1696c30",
+    "48 8B 47 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1698f20",
+    "00 00 33 DB 48 8B 47 ??",
+    "7",
+    "1"
+   ]
+  ],
+  "ExecCtx+24": [
+   [
+    "F",
+    "A",
+    "0x1698f20",
+    "D7 83 E2 FE 48 8B 4F ??",
+    "7",
+    "1"
+   ]
+  ],
+  "ExecCtx+80": [
+   [
+    "F",
+    "S",
+    "void __cdecl PrepareInstanceForRendering(struct FgAnimData *,class FgInstance *,bool,class TransientLinearBlockAllocator &,class TransientLinearBlockAllocator &,const class FrameParams *)",
+    "48 8B 4E ??",
+    "3",
+    "1"
+   ]
+  ],
+  "ExecCtx+112": [
+   [
+    "F",
+    "S",
+    "cloth-upload",
+    "48 8B 75 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)",
+    "48 03 53 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl JAFAnimRecorder::ShowFrame(int,struct RestoredAnimFromLogStructs &)",
+    "48 39 77 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PrepareInstanceForRendering(struct FgAnimData *,class FgInstance *,bool,class TransientLinearBlockAllocator &,class TransientLinearBlockAllocator &,const class FrameParams *)",
+    "8B 64 24 38 49 8B 44 24 ??",
+    "8",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1696c30",
+    "48 8B 57 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1698f20",
+    "48 03 4F ??",
+    "3",
+    "1"
+   ]
+  ],
+  "ExecCtx+120": [
+   [
+    "F",
+    "S",
+    "cloth-upload",
+    "4C 8B 45 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PrepareInstanceForRendering(struct FgAnimData *,class FgInstance *,bool,class TransientLinearBlockAllocator &,class TransientLinearBlockAllocator &,const class FrameParams *)",
+    "90 00 00 00 49 8B 44 24 ??",
+    "8",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1696c30",
+    "48 83 79 ?? 00",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1698f20",
+    "48 83 7F ?? 00",
+    "3",
+    "1"
+   ]
+  ],
+  "ExecCtx+200": [
+   [
+    "F",
+    "S",
+    "void __cdecl AnimMgr::KickEarlyDeferredAnimCmd(const struct FgAnimData *,unsigned int,unsigned int)",
+    "45 23 97 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)",
+    "09 83 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1698f20",
+    "C6 08 74 0D 85 8F ?? ?? ?? ??",
+    "6",
+    "4"
+   ]
+  ],
+  "Skeleton+68": [
+   [
+    "F",
+    "S",
+    "void __cdecl AnimExecutionContext::Init(const class ArtItemSkeleton *,const class SMath::Transform *,struct ndanim::JointParams *,class SMath::Transform *,const float *,float *,void *,class Memory::Allocator *const )",
+    "8B 70 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl InitJointToKeyFrameMap(class HashTable<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *,0,struct HashTableTraits<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *> > &,const class ArtItemSkeleton *,const class ArtItemAnim *,int)",
+    "?? ?? ?? 90 8B 45 ??",
+    "6",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1696c30",
+    "8B 48 ??",
+    "2",
+    "1"
+   ]
+  ],
+  "Skeleton+80": [
+   [
+    "F",
+    "S",
+    "void __cdecl SkelTable::GenerateFloatChannelMapping(struct SkelTable::RetargetEntry *,class Memory::Allocator *,const class ArtItemSkeleton *,const class ArtItemSkeleton *)",
+    "C6 49 8B D6 48 8B 4D ??",
+    "7",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl DoOutOfDateAnimRetargeting(const struct AnimCmd_EvaluateClip *,const struct AnimExecutionContext *,const struct OrbisAnim::SegmentContext &,struct OrbisAnim::ProcessingGroupContext *,const class AnimCmdList *)",
+    "48 8B 58 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl SkelTable::GenerateSegmentMapping(struct SkelTable::RetargetEntry *,class Memory::Allocator *,const class ArtItemSkeleton *,const class ArtItemSkeleton *)",
+    "49 8B 47 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl AnimExecutionContext::Init(const class ArtItemSkeleton *,const class SMath::Transform *,struct ndanim::JointParams *,class SMath::Transform *,const float *,float *,void *,class Memory::Allocator *const )",
+    "48 8B 4D ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PerformJointBlend(const struct AsyncUpdateJobData *,bool)",
+    "48 8B 49 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl InitJointToKeyFrameMap(class HashTable<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *,0,struct HashTableTraits<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *> > &,const class ArtItemSkeleton *,const class ArtItemAnim *,int)",
+    "89 44 24 4C 48 8B 4D ??",
+    "7",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl ComparePoses(const class ArtItemSkeleton *,const class ArtItemAnim *,float,const class ArtItemAnim *,float)",
+    "89 44 24 50 48 8B 4D ??",
+    "7",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl RetargetPoseForSegment(const struct RetargetInput &,const class ArtItemSkeleton *,const class ArtItemSkeleton *,const struct SkelTable::RetargetEntry *,unsigned int,struct ndanim::AnimatedJointPose *)",
+    "49 8B 48 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "Skeleton+104": [
+   [
+    "F",
+    "S",
+    "void __cdecl InitJointToKeyFrameMap(class HashTable<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *,0,struct HashTableTraits<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *> > &,const class ArtItemSkeleton *,const class ArtItemAnim *,int)",
+    "F7 4D 03 F6 48 8B 45 ??",
+    "7",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl ConstructRetargetEntry(const class ArtItemSkeleton *,const class StringId64 *,const class ArtItemSkeleton *,struct SkelTable::RetargetEntry **)",
+    "CB 48 03 C9 48 8B 46 ??",
+    "7",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x14f1050",
+    "D9 89 41 34 48 8B 4E ??",
+    "7",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x14e9ef0",
+    "48 03 57 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "Hierarchy+16": [
+   [
+    "F",
+    "S",
+    "bool __cdecl DoOutOfDateAnimRetargeting(const struct AnimCmd_EvaluateClip *,const struct AnimExecutionContext *,const struct OrbisAnim::SegmentContext &,struct OrbisAnim::ProcessingGroupContext *,const class AnimCmdList *)",
+    "0F B7 43 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl ConstructRetargetEntry(const class ArtItemSkeleton *,const class StringId64 *,const class ArtItemSkeleton *,struct SkelTable::RetargetEntry **)",
+    "4C 8B 6B 50 41 0F B7 45 ??",
+    "8",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x134eb00",
+    "0F B7 41 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x134ec30",
+    "44 0F B7 54 0A ??",
+    "5",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1695780",
+    "00 49 8B 5E 50 48 8B CB E8 ?? ?? ?? ?? 8B F8 C1 E7 04 0F B7 53 14 0F B7 4B ?? 8D 1C 49 C1 E3 04 8D 0C 93 03 CF 48",
+    "25",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x14e9ef0",
+    "4D 8B 68 50 41 0F B7 45 ??",
+    "8",
+    "1"
+   ]
+  ],
+  "Hierarchy+22": [
+   [
+    "F",
+    "S",
+    "void __cdecl SkelTable::GenerateSegmentMapping(struct SkelTable::RetargetEntry *,class Memory::Allocator *,const class ArtItemSkeleton *,const class ArtItemSkeleton *)",
+    "44 0F B6 70 ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl InitJointToKeyFrameMap(class HashTable<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *,0,struct HashTableTraits<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *> > &,const class ArtItemSkeleton *,const class ArtItemAnim *,int)",
+    "44 0F B6 51 ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl RetargetPoseForSegment(const struct RetargetInput &,const class ArtItemSkeleton *,const class ArtItemSkeleton *,const struct SkelTable::RetargetEntry *,unsigned int,struct ndanim::AnimatedJointPose *)",
+    "0F B6 40 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl ConstructRetargetEntry(const class ArtItemSkeleton *,const class StringId64 *,const class ArtItemSkeleton *,struct SkelTable::RetargetEntry **)",
+    "41 0F B6 6D ??",
+    "4",
+    "1"
+   ]
+  ],
+  "Hierarchy+40": [
+   [
+    "F",
+    "A",
+    "0x1695f30",
+    "29 01 00 00 8B 46 ??",
+    "6",
+    "1"
+   ]
+  ],
+  "Hierarchy+44": [
+   [
+    "F",
+    "S",
+    "void __cdecl InitJointToKeyFrameMap(class HashTable<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *,0,struct HashTableTraits<struct hashablePair<class StringId64,int>,class ListArray<class Locator> *> > &,const class ArtItemSkeleton *,const class ArtItemAnim *,int)",
+    "8B 51 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl ConstructRetargetEntry(const class ArtItemSkeleton *,const class StringId64 *,const class ArtItemSkeleton *,struct SkelTable::RetargetEntry **)",
+    "41 8B 4D ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x2180700",
+    "41 8B 43 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x134edd0",
+    "41 8B 53 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x134ec30",
+    "3B C1 73 27 8B 53 ??",
+    "6",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x18597e0",
+    "41 8B 4F ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x21825d0",
+    "0F B6 41 16 3B E8 73 12 41 8B 41 ?? 8B D1 48 C1",
+    "11",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x14e9ef0",
+    "D0 73 57 45 0F B6 5D 16 41 8B 4D ?? 49 03 CD 44",
+    "11",
+    "1"
+   ]
+  ],
+  "Hierarchy+60": [
+   [
+    "F",
+    "A",
+    "0x134eb00",
+    "8B 41 ??",
+    "2",
+    "1"
+   ]
+  ],
+  "DrawControl+8": [
+   [
+    "F",
+    "N",
+    "f812e7a827bb1233",
+    "48 8B 40 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "48732a106d540b9a",
+    "4C 8B 48 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl VoxController::SetVoxCharacterByMeshLookup(const class NdGameObject *)",
+    "49 8B 75 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl PhysFx::ProcessHitImpulseParticle(const class SMath::Point &,const class SMath::Vector &,float)",
+    "48 8B 40 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "class Err __cdecl Player::InitializeDrawControl(const class ProcessSpawnInfo &,const class ResolvedLook &)",
+    "48 03 41 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PrepareRoundRobinFgEnvUpdate(class FrameParams *)",
+    "48 8B 48 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl ArrowManager::NpcReplacedByRagdoll(const class Npc *,class ProcessRagdoll *)",
+    "48 03 50 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "b71977ad94c488fd",
+    "4C 03 56 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "DrawControl+20": [
+   [
+    "F",
+    "S",
+    "IDrawControl::Relink",
+    "39 59 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl VoxController::SetVoxCharacterByMeshLookup(const class NdGameObject *)",
+    "4C 63 60 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl ExtraMaterialDeprioritizer::DeregisterInstance(class NdGameObject *)",
+    "41 39 40 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl PhysFx::ProcessHitImpulseParticle(const class SMath::Point &,const class SMath::Vector &,float)",
+    "83 78 ?? 00",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "class Err __cdecl Player::InitializeDrawControl(const class ProcessSpawnInfo &,const class ResolvedLook &)",
+    "44 39 41 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PrepareRoundRobinFgEnvUpdate(class FrameParams *)",
+    "83 78 ?? 00",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl ArrowManager::NpcReplacedByRagdoll(const class Npc *,class ProcessRagdoll *)",
+    "39 78 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "b71977ad94c488fd",
+    "39 58 ??",
+    "2",
+    "1"
+   ]
+  ],
+  "MeshEntry+24": [],
+  "MeshEntry+900": [
+   [
+    "F",
+    "A",
+    "0x147fe80",
+    "47 84 94 18 ?? ?? ?? ??",
+    "4",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x147ecd0",
+    "00 00 EB 06 20 9A ?? ?? ?? ??",
+    "6",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x14847d0",
+    "00 00 EB 07 40 08 AA ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x147ee80",
+    "00 00 EB 06 20 82 ?? ?? ?? ??",
+    "6",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1484610",
+    "00 00 EB 07 40 08 B2 ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1483220",
+    "0F B6 8A ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "MeshEntry+902": [
+   [
+    "F",
+    "A",
+    "0x147ecd0",
+    "84 ED 74 08 20 9A ?? ?? ?? ??",
+    "6",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x14847d0",
+    "84 F6 74 09 40 08 AA ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x147ee80",
+    "84 F6 74 08 20 82 ?? ?? ?? ??",
+    "6",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1484610",
+    "84 F6 74 09 40 08 B2 ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1483220",
+    "0F B6 82 ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "AnimControl+32": [
+   [
+    "F",
+    "S",
+    "bool __cdecl RepopulateSelectGestureMenu(class DMENU::ItemSubmenu &,enum DMENU::Message)",
+    "8B 78 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl RepopulateSelectAnimLayersMenu(class DMENU::ItemSubmenu &,enum DMENU::Message)",
+    "44 8B 7D ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl GestureController::PostAlignUpdate(void)",
+    "44 8B 60 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "glass-break-by-player",
+    "83 78 ?? 00",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1440cd0",
+    "44 8B 49 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "AnimControl+40": [
+   [
+    "F",
+    "A",
+    "0x1441620",
+    "48 8B 49 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1441890",
+    "48 8B 47 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1440880",
+    "4C 8B 51 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x14408d0",
+    "4C 8B 51 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1440a30",
+    "4C 8B 51 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1440b50",
+    "4C 8B 51 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1440c10",
+    "4C 8B 51 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1440d30",
+    "4C 8B 51 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "SsContext+896": [
+   [
+    "F",
+    "S",
+    "SsContext::GetScriptInstance",
+    "8B 99 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "SsContext::GetContextFacts",
+    "8B 99 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "SsContext::GetTrackInstance",
+    "8B 99 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "SsContext::GetGroupInstance",
+    "8B 99 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "SsContext::EndExec",
+    "39 B1 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "SsContext::GetEvent",
+    "8B 99 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "SsContext::BeginExec",
+    "83 B9 ?? ?? ?? ?? FF",
+    "2",
+    "4"
+   ]
+  ],
+  "VoxController+80": [
+   [
+    "F",
+    "S",
+    "class TypedProcessHandle<class NdGameObject const > __cdecl VoxController::GetOwner(void) const",
+    "C5 F8 10 47 ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl VoxController::ShutUp(float)",
+    "48 8B 43 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl VoxController::ShutUpMurmuration(float)",
+    "48 8B 43 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl VoxController::RequestPreRoll(class StringId64)",
+    "C5 F8 10 47 ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl VoxController::VoxUpdate(const char *)",
+    "48 8B 4B ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl VoxController::SetVoxCharacterByMeshLookup(const class NdGameObject *)",
+    "49 8B 5E ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl VoxController::OnVoxStart(const struct VoxParams &,class ConversationHandle,const class FactDictionary *)",
+    "49 8B 7E ??",
+    "3",
+    "1"
+   ]
+  ],
+  "VoxController+88": [
+   [
+    "F",
+    "S",
+    "void __cdecl VoxController::ShutUpMurmuration(float)",
+    "8B 4B ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl VoxController::ShutUp(float)",
+    "8B 4B ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl VoxController::VoxUpdate(const char *)",
+    "8B 53 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl VoxController::SetVoxCharacterByMeshLookup(const class NdGameObject *)",
+    "41 8B 46 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl VoxController::OnVoxStart(const struct VoxParams &,class ConversationHandle,const class FactDictionary *)",
+    "41 8B 46 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "CinematicManager+168": [
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicManager::OnPlayCinematic(class CinematicProcess *)",
+    "00 48 89 44 24 30 8B 83 94 00 00 00 89 44 24 38 C5 F8 10 44 24 30 C5 F8 11 87 ?? ?? ?? ?? 48 8B 83 B8 01 00 00 48 89 87 D0 00",
+    "26",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicManager::OnCinematicPlaying(class CinematicProcess *,bool)",
+    "00 48 89 44 24 30 8B 83 94 00 00 00 89 44 24 38 C5 F8 10 44 24 30 C5 F8 11 86 ?? ?? ?? ?? 48 8B 83 B8 01 00 00 48 89 86 D0 00",
+    "26",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "__cdecl CinematicManager::CinematicManager(void)",
+    "88 00 00 00 48 89 BB ?? ?? ?? ??",
+    "7",
+    "4"
+   ]
+  ],
+  "CinematicManager+176": [
+   [
+    "F",
+    "S",
+    "__cdecl CinematicManager::CinematicManager(void)",
+    "A8 00 00 00 89 BB ?? ?? ?? ??",
+    "6",
+    "4"
+   ]
+  ],
+  "JoypadCtl+304": [
+   [
+    "F",
+    "S",
+    "ReactionAnimController-",
+    "89 06 33 FF 49 89 BE ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0xcb7130",
+    "48 8B 99 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0xcb70f0",
+    "48 8B 83 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0xcba3d0",
+    "48 8B 83 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0xcb67f0",
+    "48 8B 89 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0xcbad30",
+    "48 8B 8F ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0xcbb2f0",
+    "05 00 00 00 48 8B 8D ?? ?? ?? ??",
+    "7",
+    "4"
+   ]
+  ],
+  "JoypadSub+428": [
+   [
+    "F",
+    "S",
+    "ReactionAnimController-",
+    "41 89 9D ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "NavState+248": [
+   [
+    "F",
+    "N",
+    "38bd666e07718e05",
+    "C5 F8 11 82 ?? ?? ?? ??",
+    "4",
+    "4"
+   ]
+  ],
+  "NavIgnore+224": [
+   [
+    "F",
+    "N",
+    "961bedb48796b66e",
+    "C5 F8 11 81 ?? ?? ?? ??",
+    "4",
+    "4"
+   ]
+  ],
+  "GameTaskGraphMgr+224": [
+   [
+    "F",
+    "S",
+    "void __cdecl GameTaskGraphMgr::AddLoadSubnode(const class GameTaskSubnode *) const",
+    "48 8D 8B ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl GameTaskGraphMgr::AddActiveSubnode(const class GameTaskSubnode *) const",
+    "48 8B D3 E8 ?? ?? ?? ?? 48 8D 8F ?? ?? ?? ?? 48 8B D3 E8",
+    "11",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl GameTaskGraphMgr::RemoveActiveSubnode(const class GameTaskSubnode *) const",
+    "08 48 89 01 4C 8D 87 ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl GameTaskGraphMgr::AddWantLoads(class FixedArray<class WantLoadInfo,1500> &,bool)",
+    "4C 8D 87 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl GameTaskGraphMgr::Initialize(void)",
+    "8D 56 10 E8 ?? ?? ?? ?? 48 8D 8F ?? ?? ?? ?? 41 8D 56 10",
+    "11",
+    "4"
+   ]
+  ],
+  "HandleNode+8": [
+   [
+    "F",
+    "S",
+    "Melee Jump",
+    "48 8B 76 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "SimpleNpcManager::RequestNearPlayerEvent(): Out of requestor slots -- please increase NearPlayerEventRequests::kCapacity",
+    "48 8B 49 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "OnSkinningMeshRayReady",
+    "48 8B 5B ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerItemController::GrabWeaponPhysically(const struct DC::ItemActionInfo &,const float,const enum ArmIndex,const bool,const bool,const bool)",
+    "48 8B 40 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl `anonymous-namespace'::CastToGround::Callback(const struct MeshProbe::CallbackObject *,union MeshRayCastJob::CallbackContext *,const struct MeshProbe::Probe &)",
+    "4D 8B 40 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl Infected::ApplyForcedSenseStimulus(class TypedProcessHandle<class NdGameObject const >,const class SMath::Point &,int)",
+    "48 8B 5B ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl NpcBuildPathJob(unsigned __int64)",
+    "48 8B 40 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "anim-overlay-%s-vehicle-%s",
+    "48 8B 49 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "Player::Active+8": [
+   [
+    "F",
+    "S",
+    "void __cdecl Player::Active::Enter(void)",
+    "00 48 8B E9 ?? ?? ?? ??",
+    "7",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Player::Active::UpdateFacts(class FactDictionary &)",
+    "4C 8B 71 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Player::Active::Update(void)",
+    "4C 8B 79 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "AttackInfo+8": [
+   [
+    "F",
+    "S",
+    "struct DC::AttackInfo *__cdecl CreateDcAttackInfo(const struct AttackInfo *)",
+    "48 8B 5E ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl SendNetEventPlayerHealth(class Player *,const struct AttackInfo *)",
+    "48 8B 46 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "player-hit",
+    "49 8B 47 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "int __cdecl Gore_GetRegions(struct GoreSpawnInfo (&)[16],unsigned int,const struct AttackInfo *,class Character *,class ScreenSpaceTextPrinter *,bool)",
+    "48 8B 48 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Npc::RespondToAttack(const struct AttackInfo &,class GameArmorDamageResults *,bool,bool)",
+    "89 44 24 48 49 8B 4E ??",
+    "7",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Player::HandleAttackEvent(class Event &,struct AttackInfo *)",
+    "49 8B 40 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "AttackInfo+16": [
+   [
+    "F",
+    "S",
+    "struct DC::AttackInfo *__cdecl CreateDcAttackInfo(const struct AttackInfo *)",
+    "85 DB 74 55 8B 46 ??",
+    "6",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl SendNetEventPlayerHealth(class Player *,const struct AttackInfo *)",
+    "B0 00 00 00 8B 4E ??",
+    "6",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "player-hit",
+    "41 8B 4F ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "int __cdecl Gore_GetRegions(struct GoreSpawnInfo (&)[16],unsigned int,const struct AttackInfo *,class Character *,class ScreenSpaceTextPrinter *,bool)",
+    "8B 40 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Npc::RespondToAttack(const struct AttackInfo &,class GameArmorDamageResults *,bool,bool)",
+    "85 C9 74 1A 41 8B 56 ??",
+    "7",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Player::HandleAttackEvent(class Event &,struct AttackInfo *)",
+    "41 8B 48 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "AttackInfo+24": [
+   [
+    "F",
+    "S",
+    "void __cdecl NpcArmor::OnPropDamaged(class Character *,const struct AttackInfo *,int,bool)",
+    "41 83 7E ?? 02",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl NpcArmor::OnMeshDamaged(class Character *,const struct AttackInfo *,int,bool)",
+    "83 7D ?? 02",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl NpcArmor::OnMeshDestroyed(class Character *,const struct AttackInfo *,int,bool,bool)",
+    "83 7D ?? 01",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "struct DC::AttackInfo *__cdecl CreateDcAttackInfo(const struct AttackInfo *)",
+    "00 00 75 3D 4C 8D 76 ??",
+    "7",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl SendNetEventPlayerHealth(class Player *,const struct AttackInfo *)",
+    "83 7E ?? 01",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl NpcArmor::OnPropDestroyed(class Character *,const struct AttackInfo *,int,bool)",
+    "41 83 7E ?? 02",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl NpcArmor::OnHealthDamage(class Character *,const struct AttackInfo *,float,float)",
+    "41 20 57 DB 41 83 7D ?? 02",
+    "7",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "player-hit",
+    "84 C0 74 31 41 83 7F ?? 02",
+    "7",
+    "1"
+   ]
+  ],
+  "ListenerMgr+4724072": [
+   [
+    "F",
+    "A",
+    "0x1a4d870",
+    "48 8D 81 ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "EntitySpawner+48": [
+   [
+    "F",
+    "A",
+    "0x1536ba0",
+    "48 8B 40 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "EntitySpawner+88": [
+   [
+    "F",
+    "S",
+    "RegisteredSpawnLocs::Register",
+    "48 8B 59 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl SendNetEventSyncNpcSpawn(const class EntitySpawner *,const struct NpcSpawnInfo &,class Npc *,int)",
+    "48 8B 46 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl AiPostMgr::RegisterSpawner(class EntitySpawner &,class StringId64)",
+    "8D 4D 40 E8 ?? ?? ?? ?? 49 8B 47 ?? 48 89 45 70",
+    "11",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl RegisterDoorTaps(const class EntitySpawner &)",
+    "48 8B 46 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "DriveableBoat::SpawnFromBoatLevel",
+    "9B E8 5E CD 48 39 47 ??",
+    "7",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "class ActionPack *__cdecl RegisterActionPackSpawner(const class EntitySpawner *,class StringId64,class BoundFrame *)",
+    "49 8B 45 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "EntitySpawner+96": [
+   [
+    "F",
+    "S",
+    "NetEventSpawnEntity::Execute",
+    "48 8B 40 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "daa5ec228ab3958d",
+    "85 C0 74 29 48 8B 40 ??",
+    "7",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "b48be4ad2eb79df9",
+    "48 8B 48 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1bbe450",
+    "4C 8B 40 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "EntitySpawner+104": [
+   [
+    "F",
+    "N",
+    "daa5ec228ab3958d",
+    "8B 49 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "b48be4ad2eb79df9",
+    "8B 40 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1bbe000",
+    "8B 49 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1bbe290",
+    "8B 50 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1bbea30",
+    "8B 50 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1bbdd20",
+    "8B 50 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x110e220",
+    "8B 53 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1bbf940",
+    "44 8B 4B ??",
+    "3",
+    "1"
+   ]
+  ],
+  "EntitySpawner+112": [
+   [
+    "F",
+    "S",
+    "SHLDNVR",
+    "48 39 5F ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "DriveableVehicle::SpawnFromJeepLevel",
+    "48 8B 5F ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "DriveableBoat::SpawnFromBoatLevel",
+    "5F C6 FB ED 48 39 47 ??",
+    "7",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x947720",
+    "48 39 45 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1536980",
+    "48 8B 52 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x110e220",
+    "48 8B 43 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1bbf940",
+    "48 83 7B ?? 00",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x934ed0",
+    "48 8B 55 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "EntitySpawner+120": [
+   [
+    "F",
+    "S",
+    "class TypedProcessHandle<class Process> __cdecl TrySpawnPlayerAtContinue(int,const struct DC::Continue &,const class Locator *,const class Locator *,const struct GameSave::PlayerCheckpoint *)",
+    "49 8B 55 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "EntitySpawner+128": [
+   [
+    "F",
+    "S",
+    "NetEventSpawnEntity::Execute",
+    "F6 80 ?? ?? ?? ?? 08",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "e623d5cff729d113",
+    "0F B6 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "SHLDNVR",
+    "?? ?? ?? E9 ?? ?? ?? ?? F6 87 ?? ?? ?? ?? 02 74 0C 48 8D",
+    "10",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "AnimalPerchProcess::SpawnAnimal",
+    "F6 80 ?? ?? ?? ?? 08",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "too many source levels in animal-perch '%s'",
+    "F6 80 ?? ?? ?? ?? 08",
+    "2",
+    "4"
+   ]
+  ],
+  "EntitySpawner+136": [
+   [
+    "F",
+    "S",
+    "void __cdecl NpcManager::RegisterExploreLookAtPoint(const class EntitySpawner &)",
+    "48 83 BF ?? ?? ?? ?? 00",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl AiHardPointManager::RegisterHardPoint(class EntitySpawner &)",
+    "48 83 BA ?? ?? ?? ?? 00",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "ddc5add95df7bfb2",
+    "4C 8B A8 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "961175dd1fd6e384",
+    "48 8B 83 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl RegisterDoorTaps(const class EntitySpawner &)",
+    "4C 8B B3 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "class ActionPack *__cdecl RegisterActionPackSpawner(const class EntitySpawner *,class StringId64,class BoundFrame *)",
+    "4C 8B BE ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "9a7021e77612f668",
+    "01 00 00 E8 ?? ?? ?? ?? 48 8B 83 ?? ?? ?? ?? 48 89 44 24",
+    "11",
+    "4"
+   ]
+  ],
+  "SpawnerTable+8": [
+   [
+    "F",
+    "S",
+    "void __cdecl RepopulateForceRespawnerMenu(class DMENU::Menu *)",
+    "48 8B 5D ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Level::OnLoaded(void)",
+    "48 8B 70 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "NetGameManager::ChooseStartSpawnerGroupIndex",
+    "4D 8B 77 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "DriveableVehicle::SpawnFromJeepLevel",
+    "33 C9 FF D3 49 8B 45 ??",
+    "7",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "DriveableBoat::SpawnFromBoatLevel",
+    "4C 8B 75 08 49 8B 45 ??",
+    "7",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "NetGameManager::GetRespawnPointId",
+    "49 8B 50 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "SpawnerTable+16": [
+   [
+    "F",
+    "S",
+    "void __cdecl RepopulateForceRespawnerMenu(class DMENU::Menu *)",
+    "48 63 45 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Level::OnLoaded(void)",
+    "48 63 40 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "NetGameManager::ChooseStartSpawnerGroupIndex",
+    "49 63 47 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "DriveableVehicle::SpawnFromJeepLevel",
+    "41 8B 5D ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "DriveableBoat::SpawnFromBoatLevel",
+    "41 8B 7D ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "NetGameManager::GetRespawnPointId",
+    "49 63 40 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "Joypad+332": [
+   [
+    "F",
+    "S",
+    "void __cdecl Joypad::Init(unsigned int,unsigned int,int)",
+    "88 9D ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1397ee0",
+    "80 BB ?? ?? ?? ?? 02",
+    "2",
+    "4"
+   ]
+  ],
+  "CamPick+224": [
+   [
+    "F",
+    "A",
+    "0xc5a3b0",
+    "48 8B BE ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "ListNode+16": [
+   [
+    "F",
+    "A",
+    "0x1a4e210",
+    "48 8B 4A 08 48 8B 42 ??",
+    "7",
+    "1"
+   ]
+  ],
+  "EdgeList+8": [
+   [
+    "F",
+    "S",
+    "void __cdecl NearbyEdgeMgr::NotifyFeatureDbLogout(const class FeatureDb *)",
+    "49 03 40 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "PickupState+8": [
+   [
+    "F",
+    "S",
+    "ProcessPickup::PickedUp::Enter",
+    "48 8B 59 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "Facts+16": [
+   [
+    "F",
+    "S",
+    "struct RequestedDialog *__cdecl VoxRequestQueue::AllocRequest<struct RequestedDialog>(void)",
+    "49 39 4F ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x313dd0",
+    "48 8B 5B ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x312910",
+    "48 39 56 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x313fb0",
+    "8B 56 ??",
+    "2",
+    "1"
+   ]
+  ],
+  "Facts+32": [
+   [
+    "F",
+    "A",
+    "0x313dd0",
+    "48 8D 79 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x313fb0",
+    "48 8D 7A ??",
+    "3",
+    "1"
+   ]
+  ],
+  "FactEntry+8": [
+   [
+    "F",
+    "A",
+    "0x313fb0",
+    "C4 C1 78 10 42 ??",
+    "5",
+    "1"
+   ]
+  ],
+  "CamInfo+16": [
+   [
+    "F",
+    "S",
+    "CameraFinalInfo::Set",
+    "C5 F8 10 6A ??",
+    "4",
+    "1"
+   ]
+  ],
+  "LayerEntry+8": [
+   [
+    "F",
+    "A",
+    "0x1441890",
+    "48 8B 4C 02 ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1440880",
+    "4A 8B 44 10 ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x14408d0",
+    "4A 8B 44 10 ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1440b50",
+    "4A 8B 44 10 ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1440a30",
+    "4A 8B 44 10 ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1440d30",
+    "4A 8B 44 10 ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1440c10",
+    "4A 8B 44 10 ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1440af0",
+    "4A 8B 44 10 ??",
+    "4",
+    "1"
+   ]
+  ],
+  "LayerEntry+20": [
+   [
+    "F",
+    "A",
+    "0x1441620",
+    "80 7C 08 ?? 00",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1440880",
+    "42 80 7C 10 ?? 00",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x14408d0",
+    "42 80 7C 10 ?? 00",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1440c10",
+    "42 80 7C 10 ?? 00",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1440cd0",
+    "42 80 7C 10 ?? 00",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1440af0",
+    "42 80 7C 10 ?? 00",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1440a30",
+    "42 80 7C 10 ?? 00",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1440b50",
+    "42 80 7C 10 ?? 00",
+    "4",
+    "1"
+   ]
+  ],
+  "AnimLayer+8": [
+   [
+    "F",
+    "S",
+    "Blend %f",
+    "83 78 ?? 02",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "801a7554595a5554",
+    "8B 50 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "7bcc0116d17e3e88",
+    "44 8B 48 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "GetCameraAnimationChannel",
+    "8B 40 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "ProcessCharClothBg::Init",
+    "8B 48 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1440cd0",
+    "83 78 ?? 02",
+    "2",
+    "1"
+   ]
+  ],
+  "AnimLayer+1592": [
+   [
+    "F",
+    "N",
+    "17f70b6feac1bdcd",
+    "49 8B 87 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x16011d0",
+    "48 8B 81 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1602370",
+    "48 8B 81 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x15fdb70",
+    "48 8B 81 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x15fdbc0",
+    "48 8B 81 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x15fdcb0",
+    "48 8B 81 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x15fdc10",
+    "48 8B 81 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x15ff4b0",
+    "48 8B 81 ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "AnimLayer+1600": [
+   [
+    "F",
+    "N",
+    "17f70b6feac1bdcd",
+    "8B 88 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl ProcessPlayerGrappleT1::UpdateNpcApRef(void)",
+    "48 89 45 38 8B 87 ?? ?? ?? ??",
+    "6",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x16011d0",
+    "83 B9 ?? ?? ?? ?? 00",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1602370",
+    "83 B9 ?? ?? ?? ?? 00",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x15fdbc0",
+    "39 99 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x15fdb70",
+    "39 99 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x15fdcb0",
+    "39 B9 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x15fdc10",
+    "39 B9 ?? ?? ?? ??",
+    "2",
+    "4"
+   ]
+  ],
+  "AnimTrack+18": [
+   [
+    "F",
+    "N",
+    "17f70b6feac1bdcd",
+    "66 44 3B 6F ??",
+    "4",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1610f20",
+    "66 83 79 ?? 00",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x1612220",
+    "0F B7 71 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0xda42f0",
+    "66 39 5A ??",
+    "3",
+    "1"
+   ]
+  ],
+  "AnimState+104": [
+   [
+    "F",
+    "A",
+    "0x15f9da0",
+    "48 8B 41 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "StateMachine+16": [
+   [
+    "F",
+    "A",
+    "0x133dd70",
+    "48 8B 40 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x133d6b0",
+    "48 8B 40 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "StateInfo+24": [
+   [
+    "F",
+    "A",
+    "0x133d6b0",
+    "48 8B 48 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0x133dd70",
+    "48 39 50 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "Clock+248": [
+   [
+    "F",
+    "S",
+    "Rail::SpawnVehicleIfNecessary",
+    "C5 FA 10 80 ?? ?? ?? ??",
+    "4",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl SoundCoverMgr::PostKnowledgeUpdate(void)",
+    "C5 FA 10 88 ?? ?? ?? ??",
+    "4",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl NavJobScheduler::PostRenderUpdate(void)",
+    "C5 FA 10 88 ?? ?? ?? ??",
+    "4",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl WaterProbeManager::KickJob(void)",
+    "C5 FA 10 88 ?? ?? ?? ??",
+    "4",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl GameToRenderFrameJobs(unsigned __int64)",
+    "C5 C8 57 F6 C5 FA 10 80 ?? ?? ?? ??",
+    "8",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl LevelMgr::UpdateBgDrivenByFgVegetationNearby(float,unsigned int &)",
+    "C5 FA 10 90 ?? ?? ?? ??",
+    "4",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "ICollCastJob::Open",
+    "C5 FA 10 88 ?? ?? ?? ??",
+    "4",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl UpdatePipeline(class ProcessUpdate::Manager &,enum ProcessBucket,class ProcessUpdate::Pipeline &,class ndjob::CounterHandle)",
+    "C5 FA 10 88 ?? ?? ?? ??",
+    "4",
+    "4"
+   ]
+  ],
+  "GameState+99": [
+   [
+    "F",
+    "N",
+    "9269932d5129edf1",
+    "80 78 ?? 00",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "5ed1a1498a133ab6",
+    "80 78 ?? 00",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "LevelUtil::PauseLoadActorProcess::Init",
+    "44 38 71 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "AudioManager::RunMainJob",
+    "44 38 70 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CaptionManager::PreRenderUpdate(void)",
+    "44 38 60 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "NO FOCUS",
+    "44 38 79 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl GameFramePostRenderUpdate(unsigned __int64)",
+    "0F B6 70 ??",
+    "3",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CinematicManager::DebugDraw(class WindowContext *)",
+    "44 38 70 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "CameraManager+304": [
+   [
+    "F",
+    "S",
+    "void __cdecl CameraManager::RunCameras(const class SceneWindow *)",
+    "48 8B CF E8 ?? ?? ?? ?? 48 8D 8F ?? ?? ?? ?? 0F B6 54 24",
+    "11",
+    "4"
+   ]
+  ],
+  "CameraManager+320": [],
+  "CameraManager+352": [],
+  "ItemReloadVt+72": [
+   [
+    "F",
+    "N",
+    "c28bac47ad42959a",
+    "FF 50 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "A",
+    "0xd9b210",
+    "89 78 2F 00 00 48 8B 01 FF 50 ?? 84 C0 74 46",
+    "10",
+    "1"
+   ]
+  ],
+  "KickCloneJumpProbes:vt+656": [
+   [
+    "F",
+    "S",
+    "void __cdecl KickPlayerJumpProbes(void)",
+    "48 8B 8B C0 2F 00 00 48 8B 01 FF 90 ?? ?? ?? ??",
+    "12",
+    "4"
+   ]
+  ],
+  "ProcessVt+40": [
+   [
+    "F",
+    "N",
+    "33b9ce97d85f0f3c",
+    "FF 52 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "%s: data logged out",
+    "FF 50 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "e6b39d907f8f0ba4",
+    "FF 52 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "a1945291c3e18bad",
+    "FF 52 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "fee6cfa1bd20e4f6",
+    "FF 52 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "5ba22dddd95b35d4",
+    "FF 50 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "4d234a33e9755a32",
+    "FF 50 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "N",
+    "a87b2101182c787e",
+    "FF 52 ??",
+    "2",
+    "1"
+   ]
+  ],
+  "process handle+8": [
+   [
+    "F",
+    "S",
+    "Melee Jump",
+    "8B 42 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "SimpleNpcManager::RequestNearPlayerEvent(): Out of requestor slots -- please increase NearPlayerEventRequests::kCapacity",
+    "8B 42 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "OnSkinningMeshRayReady",
+    "8B 42 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerItemController::GrabWeaponPhysically(const struct DC::ItemActionInfo &,const float,const enum ArmIndex,const bool,const bool,const bool)",
+    "8B 4A ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl `anonymous-namespace'::CastToGround::Callback(const struct MeshProbe::CallbackObject *,union MeshRayCastJob::CallbackContext *,const struct MeshProbe::Probe &)",
+    "8B 42 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "bool __cdecl Infected::ApplyForcedSenseStimulus(class TypedProcessHandle<class NdGameObject const >,const class SMath::Point &,int)",
+    "8B 42 ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl NpcBuildPathJob(unsigned __int64)",
+    "8B 4F ??",
+    "2",
+    "1"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl CameraManager::AddPostCameraUpdateProcess(class TypedProcessHandle<class Process>)",
+    "8B 5A ??",
+    "2",
+    "1"
+   ]
+  ],
+  "Player table+2928": [
+   [
+    "F",
+    "N",
+    "ce12598d27a05049",
+    "FF 92 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "1281100cb3da9c8d",
+    "FF 90 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl GunMoveController::PostCameraUpdate(void)",
+    "FF 90 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerWeaponAnimControl::UpdateHolsterIk(void)",
+    "8E 18 01 00 00 48 8B 01 FF 90 ?? ?? ?? ?? 84 C0 0F 85",
+    "10",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "PlayerHealController::HealAction::Start",
+    "FF 92 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl PlayerBackpackAnimCtrl::DoBackpackAnim(void)",
+    "8F 18 01 00 00 48 8B 01 FF 90 ?? ?? ?? ?? 44 0F B6 F0",
+    "10",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "class SMath::Point __cdecl Player::ComputeBuddyCoverSharePredictedWs(const bool) const",
+    "10 08 48 8B 03 48 8B CB FF 90 ?? ?? ?? ?? 44 0F B6 E8",
+    "10",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "player-hit",
+    "24 18 01 00 00 48 8B 01 FF 90 ?? ?? ?? ?? 84 C0 75 15",
+    "10",
+    "4"
+   ]
+  ],
+  "Player table+5232": [
+   [
+    "F",
+    "N",
+    "16d9697b1141bf52",
+    "FF 92 ?? ?? ?? ??",
+    "2",
+    "4"
+   ]
+  ],
+  "FaceCtl+280": [
+   [
+    "F",
+    "A",
+    "0xc31230",
+    "48 8B 89 ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "ThrowCtl+280": [
+   [
+    "F",
+    "S",
+    "void __cdecl FastGrenadeController::Release(void)",
+    "F9 6F B4 24 A0 00 00 00 48 8B 83 ?? ?? ?? ?? 8B 90 28 55",
+    "11",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0xb8afc0",
+    "48 8B 8B ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0xb8e620",
+    "48 8D 55 B0 48 8B 8E ?? ?? ?? ??",
+    "7",
+    "4"
+   ]
+  ],
+  "EdgeMgr+240": [
+   [
+    "F",
+    "S",
+    "void __cdecl NearbyEdgeMgr::NotifyFeatureDbLogout(const class FeatureDb *)",
+    "4C 8B 83 ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "GroupMgr+136": [
+   [
+    "F",
+    "A",
+    "0x15b6d70",
+    "48 81 C1 ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "Rope+16": [
+   [
+    "F",
+    "S",
+    "void __cdecl RopeSkinning::PrepareRopeSkinning(struct RopeSkinningData *)",
+    "48 8D 59 ??",
+    "3",
+    "1"
+   ]
+  ],
+  "Rope+176": [],
+  "Rope+224": [
+   [
+    "F",
+    "S",
+    "void __cdecl RopeSkinning::PrepareRopeSkinning(struct RopeSkinningData *)",
+    "41 89 85 ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ],
+  "Rope+240": [
+   [
+    "F",
+    "S",
+    "void __cdecl RopeSkinning::PrepareRopeSkinning(struct RopeSkinningData *)",
+    "4D 89 A5 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl RopeSkinning::PrepareRopeSkinning(struct RopeSkinningData *)",
+    "48 89 45 20 49 89 85 ?? ?? ?? ??",
+    "7",
+    "4"
+   ]
+  ],
+  "RopeData+160": [
+   [
+    "F",
+    "S",
+    "void __cdecl RopeSkinning::PrepareRopeSkinning(struct RopeSkinningData *)",
+    "C5 F0 5C 83 ?? ?? ?? ??",
+    "4",
+    "4"
+   ]
+  ],
+  "CamFinal+16": [
+   [
+    "F",
+    "S",
+    "CameraFinalInfo::Set",
+    "C5 F8 11 41 ??",
+    "4",
+    "1"
+   ]
+  ],
+  "CamFinal+48": [
+   [
+    "F",
+    "S",
+    "CameraFinalInfo::Set",
+    "41 78 2E DD C5 7A 11 5B ??",
+    "8",
+    "1"
+   ]
+  ],
+  "Joypad slots+1312": [
+   [
+    "F",
+    "N",
+    "8bfa3c6b2b153c73",
+    "48 05 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "6ac37dd8360913b3",
+    "48 8D 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "c49094421ca683f2",
+    "48 8D 88 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "94ab9f04219dbe40",
+    "48 05 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "cf5ad5e2145d02c2",
+    "48 05 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "75d2e57967c8a835",
+    "48 05 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "b7372fb907b044af",
+    "48 05 ?? ?? ?? ??",
+    "2",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "2768f807004dac28",
+    "48 05 ?? ?? ?? ??",
+    "2",
+    "4"
+   ]
+  ],
+  "Joypad slot size+9584": [
+   [
+    "F",
+    "N",
+    "8bfa3c6b2b153c73",
+    "48 69 CB ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "6ac37dd8360913b3",
+    "48 69 D7 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "c49094421ca683f2",
+    "48 69 D7 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "94ab9f04219dbe40",
+    "48 69 CF ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "cf5ad5e2145d02c2",
+    "48 69 CE ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "75d2e57967c8a835",
+    "48 69 CF ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "b7372fb907b044af",
+    "48 69 CE ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "N",
+    "2768f807004dac28",
+    "48 69 CF ?? ?? ?? ??",
+    "3",
+    "4"
+   ]
+  ]
+ }
+}

@@ -1,6 +1,7 @@
 # TLOU2 Co-op roadmap
 
-Target build: `tlou-ii.exe`, PE timestamp `67ED75F7` (2025-04-03), image base `0x140000000`.
+Target builds: `tlou-ii.exe` 1.0.10402 (PE timestamp `67ED75F7`, 2025-04-03) and 1.6.10721 (`687DF976`), image base `0x140000000`.
+Addresses in these docs are those of 1.0.10402. How the mod finds them in other versions, and the rules for new code: [game-versions.md](game-versions.md).
 Engine: Naughty Dog in-house, native x64, D3D12. No anti-cheat. No official mod API.
 
 ## Offline backlog (2026-10-20 06:20; needs neither the owner nor a live game)

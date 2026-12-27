@@ -1,0 +1,11 @@
+# Values the resolver has no rule for. Written by analysis/version_table.py; see README.md.
+# V name, PE timestamp, image size. T id, then one cell per version: 48 confirmed, 48? proposal (not used), rule = found by rules, - unknown.
+# E id, version, where the value comes from or how it was checked. The 1.0 column holds the numbers the mod itself uses.
+V	1.0	0x67ed75f7	0x9a5e000
+V	10407	0x67f3e26d	0x9a5f000
+V	1.4	0x6825f3ea	0x9a67000
+V	1.6	0x687df976	0x9a68000
+T	MeshEntry+24	24	24	24	24
+E	MeshEntry+24	10407	2026-12-26 read in the code: IDrawControl::SetupMesh copies a mesh reference to entry+0x10, and the code that creates such a reference stores the id at +8; same instructions and numbers as in 1.0
+E	MeshEntry+24	1.4	2026-12-26 read in the code: IDrawControl::SetupMesh copies a mesh reference to entry+0x10, and the code that creates such a reference stores the id at +8; same instructions and numbers as in 1.0
+E	MeshEntry+24	1.6	2026-12-26 read in the code: IDrawControl::SetupMesh copies a mesh reference to entry+0x10, and the code that creates such a reference stores the id at +8; same instructions and numbers as in 1.0

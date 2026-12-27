@@ -4,6 +4,9 @@ Two PCs, each with its own copy of *The Last of Us Part II Remastered*. One PC i
 one you both play. The other is the **partner**. On each PC, your partner shows up as a second player in their
 character's look.
 
+The mod runs on the Steam versions 1.0.10402 and 1.6.10721. On a version it does not know it says so and stays off.
+Two PCs with different game versions have not been tried together.
+
 ## Both PCs: install once
 
 1. Put the mod files in a `tlou2-coop` folder next to `tlou-ii.exe` (`deploy.cmd` does this).

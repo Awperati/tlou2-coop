@@ -6,7 +6,8 @@ Player 2 takes the chapter's companion: Dina, Lev, Jesse, and so on.
 Fall too far behind and you **hold T** (or Back on a controller) to teleport to your partner, Dying Light style.
 
 > **Status: early, not released.** The network layer, teleport rules, roster, overlay and loader work and are tested.
-> The game link works in tests on the Steam build `67ED75F7`: player position and teleport, the companion puppet and
+> The mod runs on Steam versions 1.0.10402 and 1.6.10721; new code follows [docs/game-versions.md](docs/game-versions.md).
+> The game link works in tests: player position and teleport, the companion puppet and
 > spawning a companion are verified in game; world sync, checkpoint sync and the relay are partly built.
 > See [docs/ROADMAP.md](docs/ROADMAP.md). Offsets were compared with NdGameSdk: [docs/ndgamesdk-check.md](docs/ndgamesdk-check.md).
 
@@ -65,7 +66,9 @@ Run them on one PC or two on the same LAN. The client wanders off, holds telepor
 | `src/core` | Game-free code: protocol, UDP session, teleport, roster, INI |
 | `src/mod` | The DLL: loader proxy, game bridge, overlay, main loop |
 | `config` | `coop.ini`, `roster.ini`, `offsets.ini` |
-| `tests`, `tools` | Unit tests, LAN simulator, IDA scripts |
+| `src/version`, `src/hook` | Finds the game's functions in the running game version, and hooks them |
+| `tests`, `tools` | Unit tests, LAN simulator, IDA scripts, tools for [game versions](docs/game-versions.md) |
+| `third_party/zydis` | Zydis 4.1.0, an instruction decoder (MIT licence) |
 
 No game files are in this repo. You need your own copy of the game.
 

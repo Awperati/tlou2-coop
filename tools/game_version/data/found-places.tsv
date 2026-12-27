@@ -1,0 +1,16 @@
+# Places in 1.0 that read a value, for positions the automatic search cannot type. Input of analysis/find_position_rules.py.
+# type+position, function, instruction (rva in 1.0) or a byte pattern with [1] or [4] = the bytes that hold the value, how it was found:
+# code = read in the code, debugger = live/trace.py saw the game do it
+EdgeList+8	0xa83f30	0xa83fb6	code
+GroupMgr+136	0x15b6d70	0x15b6d70	code
+NavState+248	0x645800	0x6458a3	code
+Character+2492	0x1ce1e30	0x1ce2834	code
+Character+2492	0x1ce32a0	0x1ce32ce	code
+FactEntry+8	0x313fb0	0x31406a	code
+RopeData+160	0x1376d40	0x1376de9	code
+Rope+240	0x1376d40	48 89 45 20 49 89 85 [4]	code of 1.4 and 1.6, where the compiler chose other registers
+Hierarchy+40	0x1695f30	0x16963ca	code
+FgAnimData+40	0x1176a80	0x1177523	debugger
+FgAnimData+40	0x1176a80	0x117753f	debugger
+KickCloneJumpProbes:vt+656	0xe1f330	48 8B 8B C0 2F 00 00 48 8B 01 FF 90 [4]	debugger
+EntitySpawner+48	0x1536ba0	0x1536bb2	debugger
