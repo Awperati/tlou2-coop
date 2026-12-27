@@ -1,4 +1,4 @@
-// Linux build of coop_relay only (deploy/relay/Dockerfile): the session code that defines NowMs is Windows-only.
+// Linux build of coop_relay only (deploy/relay/Dockerfile): defines NowMs, so the session code is not needed.
 #include "core/session.h"
 #include <chrono>
 

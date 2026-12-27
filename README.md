@@ -50,6 +50,20 @@ build.cmd
 
 This builds `build\version.dll`, runs the unit tests, and builds `coop_lan_sim.exe`.
 
+## Tests
+
+`build.cmd` runs all tests that need no game. On Linux (CMake, Ninja and a C++20 compiler) this builds and runs the
+ones that do not need Windows either; the mod itself is not built there:
+
+```sh
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+Add `-DCOOP_SANITIZE=ON` to the first command to check for memory errors and undefined behavior (use another `build` folder).
+
+New tests should also work on Linux. Exceptions are tests of Windows behavior and tests that need the game; they
+state the reason.
+
 ## Test the network without the game
 
 ```bat

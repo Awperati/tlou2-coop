@@ -1,15 +1,8 @@
 #include "core/session.h"
+#include "core/net.h"
 #include "core/relay.h"
 #include <algorithm>
-#define WIN32_LEAN_AND_MEAN
-#include <winsock2.h>
-#include <ws2tcpip.h>
-#include <mstcpip.h>
-#ifndef SIO_UDP_CONNRESET
-#define SIO_UDP_CONNRESET _WSAIOW(IOC_VENDOR, 12)
-#endif
 #include <chrono>
-#include <mutex>
 #include <random>
 #include <set>
 
@@ -22,24 +15,16 @@ constexpr SteadyMs kPingEveryMs = 1000;
 constexpr SteadyMs kHelloEveryMs = 500;
 constexpr int kMaxResends = 50;
 
-void InitWinsock() {
-    static std::once_flag once;
-    std::call_once(once, [] { WSADATA d; WSAStartup(MAKEWORD(2, 2), &d); });
-}
-
 SOCKET MakeUdp(uint16_t port, bool reuse, bool broadcast) {
-    InitWinsock();
+    NetInit();
     SOCKET s = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
     if (s == kBad) return kBad;
-    BOOL on = TRUE;
+    int on = 1;
     if (reuse) setsockopt(s, SOL_SOCKET, SO_REUSEADDR, reinterpret_cast<const char*>(&on), sizeof(on));
     if (broadcast) setsockopt(s, SOL_SOCKET, SO_BROADCAST, reinterpret_cast<const char*>(&on), sizeof(on));
-    // Stop ICMP "port unreachable" from surfacing as WSAECONNRESET on recvfrom.
-    BOOL off = FALSE; DWORD ret = 0;
-    WSAIoctl(s, SIO_UDP_CONNRESET, &off, sizeof(off), nullptr, 0, &ret, nullptr, nullptr);
+    SetNonBlocking(s);
     sockaddr_in a{}; a.sin_family = AF_INET; a.sin_addr.s_addr = htonl(INADDR_ANY); a.sin_port = htons(port);
     if (bind(s, reinterpret_cast<sockaddr*>(&a), sizeof(a)) != 0) { closesocket(s); return kBad; }
-    u_long nb = 1; ioctlsocket(s, FIONBIO, &nb);
     return s;
 }
 
@@ -215,7 +200,7 @@ void Session::Poll() {
 
     uint8_t buf[kMaxPacket + 64];
     for (;;) {
-        sockaddr_in from{}; int fl = sizeof(from);
+        sockaddr_in from{}; SockLen fl = sizeof(from);
         int n = recvfrom(static_cast<SOCKET>(sock_), reinterpret_cast<char*>(buf), sizeof(buf), 0,
                          reinterpret_cast<sockaddr*>(&from), &fl);
         if (n <= 0) break;
@@ -255,7 +240,7 @@ void Session::Poll() {
 void Session::handleDiscovery() {
     uint8_t buf[256];
     for (;;) {
-        sockaddr_in from{}; int fl = sizeof(from);
+        sockaddr_in from{}; SockLen fl = sizeof(from);
         int n = recvfrom(static_cast<SOCKET>(discoSock_), reinterpret_cast<char*>(buf), sizeof(buf), 0,
                          reinterpret_cast<sockaddr*>(&from), &fl);
         if (n <= 0) break;
@@ -540,8 +525,8 @@ std::vector<FoundHost> Session::Discover(uint32_t timeoutMs, uint16_t discoveryP
     while (NowMs() < end) {
         fd_set rs; FD_ZERO(&rs); FD_SET(s, &rs);
         timeval tv{0, 20000};
-        if (select(0, &rs, nullptr, nullptr, &tv) <= 0) continue;
-        sockaddr_in from{}; int fl = sizeof(from);
+        if (select(static_cast<int>(s) + 1, &rs, nullptr, nullptr, &tv) <= 0) continue;
+        sockaddr_in from{}; SockLen fl = sizeof(from);
         int n = recvfrom(s, reinterpret_cast<char*>(buf), sizeof(buf), 0, reinterpret_cast<sockaddr*>(&from), &fl);
         if (n <= 0) continue;
         Reader r(buf, static_cast<size_t>(n));
