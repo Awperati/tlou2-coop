@@ -367,6 +367,12 @@ class LogTest(Base):
         self.assertEqual(onepc.hands(lines), [(0, -1, False), (0x70ba08b56a9b22dd, 3, True)])
         self.assertEqual(onepc.network_id('a'), 'af63dc4c8601ec8c')
 
+    def test_put_away(self):
+        gun = (0x70ba08b56a9b22dd, 6, False)
+        self.assertEqual(onepc.put_away([gun, (0, -1, False), gun], 1), 1)      # drawn again before anyone looked
+        self.assertIsNone(onepc.put_away([(0, -1, False), gun], 1))             # that was before the request
+        self.assertIsNone(onepc.put_away([gun, gun], 1))
+
     def test_only_new_lines(self):
         f = self.t / 'l'
         f.write_text('old\n')
