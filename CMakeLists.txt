@@ -5,8 +5,18 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 # clang-cl guards only calls inside __try unless it gets /EHa; a bad read right in the block would close the game. MSVC does not need it.
-if (CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+if (WIN32 AND CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
     add_compile_options($<$<COMPILE_LANGUAGE:CXX>:/EHa>)
+endif()
+
+# Linux builds only the game-free part: the core, the relay and the tests that need neither the game nor Windows.
+if(NOT WIN32)
+    option(COOP_SANITIZE "Build with the address and undefined-behavior sanitizers" OFF)
+    if(COOP_SANITIZE)
+        add_compile_options(-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -g)
+        add_link_options(-fsanitize=address,undefined)
+    endif()
+    find_package(Threads REQUIRED)
 endif()
 
 # Game-independent core: protocol, sessions, teleport rules, roster.
@@ -20,7 +30,13 @@ add_library(coop_core STATIC
     src/core/lossy_proxy.cpp
 )
 target_include_directories(coop_core PUBLIC src)
-target_link_libraries(coop_core PUBLIC ws2_32)
+if(WIN32)
+    target_link_libraries(coop_core PUBLIC ws2_32)
+else()
+    target_link_libraries(coop_core PUBLIC Threads::Threads)
+endif()
+
+if(WIN32)   # the mod and its loaders
 
 # Finds the game's functions and data in the running version. The rules are built into the DLL, so they always fit it.
 set(GAME_VERSION_DATA ${CMAKE_BINARY_DIR}/version_data.cpp)
@@ -79,6 +95,7 @@ target_link_libraries(tlou2_vm PRIVATE game_version)
 target_compile_definitions(tlou2_vm PRIVATE UNICODE _UNICODE NOMINMAX)
 add_executable(coop_launcher src/launcher/launcher.cpp)
 target_compile_definitions(coop_launcher PRIVATE UNICODE _UNICODE NOMINMAX)
+endif()
 
 enable_testing()
 add_executable(coop_tests tests/tests.cpp)
@@ -88,6 +105,7 @@ add_test(NAME coop_tests COMMAND coop_tests)
 add_executable(coop_fuzz tests/fuzz.cpp)
 target_link_libraries(coop_fuzz PRIVATE coop_core)
 add_test(NAME fuzz COMMAND coop_fuzz 4000)
+if(WIN32)   # these test Windows behavior
 # Hot-reload code patching (2026-10-20): code swapped under running threads must never tear.
 add_executable(coop_patch_race tests/patch_race.cpp)
 target_include_directories(coop_patch_race PRIVATE src)
@@ -103,9 +121,12 @@ add_test(NAME seh_test COMMAND seh_test)
 add_executable(version_test tests/version_test.cpp src/mod/log.cpp)
 target_link_libraries(version_test PRIVATE game_version)
 add_test(NAME version_test COMMAND version_test)
+endif()
 
-# Two-process LAN smoke test without the game: host + client on loopback.
 add_executable(coop_relay tools/relay_main.cpp)
 target_link_libraries(coop_relay PRIVATE coop_core)
+# Two-process LAN smoke test without the game: host + client on loopback.
+if(WIN32)
 add_executable(coop_lan_sim tools/lan_sim.cpp)
 target_link_libraries(coop_lan_sim PRIVATE coop_core)
+endif()

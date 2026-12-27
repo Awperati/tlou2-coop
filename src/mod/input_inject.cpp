@@ -15,14 +15,26 @@
 namespace coop {
 
 namespace {
-// First 13 bytes of both exports are position-independent prologue
-// (mov [rsp+x],rbx; push rsi; push rdi; push r14; sub rsp,imm8). We overwrite
-// 12 with "mov rax, imm64; jmp rax" and the trampoline replays all 13.
-constexpr size_t kStolen = 13;
+// We overwrite 12 bytes with "mov rax, imm64; jmp rax"; the trampoline replays the whole instructions there.
+constexpr size_t kJump = 12, kMaxStolen = 16;
+
+// Length of the position-independent prologue to move, 0 if it is not one we know.
+size_t StolenBytes(const uint8_t* b) {
+    // Windows: mov [rsp+x],rbx; push rsi; push rdi; push r14; sub rsp,imm8
+    if (b[0] == 0x48 && b[1] == 0x89 && b[2] == 0x5C && b[3] == 0x24 && b[5] == 0x56 && b[6] == 0x57 &&
+        b[7] == 0x41 && b[8] == 0x56 && b[9] == 0x48 && b[10] == 0x83 && b[11] == 0xEC) return 13;
+    // Wine and Proton: lea rsp,[rsp+0] as an 8-byte filler; push ...; sub rsp,imm8
+    static const uint8_t filler[8] = {0x48, 0x8D, 0xA4, 0x24, 0, 0, 0, 0};
+    if (std::memcmp(b, filler, sizeof(filler)) != 0) return 0;
+    size_t n = sizeof(filler);
+    while (n < kJump && (b[n] & 0xF8) == 0x50) ++n;
+    return b[n] == 0x48 && b[n + 1] == 0x83 && b[n + 2] == 0xEC ? n + 4 : 0;
+}
 
 struct Patch {
     uintptr_t target = 0;
-    uint8_t saved[kStolen] = {};
+    uint8_t saved[kMaxStolen] = {};
+    size_t stolen = 0;
     uint8_t* tramp = nullptr;
 };
 Patch g_getState, g_getCaps;
@@ -63,23 +75,22 @@ bool CurrentStep(int pad, Step& out) {
 
 bool MakePatch(Patch& p, uintptr_t target, void* hook) {
     const uint8_t* b = reinterpret_cast<const uint8_t*>(target);
-    // Expect: 48 89 5C 24 xx | 56 | 57 | 41 56 | 48 83 EC xx
-    if (!(b[0] == 0x48 && b[1] == 0x89 && b[2] == 0x5C && b[3] == 0x24 && b[5] == 0x56 && b[6] == 0x57 &&
-          b[7] == 0x41 && b[8] == 0x56 && b[9] == 0x48 && b[10] == 0x83 && b[11] == 0xEC)) {
+    p.stolen = StolenBytes(b);
+    if (!p.stolen) {
         Log("input: unexpected prologue at %p, not patching", reinterpret_cast<void*>(target));
         return false;
     }
     p.target = target;
-    std::memcpy(p.saved, b, kStolen);
+    std::memcpy(p.saved, b, p.stolen);
     p.tramp = TrampolineSlot(target);
     if (!p.tramp) return false;
-    std::memcpy(p.tramp, b, kStolen);
+    std::memcpy(p.tramp, b, p.stolen);
     uint8_t back[14] = {0xFF, 0x25, 0, 0, 0, 0};                // jmp [rip+0]
-    uintptr_t ret = target + kStolen;
+    uintptr_t ret = target + p.stolen;
     std::memcpy(back + 6, &ret, 8);
-    std::memcpy(p.tramp + kStolen, back, sizeof(back));
+    std::memcpy(p.tramp + p.stolen, back, sizeof(back));
 
-    uint8_t jmp[12] = {0x48, 0xB8, 0, 0, 0, 0, 0, 0, 0, 0, 0xFF, 0xE0};   // mov rax, hook; jmp rax
+    uint8_t jmp[kJump] = {0x48, 0xB8, 0, 0, 0, 0, 0, 0, 0, 0, 0xFF, 0xE0};   // mov rax, hook; jmp rax
     auto h = reinterpret_cast<uintptr_t>(hook);
     std::memcpy(jmp + 2, &h, 8);
     WriteCodeSafely(reinterpret_cast<void*>(target), jmp, sizeof(jmp));   // threads may be running these bytes (code_patch.h)
@@ -88,7 +99,7 @@ bool MakePatch(Patch& p, uintptr_t target, void* hook) {
 
 void Unpatch(Patch& p) {
     if (!p.target) return;
-    WriteCodeSafely(reinterpret_cast<void*>(p.target), p.saved, kStolen);   // threads may be running these bytes (code_patch.h)
+    WriteCodeSafely(reinterpret_cast<void*>(p.target), p.saved, p.stolen);   // threads may be running these bytes (code_patch.h)
     p.target = 0;
 }
 
