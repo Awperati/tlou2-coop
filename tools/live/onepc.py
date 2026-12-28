@@ -258,13 +258,12 @@ class Session:
 
     def begin(self, out):
         """The next test in this game: the last partner is gone, log and files start anew."""
-        self.out, self.notes, self.had_body = Path(out), [], self.body
-        self.out.mkdir(parents=True)
         if self.sims:
             self.end_sims()
             self.until('the last partner is gone', lambda: self.count(self.gone) >= self.count(self.joined), 20, Blocked)
             self.sleep(NOTICE)
-        self.sims = []
+        self.out, self.notes, self.had_body, self.sims = Path(out), [], self.body, []
+        self.out.mkdir(parents=True)
         if self.log:
             self.log.mark += len(self.log.lines())
 
@@ -309,11 +308,13 @@ class Session:
         tmp.write_text('\n'.join(commands) + '\n')
         tmp.replace(f)
 
-    def sim(self, *args, seconds):
-        """Start the simulated player. It always gets an end of its own."""
-        path = self.out / f'sim-{len(self.sims)}.txt'
+    def sim(self, *args, seconds, go=True):
+        """Start the simulated player. It always gets an end of its own. go=False: its schedule waits for the file go-N."""
+        path, starts = self.out / f'sim-{len(self.sims)}.txt', self.out / f'go-{len(self.sims)}'
+        if go:
+            starts.touch()
         with open(path, 'wb') as f:
-            p = self.win.start([self.cfg['simulator'], *args, '--seconds', str(seconds)], str(self.out), f)
+            p = self.win.start([self.cfg['simulator'], *args, '--seconds', str(seconds), '--go', str(starts)], str(self.out), f)
         self.sims.append(p)
         self.until('the simulated player starts', lambda: path.stat().st_size > 0, 20, Blocked)
         return path
@@ -350,17 +351,15 @@ class Session:
         self.loaded = True
 
     def join(self, *args, seconds):
-        out = self.sim(*args, seconds=seconds)
+        """The simulated player joins. Its schedule starts when the second player is ready."""
+        out = self.sim(*args, seconds=seconds, go=False)
         if self.body:
             self.until('second player driven again', lambda: self.count(self.joined) and self.count('partner back, clone drive on'), 30, Blocked)
         else:
             self.until('second player ready', lambda: second_player_ready(self.log.lines()), self.limit['ready'], Blocked)
             self.body = True
+        (self.out / f'go-{len(self.sims) - 1}').touch()
         return out
-
-    def at(self, seconds):
-        """A time for the simulated player's schedule. Much earlier if the second player does not have to be created first."""
-        return str(seconds - 35 if self.body else seconds)
 
     @property
     def client(self):
@@ -435,7 +434,12 @@ class Session:
         self.notes.append(text)
 
     def end_sims(self):
+        """With a goodbye, so that the mod need not wait 10 s for a lost partner."""
+        for f in self.out.glob('go-*'):
+            f.unlink()
         for p in self.sims:
+            with contextlib.suppress(subprocess.TimeoutExpired):
+                p.wait(3)
             if p.poll() is None:
                 p.terminate()
                 p.wait(10)
@@ -565,7 +569,7 @@ def movement(s):
 def stance(s):
     """Crouch, stand, prone, stand. Each step shows the stance she really had when the next one began."""
     s.load()
-    s.join(*s.partner('follow'), '--at', s.at(60), 'crouch', '--at', s.at(66), 'stand', '--at', s.at(72), 'prone', '--at', s.at(80), 'stand', seconds=130)
+    s.join(*s.partner('follow'), '--at', '3', 'crouch', '--at', '9', 'stand', '--at', '15', 'prone', '--at', '23', 'stand', seconds=130)
     out = s.out / 'sim-0.txt'
     s.not_yet(out, ' crouch')
     start = len(s.log.lines())
@@ -586,7 +590,7 @@ def enemies(s):
     """The game is host: hits, a kill and an alert reported by the partner reach the enemies and go back to the partner."""
     a, b = s.cfg['enemies'][:2]
     s.load()
-    out = s.join(*s.partner('follow'), '--hit', a, '30', s.at(60), '--hit', a, '500', s.at(68), '--alert', b, s.at(76), seconds=140)
+    out = s.join(*s.partner('follow'), '--hit', a, '30', '5', '--hit', a, '500', '13', '--alert', b, '21', seconds=140)
     s.not_yet(out, 'reported a')
     full = s.health(a)
     if not s.yes('alive', a) or s.yes('in_combat', b):
@@ -610,7 +614,7 @@ def enemies_client(s):
     """The game is client: health, alert and death come from the host, own hits go to the host."""
     a = s.cfg['enemies'][0]
     s.load()
-    out = s.join(*s.partner('follow'), '--enemy', a, '60', s.at(95), '--combat', s.at(80), s.at(95), seconds=140)
+    out = s.join(*s.partner('follow'), '--enemy', a, '60', '35', '--combat', '20', '35', seconds=140)
     s.sleep(2)
     near('health the host sent', s.health(a), 60)
     if s.yes('in_combat', a):
@@ -626,7 +630,7 @@ def enemies_client(s):
 def pause(s):
     """The partner pauses for 10 s, then we do. Each side must follow the other, and nothing may bounce back."""
     s.load()
-    out = s.join(*s.partner('follow'), '--pause', s.at(60), s.at(70), seconds=130)
+    out = s.join(*s.partner('follow'), '--pause', '3', '13', seconds=130)
     s.not_yet(out, 'sent pause')
     start = len(s.log.lines())
     s.said(out, 'sent pause', 60)
@@ -665,7 +669,7 @@ def kill_after_restart(s):
     """The game is client: the host's kill also counts for an enemy that had died before a restart."""
     a = s.cfg['enemies'][1]     # must not have been killed by the host before
     s.load()
-    s.join(*s.partner('follow'), '--enemy', a, '100', s.at(55), seconds=140)      # from then on the host says: dead
+    s.join(*s.partner('follow'), '--enemy', a, '100', '5', seconds=140)      # from then on the host says: dead
     s.until('the enemy is dead', lambda: not s.yes('alive', a), 60)
     start = len(s.log.lines())
     s.native('restart')
@@ -681,7 +685,7 @@ def spawning(s):
     s.load()
     if s.yes('alive', c):
         raise Blocked('this enemy is there already')
-    s.join(*s.partner('follow'), *(('--enemy', c, '100', '999') if s.client else ('--spawned', c, '30')), seconds=110)
+    s.join(*s.partner('follow'), *(('--enemy', c, '100', '999') if s.client else ('--spawned', c, '5')), seconds=110)
     s.until('the enemy appears', lambda: s.yes('alive', c), 40)
     s.sleep(10)
     if not s.yes('alive', c):
@@ -693,8 +697,8 @@ def weapon(s):
     gun = int(s.cfg['weapon'], 16)
     s.load()
     s.do('combatlog on')
-    out = s.join(*s.partner('follow'), '--at', s.at(60), f'weapon={gun:#x}', '--at', s.at(60), 'clip=3', '--at', s.at(70), 'reload',
-                 '--at', s.at(80), 'weapon=none', seconds=130)
+    out = s.join(*s.partner('follow'), '--at', '3', f'weapon={gun:#x}', '--at', '3', 'clip=3', '--at', '13', 'reload',
+                 '--at', '23', 'weapon=none', seconds=130)
     s.not_yet(out, ' weapon=')
     start = len(s.log.lines())
     seen = lambda: hands(s.log.lines()[start:])
@@ -722,7 +726,7 @@ def weapon(s):
 def restart(s):
     """A restart on either side restarts the other one once, and the second player comes back."""
     s.load()
-    out = s.join(*s.partner('follow'), '--restart', s.at(60), '0' if s.client else '1', seconds=220)
+    out = s.join(*s.partner('follow'), '--restart', '3', '0' if s.client else '1', seconds=220)
     s.not_yet(out, 'sent restart')
     reports = lambda: len(re.findall(r'slot \d restart #', out.read_text()))
 
@@ -750,7 +754,7 @@ def downed(s):
     """A deadly hit knocks us down while the partner stands. They help us up once, the second time nobody comes: then it is a real death."""
     enemy = s.cfg['enemies'][0]
     s.load()
-    out = s.join(*s.partner('follow'), '--downed', '--show', '--at', s.at(60), 'help', '--at', s.at(74), 'help-off', seconds=200)
+    out = s.join(*s.partner('follow'), '--downed', '--show', '--at', '3', 'help', '--at', '17', 'help-off', seconds=200)
     s.not_yet(out, ' help')
     start = len(s.log.lines())
     lines = lambda text: s.count(text, start)
@@ -856,6 +860,8 @@ def run_game(cfg, win, out, names):
                 if s.log:
                     (s.out / 'mod.log').write_text('\n'.join(s.log.lines()), encoding='utf-8')
                 done.append((name, result[0], '; '.join(filter(None, (result[1], *s.notes)))))
+                # At once; the caller sums up when the game is closed and may repeat a test.
+                print(f"  {time.strftime('%H:%M:%S')} {name} {result[0]} after {time.time() - started:.0f} s: {done[-1][2] or 'ok'}, log {s.out}", flush=True)
                 if result[0] != 'PASS':
                     break
     except Blocked as e:        # the settings

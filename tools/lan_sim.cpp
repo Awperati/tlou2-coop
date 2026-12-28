@@ -12,6 +12,8 @@
 //   --downed             the simulated player can be knocked down (health=1) and pick the other one up
 //   --show               print what changes in the states received
 //   --seconds <n>        how long to run
+//   --go <file>          every schedule above and below stands at 0 s until this file exists; once it is gone again,
+//                        the simulated player says goodbye and ends
 //   coop_lan_sim follow 127.0.0.1 --at 5 crouch --at 8 weapon=0x226cdcf298320a8c --at 10 aim --at 11 fire
 // The client walks away from the host; once far enough it auto-holds teleport
 // and should land back behind the host.
@@ -100,6 +102,8 @@ int main(int argc, char** argv) {
         else if (a == "--downed") downs = scripted = true;
         else if (a == "--seconds" && (i + 1 >= argc || !ParseSimNumber(argv[++i], runSeconds) || runSeconds <= 0 || runSeconds > 86400)) { std::printf("bad --seconds\n"); return 1; }
     }
+    std::string goFile;
+    for (int i = 1; i + 1 < argc; ++i) if (std::string(argv[i]) == "--go") goFile = argv[i + 1];
     if (scripted && (fireEvery > 0.f || aimFrom < 1e9f)) { std::printf("--at does not mix with --fire and --aim\n"); return 1; }
     // --relay <addr> <port> <secret> (M8): host registers with the relay, client joins through it.
     std::string relayAddr, relaySecret; uint16_t relayPort = kRelayDefaultPort;
@@ -171,6 +175,7 @@ int main(int argc, char** argv) {
 
     start = GetTickCount64();
     ULONGLONG last = start, sentAt = 0;
+    ULONGLONG goAt = goFile.empty() ? start : 0;
     int teleports = 0;
     while (GetTickCount64() - start < static_cast<ULONGLONG>(runSeconds * 1000.f)) {
         ULONGLONG now = GetTickCount64();
@@ -194,7 +199,13 @@ int main(int argc, char** argv) {
         } else if (mode != "host") {
             me.pos.x += 8.f * dt;                     // client wanders off
         }
-        float tsec = (now - start) / 1000.f;
+        if (!goFile.empty()) {
+            const bool there = GetFileAttributesA(goFile.c_str()) != INVALID_FILE_ATTRIBUTES;
+            if (there && !goAt) goAt = now;
+            else if (!there && goAt) break;
+        }
+        const ULONGLONG clock = goAt ? now - goAt : 0;
+        float tsec = clock / 1000.f;
         me.flags = (tsec >= aimFrom && tsec < aimTo) ? 1 : 0;
         if (fireEvery > 0.f && tsec >= nextFire) {
             nextFire += fireEvery; ++me.shots; me.shotTarget = fireTarget;
@@ -202,7 +213,7 @@ int main(int argc, char** argv) {
         }
         static bool charSent = false;
         if (follow && !asHost && !charSent && s.connected()) { s.SendCharacterSelect(CharacterId::Dina); charSent = true; }
-        if (scripted) for (const auto& l : sim.Update(now - start, me)) std::printf("t=%.2f %s\n", tsec, l.c_str());
+        if (scripted) for (const auto& l : sim.Update(clock, me)) std::printf("t=%.2f %s\n", tsec, l.c_str());
         if (downs) {
             DownIn in; in.now = now; in.usable = true; in.health = me.health; in.held = sim.Helping();
             if (haveOther) { in.partner = other.down; in.distance = Distance(other.pos, me.pos); }

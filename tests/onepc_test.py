@@ -322,10 +322,11 @@ class SharedGameTest(Base):
             s.loaded = s.body = True
             write('player 1 joined: x')
             s.sims.append(Proc())
+            (s.out / 'go-0').touch()
             threading.Timer(0.7, lambda: write('player 1 left')).start()
             s.note('a')
         def b(s):
-            seen.extend([s.log.lines(), s.sims, s.had_body, s.at(60), s.notes[:]])
+            seen.extend([s.log.lines(), s.sims, s.had_body, s.notes[:]])
             s.load()        # nothing to do
             write('new')
         old, onepc.Session.start = onepc.Session.start, begin
@@ -336,9 +337,10 @@ class SharedGameTest(Base):
             onepc.Session.start = old
             del onepc.TESTS['a'], onepc.TESTS['b']
         self.assertEqual(done, [('a', 'PASS', 'a'), ('b', 'PASS', '')])
-        self.assertEqual(seen, [[], [], True, '25', []])
+        self.assertEqual(seen, [[], [], True, []])
         self.assertEqual((self.t / 'out' / 'b' / 'mod.log').read_text(), 'new')
         self.assertIn('player 1 left', (self.t / 'out' / 'mod.log').read_text())
+        self.assertFalse((self.t / 'out' / 'a' / 'go-0').exists())      # her sign to say goodbye
 
 
 class LogTest(Base):
