@@ -351,6 +351,10 @@ public:
     std::atomic<bool> padMirrorQueued_{false};
     void IssueStop(const std::string& name);
     void ActiveCount();
+    void QueueBlockOwnControls();              // our own player's controls are off for this frame
+    static uintptr_t Address(uint32_t rva);    // a 1.0.10402 address in this version, 0 without a rule
+    std::atomic<bool> worldStopped_{false};    // this game stands still (pause): the partner's body is not corrected
+    uintptr_t Component(int i) const;          // engine component: 0 game info, 1 frame clock
     uintptr_t PlayerProcess(unsigned index);   // entry i of the player table, game fiber only
     bool PlayerSlotHeld(unsigned index);   // entry still holds a removed process: no spawn until a level load
     void QueuePlayerBeside(unsigned index, float metres);

@@ -17,6 +17,7 @@
 //   coop_lan_sim follow 127.0.0.1 --at 5 crouch --at 8 weapon=0x226cdcf298320a8c --at 10 aim --at 11 fire
 // The client walks away from the host; once far enough it auto-holds teleport
 // and should land back behind the host.
+#include "core/roster.h"
 #include "core/session.h"
 #include "core/relay.h"
 #include "core/teleport.h"
@@ -78,6 +79,9 @@ int main(int argc, char** argv) {
         if (a == "--restart") { restartAt = static_cast<float>(std::atof(argv[i + 1])); restartReason = std::atoi(argv[i + 2]); }
         if (a == "--pause") { pauseFrom = static_cast<float>(std::atof(argv[i + 1])); pauseTo = static_cast<float>(std::atof(argv[i + 2])); }
     }
+    // --pausemode <1 any | 2 all>: as host, the pause setting the game must take over. Sent once after the join, like the mod does.
+    int pauseMode = 1; bool modeSent = true;
+    for (int i = 1; i + 1 < argc; ++i) if (std::string(argv[i]) == "--pausemode") { pauseMode = std::atoi(argv[i + 1]); modeSent = false; }
     // --fire <every s> [target]: aim and fire a shot every <every s> (target = enemy spawner
     // name or "none"). --aim <from s> <to s>: aim flag in that window (default: with --fire).
     float fireEvery = 0.f, aimFrom = 1e9f, aimTo = 1e9f, nextFire = 3.f; uint64_t fireTarget = 0;
@@ -114,6 +118,8 @@ int main(int argc, char** argv) {
     ULONGLONG enemySentAt = 0;
     Session s;
     PlayerState me; me.character = mode == "host" ? CharacterId::Ellie : CharacterId::Dina;
+    CharacterId as = CharacterId::Dina;
+    for (int i = 1; i + 1 < argc; ++i) if (std::string(argv[i]) == "--as") me.character = as = CharacterFromName(argv[i + 1]);
     PlayerState other; bool haveOther = false;
     TeleportConfig tc; tc.farDistance = 20; tc.holdSeconds = 1.0f;
     TeleportController tp(tc);
@@ -169,7 +175,7 @@ int main(int argc, char** argv) {
             addr = found[0].address; port = found[0].info.gamePort;
             std::printf("found '%s' at %s\n", found[0].info.sessionName.c_str(), addr.c_str());
         }
-        Hello h; h.playerName = "sim-client"; h.wanted = CharacterId::Dina;
+        Hello h; h.playerName = "sim-client"; h.wanted = as;
         if (!s.StartClient(addr, port, h)) return 1;
     }
 
@@ -212,7 +218,7 @@ int main(int argc, char** argv) {
             std::printf("t=%.1f shot %u\n", tsec, me.shots);
         }
         static bool charSent = false;
-        if (follow && !asHost && !charSent && s.connected()) { s.SendCharacterSelect(CharacterId::Dina); charSent = true; }
+        if (follow && !asHost && !charSent && s.connected()) { s.SendCharacterSelect(as); charSent = true; }
         if (scripted) for (const auto& l : sim.Update(clock, me)) std::printf("t=%.2f %s\n", tsec, l.c_str());
         if (downs) {
             DownIn in; in.now = now; in.usable = true; in.health = me.health; in.held = sim.Helping();
@@ -230,10 +236,11 @@ int main(int argc, char** argv) {
             s.SendCheckpointRestart({1, restartReason ? RestartReason::PartnerDied : RestartReason::HostRestarted});
             std::printf("t=%.1f sent restart (reason %d)\n", tsec, restartReason);
         }
+        if (!modeSent && s.connected() && tsec > 1) { modeSent = true; s.SendPaused({0, static_cast<uint8_t>(pauseMode)}); }
         int wantPause = tsec >= pauseFrom && tsec < pauseTo ? 1 : (tsec >= pauseTo ? 2 : 0);
         if (wantPause != pauseSent && s.connected()) {
             pauseSent = wantPause;
-            s.SendPaused({static_cast<uint8_t>(wantPause == 1)});
+            s.SendPaused({static_cast<uint8_t>(wantPause == 1), static_cast<uint8_t>(pauseMode)});
             std::printf("t=%.1f sent %s\n", tsec, wantPause == 1 ? "pause" : "resume");
         }
         if (!enemyName.empty() && mode == "host" && now - enemySentAt > 200) {

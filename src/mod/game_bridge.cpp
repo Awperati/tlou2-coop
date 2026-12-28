@@ -1,4 +1,5 @@
 #include "mod/game_bridge.h"
+#include "mod/partner_actions.h"
 #include "core/clonedrive.h"
 #include "core/yawwrap.h"
 #include "mod/log.h"
@@ -1007,6 +1008,11 @@ uintptr_t CallGetAnyBuddy(uintptr_t fn) {
     __except (EXCEPTION_EXECUTE_HANDLER) { return ~uintptr_t(0); }
 }
 } // namespace
+
+uintptr_t GameBridge::Component(int i) const { auto c = componentTable_ ? Read<uintptr_t>(componentTable_ + 8ull * i) : std::nullopt; return c.value_or(0); }
+void GameBridge::QueueBlockOwnControls() {
+    RunInScriptContext([] { uint64_t ret[4] = {}, argv[8] = {}; SafeNative(BuildRva(0xD499B0), 0, argv, ret); });   // joypad-disable-all-commands-except, with an empty list
+}
 
 // The companion with the partner's name. GetAnyBuddy gives the first of several (Manny, Mel and Alice in the
 // trainyard: Mel was hidden and there were two Mannys). None by that name here: no companion to hide or to move.
@@ -2866,6 +2872,7 @@ void GameBridge::QueueHurt(const std::string& npc, int amount) {
     });
 }
 
+uintptr_t GameBridge::Address(uint32_t rva) { return BuildRva(rva); }
 void GameBridge::TickCombat() {
     if (combatQueued_.exchange(true)) return;
     RunInScriptContext([this] {
@@ -2994,6 +3001,7 @@ void GameBridge::TickCloneDrive() {
         cloneDriveQueued_ = false;
         // Partner in another section (section sync): their spots are not in this level. Driving or snapping her
         // there would throw her out of the world (10-20 07:20 crash), so she stands still, hidden (dllmain).
+        if (worldStopped_) return;
         if (cloneApart_.load()) { SetCloneRawStick(false, 0, 0); SetCloneFaceDir(PlayerProcess(1), false, 0, 1); return; }
         uintptr_t p = PlayerProcess(1), slot = JoypadSlot(3);
         // Only with traversal copying on (her jumps need landing probes); off by default until seen live.
@@ -3228,7 +3236,8 @@ void GameBridge::TickCloneDrive() {
                 if (tl - lastAimStickLog_ > 1000) { lastAimStickLog_ = tl; Log("cloneaim: facing error %.2f rad, right stick %.2f (sign %+.0f)", err, rx, aimStickSign_); }
             }
         } else aimSignCheckAt_ = 0;
-        if (RawCopyHookInstall(BuildRva(0x158F710))) { SetCloneRawStick(true, sx, sy); SetCloneRawRightStick(rx, 0.f); SetCloneRawButtons(held); }
+        PartnerActionsTick(*this, !GameWindowFocused(), {held, cloneWantStance_.load(), mx * mx + mz * mz > 0.0025f});
+        if (RawCopyHookInstall(BuildRva(0x158F710))) { SetCloneRawStick(true, sx, sy); SetCloneWalk(mx, mz); SetCloneRawRightStick(rx, 0.f); SetCloneRawButtons(held); }
         auto src = Read<uint8_t>(slot + 0x14C);
         uint8_t zero = 0;
         if (src && *src != 0) SafeWrite(slot + 0x14C, &zero, 1);   // back to raw pad 0 (a live pad) as the base

@@ -271,7 +271,9 @@ bool InstallHook(uintptr_t target, void* detour, uint8_t* saved, uint8_t*& tramp
     std::memcpy(saved, reinterpret_cast<void*>(target), hook::kPatch);
     tramp = slot + hook::kEntry;
     hook::Hook h;
-    const auto st = hook::Install(reinterpret_cast<void*>(target), GameFunctionSize(target), detour, slot, WriteHook, &h);
+    size_t size = GameFunctionSize(target);
+    if (!size) { DWORD64 base = 0; if (auto* f = RtlLookupFunctionEntry(target, &base, nullptr); f && base + f->BeginAddress == target) size = f->EndAddress - f->BeginAddress; }   // not in the rules: the game's own function table
+    const auto st = hook::Install(reinterpret_cast<void*>(target), size, detour, slot, WriteHook, &h);
     if (st == hook::Status::Ok) return true;
     Log("hook at %llX: %s", static_cast<unsigned long long>(target - reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr))), hook::Name(st));
     tramp = nullptr;
@@ -1338,7 +1340,13 @@ std::atomic<bool> g_rawOn{false};
 std::atomic<float> g_rawX{0}, g_rawY{0}, g_rawRX{0}, g_rawRY{0};
 std::atomic<uint64_t> g_rawHeld{0};
 std::atomic<uint32_t> g_rawHits{0};
+std::atomic<float> g_walkX{0}, g_walkZ{0};
 uint64_t HookedRawCopy(uint64_t slot, uint64_t raw, uint64_t idx) {
+    if (static_cast<uint32_t>(idx) == 3) if (uintptr_t e = g_walkEntry.load()) {   // every frame, before her controller is evaluated
+        const float v[4] = {g_walkX.load(), 0, g_walkZ.load(), 0};
+        std::memcpy(reinterpret_cast<void*>(e + 0xD0), v, 16);
+        *reinterpret_cast<uint8_t*>(e + 0xC2) = v[0] != 0 || v[2] != 0;
+    }
     // Slot 3 is the clone's: she never gets this PC's own raw pad. With the drive off (partner in another section,
     // link down) the copy is a neutral pad; it used to fall through to raw pad 0, so the hidden clone aimed, swung
     // and dodged with the host's own LT / X / LB (PC A 10-21 10:18, crash in FindMeleeMove at rva 0xE3E817 seconds after).
@@ -1376,6 +1384,27 @@ uint64_t HookedRawCopy(uint64_t slot, uint64_t raw, uint64_t idx) {
 }
 } // namespace
 
+std::atomic<uintptr_t> g_walkEntry{0};
+// Joypad::Update recomputes "aim held" from the controller. For the partner's body the wanted aim is written right after it.
+namespace {
+using PadUpdateFn = void (*)(uintptr_t pad);
+uint8_t* g_padUpTramp = nullptr; uint8_t g_padUpSaved[hook::kPatch];
+uintptr_t g_padUpTarget = 0;
+std::atomic<bool> g_padAim{false};
+void HookedPadUpdate(uintptr_t pad) {
+    const bool hers = *reinterpret_cast<int*>(pad + 0x18) == 1;
+    const uint8_t before = hers ? *reinterpret_cast<uint8_t*>(pad + 0x294) : 0;
+    reinterpret_cast<PadUpdateFn>(g_padUpTramp)(pad);
+    if (!hers) return;
+    if (g_padAim) { auto* j = reinterpret_cast<uint8_t*>(pad + 0x294); j[0] = 1; j[1] = before; j[2] = 1; }
+}
+}
+bool PadUpdateHookInstall(uintptr_t target) {
+    if (!g_padUpTarget && InstallHook(target, reinterpret_cast<void*>(&HookedPadUpdate), g_padUpSaved, g_padUpTramp)) g_padUpTarget = target;
+    return g_padUpTarget != 0;
+}
+void SetPadAim(bool on) { g_padAim = on; }
+void SetCloneWalk(float x, float z) { g_walkX = x; g_walkZ = z; }
 bool RawCopyHookInstall(uintptr_t target) {
     if (g_rawTarget) return true;
     if (!InstallHook(target, reinterpret_cast<void*>(&HookedRawCopy), g_rawSaved, g_rawTramp)) {
@@ -1737,6 +1766,7 @@ void FiberHookRemove() {
     if (g_lrTarget) { RemoveHook(g_lrTarget, g_lrSaved); g_lrTarget = 0; }
     g_rawOn = false;
     if (g_rawTarget) { RemoveHook(g_rawTarget, g_rawSaved); g_rawTarget = 0; }
+    if (g_padUpTarget) { RemoveHook(g_padUpTarget, g_padUpSaved); g_padUpTarget = 0; }
     if (g_cpInstalled) { RemoveHook(g_cpTarget, g_cpSaved); g_cpInstalled = false; Log("checkpoint hook: RememberCheckpoint removed"); }
     if (g_rsInstalled) { RemoveHook(g_rsTarget, g_rsSaved); g_rsInstalled = false; Log("checkpoint hook: GameRestartCheckpoint removed"); }
     if (g_reTarget) { RemoveHook(g_reTarget, g_reSaved); g_reTarget = 0; }

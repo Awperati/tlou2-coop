@@ -132,8 +132,8 @@ bool Read(Reader& r, RestartEvent& e) {
     e.reason = static_cast<RestartReason>(k);
     return r.ok();
 }
-void Write(Writer& w, const PauseEvent& e) { w.u8(e.paused); }
-bool Read(Reader& r, PauseEvent& e) { e.paused = r.u8(); return r.ok(); }
+void Write(Writer& w, const PauseEvent& e) { w.u8(e.paused); w.u8(e.mode); }
+bool Read(Reader& r, PauseEvent& e) { e.paused = r.u8(); if (r.ok() && r.remaining()) e.mode = r.u8(); return r.ok(); }
 
 void Write(Writer& w, const Objective& s) {
     w.u32(s.id); w.vec(s.pos); w.f32(s.radius); w.u8(s.isTransition); w.str(s.label);

@@ -64,6 +64,8 @@ add_library(coop_mod SHARED
     src/mod/fiber_hook.cpp
     src/mod/hw_watch.cpp
     src/mod/input_inject.cpp
+    src/mod/pause_control.cpp
+    src/mod/partner_actions.cpp
 )
 set_target_properties(coop_mod PROPERTIES OUTPUT_NAME "coop")
 target_link_options(coop_mod PRIVATE /MAP)

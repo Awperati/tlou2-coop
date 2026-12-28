@@ -632,6 +632,7 @@ def pause(s):
     s.load()
     out = s.join(*s.partner('follow'), '--pause', '3', '13', seconds=130)
     s.not_yet(out, 'sent pause')
+    told = len(re.findall(r'slot \d resumed', out.read_text()))    # at the join the game says once how it stands
     start = len(s.log.lines())
     s.said(out, 'sent pause', 60)
     s.until('our game pauses', lambda: s.count('m7: local game paused', start) == 1, 5)
@@ -640,7 +641,7 @@ def pause(s):
     s.sleep(3)
     if re.search(r'slot \d paused', out.read_text()):
         raise Fail("the partner's own pause was sent back")
-    if re.search(r'slot \d resumed', out.read_text()):
+    if len(re.findall(r'slot \d resumed', out.read_text())) != told:
         raise Fail("the partner's own resume was sent back")
     before = out.read_text()
     s.do('press start')
@@ -648,6 +649,22 @@ def pause(s):
     s.sleep(3)
     s.do('press b')
     s.until('the partner hears that we go on', lambda: re.search(r'slot \d resumed', out.read_text()[len(before):]), 10)
+
+
+def pause_all(s):
+    """[sync] Pause = all: the game goes on behind our menu and stops only while the partner's menu is open too."""
+    s.load()
+    out = s.join(*s.partner('follow'), '--pause', '8', '16', '--pausemode', '2', seconds=130)
+    s.not_yet(out, 'sent pause')
+    start = len(s.log.lines())
+    s.do('press start')
+    s.until('the game goes on behind our menu', lambda: s.count('behind our menu the game goes on', start) == 1, 5)
+    s.said(out, 'sent pause', 60)
+    s.until('both paused: the game stops', lambda: s.count('behind our menu the game stands still', start) == 1, 5)
+    s.said(out, 'sent resume', 20)
+    s.until('the partner goes on, so do we', lambda: s.count('behind our menu the game goes on', start) == 2, 5)
+    s.do('press b')
+    s.until('our menu is closed', lambda: s.count('our pause menu is closed', start) == 1, 5)
 
 
 def own_kill(s):
@@ -797,10 +814,13 @@ def both(*tests):
     return {name: t for test in tests for name, t in ((test.__name__, test), (test.__name__ + '-client', as_client(test)))}
 
 
+pause_all.settings = {'Pause': 'all'}
+
+
 # The order inside one game. Enemies late, because they stay dead or in combat; then restarts; then the known failures.
 TESTS = {'ready': ready, **both(connection, movement, stance, pause, weapon, spawning), 'enemies': enemies,
          'enemies-client': as_client(enemies_client), **both(restart, downed), 'own-kill-client': as_client(own_kill),
-         'kill-after-restart-client': as_client(kill_after_restart)}
+         'kill-after-restart-client': as_client(kill_after_restart), **both(pause_all)}
 
 
 def settings_of(name):

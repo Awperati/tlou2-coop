@@ -299,7 +299,7 @@ constexpr uint8_t kReportSpawned = 2; // flags bit1: alive on the partner, never
 struct CheckpointEvent { uint32_t seq = 0; std::string task; };
 enum class RestartReason : uint8_t { HostRestarted = 0, PartnerDied = 1 };
 struct RestartEvent { uint32_t seq = 0; RestartReason reason = RestartReason::HostRestarted; };
-struct PauseEvent { uint8_t paused = 0; };
+struct PauseEvent { uint8_t paused = 0, mode = 1; };   // mode: PauseMode of the host (older versions send none: any)
 
 // --- serialization ---------------------------------------------------------
 class Writer {
