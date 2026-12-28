@@ -342,6 +342,20 @@ class SharedGameTest(Base):
 
 
 class LogTest(Base):
+    def test_a_file_held_by_another_program_is_read_again(self):
+        f = self.t / 'l'
+        log = onepc.Log(f)
+        f.write_text('one\n')
+        read, tries = log.read, []
+
+        def held():
+            tries.append(1)
+            if len(tries) < 3:
+                raise PermissionError
+            return read()
+        log.read = held
+        self.assertEqual((log.lines(), len(tries)), (['one'], 3))
+
     def test_ready_needs_a_real_player(self):
         gone, here, done = 'spawnplayer: index 1 out 0000000000000000', 'spawnplayer: index 1 out 00000011B5', 'clone: player 1 ready'
         self.assertFalse(onepc.second_player_ready([gone, done]))

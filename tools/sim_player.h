@@ -16,7 +16,7 @@
 namespace coop {
 
 struct SimAction {
-    enum class Kind { Stance, Aim, Fire, Reload, Melee, Throw, Weapon, Clip, Jump, Health, Combat, Look, Gesture, Pad };
+    enum class Kind { Stance, Aim, Fire, Reload, Melee, Throw, Weapon, Clip, Jump, Health, Combat, Look, Gesture, Pad, Help };
     unsigned long long at = 0;   // ms since the start
     Kind kind = Kind::Stance;
     uint64_t id = 0;             // weapon, throwable, gesture, pad mask
@@ -51,7 +51,7 @@ inline bool ParseSimAction(const std::string& seconds, const std::string& text, 
     struct Plain { const char* name; K kind; float a; };
     static const Plain plain[] = {{"stand", K::Stance, 0}, {"crouch", K::Stance, 1}, {"prone", K::Stance, 2}, {"aim", K::Aim, 1},
         {"aim-off", K::Aim, 0}, {"fire", K::Fire, 0}, {"reload", K::Reload, 0}, {"melee", K::Melee, 0}, {"jump", K::Jump, 0},
-        {"combat", K::Combat, 1}, {"combat-off", K::Combat, 0}};
+        {"combat", K::Combat, 1}, {"combat-off", K::Combat, 0}, {"help", K::Help, 1}, {"help-off", K::Help, 0}};
     for (const auto& p : plain) if (name == p.name) { out.kind = p.kind; out.a = p.a; return eq == std::string::npos; }
     if (name == "weapon") { out.kind = K::Weapon; return ParseSimId(value, out.id); }
     if (name == "throw") { out.kind = K::Throw; return ParseSimId(value, out.id) && out.id; }
@@ -77,6 +77,8 @@ public:
                                          [](const SimAction& x, const SimAction& y) { return x.at < y.at; }), a);
     }
     bool Done() const { return next_ == actions_.size(); }
+    bool Helping() const { return helping_; }   // holds the pick-up key
+    void SetHealth(int h) { health_ = static_cast<uint8_t>(h); }
 
     // s.pos, s.yaw and s.character are the caller's; everything else is written here. Returns the actions done now,
     // one line each ("fire: refused, clip empty" when a real player could not have done it).
@@ -150,6 +152,7 @@ private:
         case K::Look: looked_ = true; lookYaw_ = a.a; lookPitch_ = a.b; break;
         case K::Gesture: gesture_ = a.id; break;
         case K::Pad: pad_ = a.id; break;
+        case K::Help: helping_ = a.a != 0; break;
         }
         return nullptr;
     }
@@ -175,7 +178,7 @@ private:
     Vec3 ref_, vel_; bool haveRef_ = false, moving_ = false; float stickX_ = 0, stickZ_ = 0;
     uint32_t tick_ = 0, throws_ = 0;
     uint8_t stance_ = 0, health_ = 100;
-    bool aiming_ = false, reloading_ = false, combat_ = false, looked_ = false;
+    bool aiming_ = false, reloading_ = false, combat_ = false, looked_ = false, helping_ = false;
     float lookYaw_ = 0, lookPitch_ = 0;
     uint64_t weapon_ = 0, throwable_ = 0, gesture_ = 0, pad_ = 0;
     int clip_ = 0, clipSize_ = 6;
@@ -203,6 +206,7 @@ inline std::string DescribeStateChange(const PlayerState& a, const PlayerState& 
     add("reloading", (a.combat.flags & kCombatReload) != 0, (b.combat.flags & kCombatReload) != 0, false);
     add("fired", a.combat.fireSeq, b.combat.fireSeq, false); add("threw", a.combat.throwSeq, b.combat.throwSeq, false);
     add("reloads", a.combat.reloadSeq, b.combat.reloadSeq, false); add("swings", a.combat.meleeSeq, b.combat.meleeSeq, false);
+    add("down", a.down.down, b.down.down, false); add("helped", a.down.helping, b.down.helping, false); add("raised", a.down.raised, b.down.raised, false);
     return out;
 }
 

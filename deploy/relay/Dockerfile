@@ -6,7 +6,7 @@
 FROM debian:bookworm-slim AS build
 RUN apt-get update && apt-get install -y --no-install-recommends g++ && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
-COPY src/core/relay.h src/core/relay.cpp src/core/net.h src/core/session.h src/core/protocol.h src/core/clocksync.h src/core/combatsync.h src/core/
+COPY src/core/relay.h src/core/relay.cpp src/core/net.h src/core/session.h src/core/protocol.h src/core/clocksync.h src/core/combatsync.h src/core/downed.h src/core/
 COPY tools/relay_main.cpp tools/relay_linux_shim.cpp tools/
 RUN g++ -std=c++20 -O2 -Wall -Wextra -Isrc -o /coop_relay tools/relay_main.cpp src/core/relay.cpp tools/relay_linux_shim.cpp
 

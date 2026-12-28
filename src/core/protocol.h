@@ -9,6 +9,7 @@
 #include <map>
 #include <optional>
 #include "core/combatsync.h"
+#include "core/downed.h"
 
 namespace coop {
 
@@ -102,6 +103,7 @@ struct PlayerState {
     // The sender's weapon state and combat events (core/combatsync.h): the other PC replays them on the clone
     // (aim, shots, throws, reloads, melee, weapon switches; 2026-10-21).
     CombatWire combat;
+    DownWire down;   // knocked down, or picking the receiver up (core/downed.h)
 };
 
 // Stick for the clone's joypad slot from a wanted world direction. The engine turns a slot

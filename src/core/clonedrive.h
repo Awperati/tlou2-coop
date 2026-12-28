@@ -122,6 +122,12 @@ inline bool SpotSane(const Vec3& p) {
     auto ok = [](float v) { return std::isfinite(v) && std::fabs(v) < 100000.f; };
     return ok(p.x) && ok(p.y) && ok(p.z);
 }
+// Our own spot reads as almost zero for an instant while the game moves the player in memory: a jump from far out to the
+// origin. Sent on, it would put the clone there.
+inline bool OriginGlitch(const Vec3& before, const Vec3& now) {
+    auto sq = [](const Vec3& v) { return v.x * v.x + v.y * v.y + v.z * v.z; };
+    return sq(now) < 25.f && sq(before) > 2500.f;
+}
 inline bool CloneSpotBroken(const Vec3& clone, const Vec3& partner) {
     float dx = clone.x - partner.x, dy = clone.y - partner.y, dz = clone.z - partner.z;
     return NearOrigin(clone) || dx * dx + dy * dy + dz * dz > 50.f * 50.f;

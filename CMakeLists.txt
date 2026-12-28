@@ -4,6 +4,10 @@ project(tlou2_coop LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+# clang-cl guards only calls inside __try unless it gets /EHa; a bad read right in the block would close the game. MSVC does not need it.
+if (WIN32 AND CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+    add_compile_options($<$<COMPILE_LANGUAGE:CXX>:/EHa>)
+endif()
 
 # Linux builds only the game-free part: the core, the relay and the tests that need neither the game nor Windows.
 if(NOT WIN32)
@@ -108,6 +112,10 @@ target_include_directories(coop_patch_race PRIVATE src)
 target_compile_definitions(coop_patch_race PRIVATE NOMINMAX)
 add_test(NAME patch_race COMMAND coop_patch_race safe 100)
 set_tests_properties(patch_race PROPERTIES TIMEOUT 120)
+
+# __try catches bad memory accesses made directly inside it.
+add_executable(seh_test tests/seh_test.cpp)
+add_test(NAME seh_test COMMAND seh_test)
 
 # The address finder refuses a program that is not the game.
 add_executable(version_test tests/version_test.cpp src/mod/log.cpp)
