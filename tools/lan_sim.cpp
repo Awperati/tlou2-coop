@@ -26,6 +26,9 @@
 #include <cmath>
 #include <cstdlib>
 #include <cstdio>
+#include <fstream>
+#include <map>
+#include <sstream>
 #include <string>
 #include <windows.h>
 
@@ -113,6 +116,11 @@ int main(int argc, char** argv) {
     std::string relayAddr, relaySecret; uint16_t relayPort = kRelayDefaultPort;
     for (int i = 1; i + 3 < argc; ++i)
         if (std::string(argv[i]) == "--relay") { relayAddr = argv[i + 1]; relayPort = static_cast<uint16_t>(std::atoi(argv[i + 2])); relaySecret = argv[i + 3]; }
+    // --orders <file>: lines a test adds while this runs. hit <spawner> <amount> | alert <spawner> (as client),
+    // enemy <spawner> <health> [combat] (as host, repeated from then on; health 0: dead), pause <0|1>,
+    // restart <reason>, stay <x> <y> <z> <yaw> (follow: stand there instead), or an action as after --at.
+    std::string ordersFile; bool stay = false; size_t ordersDone = 0; std::map<uint64_t, EnemyState> hostEnemies; ULONGLONG hostEnemiesAt = 0;
+    for (int i = 1; i + 1 < argc; ++i) if (std::string(argv[i]) == "--orders") { ordersFile = argv[i + 1]; scripted = true; }
     size_t statesIn = 0;
     size_t enemyMsgs = 0, enemyCount = 0, enemyDead = 0;
     ULONGLONG enemySentAt = 0;
@@ -188,7 +196,7 @@ int main(int argc, char** argv) {
         float dt = (now - last) / 1000.f; last = now;
         s.Poll();
         if (follow) {
-            if (haveOther) { me.pos = {other.pos.x - std::sin(other.yaw) * 2.f, other.pos.y, other.pos.z - std::cos(other.yaw) * 2.f}; me.yaw = other.yaw; }
+            if (haveOther && !stay) { me.pos = {other.pos.x - std::sin(other.yaw) * 2.f, other.pos.y, other.pos.z - std::cos(other.yaw) * 2.f}; me.yaw = other.yaw; }
         } else if (line) {
             float leg = lineLen / lineSpeed, cycle = 2.f * (leg + 2.f);
             float u = std::fmod((now - start) / 1000.f, cycle);
@@ -219,6 +227,24 @@ int main(int argc, char** argv) {
         }
         static bool charSent = false;
         if (follow && !asHost && !charSent && s.connected()) { s.SendCharacterSelect(as); charSent = true; }
+        if (!ordersFile.empty() && s.connected()) if (std::ifstream in(ordersFile, std::ios::binary); in) {
+            std::string all((std::istreambuf_iterator<char>(in)), {});
+            for (size_t end; (end = all.find('\n', ordersDone)) != std::string::npos; ordersDone = end + 1) {
+                std::istringstream l(all.substr(ordersDone, end - ordersDone)); std::string what, name; l >> what; float v = 0; int n = 0;
+                if (what == "hit" && l >> name >> v) { s.SendEnemyDamage({fnv(name), v, 0}); hits.push_back({fnv(name), v, 0.f, true}); }   // in hits: its health is printed
+                else if (what == "alert" && l >> name) s.SendEnemyDamage({fnv(name), 0.f, kReportAlert});
+                else if (what == "enemy" && l >> name >> v) { l >> n; hostEnemies[fnv(name)] = {fnv(name), v, static_cast<uint8_t>(v <= 0 ? kEnemyDead : n ? kEnemyCombat : 0)}; }
+                else if (what == "stay" && l >> me.pos.x >> me.pos.y >> me.pos.z >> me.yaw) stay = true;
+                else if (what == "pause" && l >> n) s.SendPaused({static_cast<uint8_t>(n != 0), static_cast<uint8_t>(pauseMode)});
+                else if (what == "restart" && l >> n) s.SendCheckpointRestart({1, n ? RestartReason::PartnerDied : RestartReason::HostRestarted});
+                else { SimAction act; if (ParseSimAction(std::to_string(tsec).c_str(), what, act)) sim.Add(act); else what += " ?"; }
+                std::printf("t=%.2f order %s\n", tsec, what.c_str());
+            }
+        }
+        if (!hostEnemies.empty() && mode == "host" && now - hostEnemiesAt > 200) {
+            hostEnemiesAt = now; std::vector<EnemyState> v; for (auto& [sid, e] : hostEnemies) v.push_back(e);
+            s.SendEnemyStates(v);
+        }
         if (scripted) for (const auto& l : sim.Update(clock, me)) std::printf("t=%.2f %s\n", tsec, l.c_str());
         if (downs) {
             DownIn in; in.now = now; in.usable = true; in.health = me.health; in.held = sim.Helping();
