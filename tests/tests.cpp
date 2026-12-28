@@ -137,11 +137,11 @@ static void TestProtocolRoundTrip() {
     { Writer w; w.u32(1); w.u8(5); Reader rr(w.data().data(), w.data().size()); RestartEvent e; CHECK(!Read(rr, e)); }
     {   // pause menus of both players (core/pauserule.h)
         using T = PauseEffect::Text;
-        CHECK(ParsePauseMode("true") == PauseMode::Any && ParsePauseMode("ANY") == PauseMode::Any && ParsePauseMode("All") == PauseMode::All && ParsePauseMode("false") == PauseMode::Off && ParsePauseMode("off") == PauseMode::Off);
-        for (auto m : {PauseMode::Off, PauseMode::Any, PauseMode::All}) for (int i = 0; i < 8; ++i) {
+        CHECK(ParsePauseMode("true") == PauseMode::Any && ParsePauseMode("ANY") == PauseMode::Any && ParsePauseMode("All") == PauseMode::All && ParsePauseMode("false") == PauseMode::Any && ParsePauseMode("off") == PauseMode::Any);
+        for (auto m : {PauseMode::Any, PauseMode::All}) for (int i = 0; i < 8; ++i) {
             const PauseState s{(i & 1) != 0, (i & 2) != 0, (i & 4) != 0}; const auto e = DecidePause(m, s);
             const bool both = s.ownMenu && s.partnerMenu;
-            const bool stopped = !s.linked || m == PauseMode::Off ? s.ownMenu : m == PauseMode::Any ? s.ownMenu || s.partnerMenu : both;
+            const bool stopped = !s.linked ? s.ownMenu : m == PauseMode::Any ? s.ownMenu || s.partnerMenu : both;
             CHECK(e.worldStopped == stopped);
             CHECK(!(e.stopWorld && s.ownMenu));                     // the menu can open only while we do not hold the game
             CHECK(e.runBehindMenu == (s.linked && m == PauseMode::All && s.ownMenu && !s.partnerMenu));

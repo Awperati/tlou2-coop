@@ -491,7 +491,7 @@ void CoopMain() {
         }
     };
     cb.onPaused = [&](uint8_t slot, const PauseEvent& e) {
-        if (!isHost && e.mode <= static_cast<uint8_t>(PauseMode::All)) pauseMode = static_cast<PauseMode>(e.mode);
+        if (!isHost && (e.mode == static_cast<uint8_t>(PauseMode::Any) || e.mode == static_cast<uint8_t>(PauseMode::All))) pauseMode = static_cast<PauseMode>(e.mode);
         if (partnerMenu == static_cast<bool>(e.paused)) return;
         partnerMenu = e.paused != 0;
         Log("pause: player %u %s the pause menu", slot, partnerMenu ? "opened" : "closed");
@@ -635,7 +635,7 @@ void CoopMain() {
         static const bool actionsReady = PartnerActionsInit(); (void)actionsReady;   // the search takes a moment: here, not in a frame of the game
         {   // Pause menus of both players (core/pauserule.h, mod/pause_control.h)
             const ULONGLONG pt = GetTickCount64();
-            const bool linked = pauseMode != PauseMode::Off && (isHost ? session.peerCount() > 0 : session.connected()) && PauseControlInit();
+            const bool linked = (isHost ? session.peerCount() > 0 : session.connected()) && PauseControlInit();
             if (!linked) { partnerMenu = false; ownMenuSent = -1; }
             const bool ownMenu = PauseMenuOpen() == 1;
             if (linked && ownMenuSent != static_cast<int>(ownMenu)) {

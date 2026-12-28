@@ -8,13 +8,12 @@
 
 namespace coop {
 
-enum class PauseMode : uint8_t { Off = 0, Any = 1, All = 2 };
+enum class PauseMode : uint8_t { Any = 1, All = 2 };
 
-// [sync] Pause = any | all | off; true / false from older settings files mean any / off.
+// [sync] Pause = any | all; everything else, also true / false from older settings files, means any.
 inline PauseMode ParsePauseMode(std::string s) {
     for (auto& c : s) if (c >= 'A' && c <= 'Z') c = static_cast<char>(c + 32);
     if (s == "all") return PauseMode::All;
-    if (s == "off" || s == "false" || s == "0" || s == "no") return PauseMode::Off;
     return PauseMode::Any;
 }
 
