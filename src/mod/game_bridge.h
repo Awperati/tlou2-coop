@@ -240,6 +240,10 @@ public:
     void PollLookSwap();
     std::string lookSwap_;
     unsigned long long lookSwapStart_ = 0, lookSwapLast_ = 0, lookShowAt_ = 0, lookTeleAt_ = 0;
+    uint64_t lookTarget_ = 0;                  // the look the game accepted and has yet to put on
+    bool lookRestarted_ = false;
+    std::atomic<bool> lookRestart_{false};     // the look needs another skeleton: restart from the checkpoint once
+    void ForgetSpawnLook();                    // player 0 is made with the level's own look again
     std::vector<std::string> lookPackages_;
     int lookStable_ = 0;
     bool LookPackagesLoaded();

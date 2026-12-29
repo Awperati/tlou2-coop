@@ -75,6 +75,8 @@ void SetCloneRawButtons(uint64_t held);
 uint32_t CloneRawHits();
 // CameraControlStrafe::UpdateCameraAssist (rva 0x8215E0) runs for player 0 only.
 bool CamAssistHookInstall(uintptr_t target);
+// Every way the game makes a player (rva 0xDBE900): `look` names the look player 0 is made with, 0 = the level's own.
+bool SpawnLookHookInstall(uintptr_t target, uint64_t (*look)());
 // Melee with a second player: the grab camera (rva 0xED9BF0), the melee probes (0xEC4780) and the buttons a command
 // loses (0x1589350) know only one player.
 struct MeleeAddresses {

@@ -361,6 +361,7 @@ void CoopMain() {
         remote.erase(slot);
         partnerSection = {};
         bridge.ReleasePuppet();
+        if (slot == 0) bridge.ForgetSpawnLook();
         gate.ForgetPlayer(slot);
         OverlayNotify(slot == 0 ? L"Host left the session" : L"Your partner left");
         OverlayCue(3);
@@ -1421,6 +1422,7 @@ void CoopMain() {
         }
         if (now - lastStance >= 200) {
             lastStance = now; bridge.PollStance(); bridge.PollLookSwap();
+            if (bridge.lookRestart_.exchange(false)) { ++restartsToIgnore; bridge.QueueRestartFromCheckpoint(); }
             if (!pendingLook.empty()) { bridge.StartLookSwap(pendingLook, lookPackages(pendingLook)); pendingLook.clear(); }
             if (pendingCompanionOff) {
                 pendingCompanionOff = false;

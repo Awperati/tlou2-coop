@@ -9,7 +9,7 @@ PARENT={'Player table':'ProcessVt','Player':'Character','PlayerBase':'Character'
 KEEP={'Player','Npc','Character','NdGameObject','Process','CinematicProcess','CinematicManager','Level','LevelMgr','FgAnimData','ExecCtx','AnimControl','DrawControl','VoxController','SsContext','Skeleton','Hierarchy','GameTaskGraphMgr','EntitySpawner','SpawnerTable','Joypad','JoypadCtl','JoypadSub','AttackInfo','process handle','CamFinal','PlayerMeleeController','PackageInfo'}
 # positions the mod uses: object type -> positions
 WANT={'PlayerMeleeController':[280,336],'CommandBinding':[48],'LaunchCtl':[8],'PackageInfo':[34],
- 'Process':[72,128,148,168,272,288,304,320,432,440,448],'Character':[2128,2492],'Player':[152,11264,12128,12152,12224,12264,12552,19632,20672,21040,21752,21796,21800],'Npc':[7096,7776,7784],'CinematicProcess':[1384,1432],
+ 'Process':[72,128,148,168,272,288,304,320,432,440,448],'Character':[2128,2492],'Player':[152,384,11264,12128,12152,12224,12264,12552,19632,20672,21040,21048,21752,21796,21800],'Npc':[7096,7776,7784],'CinematicProcess':[1384,1432],
  'Level':[72,80,256],'LevelMgr':[424,432],'FgAnimData':[40,160,232,464],'ExecCtx':[16,24,80,112,120,200],'Skeleton':[68,80,104],'Hierarchy':[16,22,40,44,60],'DrawControl':[8,20],'MeshEntry':[24,900,902],'AnimControl':[32,40],
  'SsContext':[896],'VoxController':[80,88],'CinematicManager':[168,176],'JoypadCtl':[304],'JoypadSub':[428],'NavState':[248],'NavIgnore':[224],'GameTaskGraphMgr':[224],
  'HandleNode':[8],'Player::Active':[8],'AttackInfo':[8,16,24],'ListenerMgr':[0x481568],'EntitySpawner':[48,88,96,104,112,120,128,136],'SpawnerTable':[8,16],'Joypad':[332],

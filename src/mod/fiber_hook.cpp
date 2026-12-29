@@ -837,6 +837,30 @@ bool CamAssistHookInstall(uintptr_t target) {
 uint32_t CamAssistSkips() { return g_camSkips.load(); }
 uint32_t CamAssistFaults() { return g_camFaults.load(); }
 
+// sub_140DBE900(out, index, position, rotation, look, spawn data) makes every player: level start, checkpoint, death.
+namespace {
+uint8_t* g_spawnTramp = nullptr;
+uint8_t g_spawnSaved[hook::kPatch];
+uintptr_t g_spawnTarget = 0;
+uint64_t (*g_spawnLook)() = nullptr;
+uint64_t HookedMakePlayer(uint64_t out, uint32_t index, uint64_t pos, uint64_t rot, uint64_t look, uint64_t data) {
+    if (uint64_t own = index ? 0 : g_spawnLook()) {
+        if (own != look) Log("look: player 0 is made as %016llx, not %016llx", static_cast<unsigned long long>(own), static_cast<unsigned long long>(look));
+        look = own;
+    }
+    return reinterpret_cast<uint64_t (*)(uint64_t, uint32_t, uint64_t, uint64_t, uint64_t, uint64_t)>(g_spawnTramp)(out, index, pos, rot, look, data);
+}
+} // namespace
+
+bool SpawnLookHookInstall(uintptr_t target, uint64_t (*look)()) {
+    if (g_spawnTarget) return true;
+    g_spawnLook = look;
+    if (!target || !InstallHook(target, reinterpret_cast<void*>(&HookedMakePlayer), g_spawnSaved, g_spawnTramp)) { Log("look hook: not hooked"); return false; }
+    g_spawnTarget = target;
+    Log("look hook: SpawnPlayer hooked");
+    return true;
+}
+
 // Melee with a second player. Three places in the game know only one:
 // - The melee camera asks where its player is in the move (sub_140ED9BF0) for the active player, not for the one who is
 //   in the move. An enemy who grabbed player 1 crashed the game there on a null read (0xED9C9F).
@@ -1715,6 +1739,7 @@ void FiberHookRemove() {
     if (g_kickTramp) { RemoveHook(g_melee.meleeKick, g_kickSaved); g_kickTramp = nullptr; }
     if (g_takenTramp) { RemoveHook(g_melee.takenAway, g_takenSaved); g_takenTramp = nullptr; }
     if (g_camTarget) { RemoveHook(g_camTarget, g_camSaved); g_camTarget = 0; }
+    if (g_spawnTarget) { RemoveHook(g_spawnTarget, g_spawnSaved); g_spawnTarget = 0; }
     g_cam1On = false;
     if (g_cam1Target) { RemoveHook(g_cam1Target, g_cam1Saved); g_cam1Target = 0; }
     if (g_pickTarget) { RemoveHook(g_pickTarget, g_pickSaved); g_pickTarget = 0; }

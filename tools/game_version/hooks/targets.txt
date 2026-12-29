@@ -35,6 +35,7 @@
 0x158f710	controller copy
 0xc31230	clone facing
 0x1b6fb00	task update (phase)
+0xdbe900	spawn player (look)
 0xdb9840	vm post joint
 0x1698f20	vm eval segs
 0x1696c30	vm snapshot

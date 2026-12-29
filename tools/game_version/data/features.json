@@ -137,7 +137,8 @@
    "0xca1880",
    "0xd48660",
    "0xd54d00",
-   "0xdbb470"
+   "0xdbb470",
+   "0xdbe900"
   ],
   "positions": [
    "AttackInfo+16",
@@ -150,6 +151,7 @@
    "Player+11264",
    "Player+19632",
    "Player+21040",
+   "Player+384",
    "Process+128",
    "Process+148",
    "Process+272",
@@ -157,7 +159,8 @@
    "process handle+8"
   ],
   "fixed_positions": [
-   "MeshEntry+24"
+   "MeshEntry+24",
+   "Player+21048"
   ]
  },
  "partner weapon": {

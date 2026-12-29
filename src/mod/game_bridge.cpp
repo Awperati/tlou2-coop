@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <mutex>
 #include <sstream>
 
 namespace coop {
@@ -110,6 +111,7 @@ bool GameBridge::engineTeleport(uintptr_t player, const Vec3& pos, float yaw, ui
 }
 
 namespace { uintptr_t BuildRva(uint32_t rva); uint64_t Fnv1a(const std::string& s); int SafeNative(uintptr_t f, int argc, uint64_t* argv, uint64_t* ret); std::string ProcessName(uintptr_t proc); }
+namespace { uint64_t OwnSpawnLook(); }
 namespace { bool CallNpcTeleport(uintptr_t npc, uint32_t slot, uintptr_t fnBind, uintptr_t fnBf, const float* locator); }
 
 // Section layout in offsets.ini:
@@ -188,6 +190,7 @@ bool GameBridge::Init(const Ini& ini) {
             DialogFactsHookInstall(BuildRva(0x3172A0), BuildRva(0x12432F0), BuildRva(0x1243A50), BuildRva(0x2B049E0), BuildRva(0x313FB0));
         if (ini.getBool("engine", "vox_hook", true)) VoxRequestHookInstall(BuildRva(0x331A80));
         if (ini.getBool("engine", "checkpoint_hooks", true)) { CheckpointHooksInstall(BuildRva(0x1200770), BuildRva(0x105F4E0)); RestartEncounterHookInstall(BuildRva(0x105F8F0)); }
+        if (ini.getBool("engine", "look_hook", true)) SpawnLookHookInstall(BuildRva(0xDBE900), OwnSpawnLook);
         if (ini.getBool("engine", "demeanor_hooks", true)) DemeanorHooksInstall(BuildRva(0x1D4A120), BuildRva(0x1D51060));
         // Second-player safety, installed at start: a reload with player 1 alive left the camera
         // assist running for it and the game crashed (07:44).
@@ -1954,6 +1957,35 @@ void GameBridge::QueueUnwant(const std::string& name, int times) {
 // second: it returns 0 and changes nothing until every package the look needs is loaded.
 // Never use load-level (type 1) on these names: a type-1 want on "dina-player-skel"
 // left that package unloadable for the rest of the session (2026-10-14).
+//
+// Only a look with the same skeleton is put on in play. Player::ChangeLookId (0xD99F90) gives the player new bones, but some
+// twenty parts of the player looked up their bones once, when the player was made: the next frame then stopped the game, e.g. in
+// FootAnalysis::SolveLegIk ("IsNormal(qAnkleDeltaRot)") or in the first punch ("IsFinite(start)"). For another skeleton the
+// player is made anew with the look (OwnSpawnLook), by one restart from the checkpoint.
+namespace {
+std::mutex g_ownLookLock;
+uint64_t g_ownLook = 0;
+std::vector<uint64_t> g_ownLookPackages;
+bool PackagesLoaded(const std::vector<uint64_t>& ids) {   // is-level-loaded? for each
+    for (uint64_t id : ids) {
+        uint64_t argv[8] = {id}, ret[4] = {};
+        if (!SafeNative(BuildRva(0xD48660), 1, argv, ret) || !ret[0]) return false;
+    }
+    return true;
+}
+// The look player 0 is made with; the level's own while a package is missing (the game would make no player).
+uint64_t OwnSpawnLook() {
+    std::vector<uint64_t> ids;
+    uint64_t look;
+    { std::lock_guard<std::mutex> l(g_ownLookLock); look = g_ownLook; ids = g_ownLookPackages; }
+    if (!look) return 0;
+    if (PackagesLoaded(ids)) return look;
+    Log("look: packages for %016llx not loaded, player 0 is made with the level's look", static_cast<unsigned long long>(look));
+    return 0;
+}
+} // namespace
+void GameBridge::ForgetSpawnLook() { std::lock_guard<std::mutex> l(g_ownLookLock); g_ownLook = 0; }
+
 void GameBridge::StartLookSwap(const std::string& look, const std::vector<std::string>& packages) {
     // Part lists from bin.psarc dc1/look2/characters.bin (tools/dsar.py), plus the skeleton
     // and backpack-rogue-ellie-base, which the look also needs (it stayed refused without it).
@@ -1991,6 +2023,14 @@ void GameBridge::StartLookSwap(const std::string& look, const std::vector<std::s
     lookSwap_ = look;
     lookSwapStart_ = GetTickCount64();
     lookSwapLast_ = 0;
+    lookTarget_ = 0;
+    lookRestarted_ = false;
+    {
+        std::lock_guard<std::mutex> l(g_ownLookLock);
+        g_ownLook = Fnv1a(look);
+        g_ownLookPackages.clear();
+        for (const auto& p : lookPackages_) g_ownLookPackages.push_back(Fnv1a(p));
+    }
     Log("look: wanting %zu packages for '%s'%s, polling the look request", lookPackages_.size(), look.c_str(), packages.empty() ? " (built-in list)" : " (looks.ini)");
 }
 
@@ -3505,6 +3545,24 @@ void GameBridge::PollLookSwap() {
         // unloaded. Restart Checkpoint cleared it.
         auto pending = pl ? Read<uint64_t>(pl + 21040) : std::nullopt;
         if (pending && *pending) { lookStable_ = 0; return; }
+        auto worn = pl ? Read<uint64_t>(pl + 384) : std::nullopt;
+        if (!pending || !worn) return;   // no player: a load is running
+        if (*worn == Fnv1a(look) || (lookTarget_ && *worn == lookTarget_)) {
+            Log("look: player wears '%s'", look.c_str());
+            lookSwap_.clear();
+            if (lookTarget_) lookShowAt_ = GetTickCount64() + 500;   // new meshes come up hidden; show them shortly after
+            lookTarget_ = 0;
+            return;
+        }
+        if (lookRestarted_) return;   // the restart is on its way
+        if (lookTarget_) {
+            Log("look: '%s' has another skeleton, restarting from the checkpoint to make the player with it", look.c_str());
+            lookTarget_ = 0;
+            lookRestarted_ = true;
+            lookSwapStart_ = GetTickCount64();
+            lookRestart_ = true;
+            return;
+        }
         if (!LookPackagesLoaded()) { lookStable_ = 0; return; }
         if (++lookStable_ < 3) return;
         uint64_t argv[8] = {Fnv1a(look)};
@@ -3512,8 +3570,10 @@ void GameBridge::PollLookSwap() {
         bool ok = SafeNative(BuildRva(0xCA1880), 1, argv, ret);
         if (ok && ret[0]) {
             Log("look: player-request-set-look-id '%s' accepted", look.c_str());
-            lookSwap_.clear();
-            lookShowAt_ = GetTickCount64() + 1500;   // new meshes come up hidden; show them shortly after
+            auto target = Read<uint64_t>(pl + 21040);
+            const uint8_t sameSkeletonOnly = 1;
+            if (!target || !*target) { lookSwap_.clear(); return; }   // nothing to change
+            if (SafeWrite(pl + 21048, &sameSkeletonOnly, 1)) lookTarget_ = *target;
         }
     });
 }

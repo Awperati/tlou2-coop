@@ -6,6 +6,10 @@ V	10407	0x67f3e26d	0x9a5f000
 V	1.4	0x6825f3ea	0x9a67000
 V	1.6	0x687df976	0x9a68000
 T	MeshEntry+24	24	24	24	24
+T	Player+21048	21048	21048	21048	21048
 E	MeshEntry+24	10407	2026-12-26 read in the code: IDrawControl::SetupMesh copies a mesh reference to entry+0x10, and the code that creates such a reference stores the id at +8; same instructions and numbers as in 1.0
 E	MeshEntry+24	1.4	2026-12-26 read in the code: IDrawControl::SetupMesh copies a mesh reference to entry+0x10, and the code that creates such a reference stores the id at +8; same instructions and numbers as in 1.0
 E	MeshEntry+24	1.6	2026-12-26 read in the code: IDrawControl::SetupMesh copies a mesh reference to entry+0x10, and the code that creates such a reference stores the id at +8; same instructions and numbers as in 1.0
+E	Player+21048	10407	2026-12-29 the call of Player::ChangeLookId passes the byte at +0x5238 as its last argument
+E	Player+21048	1.4	2026-12-29 the call of Player::ChangeLookId passes the byte at +0x5238 as its last argument
+E	Player+21048	1.6	2026-12-29 the call of Player::ChangeLookId passes the byte at +0x5238 as its last argument

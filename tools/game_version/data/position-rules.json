@@ -916,6 +916,32 @@
     "24 34 E8"
    ]
   ],
+  "0x1af4780": [
+   [
+    "V",
+    "S",
+    "void __cdecl SchemaRespawner::SpawnNpc(void)",
+    "58 48 8D 4D 60 E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl Npc::CommunicateAttacked(const class Character *)",
+    "00 48 8D 8D A0 01 00 00 E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl Npc::CommunicateDeath(const struct AttackInfo *)",
+    "C0 03 00 00 E8"
+   ],
+   [
+    "V",
+    "S",
+    "void __cdecl Npc::CommunicateDeath(const struct AttackInfo *)",
+    "00 48 8D 8D 00 09 00 00 E8"
+   ]
+  ],
   "0x1af4a80": [
    [
     "V",
@@ -2016,6 +2042,40 @@
     "4"
    ]
   ],
+  "Player+384": [
+   [
+    "F",
+    "S",
+    "void __cdecl Player::SetupAttachSystem(const class ProcessSpawnInfo &)",
+    "48 8B 97 ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "void __cdecl Player::ChangeLookId(class StringId64,bool)",
+    "49 89 8E ?? ?? ?? ??",
+    "3",
+    "4"
+   ],
+   [
+    "F",
+    "S",
+    "class Err __cdecl Player::Init(const class ProcessSpawnInfo &)",
+    "50 04 00 00 49 8B 8E ?? ?? ?? ??",
+    "7",
+    "4"
+   ],
+   [
+    "F",
+    "A",
+    "0x1af4780",
+    "70 01 00 00 48 89 B3 ?? ?? ?? ??",
+    "7",
+    "4"
+   ]
+  ],
   "Player+11264": [
    [
     "F",
@@ -2503,6 +2563,16 @@
     "class Err __cdecl Player::Init(const class ProcessSpawnInfo &)",
     "11 9E 50 48 00 00 33 FF 49 89 BE ?? ?? ?? ?? 66 41 89 BE",
     "11",
+    "4"
+   ]
+  ],
+  "Player+21048": [
+   [
+    "F",
+    "S",
+    "class Err __cdecl Player::Init(const class ProcessSpawnInfo &)",
+    "30 52 00 00 66 41 89 BE ?? ?? ?? ??",
+    "8",
     "4"
    ]
   ],
@@ -5511,7 +5581,7 @@
    [
     "F",
     "A",
-    "0x15fdcb0",
+    "0x15fdc10",
     "39 B9 ?? ?? ?? ??",
     "2",
     "4"
@@ -5519,7 +5589,7 @@
    [
     "F",
     "A",
-    "0x15fdc10",
+    "0x15fdcb0",
     "39 B9 ?? ?? ?? ??",
     "2",
     "4"

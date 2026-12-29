@@ -99,6 +99,9 @@ V	N	fdf92f8b813d922a	E8
 V	S	void __cdecl Menu2::RootGame::EventHandlerMessageBox(class Event &)	0B 33 D2 33 C9 E8
 V	S	void __cdecl Menu2::RootGame::EventHandlerMessageBox(class Event &)	05 ?? ?? ?? ?? 01 33 D2 33 C9 E8
 P	48 89 5C 24 ?? 55 57 41 56 48 81 EC ?? ?? ?? ?? 0F B6 E9
+A	0xdbe900	src/mod/game_bridge.cpp
+V	S	class TypedProcessHandle<class Process> __cdecl TrySpawnPlayerAtContinue(int,const struct DC::Continue &,const class Locator *,const class Locator *,const struct GameSave::PlayerCheckpoint *)	D4 E8
+P	40 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? B8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 ?? ?? ?? ?? 4C 8B B5 ?? ?? ?? ??
 A	0x1d4a120	src/mod/game_bridge.cpp
 V	N	0aa93d5f0398b3db	07 E8
 V	S	void __cdecl BehaviorInfectedMeleeApproach::Start(void)	CB E8
@@ -1110,6 +1113,11 @@ V	S	class OrbisAnim::Status __cdecl EvaluateJointHierarchyCmds_Evaluate(struct O
 V	S	class OrbisAnim::Status __cdecl EvaluateJointHierarchyCmds_Evaluate(struct OrbisAnim::SegmentContext *)	44 24 20 44 8B 4D 3C 4C 8D 85 40 01 00 00 48 8B 55 68 49 8B CE E8
 A	0x18597e0	helper
 V	A	0x14ecb10	24 34 E8
+A	0x1af4780	helper
+V	S	void __cdecl SchemaRespawner::SpawnNpc(void)	58 48 8D 4D 60 E8
+V	S	void __cdecl Npc::CommunicateAttacked(const class Character *)	00 48 8D 8D A0 01 00 00 E8
+V	S	void __cdecl Npc::CommunicateDeath(const struct AttackInfo *)	C0 03 00 00 E8
+V	S	void __cdecl Npc::CommunicateDeath(const struct AttackInfo *)	00 48 8D 8D 00 09 00 00 E8
 A	0x1af4a80	helper
 V	S	void __cdecl SchemaRespawner::SpawnNpc(void)	90 48 8D 4D 60 E8
 V	S	void __cdecl Npc::CommunicateAttacked(const class Character *)	99 48 8D 8D A0 01 00 00 E8
@@ -1280,6 +1288,11 @@ G	A	0x1ce32a0	80 B9 ?? ?? ?? ?? 00	2	4
 O	Player+152
 G	A	0x133dd70	48 8B 81 ?? ?? ?? ??	3	4
 G	A	0x133d6b0	48 8B 81 ?? ?? ?? ??	3	4
+O	Player+384
+F	S	void __cdecl Player::SetupAttachSystem(const class ProcessSpawnInfo &)	48 8B 97 ?? ?? ?? ??	3	4
+F	S	void __cdecl Player::ChangeLookId(class StringId64,bool)	49 89 8E ?? ?? ?? ??	3	4
+F	S	class Err __cdecl Player::Init(const class ProcessSpawnInfo &)	50 04 00 00 49 8B 8E ?? ?? ?? ??	7	4
+F	A	0x1af4780	70 01 00 00 48 89 B3 ?? ?? ?? ??	7	4
 O	Player+11264
 F	S	class Err __cdecl Player::InitializeDrawControl(const class ProcessSpawnInfo &,const class ResolvedLook &)	48 8B 89 ?? ?? ?? ??	3	4
 F	S	player_spawn	48 8B 86 ?? ?? ?? ??	3	4
@@ -1348,6 +1361,8 @@ F	S	void __cdecl PlayerAnimLedgeDropMoveUpdate::UpdatePostAnim(class Player &)	4
 F	S	void __cdecl PlayerAnimGroundMoveNoRotateUpdate::UpdatePostAnim(class Player &)	4C 8B 82 ?? ?? ?? ??	3	4
 O	Player+21040
 G	S	class Err __cdecl Player::Init(const class ProcessSpawnInfo &)	11 9E 50 48 00 00 33 FF 49 89 BE ?? ?? ?? ?? 66 41 89 BE	11	4
+O	Player+21048
+F	S	class Err __cdecl Player::Init(const class ProcessSpawnInfo &)	30 52 00 00 66 41 89 BE ?? ?? ?? ??	8	4
 O	Player+21752
 F	S	void __cdecl PlayerWeaponAnimControl::WeaponIKUpdateFade(void)	28 02 00 00 48 8B 8E ?? ?? ?? ??	7	4
 F	S	void __cdecl PlayerVegetationReact::Update(class Player &)	8B 7C 24 60 49 8B 97 ?? ?? ?? ??	7	4
@@ -1782,8 +1797,8 @@ F	A	0x16011d0	83 B9 ?? ?? ?? ?? 00	2	4
 F	A	0x1602370	83 B9 ?? ?? ?? ?? 00	2	4
 F	A	0x15fdb70	39 99 ?? ?? ?? ??	2	4
 F	A	0x15fdbc0	39 99 ?? ?? ?? ??	2	4
-F	A	0x15fdcb0	39 B9 ?? ?? ?? ??	2	4
 F	A	0x15fdc10	39 B9 ?? ?? ?? ??	2	4
+F	A	0x15fdcb0	39 B9 ?? ?? ?? ??	2	4
 O	AnimTrack+18
 F	N	17f70b6feac1bdcd	66 44 3B 6F ??	4	1
 F	A	0x1610f20	66 83 79 ?? 00	3	1
@@ -1935,7 +1950,7 @@ F	N	eea2f54ff3583262	33 D2 8D 4A ?? E8 ?? ?? ?? ??	4	1
 R	player state	0x824c860	0xc9dec0	0xc9df90	0xc9e260	Player+19632	Process+272	Process+288
 R	second player	0x126cc80	0x133ec60	0x1589350	0x15b6c90	0x15b6d70	0x1a4d870	0x1a4e210	0x1c129d0	0x411a510	0x412bc10	0x412bdcc	0x8215e0	0xa83f30	0xad61e0	0xc5a3b0	0xda5c30	0xdbef60	0xec4780	0xec4790	0xed9770	0xed9bf0	0xedb730	CamPick+224	CommandBinding+48	Component+1	EdgeList+8	EdgeMgr+240	HandleNode+8	JoypadCtl+304	JoypadSub+428	ListNode+16	ListenerMgr+4724072	Player+12264	Player+12552	Player+19632	Player+21796	Player+21800	Player::Active+8	PlayerMeleeController+280	PlayerMeleeController+336	Process+128	Process+148	Process+272	Process+288	Process+72	process handle+8
 R	partner movement and aim	0x133b8c0	0x133c140	0x133d6b0	0x133dd70	0x1440cd0	0x158f710	0x15fdc10	0x1afcad0	0x1b1a020	0x407a70	0x40fc87e	0x40fc880	0x411a510	0x7fa650	0x7faad0	0xad61e0	0xc31230	0xc34c80	0xc6e800	0xc6f020	0xc8f1d0	0xc8f870	0xc9b110	0xc9c980	0xc9da80	0xd48660	AnimControl+32	AnimControl+40	AnimLayer+8	FaceCtl+280	HandleNode+8	Joypad slot size+9584	Joypad slots+1312	Joypad+332	KickCloneJumpProbes:vt+656	LayerEntry+20	LayerEntry+8	Player table+2928	Player table+5232	Player+12224	Player+19632	Player+21800	Process+128	Process+148	Process+272	Process+288	process handle+8
-R	partner look	0x147ecd0	0x1484610	0x1aaee20	0x1aedf40	0x1afd810	0x1e1d050	0x1e1d2d0	0x28f2010	0x3603788	0x3603798	0x411a510	0x824c860	0xca1880	0xd48660	0xd54d00	0xdbb470	AttackInfo+16	DrawControl+20	DrawControl+8	HandleNode+8	MeshEntry+900	MeshEntry+902	PackageInfo+34	Player+11264	Player+19632	Player+21040	Process+128	Process+148	Process+272	Process+288	process handle+8	MeshEntry+24
+R	partner look	0x147ecd0	0x1484610	0x1aaee20	0x1aedf40	0x1afd810	0x1e1d050	0x1e1d2d0	0x28f2010	0x3603788	0x3603798	0x411a510	0x824c860	0xca1880	0xd48660	0xd54d00	0xdbb470	0xdbe900	AttackInfo+16	DrawControl+20	DrawControl+8	HandleNode+8	MeshEntry+900	MeshEntry+902	PackageInfo+34	Player+11264	Player+19632	Player+21040	Player+384	Process+128	Process+148	Process+272	Process+288	process handle+8	MeshEntry+24	Player+21048
 R	partner weapon	0x411a510	0xc8f1d0	0xc8f870	0xc9b110	0xc9c980	0xc9da80	0xd48660	Component+19	HandleNode+8	Process+148	process handle+8
 R	combat	0x133d360	0x133d6b0	0x392070	0x3921e0	0x407a70	0x411a510	0xb7af30	0xb92990	0xc885e0	0xc8ef60	0xc8f1d0	0xc8f270	0xc8f870	0xc900f0	0xc90b80	0xc96ef0	0xc987f0	0xc9b110	0xc9c070	0xc9c980	0xc9dec0	0xc9df00	0xc9e3a0	0xca15f0	0xca1bb0	0xca8a40	0xd48660	AttackInfo+16	AttackInfo+24	AttackInfo+8	HandleNode+8	Player+19632	Player+21800	Process+148	Process+72	process handle+8
 R	throwing	0xb8d9a0	0xd1e150	FaceCtl+280	LaunchCtl+8	Player+21800	Process+72
