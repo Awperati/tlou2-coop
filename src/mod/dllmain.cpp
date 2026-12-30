@@ -1062,7 +1062,7 @@ void CoopMain() {
                     else if (line.rfind("playertp ", 0) == 0) bridge.QueuePlayerBeside(static_cast<unsigned>(std::atoi(line.c_str() + 9)), 2.f);
                     else if (line.rfind("spawnplayer ", 0) == 0) {   // spawnplayer <index> <look>
                         std::istringstream sp(line.substr(12)); unsigned idx = 1; std::string art; sp >> idx >> art;
-                        if (idx >= 1 && idx < 4 && !art.empty()) bridge.QueueSpawnPlayer(idx, art); else Log("spawnplayer: needs an index 1-3 and a look");
+                        if (idx >= 1 && idx < 4 && !art.empty()) bridge.QueueSpawnPlayer(idx, art, LoadRequestAt()); else Log("spawnplayer: needs an index 1-3 and a look");
                     }
                     else if (line.rfind("speakermap", 0) == 0) {   // speakermap <from> <to> | speakermap clear
                         std::istringstream ss(line.substr(10)); std::string a, b; ss >> a >> b;
@@ -1353,12 +1353,13 @@ void CoopMain() {
             static bool spawnDeferred = false;
             ULONGLONG sinceLevel = bridge.levelChangeAt_ ? now - bridge.levelChangeAt_ : ~0ull;
             ULONGLONG sinceTask = bridge.taskChangeAt_ ? now - bridge.taskChangeAt_ : ~0ull;
-            const bool busy = (cloneStage == 1 || cloneStage == 2) && (sinceLevel < cloneSpawnQuietMs || (cloneSpawnWaitTask && sinceTask < cloneSpawnQuietMs) || bridge.cloneApart_.load());
+            const ULONGLONG load = LoadRequestAt();   // a restart changes no level; read once, see QueueSpawnPlayer
+            const bool busy = (cloneStage == 1 || cloneStage == 2) && ((load && now < load + 5000) || !bridge.HasPlayer(0) || sinceLevel < cloneSpawnQuietMs || (cloneSpawnWaitTask && sinceTask < cloneSpawnQuietMs) || bridge.cloneApart_.load());
             if (busy) {
-                if (!spawnDeferred) { spawnDeferred = true; Log("clone: spawn deferred (%s)", bridge.cloneApart_.load() ? "the partner is in another section" : "a level load or task change is less than the quiet time ago"); }
+                if (!spawnDeferred) { spawnDeferred = true; Log("clone: spawn deferred (%s)", bridge.cloneApart_.load() ? "the partner is in another section" : "a load or task change is less than the quiet time ago"); }
                 cloneStage = 1; cloneAt = now + 500;   // a load drops what was wanted
             } else if (cloneStage == 1 && spawnDeferred) { spawnDeferred = false; Log("clone: level quiet for %llu ms and same section, spawning", sinceLevel == ~0ull ? 0ull : static_cast<unsigned long long>(sinceLevel)); }
-            bool held = !busy && cloneStage == 1 && bridge.PlayerSlotHeld(1);
+            bool held = cloneStage == 1 && bridge.PlayerSlotHeld(1);   // counts while busy too, so the two waits do not add up
             if (!held) heldSince = 0; else if (!heldSince) heldSince = now;
             if (busy) {}
             else if (held && now - heldSince < 5000) {
@@ -1368,7 +1369,7 @@ void CoopMain() {
             else if (cloneStage == 1) { bridge.WantCloneLook(lookPackages(cloneLook)); cloneStage = 2; cloneAt = now + 500; cloneWaitStart = now; }
             else if (cloneStage == 2) {   // while packages load the game makes no player
                 bridge.QueueCloneLookCheck();
-                if (bridge.clonePkgsLoaded_) { bridge.QueueSpawnPlayer(1, cloneLook); cloneStage = 3; cloneAt = now + 150; }   // teleport at once: at the world origin she can fall out of the map
+                if (bridge.clonePkgsLoaded_) { bridge.QueueSpawnPlayer(1, cloneLook, load); cloneStage = 3; cloneAt = now + 150; }   // teleport at once: at the world origin she can fall out of the map
                 else if (now - cloneWaitStart > 30000) { cloneStage = 0; Log("clone: packages for '%s' still not loaded after 30 s; asking again", cloneLook.c_str()); }
                 else cloneAt = now + 500;
             }

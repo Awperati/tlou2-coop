@@ -2058,7 +2058,10 @@ int SafeSpawnPlayer(uintptr_t fn, uint8_t* out, unsigned index, uint64_t look) {
 
 // A load is starting (load request hook): remove the clone now, before the load respawns player 0.
 // Clone mode spawns her again once our player has been back 5 s.
+static std::atomic<unsigned long long> g_loadRequestAt{0};
+unsigned long long LoadRequestAt() { return g_loadRequestAt; }
 void RemoveCloneForLoad(unsigned mode) {
+    if (mode != 99) g_loadRequestAt = GetTickCount64();   // 99: our own kill, no load
     Log("load request: mode %u, removing the clone in the script context", mode);   // 11-02: loads at 09:33 and 11:25 logged nothing; is the hook reached?
     RunInScriptContext([mode] {
         uint64_t argv[8] = {Fnv1a("player-2")}, ret[4] = {};
@@ -3467,11 +3470,14 @@ void GameBridge::QueuePlayerTable() {
     }, true);
 }
 
-void GameBridge::QueueSpawnPlayer(unsigned index, const std::string& look) {
+void GameBridge::QueueSpawnPlayer(unsigned index, const std::string& look, unsigned long long load) {
     cloneSpawned_ = 0;
-    RunInScriptContext([this, index, look] {
+    RunInScriptContext([this, index, look, load] {
         alignas(16) uint8_t out[32] = {};
         cloneSpawned_ = -1;
+        // A load deletes the HUD root and every player state builds it if it is missing (0xDBE860, no lock). Two players
+        // made in the same frame build it at the same time and corrupt the HUD's animation pool.
+        if (load != g_loadRequestAt) { Log("spawnplayer: a load started since the order, not spawning"); return; }
         if (!UserIdHookInstall(BuildRva(0x133EC60))) { Log("spawnplayer: no SetUserId hook, not spawning (it would assert)"); return; }
         CamPickHookInstall(BuildRva(0xC5A3B0));
         LevelListenerHooksInstall(BuildRva(0x1A4D870), BuildRva(0x1A4E210));

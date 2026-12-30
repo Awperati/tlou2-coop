@@ -31,6 +31,8 @@ struct BridgeFeatures {
     bool combat = false;        // know when enemies are engaged
 };
 
+unsigned long long LoadRequestAt();   // tick of the game's last load request (restart, death, level); 0 = none yet
+
 class GameBridge {
 public:
     bool Init(const Ini& offsets);
@@ -250,7 +252,7 @@ public:
     void QueueLookState();
     // Second player research (2026-10-17): the game's spawn with a look (rva 0xDBEF60) and a player index > 0.
     // The look's packages must be in.
-    void QueueSpawnPlayer(unsigned index, const std::string& look);
+    void QueueSpawnPlayer(unsigned index, const std::string& look, unsigned long long load);   // load: LoadRequestAt() when it was decided
     std::atomic<int> cloneSpawned_{0};   // the last spawn: 0 not run yet, 1 made, -1 no player
     void QueuePlayerTable();
     // Engine joypad slots: component 1 + 0x520, 0x2570 bytes each (sub_141D95E60). Slot 2 =
