@@ -77,6 +77,10 @@ uint32_t CloneRawHits();
 bool CamAssistHookInstall(uintptr_t target);
 // Every way the game makes a player (rva 0xDBE900): `look` names the look player 0 is made with, 0 = the level's own.
 bool SpawnLookHookInstall(uintptr_t target, uint64_t (*look)());
+// A player's items were filled, or one was given or removed (rva 0xBC5160, 0xBC5F80, 0xBC67E0), since the last call.
+constexpr int kInventoryChanged = 1, kInventoryFilled = 2;
+bool InventoryHooksInstall(uintptr_t fill, uintptr_t gave, uintptr_t remove);
+int TakeInventoryChange();
 // Melee with a second player: the grab camera (rva 0xED9BF0), the melee probes (0xEC4780) and the buttons a command
 // loses (0x1589350) know only one player.
 struct MeleeAddresses {

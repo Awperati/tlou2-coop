@@ -861,6 +861,39 @@ bool SpawnLookHookInstall(uintptr_t target, uint64_t (*look)()) {
     return true;
 }
 
+// A player's items: filled (level start, checkpoint, change of look; it clears them first), given ("PostGiveItem"), removed
+// ("RemoveItem", also dropped or worn out). Only noted here, PollOwnMelee acts on it later.
+namespace {
+std::atomic<int> g_itemsChanged{0};
+uint8_t *g_fillTramp = nullptr, *g_gaveTramp = nullptr, *g_removeTramp = nullptr;
+uint8_t g_fillSaved[hook::kPatch], g_gaveSaved[hook::kPatch], g_removeSaved[hook::kPatch];
+uintptr_t g_fillTarget = 0, g_gaveTarget = 0, g_removeTarget = 0;
+void HookedFillItems(uint64_t items, uint64_t a, uint64_t b, uint64_t c, uint64_t d, uint8_t e) {
+    reinterpret_cast<void (*)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint8_t)>(g_fillTramp)(items, a, b, c, d, e);
+    g_itemsChanged |= kInventoryFilled;
+}
+uint64_t HookedGaveItem(uint64_t items, uint64_t out, uint64_t item, uint64_t info) {
+    const uint64_t r = reinterpret_cast<uint64_t (*)(uint64_t, uint64_t, uint64_t, uint64_t)>(g_gaveTramp)(items, out, item, info);
+    g_itemsChanged |= kInventoryChanged;
+    return r;
+}
+void HookedRemoveItem(uint64_t items, uint64_t item, uint8_t flag) {
+    reinterpret_cast<void (*)(uint64_t, uint64_t, uint8_t)>(g_removeTramp)(items, item, flag);
+    g_itemsChanged |= kInventoryChanged;
+}
+} // namespace
+
+bool InventoryHooksInstall(uintptr_t fill, uintptr_t gave, uintptr_t remove) {
+    if (g_fillTarget) return true;
+    if (fill && InstallHook(fill, reinterpret_cast<void*>(&HookedFillItems), g_fillSaved, g_fillTramp)) g_fillTarget = fill;
+    if (gave && InstallHook(gave, reinterpret_cast<void*>(&HookedGaveItem), g_gaveSaved, g_gaveTramp)) g_gaveTarget = gave;
+    if (remove && InstallHook(remove, reinterpret_cast<void*>(&HookedRemoveItem), g_removeSaved, g_removeTramp)) g_removeTarget = remove;
+    const bool ok = g_fillTarget && g_gaveTarget && g_removeTarget;
+    Log("inventory hooks: %s", ok ? "fill, give and remove hooked" : "NOT all hooked");
+    return ok;
+}
+int TakeInventoryChange() { return g_itemsChanged.exchange(0); }
+
 // Melee with a second player. Three places in the game know only one:
 // - The melee camera asks where its player is in the move (sub_140ED9BF0) for the active player, not for the one who is
 //   in the move. An enemy who grabbed player 1 crashed the game there on a null read (0xED9C9F).
@@ -1740,6 +1773,9 @@ void FiberHookRemove() {
     if (g_takenTramp) { RemoveHook(g_melee.takenAway, g_takenSaved); g_takenTramp = nullptr; }
     if (g_camTarget) { RemoveHook(g_camTarget, g_camSaved); g_camTarget = 0; }
     if (g_spawnTarget) { RemoveHook(g_spawnTarget, g_spawnSaved); g_spawnTarget = 0; }
+    if (g_fillTarget) { RemoveHook(g_fillTarget, g_fillSaved); g_fillTarget = 0; }
+    if (g_gaveTarget) { RemoveHook(g_gaveTarget, g_gaveSaved); g_gaveTarget = 0; }
+    if (g_removeTarget) { RemoveHook(g_removeTarget, g_removeSaved); g_removeTarget = 0; }
     g_cam1On = false;
     if (g_cam1Target) { RemoveHook(g_cam1Target, g_cam1Saved); g_cam1Target = 0; }
     if (g_pickTarget) { RemoveHook(g_pickTarget, g_pickSaved); g_pickTarget = 0; }

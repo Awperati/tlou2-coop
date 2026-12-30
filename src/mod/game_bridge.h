@@ -364,6 +364,18 @@ public:
     // Give player <index> a weapon with the game's give-player-weapon, run with GetPlayer() pointed at
     // that player. Empty name: the pistol in player 0's pistol slot (get-player-slotted-pistol).
     void QueueGiveWeapon(unsigned index, const std::string& name, int ammo);
+    // Both players: basic melee weapon and attack animations of their own group. Works only after an event.
+    void PollOwnMelee();
+    void WantMelee();                          // load the animations of both groups
+    void WakeOwnMelee();
+    bool OwnMelee(unsigned index);
+    bool ownMelee_ = true;
+    unsigned long long meleeNext_ = 0, meleeAsked_ = 0, meleeGave_[2] = {};
+    uint32_t meleeEvent_ = 0;
+    int meleeTries_ = 0;
+    std::atomic<uint32_t> meleeDone_{0};       // the event that is settled
+    std::atomic<int> meleeGifts_[2] = {};      // gifts since the items were filled that are not selected yet
+    std::atomic<bool> meleeBusy_{false}, meleeMissing_{false};
     // Idle gestures (nose wipe etc.): get-currently-playing-gesture (rva 0x7BB0E0) on 'player' and
     // 'player-2', layers 0-2, logged on change; simple-gesture (rva 0x187B110) plays one.
     void PollGestures();

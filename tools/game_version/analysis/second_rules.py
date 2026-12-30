@@ -5,7 +5,7 @@ T: entry next to a uniquely named function in a function table.
 """
 import array
 from exe import *
-W=[int(x,16) for x in '0xb3c330 0xb92990 0xc31230 0xc34c80 0xc5a3b0 0x1a4e210 0x36a8658 0x40fc880 0x412bc10 0xec4780 0xec4790 0xed9bf0'.split()]
+W=[int(x,16) for x in '0xb3c330 0xb92990 0xc31230 0xc34c80 0xc5a3b0 0x1a4e210 0x36a8658 0x40fc880 0x412bc10 0xec4780 0xec4790 0xed9bf0 0xbc5160'.split()]
 A=load('1.0'); prim(A); t=A.t; rules={hex(v):[] for v in W}
 known=json.loads((OUT/'rules.json').read_text())
 sites=collections.defaultdict(list); want=set(W)

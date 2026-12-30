@@ -9,6 +9,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstring>
 #include <mutex>
@@ -190,6 +191,8 @@ bool GameBridge::Init(const Ini& ini) {
             DialogFactsHookInstall(BuildRva(0x3172A0), BuildRva(0x12432F0), BuildRva(0x1243A50), BuildRva(0x2B049E0), BuildRva(0x313FB0));
         if (ini.getBool("engine", "vox_hook", true)) VoxRequestHookInstall(BuildRva(0x331A80));
         if (ini.getBool("engine", "checkpoint_hooks", true)) { CheckpointHooksInstall(BuildRva(0x1200770), BuildRva(0x105F4E0)); RestartEncounterHookInstall(BuildRva(0x105F8F0)); }
+        ownMelee_ = ini.getBool("engine", "own_melee", true);
+        if (ownMelee_) InventoryHooksInstall(BuildRva(0xBC5160), BuildRva(0xBC5F80), BuildRva(0xBC67E0));
         if (ini.getBool("engine", "look_hook", true)) SpawnLookHookInstall(BuildRva(0xDBE900), OwnSpawnLook);
         if (ini.getBool("engine", "demeanor_hooks", true)) DemeanorHooksInstall(BuildRva(0x1D4A120), BuildRva(0x1D51060));
         // Second-player safety, installed at start: a reload with player 1 alive left the camera
@@ -2019,6 +2022,7 @@ void GameBridge::StartLookSwap(const std::string& look, const std::vector<std::s
         for (const char* p : it->second) lookPackages_.push_back(p);
     }
     for (const auto& p : lookPackages_) QueueLoadActor(p);
+    WantMelee();
     lookStable_ = 0;
     lookSwap_ = look;
     lookSwapStart_ = GetTickCount64();
@@ -2206,6 +2210,7 @@ void GameBridge::WantCloneLook(const std::vector<std::string>& packages) {
     clonePkgs_.clear();
     for (const auto& p : packages) if (IsActorPackage(p)) clonePkgs_.push_back(p);
     for (const auto& p : clonePkgs_) QueueLoadActor(p);
+    WantMelee();
     clonePkgsLoaded_ = false;
     Log("clone: wanting %zu actor packages for the clone's look", clonePkgs_.size());
 }
@@ -2430,6 +2435,86 @@ static bool WeaponLoaded(uint64_t id) {
     told = id;
     Log("weapon %016llx is not loaded in this chapter, not given", static_cast<unsigned long long>(id));
     return false;
+}
+
+// A player swings only with the basic melee weapon and the attack animations of their own group, Abby's or Ellie's (the
+// game asks "is Abby", which comes from the look). A chapter brings those of its main character, so Lev beside Abby could
+// not hit at all without a found weapon. The animations of both groups are loaded together with a look. Whoever then has the
+// other group's basic weapon gets their own. A player the story leaves without one stays without.
+// Having it is not enough: the game swings with a found weapon, else with the basic one selected last, else with the first
+// in the list, and a gift never replaces a selected one. So the mod also selects it, which does not draw it.
+// The game forgets the gift at each restart: this looks again whenever the game fills or changes a player's items.
+namespace {
+struct MeleeGroup { const char* weapon; std::array<const char*, 5> packages; };
+const MeleeGroup kMelee[2] = {
+    {"switchblade", {"switchblade", "ellie-skel", "anim-melee-ellie-t2", "anim-melee-ellie-npc-t2", "anim-melee-ellie-inf-t2"}},
+    {"abby-unarmed", {"abby-skel", "anim-melee-abby-t2", "anim-melee-abby-npc-t2", "anim-melee-abby-inf-t2", nullptr}},
+};
+bool SafeSelectWeapon(uintptr_t f, uint64_t weapon) {
+    __try { reinterpret_cast<void (*)(uint64_t)>(f)(weapon); return true; }
+    __except (RecordFault(GetExceptionInformation())) { return false; }
+}
+} // namespace
+
+void GameBridge::WantMelee() {
+    if (!ownMelee_) return;
+    for (const auto& g : kMelee) for (const char* name : g.packages) if (name && IsActorPackage(name)) QueueLoadActor(name);
+    WakeOwnMelee();
+}
+
+void GameBridge::WakeOwnMelee() { ++meleeEvent_; meleeTries_ = 100; }
+
+void GameBridge::PollOwnMelee() {
+    const ULONGLONG now = GetTickCount64();
+    if (const int change = TakeInventoryChange()) {
+        if (change & kInventoryFilled) meleeGifts_[0] = meleeGifts_[1] = 0;
+        WakeOwnMelee();
+        meleeNext_ = now + 100;   // the game first finishes the player it is making
+    }
+    if (!ownMelee_ || meleeDone_ == meleeEvent_ || !meleeTries_ || now < meleeNext_ || meleeBusy_.exchange(true)) return;
+    --meleeTries_;
+    meleeNext_ = now + 100;
+    if (meleeMissing_.exchange(false) && now - meleeAsked_ >= 30000) { meleeAsked_ = now; WantMelee(); }
+    RunInScriptContext([this, event = meleeEvent_] {
+        bool open = false;
+        for (unsigned index : {0u, 1u}) if (OwnMelee(index)) open = true;
+        if (!open) meleeDone_ = event;
+        meleeBusy_ = false;
+    });
+}
+
+// In a script call. True: not finished, look again.
+bool GameBridge::OwnMelee(unsigned index) {
+    { std::lock_guard<std::mutex> l(g_ownLookLock); if (!index && !g_ownLook) return false; }   // not dressed by the mod
+    const uintptr_t p = PlayerProcess(index);
+    if (!p) return !index;
+    // The borrowed script can belong to the other player, and "the player" is then the other one: name the player for all calls.
+    SetPlayerOverride(p);
+    auto ask = [](uint32_t native, uint64_t arg) {
+        uint64_t argv[8] = {arg}, r[4] = {};
+        return SafeNative(BuildRva(native), arg ? 1 : 0, argv, r) ? r[0] : 0;
+    };
+    const int own = ask(0xC907A0, Fnv1a(index ? "player-2" : "player")) ? 1 : 0;   // is-player-abby?
+    const uint64_t mine = Fnv1a(kMelee[own].weapon), other = Fnv1a(kMelee[1 - own].weapon);
+    const bool hasOther = ask(0xC9C980, other), hasMine = ask(0xC9C980, mine);
+    auto best = [&] { return ask(0xCAFA40, 0); };   // get-player-best-melee-weapon: the type; "-id" gives the object
+    bool open = false;
+    if (hasOther) {
+        std::vector<uint64_t> ids;
+        for (const char* name : kMelee[own].packages) if (name && IsActorPackage(name)) ids.push_back(Fnv1a(name));
+        if (!PackagesLoaded(ids)) { meleeMissing_ = true; open = true; }
+        else if (!hasMine) {
+            const ULONGLONG now = GetTickCount64();
+            open = meleeGifts_[index] < 3;
+            if (open && now - meleeGave_[index] >= 1000) { ++meleeGifts_[index]; meleeGave_[index] = now; QueueGiveWeapon(index, kMelee[own].weapon, 0); }
+        } else if (meleeGifts_[index] || best() == other) {
+            meleeGifts_[index] = 0;
+            const bool ok = SafeSelectWeapon(BuildRva(0xBC7AA0), mine);
+            Log("melee: player %u fights like %s, selected %s%s", index, own ? "Abby" : "Ellie", kMelee[own].weapon, !ok ? ": FAULT" : best() == other ? ", but the game still takes the other" : "");
+        }
+    }
+    SetPlayerOverride(0);
+    return open;
 }
 
 void GameBridge::QueueGiveWeapon(unsigned index, const std::string& name, int ammo) {

@@ -165,17 +165,31 @@
  },
  "partner weapon": {
   "addresses": [
+   "0x1aaee20",
+   "0x1aedf40",
+   "0x28f2010",
+   "0x3603788",
+   "0x3603798",
    "0x411a510",
+   "0xbc5160",
+   "0xbc5f80",
+   "0xbc67e0",
+   "0xbc7aa0",
+   "0xc8ed20",
    "0xc8f1d0",
    "0xc8f870",
+   "0xc907a0",
    "0xc9b110",
    "0xc9c980",
    "0xc9da80",
+   "0xcafa40",
    "0xd48660"
   ],
   "positions": [
+   "AttackInfo+16",
    "Component+19",
    "HandleNode+8",
+   "PackageInfo+34",
    "Process+148",
    "process handle+8"
   ],
@@ -543,7 +557,6 @@
    "0x9363e70",
    "0xc89470",
    "0xc8e720",
-   "0xc8ed20",
    "0xc91260",
    "0xc94c90",
    "0xc9aad0",
@@ -559,7 +572,6 @@
    "CoopMain",
    "OrderDown",
    "QueueGameClock",
-   "QueueGiveWeapon",
    "QueueHurt",
    "QueueLoadPackage",
    "QueueNpcState",
@@ -569,8 +581,7 @@
    "QueueResolveNpcArg",
    "QueueSpawnListDump",
    "QueueTreeOf",
-   "QueueUnwant",
-   "QueueWeaponInfo"
+   "QueueUnwant"
   ],
   "fixed_positions": []
  }

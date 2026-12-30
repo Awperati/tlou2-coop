@@ -123,5 +123,13 @@
    "C5 F8 28 DE 48 8B CB E8 ?? ?? ?? ??",
    8
   ]
+ ],
+ "0xbc5160": [
+  [
+   "T",
+   "S",
+   "void __cdecl PlayerInventoryController::Init(class Player *)",
+   2
+  ]
  ]
 }

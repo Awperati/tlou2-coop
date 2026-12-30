@@ -59,7 +59,7 @@ FEATURES={   # name: entry functions in the bridge, functions elsewhere, hook ta
  'second player':('QueueSpawnPlayer PlayerProcess QueuePlayerJoypad QueuePlayerBeside',((H,'HookedCamPick'),(H,'HookedActiveUpdate'),(H,'HookedEdgeLogout'),(H,'HookedGroupPop'),(H,'HookedGroupPush'),(H,'HookedSetUserId'),(H,'HookedCamAssist'),(H,'HookedListenAdd'),(H,'HookedListenRemove'),(H,'HookedMovePose'),(H,'HookedMeleeKick'),(H,'HookedTaken')),'0xed9bf0 0xed9770 0xedb730 0xec4790 0xec4780 0xda5c30 0x412bc10 0x412bdcc 0x1589350 0x126cc80 0x133ec60 0x8215e0 0xc5a3b0 0x1a4d870 0x1a4e210 0xa83f30 0x1c129d0 0xad61e0 0x15b6c90 0x15b6d70'),
  'partner movement and aim':('TickCloneDrive',((H,'HookedFaceCtl'),(H,'HookedAimDir'),(H,'HookedAimRay'),(H,'HookedRawCopy')),'0xc6e800 0xc6f020'),
  'partner look':('WantCloneLook QueuePlayerShow QueuePlayerLook QueueApplyMeshMask PollLookSwap QueueCloneLookCheck LookPackagesLoaded OwnSpawnLook',((H,'HookedMakePlayer'),),'0xdbe900'),
- 'partner weapon':('QueueCloneEquip',(),''),'combat':('TickCombat PollFiring',((H,'HookedSendAttack'),(H,'HookedPostAttack'),(H,'HookedHandleAttack')),'0x3921e0 0x392070 0xb7af30 0x133d360'),
+ 'partner weapon':('QueueCloneEquip WantMelee PollOwnMelee OwnMelee',(),'0xbc5160 0xbc5f80 0xbc67e0'),'combat':('TickCombat PollFiring',((H,'HookedSendAttack'),(H,'HookedPostAttack'),(H,'HookedHandleAttack')),'0x3921e0 0x392070 0xb7af30 0x133d360'),
  'throwing':('',((H,'HookedRelease'),(H,'HookedLaunch')),'0xb8d9a0 0xd1e150'),'gestures':('PollGestures QueueGestureEvent',(),''),
  'enemies':('QueueEnemySnapshot ApplyEnemyStates ApplyEnemyDamage',(),''),'hide story companion':('QueueCompanionHidden',(),''),
  'puppet mode':('DrivePuppet ReleasePuppet QueueAutoBody DropRemoteBody',((H,'HookedBump'),),'0xb3c330'),

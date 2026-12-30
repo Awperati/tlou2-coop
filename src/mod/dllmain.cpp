@@ -1050,6 +1050,7 @@ void CoopMain() {
                         bridge.QueueGiveWeapon(gi, gn, ga);
                     }
                     else if (line.rfind("weaponinfo", 0) == 0) bridge.QueueWeaponInfo(1);
+                    else if (line == "ownmelee on" || line == "ownmelee off") { bridge.ownMelee_ = line == "ownmelee on"; bridge.WakeOwnMelee(); Log("melee: own group's weapon and animations %s", bridge.ownMelee_ ? "on" : "off"); }
                     else if (line.rfind("meshdump ", 0) == 0) {   // meshdump <player index> <name>: draw-control entries to tlou2-coop\<name>.bin
                         std::istringstream md(line.substr(9)); unsigned mi = 1; std::string nm; md >> mi >> nm;
                         auto bytes = bridge.MeshEntries(mi);
@@ -1421,6 +1422,7 @@ void CoopMain() {
             }
             if (!batch.empty()) session.SendLogText(batch);
         }
+        bridge.PollOwnMelee();
         if (now - lastStance >= 200) {
             lastStance = now; bridge.PollStance(); bridge.PollLookSwap();
             if (bridge.lookRestart_.exchange(false)) { ++restartsToIgnore; bridge.QueueRestartFromCheckpoint(); }
