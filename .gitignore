@@ -16,3 +16,4 @@ tools/live/*.mp4
 tools/live/*.png
 shots/
 deploy/relay/relay.env
+.translate-cache.json

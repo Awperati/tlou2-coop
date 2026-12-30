@@ -83,8 +83,22 @@ Run them on one PC or two on the same LAN. The client wanders off, holds telepor
 | `src/version`, `src/hook` | Finds the game's functions in the running game version, and hooks them |
 | `tests`, `tools` | Unit tests, LAN simulator, IDA scripts, tools for [game versions](docs/game-versions.md) |
 | `third_party/zydis` | Zydis 4.1.0, an instruction decoder (MIT licence) |
+| `translate.js` | Makes translated copies of docs and comments for contributors |
 
 No game files are in this repo. You need your own copy of the game.
+
+## Translations
+
+[`translate.js`](translate.js) makes translated copies of the docs, config comments and code comments for contributors. It needs Node.js 20+ and writes to `translations/<lang>/` with the same layout as the repository; the originals are never changed. Markdown syntax, URLs, code spans and line prefixes are kept intact.
+
+```sh
+node translate.js --lang es                                      # OpenAI, DeepL or LibreTranslate (see --help for keys)
+node translate.js --lang de --provider deepl --kinds docs,text
+node translate.js --lang ja --provider echo --out /tmp/tlou2-ja  # offline test, no key needed
+node translate.js --self-test                                    # offline tests
+```
+
+`node translate.js --help` lists all options. `--strings` also translates natural-language string literals in C/C++ code; it is off by default, and its output should be reviewed. Finished translations are cached in `.translate-cache.json` (ignored by git); use `--force` to redo files.
 
 ## Licence
 
