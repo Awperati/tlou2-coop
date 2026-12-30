@@ -632,6 +632,7 @@ def pause(s):
     s.load()
     out = s.join(*s.partner('follow'), '--pause', '3', '13', seconds=130)
     s.not_yet(out, 'sent pause')
+    told = len(re.findall(r'slot \d resumed', out.read_text()))    # at the join the game says once how it stands
     start = len(s.log.lines())
     s.said(out, 'sent pause', 60)
     s.until('our game pauses', lambda: s.count('m7: local game paused', start) == 1, 5)
@@ -640,7 +641,7 @@ def pause(s):
     s.sleep(3)
     if re.search(r'slot \d paused', out.read_text()):
         raise Fail("the partner's own pause was sent back")
-    if re.search(r'slot \d resumed', out.read_text()):
+    if len(re.findall(r'slot \d resumed', out.read_text())) != told:
         raise Fail("the partner's own resume was sent back")
     before = out.read_text()
     s.do('press start')
@@ -648,6 +649,160 @@ def pause(s):
     s.sleep(3)
     s.do('press b')
     s.until('the partner hears that we go on', lambda: re.search(r'slot \d resumed', out.read_text()[len(before):]), 10)
+
+
+def pause_all(s):
+    """[sync] Pause = all: the game goes on behind our menu and stops only while the partner's menu is open too."""
+    s.load()
+    out = s.join(*s.partner('follow'), '--pause', '8', '16', '--pausemode', '2', seconds=130)
+    s.not_yet(out, 'sent pause')
+    start = len(s.log.lines())
+    s.do('press start')
+    s.until('the game goes on behind our menu', lambda: s.count('behind our menu the game goes on', start) == 1, 5)
+    s.said(out, 'sent pause', 60)
+    s.until('both paused: the game stops', lambda: s.count('behind our menu the game stands still', start) == 1, 5)
+    s.said(out, 'sent resume', 20)
+    s.until('the partner goes on, so do we', lambda: s.count('behind our menu the game goes on', start) == 2, 5)
+    s.do('press b')
+    s.until('our menu is closed', lambda: s.count('our pause menu is closed', start) == 1, 5)
+
+
+class Fight:
+    """For the tests with [sync] Pause = all: enemies that really attack our player, and a partner who acts when the test says so."""
+    def __init__(self, s, *extra):
+        self.s, self.names = s, s.cfg['enemies']
+        self.path = s.out / f'orders-{len(s.sims)}.txt'
+        self.path.touch()
+        s.load()
+        self.out = s.join(*s.partner('follow'), '--orders', str(self.path), '--pausemode', '2', *extra, seconds=600)
+        self.living = [n for n in self.names if s.yes('alive', n)]
+        if s.client:
+            self.partner(*(f'enemy {n} 100' for n in self.living))
+        s.sleep(2)
+
+    def partner(self, *orders):
+        with self.path.open('a', newline='\n') as f:
+            f.write(''.join(o + '\n' for o in orders))
+
+    def kill(self, *names):
+        """The partner kills these on their PC."""
+        self.partner(*(f'enemy {n} 0' if self.s.client else f'hit {n} 1000' for n in names))
+
+    def dead(self, *names):
+        return not any(self.s.yes('alive', n) for n in names)
+
+    def hp(self):
+        return self.s.health('player')
+
+    def attack(self, name):
+        """Puts our player 5 m in front of this enemy and makes it hunt them."""
+        s, start = self.s, len(self.s.log.lines())
+        s.do('npcstate ' + name)
+        spot = lambda: next((m for l in s.log.lines()[start:] if (m := re.search(r'npcstate: .* pos (\S+) (\S+) (\S+)', l))), None)
+        s.until('position of the enemy', spot, 10, Blocked)
+        x, y, z = map(float, spot().groups())
+        s.until('own position', lambda: own_spot(s.log.lines()), 15, Blocked)
+        ox, _, oz, _ = own_spot(s.log.lines())
+        way = math.atan2(x - ox, z - oz)
+        s.do(f'goto {x - 5 * math.sin(way):.2f} {y + 0.3:.2f} {z - 5 * math.cos(way):.2f} {way:.2f}')
+        s.sleep(2)
+        s.do(f'native !63DDD0 sid:{name} sid:player 3')
+        s.until('the enemy is in combat', lambda: s.yes('in_combat', name), 20, Blocked)
+
+    def menu(self):
+        start = len(self.s.log.lines())
+        self.s.do('press start')
+        self.s.until('our menu is open', lambda: self.s.count('our pause menu is open', start), 6)
+
+    def hurt(self, seconds, most=None):
+        """Health lost in this time, or until it is this much."""
+        lost, last, end = 0, self.hp(), time.time() + seconds
+        while time.time() < end and (most is None or lost < most):
+            self.s.sleep(0.5)
+            now = self.hp()
+            lost, last = lost + max(0, last - now), now
+        return lost
+
+
+def menu_fight(s):
+    """[sync] Pause = all: an enemy attacks us while we are in the pause menu and the partner kills it. It must be dead here too and stop."""
+    f = Fight(s)
+    if len(f.living) < 2:
+        raise Blocked('not enough living enemies')
+    f.attack(f.living[0])
+    f.menu()
+    before = f.hurt(60, 1)
+    if not before:
+        raise Blocked('nobody hit us behind the menu')
+    s.note(f'lost {before:.0f} health behind the menu')
+    f.kill(*f.living)
+    s.until('they are dead here too', lambda: f.dead(*f.living), 5)
+    s.sleep(2)                                      # bullets already in the air
+    start = len(s.log.lines())
+    after = f.hurt(10)
+    hits = re.findall(r"attack: player, '([^']+)' \(player -1\) -> 'Player'", '\n'.join(s.log.lines()[start:]))
+    s.note(f"{after:.0f} in 10 s after the kill, attacks by {', '.join(sorted(set(hits))) or 'nobody'}")
+    if set(hits) & set(f.living):
+        raise Fail('a killed enemy still attacks us')
+    if after and not hits:
+        raise Fail(f'{after:.0f} health lost and the log names no attacker')
+    s.do('press b')
+    s.sleep(3)
+    if not f.dead(*f.living):
+        raise Fail('an enemy is alive again after the menu')
+
+
+def menu_stopped(s):
+    """[sync] Pause = all: what the partner reports while both games stand still counts, at the latest when the game goes on."""
+    f = Fight(s)
+    if not f.living:
+        raise Blocked('no living enemy')
+    hit, *rest = f.living
+    f.menu()
+    start = len(s.log.lines())
+    f.partner('pause 1')
+    s.until('the game stands still', lambda: s.count('behind our menu the game stands still', start), 5)
+    if rest:
+        f.kill(rest[0])
+    f.partner(f'enemy {hit} 60' if s.client else f'hit {hit} 40')
+    s.sleep(3)
+    f.partner('pause 0')
+    s.until('the game goes on', lambda: s.count('behind our menu the game goes on', start), 5)
+    s.sleep(2)
+    near('health after a hit during the stop', s.health(hit), 60)
+    if rest and not f.dead(rest[0]):
+        raise Fail('an enemy killed during the stop lives on')
+    s.note(f"hit counted, kill {'counted' if rest else 'NOT TESTED'}")
+    s.do('press b')
+    s.sleep(1)
+
+
+def menu_downed(s):
+    """[sync] Pause = all: knocked down while in the pause menu; the partner can help us up."""
+    f = Fight(s, '--downed', '--show')
+    f.menu()
+    start = len(s.log.lines())
+    s.do(f'hurt {s.cfg["enemies"][0]} 500')
+    s.until('we are knocked down', lambda: s.count('downed: knocked down', start) == 1, 5)
+    s.said(f.out, r'got.* down=1', 5)
+    f.partner('help')
+    s.until('the partner helps us up', lambda: s.count('downed: picked up by the partner', start) == 1, 12)
+    f.partner('help-off')
+    s.do('press b')
+    s.sleep(4)
+
+
+def menu_restart(s):
+    """[sync] Pause = all: the partner's side restarts from the checkpoint while we are in the pause menu. We must restart too."""
+    f = Fight(s)
+    f.menu()
+    start = len(s.log.lines())
+    f.partner(f'restart {0 if s.client else 1}')
+    s.until('the game restarts', lambda: s.count('checkpoint: restart', start) == 1, 10)
+    s.until('second player ready again', lambda: second_player_ready(s.log.lines()[start:]), s.limit['ready'])
+    s.until('our menu is closed', lambda: s.count('our pause menu is closed', start), 5)
+    b = len(s.log.lines())
+    s.until('the game runs', lambda: own_spot(s.log.lines()[b:]), 15)
 
 
 def own_kill(s):
@@ -797,10 +952,13 @@ def both(*tests):
     return {name: t for test in tests for name, t in ((test.__name__, test), (test.__name__ + '-client', as_client(test)))}
 
 
+pause_all.settings = menu_fight.settings = menu_stopped.settings = menu_downed.settings = menu_restart.settings = {'Pause': 'all'}
+
+
 # The order inside one game. Enemies late, because they stay dead or in combat; then restarts; then the known failures.
 TESTS = {'ready': ready, **both(connection, movement, stance, pause, weapon, spawning), 'enemies': enemies,
          'enemies-client': as_client(enemies_client), **both(restart, downed), 'own-kill-client': as_client(own_kill),
-         'kill-after-restart-client': as_client(kill_after_restart)}
+         'kill-after-restart-client': as_client(kill_after_restart), **both(pause_all, menu_stopped, menu_downed, menu_fight, menu_restart)}
 
 
 def settings_of(name):

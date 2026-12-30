@@ -4,6 +4,7 @@
 // We replace GetPlayer(), which game jobs call every frame, with an exact
 // re-implementation that first drains our queue when called on a fiber.
 #pragma once
+#include <atomic>
 #include <cstdint>
 #include <functional>
 #include <string>
@@ -109,6 +110,10 @@ uint32_t PlayerThrows(int index);
 void ThrowHookHits(uint32_t& release, uint32_t& launch);   // raw hook calls (any player), research
 // Reload-proof trampoline memory: the same slot for the same hooked address in every instance.
 bool HookMemoryReady();   // memory for the hooks within 2 GB of the exe
+bool PadUpdateHookInstall(uintptr_t target);
+void SetPadAim(bool on);                       // the partner's body aims, whatever her controller says
+void SetCloneWalk(float x, float z);           // her wanted direction in the world
+extern std::atomic<uintptr_t> g_walkEntry;     // the game's walking direction entry of player 1, 0 = her stick counts
 uint8_t* TrampolineSlot(uintptr_t target);
 size_t TrampolineSlotsUsed();
 bool RestartEncounterHookInstall(uintptr_t target);

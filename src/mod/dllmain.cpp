@@ -22,6 +22,9 @@
 
 #include "core/config.h"
 #include "core/roster.h"
+#include "mod/pause_control.h"
+#include "mod/partner_actions.h"
+#include "core/pauserule.h"
 #include "core/session.h"
 #include "core/relay.h"
 #include "core/pickups.h"
@@ -128,6 +131,9 @@ static bool HandleToggle(const std::string& line, GameBridge& b) {
         {"combatlog", &GameBridge::combatLog_}, {"weaponactions", &GameBridge::cloneWeaponActions_},
         {"strafeforce", &GameBridge::cloneStrafeForce_}, {"strafewrite", &GameBridge::cloneStrafeWrite_}, {"aimhold", &GameBridge::cloneAimHold_}, {"aimturn", &GameBridge::cloneAimTurn_}, {"aimstick", &GameBridge::cloneAimStick_},
     };
+    if (line.rfind("goto ", 0) == 0) {   // goto <x> <y> <z> <yaw>: our player there (tests)
+        std::istringstream in(line.substr(5)); TeleportTo t; if (in >> t.pos.x >> t.pos.y >> t.pos.z >> t.yaw) b.TeleportLocalPlayer(t); return true;
+    }
     if (line == "facepartner") { b.QueueFacePartner(); return true; }
     if (line == "collisiontest") { b.StartCollisionTest(); return true; }
     if (line == "clonerespawn") { b.QueueKillClone(); b.cloneRespawnReq_ = true; Log("clonerespawn: player 1 removed, spawning her again (debug)"); return true; }
@@ -251,9 +257,15 @@ void CoopMain() {
     // pause) waits for an in-game test with the user.
     uint32_t cpWritesSeen = 0, cpRestartsSeen = 0;
     // [sync] Checkpoints: the partner restarts when the host does; a partner's death makes the
-    // host restart both. [sync] Pause: either side pausing freezes the other's game clock.
+    // host restart both. [sync] Pause: core/pauserule.h.
     const bool syncCheckpoints = cfg.getBool("sync", "Checkpoints", true);
-    const bool syncPause = cfg.getBool("sync", "Pause", true);
+    PauseMode pauseMode = ParsePauseMode(cfg.get("sync", "Pause", "any"));   // the host's counts for both (core/pauserule.h)
+    bool partnerMenu = false;           // their pause menu is open
+    int ownMenuSent = -1;               // what we last told them about ours, -1 = nothing yet
+    PauseEffect pauseNow;
+    int pausedSeen = -1;                // this game stands still, for whatever reason
+    ULONGLONG letMenuUntil = 0, pressStartAt = 0;   // our player wants the menu while the partner's pause holds the game
+    bool menuKeyWas = false, focusAsked = false;
     // Knocked down instead of dead while the partner can help (core/downed.h). Off by itself with an older partner.
     const bool syncDowned = cfg.getBool("sync", "Downed", true);
     const int reviveKey = ParseKey(cfg.get("sync", "ReviveKey", "E"));
@@ -263,10 +275,6 @@ void CoopMain() {
     ULONGLONG downOrderUntil = 0;
     uint32_t restartsToIgnore = 0;      // restarts we caused ourselves: don't report them back
     ULONGLONG ownRestartAt = 0;         // partner: when it last restarted (death or ours)
-    bool remotePauseApplied = false;    // our clock is paused because the other side paused
-    bool remotePauseEnding = false;     // they resumed, our menu is still closing
-    int pausedSeen = -1;
-    ULONGLONG pauseCheckAt = 0;
     bridge.bodyFile_ = dir + L"tlou2-coop\\body.txt";
     // [clone] Buttons: hex mask of the partner's held buttons the clone gets. Measured on PC B
     // (padbits, 2026-10-18): A 0x20 (jump), B 0x80 (crouch), LB 0x100 (sprint). Only movement
@@ -483,24 +491,11 @@ void CoopMain() {
         }
     };
     cb.onPaused = [&](uint8_t slot, const PauseEvent& e) {
-        Log("m7: slot %u %s", slot, e.paused ? "paused" : "resumed");
-        OverlayNotify(e.paused ? L"Partner paused" : L"Partner resumed");
-        if (!syncPause || static_cast<bool>(e.paused) == remotePauseApplied) return;
-        // pause-game-clock left characters moving (seen on screen 2026-10-16), so open the
-        // real pause menu with the virtual pad's Start instead, and close it the same way.
-        // Only when it changes something: not if we're already paused (a menu, a load), and
-        // on resume only if the menu we opened is still open.
-        auto localPaused = bridge.IsPaused();
-        if (e.paused) {
-            if (localPaused && *localPaused) { Log("m7: already paused here, nothing to open"); return; }
-            remotePauseApplied = true;
-            InputScriptAdd("press start");
-            Log("m7: opened the pause menu for the partner");
-        } else {
-            remotePauseApplied = false;
-            remotePauseEnding = localPaused && *localPaused;
-            if (remotePauseEnding) { InputScriptAdd("press b"); Log("m7: closed the pause menu (B)"); }   // Start does not close it (clip 16:10)
-        }
+        if (!isHost && (e.mode == static_cast<uint8_t>(PauseMode::Any) || e.mode == static_cast<uint8_t>(PauseMode::All))) pauseMode = static_cast<PauseMode>(e.mode);
+        if (partnerMenu == static_cast<bool>(e.paused)) return;
+        partnerMenu = e.paused != 0;
+        Log("pause: player %u %s the pause menu", slot, partnerMenu ? "opened" : "closed");
+        if (pauseMode == PauseMode::All) OverlayNotify(partnerMenu ? L"Your partner is in the pause menu. The game goes on." : L"Your partner is back.");
     };
     session.setCallbacks(cb);
 
@@ -637,16 +632,40 @@ void CoopMain() {
             if (restartsToIgnore) { --restartsToIgnore; Log("m7: restart #%u was asked for by the host, not reported back", r); }
             else if (session.connected()) session.SendCheckpointRestart({r, isHost ? RestartReason::HostRestarted : RestartReason::PartnerDied});
         }
-        if (GetTickCount64() - pauseCheckAt > 250) {
-            pauseCheckAt = GetTickCount64();
-            if (auto p = bridge.IsPaused(); p && static_cast<int>(*p) != pausedSeen) {
-                bool first = pausedSeen < 0;
-                pausedSeen = *p ? 1 : 0;
-                if (!first) Log("m7: local game %s", *p ? "paused" : "resumed");
-                // A pause we applied for the other side is not ours to report (it would bounce).
-                // The end of it comes a moment after they resumed.
-                if (!first && session.connected() && !remotePauseApplied && !(remotePauseEnding && !*p)) session.SendPaused({static_cast<uint8_t>(pausedSeen)});
-                remotePauseEnding = false;
+        static const bool actionsReady = PartnerActionsInit(); (void)actionsReady;   // the search takes a moment: here, not in a frame of the game
+        {   // Pause menus of both players (core/pauserule.h, mod/pause_control.h)
+            const ULONGLONG pt = GetTickCount64();
+            const bool linked = (isHost ? session.peerCount() > 0 : session.connected()) && PauseControlInit();
+            if (!linked) { partnerMenu = false; ownMenuSent = -1; }
+            const bool ownMenu = PauseMenuOpen() == 1;
+            if (linked && ownMenuSent != static_cast<int>(ownMenu)) {
+                ownMenuSent = ownMenu;
+                session.SendPaused({static_cast<uint8_t>(ownMenu), static_cast<uint8_t>(pauseMode)});
+                Log("pause: told the partner our pause menu is %s", ownMenu ? "open" : "closed");
+            }
+            const PauseEffect e = DecidePause(pauseMode, {linked, ownMenu, partnerMenu});
+            // Held by the partner's pause, the game does not open our menu. Start, Esc or a lost focus let it go for a moment.
+            const bool front = bridge.GameWindowFocused();
+            bool menuKey = front && (GetAsyncKeyState(VK_ESCAPE) & 0x8000);
+            if (XINPUT_STATE xs{}; !menuKey && xinput && xinput(0, &xs) == ERROR_SUCCESS) menuKey = (xs.Gamepad.wButtons & XINPUT_GAMEPAD_START) != 0;
+            if (front || !e.stopWorld) focusAsked = false;
+            if (e.stopWorld && pt >= letMenuUntil) {
+                if (menuKeyWas && !menuKey) { letMenuUntil = pt + 1500; pressStartAt = pt + 200; Log("pause: our player asks for the menu"); }   // on release, so the press below is a new one
+                else if (!front && !focusAsked) { focusAsked = true; letMenuUntil = pt + 1500; }   // the game opens its menu by itself, if the player wants that
+            }
+            menuKeyWas = menuKey;
+            if (!e.stopWorld) letMenuUntil = pressStartAt = 0;
+            if (pressStartAt && pt >= pressStartAt) { pressStartAt = 0; InputScriptAdd("press start"); }
+            PauseStopWorld(bridge, e.stopWorld && pt >= letMenuUntil);
+            PauseRunBehindMenu(e.runBehindMenu);
+            if (e.runBehindMenu) bridge.QueueBlockOwnControls();
+            PauseForceFocusSetting(bridge, e.noFocusPause);
+            bridge.worldStopped_ = e.worldStopped;
+            pauseNow = e;
+            if (const auto p = bridge.IsPaused(); p && static_cast<int>(*p || e.worldStopped) != pausedSeen) {
+                const bool first = pausedSeen < 0;
+                pausedSeen = *p || e.worldStopped;
+                if (!first) Log("m7: local game %s", pausedSeen ? "paused" : "resumed");
             }
         }
 
@@ -668,6 +687,7 @@ void CoopMain() {
             }
             in.held = bridge.GameWindowFocused() && (GetAsyncKeyState(reviveKey) & 0x8000);
             if (XINPUT_STATE xs{}; xinput && xinput(0, &xs) == ERROR_SUCCESS && (xs.Gamepad.wButtons & XINPUT_GAMEPAD_Y)) in.held = true;
+            if (pauseNow.runBehindMenu) in.held = false;   // our controls are off
             DownOut o = downed.Tick(in);
             if (o.event) Log("downed: %s (health %d, partner %.1f m away)", o.event, in.health, in.distance > 1e8f ? -1.f : in.distance);
             if (in.partner.known || downed.Active()) downOrderUntil = now + 1000;   // a second longer, so that everything is let go
@@ -708,7 +728,9 @@ void CoopMain() {
 
         // No teleport prompt while a cinematic plays: it owns the characters. None while the partner is in another
         // section either: their spot is in a level we don't have (the F9 section jump is the way there).
-        if (!downText.empty()) OverlaySetPrompt(downText, downProgress);
+        if (pauseNow.text == PauseEffect::Text::PartnerPaused) OverlaySetPrompt(L"Your partner paused the game. Everyone must continue.", -1);
+        else if (pauseNow.text == PauseEffect::Text::GameGoesOn) OverlaySetPrompt(L"The game goes on: your partner is still playing.", -1);
+        else if (!downText.empty()) OverlaySetPrompt(downText, downProgress);
         else if (self && session.connected() && !bridge.InCinematic() && !bridge.cloneApart_.load()) {
             TeleportController::Inputs in;
             in.dt = dt;
@@ -1486,6 +1508,8 @@ void CoopMain() {
     }
     session.Stop();
     HwWatchStop();
+    PauseControlShutdown(bridge);
+    PartnerActionsShutdown();
     if (!selfPuppet) bridge.ReleasePuppet();   // a reload keeps her; the new instance retakes her
     for (int i = 0; i < 20; ++i) Sleep(50);   // let the release run in a script call
     bridge.Shutdown();

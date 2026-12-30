@@ -4,6 +4,7 @@
 #include <cstdlib>
 #include <utility>
 // Unit tests for the game-independent core. Run: build\coop_tests.exe
+#include "core/pauserule.h"
 #include "core/config.h"
 #include "core/protocol.h"
 #include "core/relay.h"
@@ -134,6 +135,22 @@ static void TestProtocolRoundTrip() {
     // M7 events round-trip; an unknown restart reason is rejected.
     { Writer w; Write(w, CheckpointEvent{9, "task-x"}); Reader rr(w.data().data(), w.data().size()); CheckpointEvent e; CHECK(Read(rr, e) && e.seq == 9 && e.task == "task-x"); }
     { Writer w; w.u32(1); w.u8(5); Reader rr(w.data().data(), w.data().size()); RestartEvent e; CHECK(!Read(rr, e)); }
+    {   // pause menus of both players (core/pauserule.h)
+        using T = PauseEffect::Text;
+        CHECK(ParsePauseMode("true") == PauseMode::Any && ParsePauseMode("ANY") == PauseMode::Any && ParsePauseMode("All") == PauseMode::All && ParsePauseMode("false") == PauseMode::Any && ParsePauseMode("off") == PauseMode::Any);
+        for (auto m : {PauseMode::Any, PauseMode::All}) for (int i = 0; i < 8; ++i) {
+            const PauseState s{(i & 1) != 0, (i & 2) != 0, (i & 4) != 0}; const auto e = DecidePause(m, s);
+            const bool both = s.ownMenu && s.partnerMenu;
+            const bool stopped = !s.linked ? s.ownMenu : m == PauseMode::Any ? s.ownMenu || s.partnerMenu : both;
+            CHECK(e.worldStopped == stopped);
+            CHECK(!(e.stopWorld && s.ownMenu));                     // the menu can open only while we do not hold the game
+            CHECK(e.runBehindMenu == (s.linked && m == PauseMode::All && s.ownMenu && !s.partnerMenu));
+            CHECK(e.noFocusPause == (s.linked && m == PauseMode::All));
+            CHECK((e.text == T::PartnerPaused) == (s.linked && m == PauseMode::Any && s.partnerMenu));
+        }
+        Writer w; w.u8(1); Reader old(w.data().data(), w.data().size()); PauseEvent e; e.mode = 1; CHECK(Read(old, e) && e.paused == 1 && e.mode == 1);
+        Writer w2; Write(w2, PauseEvent{0, 2}); Reader r2(w2.data().data(), w2.data().size()); CHECK(Read(r2, e) && e.paused == 0 && e.mode == 2);
+    }
     { Writer w; Write(w, PauseEvent{1}); Reader rr(w.data().data(), w.data().size()); PauseEvent e; CHECK(Read(rr, e) && e.paused == 1); }
 }
 
