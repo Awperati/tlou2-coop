@@ -195,6 +195,7 @@ bool GameBridge::Init(const Ini& ini) {
         if (ownMelee_) InventoryHooksInstall(BuildRva(0xBC5160), BuildRva(0xBC5F80), BuildRva(0xBC67E0));
         if (ini.getBool("engine", "look_hook", true)) SpawnLookHookInstall(BuildRva(0xDBE900), OwnSpawnLook);
         if (ini.getBool("engine", "demeanor_hooks", true)) DemeanorHooksInstall(BuildRva(0x1D4A120), BuildRva(0x1D51060));
+        BreathCheckInstall(BuildRva(0xB1B290));
         // Second-player safety, installed at start: a reload with player 1 alive left the camera
         // assist running for it and the game crashed (07:44).
         if (ini.getBool("engine", "second_player_hooks", true)) { UserIdHookInstall(BuildRva(0x133EC60)); CamAssistHookInstall(BuildRva(0x8215E0)); MeleeHooksInstall({BuildRva(0xED9BF0), BuildRva(0xED9770), BuildRva(0xEDB730), BuildRva(0xEC4790), BuildRva(0xEC4780), BuildRva(0xDA5C30), BuildRva(0x412BC10), BuildRva(0x412BDCC), BuildRva(0x1589350), BuildRva(0x126CC80)}); CamPickHookInstall(BuildRva(0xC5A3B0)); LevelListenerHooksInstall(BuildRva(0x1A4D870), BuildRva(0x1A4E210)); EdgeLogoutHookInstall(BuildRva(0xA83F30), BuildRva(0x1C129D0)); LoadRequestHookInstall(BuildRva(0x1B6F4D0), &RemoveCloneForLoad); ActiveUpdateHookInstall(BuildRva(0xAD61E0)); CommandGroupHooksInstall(BuildRva(0x15B6C90), BuildRva(0x15B6D70)); PickupHookInstall(BuildRva(0x88FBF0)); CloneAimHooksInstall(BuildRva(0xC6E800), BuildRva(0xC6F020)); }
@@ -1968,6 +1969,7 @@ void GameBridge::QueueUnwant(const std::string& name, int times) {
 namespace {
 std::mutex g_ownLookLock;
 uint64_t g_ownLook = 0;
+std::atomic<bool> g_ownLookGood{false};   // the game took it: one it refuses (joel-player) came out with parts of the body missing
 std::vector<uint64_t> g_ownLookPackages;
 bool PackagesLoaded(const std::vector<uint64_t>& ids) {   // is-level-loaded? for each
     for (uint64_t id : ids) {
@@ -1976,12 +1978,12 @@ bool PackagesLoaded(const std::vector<uint64_t>& ids) {   // is-level-loaded? fo
     }
     return true;
 }
-// The look player 0 is made with; the level's own while a package is missing (the game would make no player).
+// The look player 0 is made with; the level's own while the game has not taken it or a package is missing (no player then).
 uint64_t OwnSpawnLook() {
     std::vector<uint64_t> ids;
     uint64_t look;
     { std::lock_guard<std::mutex> l(g_ownLookLock); look = g_ownLook; ids = g_ownLookPackages; }
-    if (!look) return 0;
+    if (!look || !g_ownLookGood) return 0;
     if (PackagesLoaded(ids)) return look;
     Log("look: packages for %016llx not loaded, player 0 is made with the level's look", static_cast<unsigned long long>(look));
     return 0;
@@ -2031,6 +2033,7 @@ void GameBridge::StartLookSwap(const std::string& look, const std::vector<std::s
     lookRestarted_ = false;
     {
         std::lock_guard<std::mutex> l(g_ownLookLock);
+        if (g_ownLook != Fnv1a(look)) g_ownLookGood = false;
         g_ownLook = Fnv1a(look);
         g_ownLookPackages.clear();
         for (const auto& p : lookPackages_) g_ownLookPackages.push_back(Fnv1a(p));
@@ -3640,6 +3643,7 @@ void GameBridge::PollLookSwap() {
         if (!pending || !worn) return;   // no player: a load is running
         if (*worn == Fnv1a(look) || (lookTarget_ && *worn == lookTarget_)) {
             Log("look: player wears '%s'", look.c_str());
+            g_ownLookGood = true;
             lookSwap_.clear();
             if (lookTarget_) lookShowAt_ = GetTickCount64() + 500;   // new meshes come up hidden; show them shortly after
             lookTarget_ = 0;
@@ -3661,6 +3665,7 @@ void GameBridge::PollLookSwap() {
         bool ok = SafeNative(BuildRva(0xCA1880), 1, argv, ret);
         if (ok && ret[0]) {
             Log("look: player-request-set-look-id '%s' accepted", look.c_str());
+            g_ownLookGood = true;
             auto target = Read<uint64_t>(pl + 21040);
             const uint8_t sameSkeletonOnly = 1;
             if (!target || !*target) { lookSwap_.clear(); return; }   // nothing to change

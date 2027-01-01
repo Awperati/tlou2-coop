@@ -178,6 +178,13 @@ void CoopMain() {
         out.push_back(looksIni.get(sec, "skel"));
         for (const char* key : {"parts", "deps"})
             for (auto& p : SplitList(looksIni.get(sec, key))) out.push_back(p);
+        // Jesse, Tommy, Joel and Manny move with Abby's animations on her skeleton. The game has those only in her chapters;
+        // anywhere else they did not raise their arms to aim. Ellie's are always there.
+        const auto anims = SplitList(looksIni.get(sec, "anims"));
+        if (std::find(anims.begin(), anims.end(), "anim-abby-player-mm-explore") != anims.end()) {
+            out.push_back("abby-skel");
+            for (const auto& p : anims) if (p.find("-abby") != std::string::npos) out.push_back(p);
+        }
         return out;
     };
     // Look parts that are state variants (hood up/down, bandages, the backpack gas can): only these are
@@ -1423,6 +1430,10 @@ void CoopMain() {
             if (!batch.empty()) session.SendLogText(batch);
         }
         bridge.PollOwnMelee();
+        {
+            static uint32_t seen = 0;
+            if (const uint32_t n = BreathSkips(); n != seen) { if (!seen) Log("breath check: a look without the breathing animation, crash avoided (%u)", n); seen = n; }
+        }
         if (now - lastStance >= 200) {
             lastStance = now; bridge.PollStance(); bridge.PollLookSwap();
             if (bridge.lookRestart_.exchange(false)) { ++restartsToIgnore; bridge.QueueRestartFromCheckpoint(); }

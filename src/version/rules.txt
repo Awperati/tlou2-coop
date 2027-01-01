@@ -127,6 +127,8 @@ V	S	void __cdecl AdvanceSkill::OnExit(class Npc *)	FF FF 48 8B CF E8
 V	S	void __cdecl SearchSkill::OnExit(class Npc *)	FF FF 48 8B CF E8
 V	S	void __cdecl CombatSkill::OnExit(class Npc *)	FF FF 48 8B CB E8
 P	40 53 55 57 48 83 EC 30 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 ?? 48 63 DA
+A	0xb1b290	src/mod/game_bridge.cpp
+P	48 8B C4 57 41 55 48 81 EC ?? ?? ?? ?? C5 F8 29 70 C8
 A	0x133ec60	src/mod/game_bridge.cpp
 S	Process::SetUserId
 V	N	60906e61f3e0c8c1	CF E8
@@ -1813,8 +1815,8 @@ F	A	0x16011d0	83 B9 ?? ?? ?? ?? 00	2	4
 F	A	0x1602370	83 B9 ?? ?? ?? ?? 00	2	4
 F	A	0x15fdb70	39 99 ?? ?? ?? ??	2	4
 F	A	0x15fdbc0	39 99 ?? ?? ?? ??	2	4
-F	A	0x15fdc10	39 B9 ?? ?? ?? ??	2	4
 F	A	0x15fdcb0	39 B9 ?? ?? ?? ??	2	4
+F	A	0x15fdc10	39 B9 ?? ?? ?? ??	2	4
 O	AnimTrack+18
 F	N	17f70b6feac1bdcd	66 44 3B 6F ??	4	1
 F	A	0x1610f20	66 83 79 ?? 00	3	1
@@ -1980,4 +1982,4 @@ R	pickups	0x88fbf0	0xd3ba00	0xd4bb40	PickupState+8
 R	dialog and script calls	0x1240c70	0x12432f0	0x1243a50	0x156b280	0x160f950	0x1d4a120	0x1d51060	0x1d91f80	0x2b049e0	0x313fb0	0x316c50	0x3172a0	0x331a80	FactEntry+8	Facts+16	Facts+32	HandleNode+8	Process+148	SsContext+896	VoxController+80	VoxController+88
 R	first-person view	0x122a4f0	0x124b130	0x124b1f0	0x12d15f0	0x1376d40	0x1473ba0	0x1474480	0x1474510	0x147a190	0x147ed80	0x14846d0	0x1696820	0x1696c30	0x1698f20	0x411a510	0x92ae950	0xbd9100	0xdb9840	AnimControl+32	AnimControl+40	AnimLayer+1592	AnimLayer+1600	AnimLayer+8	AnimState+104	AnimTrack+18	CamInfo+16	CameraManager+304	CameraManager+320	CameraManager+352	DrawControl+20	DrawControl+8	ExecCtx+112	ExecCtx+120	ExecCtx+16	ExecCtx+200	ExecCtx+24	ExecCtx+80	FgAnimData+160	FgAnimData+232	FgAnimData+40	FgAnimData+464	HandleNode+8	Hierarchy+16	Hierarchy+22	Hierarchy+40	Hierarchy+44	Hierarchy+60	ItemReloadVt+72	LayerEntry+20	LayerEntry+8	MeshEntry+900	MeshEntry+902	Player+12128	Player+12152	Player+152	Process+148	Process+304	Process+320	Process+432	Process+440	Process+448	Skeleton+104	Skeleton+68	Skeleton+80	StateInfo+24	StateMachine+16	process handle+8
 R	rifle sling	0x12d15f0	0x1376d40	FgAnimData+464	Rope+176	Rope+224	Rope+240
-R	developer commands	0x122d520	0x133d550	0x1353df0	0x1447eb0	0x187b110	0x1af1270	0x1c3f180	0x2102570	0x36a8658	0x3ff7d0	0x40f700	0x41a060	0x41ff10	0x427b40	0x635fe0	0x636130	0x6382c0	0x9363e60	0x9363e70	0xc89470	0xc8e720	0xc91260	0xc94c90	0xc9aad0	0xc9ad10	0xca5660	0xca8170	0xd499b0	0xd4d170	0xda8a80
+R	developer commands	0x122d520	0x133d550	0x1353df0	0x1447eb0	0x187b110	0x1af1270	0x1c3f180	0x2102570	0x36a8658	0x3ff7d0	0x40f700	0x41a060	0x41ff10	0x427b40	0x635fe0	0x636130	0x6382c0	0x9363e60	0x9363e70	0xb1b290	0xc89470	0xc8e720	0xc91260	0xc94c90	0xc9aad0	0xc9ad10	0xca5660	0xca8170	0xd499b0	0xd4d170	0xda8a80

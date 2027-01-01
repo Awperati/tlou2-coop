@@ -121,6 +121,8 @@ bool RestartEncounterHookInstall(uintptr_t target);
 bool LevelListenerHooksInstall(uintptr_t add, uintptr_t remove);
 bool EdgeLogoutHookInstall(uintptr_t target, uintptr_t ownerOf);
 bool LoadRequestHookInstall(uintptr_t target, void (*onRequest)(unsigned mode));   // game load requests (sub_141B6F4D0)   // NearbyEdgeMgr::NotifyFeatureDbLogout guard
+bool BreathCheckInstall(uintptr_t function);   // the breathing update (rva 0xB1B290) survives a look without the breathing animation
+uint32_t BreathSkips();   // crashes avoided
 bool CommandGroupHooksInstall(uintptr_t push, uintptr_t pop);
 // GetPlayer() returns this player on the calling fiber until reset with 0.
 void SetPlayerOverride(uintptr_t player);

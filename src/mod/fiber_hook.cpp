@@ -1100,6 +1100,38 @@ bool EdgeLogoutHookInstall(uintptr_t target, uintptr_t ownerOf) {
     Log("edge logout hook: nearby-edge lists checked before a level logout walks them");
     return true;
 }
+// The breathing update compares the playing animation with the wanted one and reads the wanted one before it checks
+// whether there is one; a companion's look can lack it (null read 0x18). The compare gets the missing check and goes on
+// with the game's own "different" branch, which handles a missing animation. Not a function start, so the place is
+// searched inside the function by its bytes: nothing else in the game reaches this compare. The code lies in the slot
+// and needs nothing from this DLL, so a reload leaves it alone.
+namespace { const uint32_t* g_breathSkips = nullptr; }
+uint32_t BreathSkips() { return g_breathSkips ? *g_breathSkips : 0; }
+bool BreathCheckInstall(uintptr_t function) {
+    static const uint8_t kCompare[] = {0x49, 0x8B, 0x47, 0x18, 0x48, 0x39, 0x46, 0x18, 0x75, 0x04, 0x32, 0xDB, 0xEB, 0x02, 0xB3, 0x01, 0x4D, 0x85, 0xFF, 0x0F, 0x84};
+    uint8_t* at = nullptr;
+    for (auto* p = reinterpret_cast<uint8_t*>(function); function && p < reinterpret_cast<uint8_t*>(function) + 0x400; ++p)
+        if (!std::memcmp(p + 5, kCompare, sizeof(kCompare))) { at = p; break; }
+    static const uint8_t kTest[] = {0x48, 0x85, 0xF6, 0x74, 0x0E};   // test rsi, rsi; je "different"
+    const bool there = at && *at == 0xE9;
+    if (!at || (!there && std::memcmp(at, kTest, 5))) { Log("breath check: place not found"); return false; }
+    uint8_t* slot = TrampolineSlot(reinterpret_cast<uintptr_t>(at));
+    if (!slot) return false;
+    g_breathSkips = reinterpret_cast<uint32_t*>(slot + 32);
+    if (there) return true;
+    auto rel = [](uint8_t* end, const uint8_t* to) { const auto d = static_cast<int32_t>(to - end); std::memcpy(end - 4, &d, 4); };
+    uint8_t code[36] = {0x48, 0x85, 0xF6, 0x74, 0x11,         // test rsi, rsi; je different
+                        0x4D, 0x85, 0xFF, 0x74, 0x05,         // test r15, r15; je count
+                        0xE9, 0, 0, 0, 0,                     // jmp compare
+                        0xF0, 0xFF, 0x05, 10, 0, 0, 0,        // count: lock inc [slot + 32]
+                        0xE9, 0, 0, 0, 0};                    // different: jmp to the game's branch
+    std::memcpy(slot, code, sizeof(code));
+    rel(slot + 15, at + 5); rel(slot + 27, at + 19);
+    uint8_t jump[5] = {0xE9}; const auto d = static_cast<int32_t>(slot - (at + 5)); std::memcpy(jump + 1, &d, 4);
+    const bool ok = WriteHook(at, jump, 5);
+    Log("breath check: %s", ok ? "installed" : "NOT installed");
+    return ok;
+}
 // ActionCommandManager command groups (the global manager, sub_1415B6F10): every player's state
 // update pushes (sub_1415B6C90) or pops (sub_1415B6D70) groups on it each frame, refcounted. A
 // second player's pops drove a count below zero and the game asserted in GroupStack::Pop (Y

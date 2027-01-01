@@ -555,6 +555,7 @@
    "0x6382c0",
    "0x9363e60",
    "0x9363e70",
+   "0xb1b290",
    "0xc89470",
    "0xc8e720",
    "0xc91260",
@@ -570,6 +571,7 @@
   "positions": [],
   "used_by": [
    "CoopMain",
+   "Init",
    "OrderDown",
    "QueueGameClock",
    "QueueHurt",

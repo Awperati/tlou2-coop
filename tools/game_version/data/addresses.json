@@ -331,6 +331,16 @@
   "1.4": "0x1d55a50",
   "1.6": "0x1d57420"
  },
+ "0xb1b290": {
+  "section": ".text",
+  "used_in": "src/mod/game_bridge.cpp",
+  "rules": {
+   "pattern": "48 8B C4 57 41 55 48 81 EC ?? ?? ?? ?? C5 F8 29 70 C8"
+  },
+  "10407": "0xb1b4f0",
+  "1.4": "0xb1e220",
+  "1.6": "0xb1e5f0"
+ },
  "0x133ec60": {
   "section": ".text",
   "used_in": "src/mod/game_bridge.cpp",

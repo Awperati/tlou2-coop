@@ -1331,6 +1331,20 @@
   ],
   "nX": 46
  },
+ "0xb1b290": {
+  "sec": ".text",
+  "file": "src/mod/game_bridge.cpp",
+  "N": [],
+  "S": [],
+  "X": [],
+  "P": [
+   [
+    "loose",
+    "48 8B C4 57 41 55 48 81 EC ?? ?? ?? ?? C5 F8 29 70 C8"
+   ]
+  ],
+  "nX": 0
+ },
  "0x133ec60": {
   "sec": ".text",
   "file": "src/mod/game_bridge.cpp",
